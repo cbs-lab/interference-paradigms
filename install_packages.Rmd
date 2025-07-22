@@ -22,7 +22,7 @@ This file is just for Sven's benefit, so that he can see how he installed them.
 
 ## install ##
 
-As I first created a public repo on Github (sven-panis/Tutorial_Event_History_Analysis) which I then cloned to a new R project (RStudo: File->New Project->Version Control->Git), I need to install and initialize renv myself.
+As I first created a public repo on Github (Interference_paradigms) which I then cloned to a new R project (RStudo: File->New Project->Version Control->Git), I need to install and initialize renv myself.
 
 ```{r}
 install.packages("renv")
