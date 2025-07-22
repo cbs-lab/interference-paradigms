@@ -43,7 +43,7 @@ install.packages(c("tidyverse", "RColorBrewer", "patchwork", "ggridges"))
 Next, packages for simulation (Figures 1, 2, and 3)
 
 ```{r}
-install.packages(c("faux","ggpmisc","truncnorm"))
+#install.packages(c("faux","ggpmisc","truncnorm"))
 ```
 
 
