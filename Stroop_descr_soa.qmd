@@ -161,15 +161,18 @@ data <- data %>% mutate(pid = ifelse(pid>8, pid-1,pid))
 unique(data$pid)
 ```
 
-# 3. Set up Life tables and save plots
+# 3. Set up Life tables and save plots per subject
 
-```{r load-functions}
+```{r}
+#| label: load-functions
+
 source("custom_functions_SOA.R")
 ```
 
-# Per subject
 
-```{r apply-functions}
+```{r}
+#| label: apply-functions
+
 data_nested <- data %>% group_nest(pid)
 
 # apply the functions using map() and map2()
@@ -193,23 +196,27 @@ data_final <- data_nested %>%
     #            first 4 bins in the plots).
 ```
 
-# inspect plots
+Inspect and save plots.
 
 ```{r}
-pluck(data_final,8,21)
+pluck(data_final,8,1)
 ```
 
 
-```{r save-plots, eval=F}
-# save the plots
-map2(paste0("Plots_Stroop_SOA/Stroop_SOA_subject", data_final$pid, ".png"), data_final$plot, ggsave, width = 14, height = 10, dpi = 800)
+```{r}
+#| label: save-plots
+#| eval: false
+
+map2(paste0("plots_stroop_soa/Stroop_soa_50msbins_subject", data_final$pid, ".png"), data_final$plot, ggsave, width = 14, height = 10, dpi = 800)
 ```
 
 # 4. Create person-trial-bin data set
 
 Create input file for fitting hazard models.
 
-```{r create-file-hazard-modeling}
+```{r}
+#| label: create-file-hazard-modeling
+
 # select the person-trial-bin data set for each subject, unnest them, and select relevant variables.
 input_modeling_hazard <- data_final %>% 
   select(pid, ptb_data) %>%  
@@ -217,16 +224,23 @@ input_modeling_hazard <- data_final %>%
   select(pid,bl,tr,trial,condition1,condition2,period,event)
 summary(input_modeling_hazard)
 
-head(input_modeling_hazard)
+head(input_modeling_hazard) 
+
+input_modeling_hazard%>% print(n=30)
 ```
 
-```{r save-file-hazard-modeling, eval=F}
-write_csv(input_modeling_hazard, file="model/inputfile_hazard_modeling.csv")
+```{r}
+#| label: save-file-hazard-modeling
+#| eval: false
+
+write_csv(input_modeling_hazard, file="models_stroop_soa/inputfile_hazard_modeling.csv")
 ```
 
 Create input file for fitting ca(t) models.
 
-```{r create-file-ca-modeling}
+```{r}
+#| label: create-file-ca-modeling
+
 # select the censored data set for each subject, unnest them, discard trials that are 
 # censored (RT > 600 or no response detected before the deadline), and select relevant variables. 
 input_modeling_ca <- data_final %>%
@@ -238,17 +252,22 @@ input_modeling_ca <- data_final %>%
 head(input_modeling_ca)
 ```
 
-```{r save-file-ca-modeling, eval=F}
-write_csv(input_modeling_ca,   file="model/inputfile_ca_modeling.csv")
+```{r}
+#| label: save-file-ca-modeling
+#| eval: false
+
+write_csv(input_modeling_ca,   file="models_stroop_soa/inputfile_ca_modeling_50ms.csv")
 ```
 
 
 
 
 
-# 5. Aggregated data
+# 5. Setup life table for aggregated data (bin width = 25 ms)
 
-```{r agg-data}
+```{r}
+#| label: agg-data
+
 # create single subject number, and unique trial number
 data_agg <- data %>% ungroup() %>%
   mutate(oldtrial=trial,
@@ -257,7 +276,9 @@ data_agg <- data %>% ungroup() %>%
          pid = 1)
 ```
 
-```{r agg-descr}
+```{r}
+#| label: agg-descr
+
 # apply functions
 data_agg_nested <- data_agg %>% 
   group_nest(pid)
@@ -268,15 +289,18 @@ data_agg_final <- data_agg_nested %>%
     mutate(lifetable = map(ptb_data, setup_lt_2IV)) %>%      
     mutate(condacc   = map(censored, calc_ca_2IV)) %>%      
     mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%  
-    # set haz_yaxis to .7, first_bin_shown to 3, aggregated_data to TRUE, and Nsubj to 6 
-    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .4, 1, T, 19)) 
+    # set haz_yaxis to .4, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
+    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .4, 1, T, 20)) 
 ```
 
-```{r save-plots, eval=F}
+```{r}
+#| label: save-plots
+#| eval: false
 
 pluck(data_agg_final,8,1)
+
 # save the plots
-map2(paste0("Plots_Stroop_SOA/Stroop_SOA_aggregated_N19_withstripedline.png"), data_agg_final$plot, ggsave, width = 14, height = 10, dpi = 800)
+map2(paste0("plots_stroop_soa/Stroop_SOA_aggregated_N20_withstripedline.png"), data_agg_final$plot, ggsave, width = 14, height = 10, dpi = 800)
 ```
 
 # 6.  delta plots
@@ -284,6 +308,8 @@ map2(paste0("Plots_Stroop_SOA/Stroop_SOA_aggregated_N19_withstripedline.png"), d
 Trim trials without response
 
 ```{r}
+#| label: trim-data
+
 summary(data)
 data_TR <- data %>% filter(rt < 10000) 
 summary(data_TR)
@@ -293,6 +319,8 @@ summary(data_TR)
 - plot difference mean RT vs. average mean RT per quantile bin
 
 ```{r}
+#| label: calc-delta-plot
+
 head(data_TR) 
 summary(data_TR$rt)
 hist(data_TR$rt)
@@ -304,7 +332,7 @@ unique(data_TR$pid)
 
 # create decile-variable per pid and condition
 dataC <- tibble()
-for(s in 1:19){
+for(s in 1:20){
   for(c in 1:12){
     temp <- data_TR[data_TR$pid==s & data_TR$cond==c,]
     temp$decile <- ntile(temp$rt,10)
@@ -315,8 +343,6 @@ for(s in 1:19){
 head(dataC)
 
 table(dataC$pid,dataC$cond,dataC$decile)
-
-head(dataC)
 
 # Calculate Mean RT per bin
 mean_per_bin <- dataC %>%
@@ -355,14 +381,15 @@ head(mean_per_bin,n=12)
 
 ```
 
-```{r save-delta-plots, eval=F}
-
+```{r}
+#| label: save-delta-plots
+#| eval: false
 
 # save the plots
-ggsave("Plots_Stroop_SOA/delta_plot.png", width = 14, height = 10, dpi = 800)
+ggsave("plots_stroop_soa/delta_plot.png", width = 14, height = 10, dpi = 800)
 ```
 
-Stroop effects 
+Delta-plot of Stroop effects (congruent vs. incongruent)
 
 ```{r}
  mean_per_bin %>%
@@ -393,11 +420,10 @@ Stroop effects
 ```
 
 
-# 7. delta-h(t) and delta-ca(t) plots for agg data
-
+# 7. delta-h(t) and delta-ca(t) plots for agg data (25 ms bins)
 
 ```{r}
-nsubj=19
+nsubj=20
 data_delta = data.frame()
 
 for(cs in 1:12){
@@ -449,20 +475,15 @@ data_delta %>%
  geom_point(aes(x=10.25, y=0.003), colour="blue") +
  geom_point(aes(x=9.25, y=0.0086), colour="blue") +
      theme(axis.text.x = element_text(angle=90))
- 
-  
-  
 ```
-
-
 
 
 ```{r}
 # save the plots
-ggsave("Plots_Stroop_SOA/delta_hazard.png", width = 14, height = 10, dpi = 800)
+#ggsave("Plots_Stroop_SOA/delta_hazard.png", width = 14, height = 10, dpi = 800)
 ```
 
-Stroop effects 
+Delta plot of Stroop effect per SOA
 
 ```{r}
 data_delta %>%
@@ -490,13 +511,275 @@ data_delta %>%
 ```
 
 
+# create delta plots for 50 ms bins in aggregated data
+
+```{r}
+#| label: agg-descr-50
+
+# apply functions
+data_agg_nested <- data_agg %>% 
+  group_nest(pid)
+
+data_agg_final_50 <- data_agg_nested %>% 
+    mutate(censored  = map(data, censor, 600, 50)) %>%
+    mutate(ptb_data  = map(censored, ptb)) %>%          
+    mutate(lifetable = map(ptb_data, setup_lt_2IV)) %>%      
+    mutate(condacc   = map(censored, calc_ca_2IV)) %>%      
+    mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%  
+    # set haz_yaxis to .4, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
+    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .7, 1, T, 20)) 
+```
+
+```{r}
+#| label: save-plots-50
+#| eval: false
+
+pluck(data_agg_final_50,8,1)
+
+pluck(data_agg_final_50,7,1) %>% print(n=13)
+
+
+# save the plots
+#map2(paste0("plots_stroop_soa/Stroop_SOA_aggregated_N20_bins50ms.png"), #data_agg_final_50$plot, ggsave, width = 14, height = 10, dpi = 800)
+```
+
+Create delta plots of Facilitation and Interference effects, per SOA
+
+```{r}
+nsubj=20
+data_delta = data.frame()
+
+for(cs in 1:12){
+
+  if(cs==1){s="0"; c = "neutral"}
+  if(cs==2){s="0"; c = "congruent"}
+  if(cs==3){s="0"; c = "incongruent"}
+  
+  if(cs==4){s="50"; c = "neutral"}
+  if(cs==5){s="50"; c = "congruent"}
+  if(cs==6){s="50"; c = "incongruent"}
+  
+  if(cs==7){s="100"; c = "neutral"}
+  if(cs==8){s="100"; c = "congruent"}
+  if(cs==9){s="100"; c = "incongruent"}
+  
+  if(cs==10){s="200"; c = "neutral"}
+  if(cs==11){s="200"; c = "congruent"}
+  if(cs==12){s="200"; c = "incongruent"}
+  
+    
+  temp <- data_agg_final_50$lifetable_ca[[1]] %>% filter(condition1==s & condition2 == c) %>% pull(hazard)
+  nbins <- length(temp)
+  data_delta[1:nbins,cs] <- temp
+
+}
+
+data_delta %>%
+  mutate(F0 = V2 - V1,
+         I0 = V3 - V1,
+         F50 = V5 - V4,
+         I50 = V6 - V4,
+         F100 = V8 - V7,
+         I100 = V9 - V7,
+         F200 = V11 - V10,
+         I200 = V12 - V10,
+         bin = c(1:12)) %>%
+  select(bin,F0:I200) %>%
+  pivot_longer(cols = F0:I200, 
+                names_to = "condition",
+                values_to = "delta_h") %>%
+ filter(bin < 13) %>%
+ # filter(condition=="F200" | condition=="I200")%>%
+  ggplot(aes(x = bin, y = delta_h, color=condition)) +
+  geom_line() +
+      scale_colour_brewer(palette = "Dark2") +
+   scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
+# geom_point(aes(x=11.5, y=0), colour="blue") +
+# geom_point(aes(x=10.25, y=0.003), colour="blue") +
+# geom_point(aes(x=9.25, y=0.0086), colour="blue") +
+     theme(axis.text.x = element_text(angle=90))
+```
+
+Delta plot of Stroop effect per SOA
+
+```{r}
+data_delta %>%
+  mutate(S0 = V2 - V3,
+         S50 = V5 - V6,
+         S100 = V8 - V9,
+         S200 = V11 - V12,
+         bin = c(1:12)) %>%
+  select(bin,S0:S200) %>%
+  pivot_longer(cols = S0:S200, 
+                names_to = "condition",
+                values_to = "delta_h") %>%
+ # filter(bin < 18) %>%
+ # filter(condition=="F200" | condition=="I200")%>%
+  ggplot(aes(x = bin, y = delta_h, color=condition)) +
+  geom_line() +
+      scale_colour_brewer(palette = "Dark2") +
+   scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
+# geom_point(aes(x=11.5, y=0), colour="blue") +
+# geom_point(aes(x=10.25, y=0.003), colour="blue") +
+# geom_point(aes(x=9.25, y=0.0076), colour="blue") +
+     theme(axis.text.x = element_text(angle=90))
+ 
+
+```
 
 
 
+# 8. Means
 
-# 8. clustering
+
+For RT, remove error trials, and rename and recode condition1 (soa) and condition2 (congruency)
+
+```{r}
+data_rt <- data_TR %>% 
+  filter(acc == 1) %>%
+  mutate(soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
+         congruency = fct_relevel(condition2,"congruent")) %>%
+  filter(rt > 250.00)
+
+summary(data_rt) # 6014
+```
+
+For ER, add variable resperr, and rename and recode condition1 (soa) and condition2 (congruency)
+
+```{r}
+data_er <- data_TR %>% 
+  mutate(resperr = 1 - acc,
+         soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
+         congruency = fct_relevel(condition2,"congruent"))
+
+summary(data_er) # 6338
+```
+
+create summary data for rt and acc
+
+rt
+
+at the pid level
+
+```{r}
+data_rt_pid <- data_rt %>% 
+  group_by(pid, soa,congruency) %>% 
+  summarise(meanRT = mean(rt),
+            sd = sd(rt),
+            n = length(unique(trial)), 
+            sem = (sd/sqrt(n)),
+            ci = sem*1.96)
+
+data_rt_pid # 36 x 8 : pid soa congruency mean sd n sem ci
+```
+
+at the group level
+
+```{r}
+data_rt_group <- data_rt_pid %>% 
+  group_by(soa,congruency) %>% 
+  summarise(mean = mean(meanRT),
+            sd = sd(meanRT),
+            n = length(unique(pid)), # n here is the total subjs
+            sem = (sd/sqrt(n)),
+            ci = sem*1.96)
+
+data_rt_group
+```
+
+acc
+
+at the pid level
+
+```{r}
+data_er_pid <- data_er %>% 
+  group_by(pid, soa, congruency) %>% 
+  summarise(err = sum(resperr),
+            sd = sd(resperr),
+            n = length(unique(trial)), # 
+            sem = (sd/sqrt(n)),
+            ci = sem*1.96,
+            err_frac = err/n,
+            err_perc = err/n*100)
+
+data_er_pid
+```
+
+at the group level
+
+```{r}
+data_er_group <- data_er_pid %>% 
+  group_by(soa, congruency) %>%
+  summarise(pid_n = n(),
+            g_err_frac = mean(err_frac),
+            sd = sd(err_frac),
+            sem = (sd/sqrt(pid_n)),
+            g_err_perc = g_err_frac*100)
+
+data_er_group
+```
+
+violin plots
+
+rt
+
+```{r}
+p1.rt <- ggplot(data_rt_pid, aes(x=soa, y = meanRT, fill=congruency, colour = congruency)) +
+   geom_jitter(position=position_jitterdodge(dodge.width =1), 
+               alpha = 1, colour = "darkgrey") +
+   geom_violin(alpha = 0.7) +
+   geom_point(data = data_rt_group, 
+             aes(y = mean), size = 3, position=pd2, colour="black") +
+   geom_errorbar(data = data_rt_group,
+                aes(y = mean, ymin = mean-sem, ymax = mean +sem),
+                width=.2, position=pd2, colour = "black") +
+   scale_y_continuous(limits = c(270,430)) +
+   scale_fill_brewer(palette = "Dark2") +
+   scale_colour_brewer(palette = "Dark2") +
+   ggtitle("mean RTs") +
+   facet_wrap(~soa, scales = "free_x", nrow = 1)
+p1.rt
+```
 
 
+error rate
+
+```{r}
+p1.er <- ggplot(data_er_pid, aes(x=soa, y = err_frac, fill=congruency, colour = congruency)) +
+   geom_jitter(position=position_jitterdodge(dodge.width =1), 
+               alpha = 1, colour = "darkgrey") +
+   geom_violin(alpha = 0.7) +
+   geom_point(data = data_er_group, 
+             aes(y = g_err_frac), size = 3, position=pd2, colour="black") +
+   geom_errorbar(data = data_er_group,
+                aes(y = g_err_frac, ymin = g_err_frac-sem, ymax = g_err_frac +sem),
+                width=.2, position=pd2, colour = "black") +
+    scale_y_continuous(limits = c(0,.3)) +
+   scale_fill_brewer(palette = "Dark2") +
+   scale_colour_brewer(palette = "Dark2") +
+   ggtitle("ERs") +
+   facet_wrap(~soa, scales = "free_x", nrow = 1)
+p1.er
+```
+
+Combine plots
+
+```{r}
+
+p1 <- (p1.rt ) / ( p1.er)
+
+p1
+```
+
+```{r}
+ggsave("plots_stroop_soa/rt_er_violin.jpeg",
+       width = 18, height = 16)
+```
+
+
+##########################
+
+# 9. clustering
 
 # collect hazard and ca(t) functions (12 conditions, 19 subjects)
 
@@ -821,152 +1104,6 @@ map2(paste0("Plots_Stroop_SOA/Stroop_SOA_cl3_aggregated_N5.png"), data_agg_cl3_f
 
 
 
-# 9. means 
-
-
-For RT, remove error trials, and rename and recode condition1 (soa) and condition2 (congruency)
-
-```{r}
-data_rt <- data_TR %>% 
-  filter(acc == 1) %>%
-  mutate(soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
-         congruency = fct_relevel(condition2,"congruent")) %>%
-  filter(rt > 250.00)
-
-summary(data_rt) # 6014
-```
-
-For ER, add variable resperr, and rename and recode condition1 (soa) and condition2 (congruency)
-
-```{r}
-data_er <- data_TR %>% 
-  mutate(resperr = 1 - acc,
-         soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
-         congruency = fct_relevel(condition2,"congruent"))
-
-summary(data_er) # 6338
-```
-
-create summary data for rt and acc
-
-rt
-
-at the pid level
-
-```{r}
-data_rt_pid <- data_rt %>% 
-  group_by(pid, soa,congruency) %>% 
-  summarise(meanRT = mean(rt),
-            sd = sd(rt),
-            n = length(unique(trial)), 
-            sem = (sd/sqrt(n)),
-            ci = sem*1.96)
-
-data_rt_pid # 36 x 8 : pid soa congruency mean sd n sem ci
-```
-
-at the group level
-
-```{r}
-data_rt_group <- data_rt_pid %>% 
-  group_by(soa,congruency) %>% 
-  summarise(mean = mean(meanRT),
-            sd = sd(meanRT),
-            n = length(unique(pid)), # n here is the total subjs
-            sem = (sd/sqrt(n)),
-            ci = sem*1.96)
-
-data_rt_group
-```
-
-acc
-
-at the pid level
-
-```{r}
-data_er_pid <- data_er %>% 
-  group_by(pid, soa, congruency) %>% 
-  summarise(err = sum(resperr),
-            sd = sd(resperr),
-            n = length(unique(trial)), # 
-            sem = (sd/sqrt(n)),
-            ci = sem*1.96,
-            err_frac = err/n,
-            err_perc = err/n*100)
-
-data_er_pid
-```
-
-at the group level
-
-```{r}
-data_er_group <- data_er_pid %>% 
-  group_by(soa, congruency) %>%
-  summarise(pid_n = n(),
-            g_err_frac = mean(err_frac),
-            sd = sd(err_frac),
-            sem = (sd/sqrt(pid_n)),
-            g_err_perc = g_err_frac*100)
-
-data_er_group
-```
-
-violin plots
-
-rt
-
-```{r}
-p1.rt <- ggplot(data_rt_pid, aes(x=soa, y = meanRT, fill=congruency, colour = congruency)) +
-   geom_jitter(position=position_jitterdodge(dodge.width =1), 
-               alpha = 1, colour = "darkgrey") +
-   geom_violin(alpha = 0.7) +
-   geom_point(data = data_rt_group, 
-             aes(y = mean), size = 3, position=pd2, colour="black") +
-   geom_errorbar(data = data_rt_group,
-                aes(y = mean, ymin = mean-sem, ymax = mean +sem),
-                width=.2, position=pd2, colour = "black") +
-   scale_y_continuous(limits = c(270,430)) +
-   scale_fill_brewer(palette = "Dark2") +
-   scale_colour_brewer(palette = "Dark2") +
-   ggtitle("mean RTs") +
-   facet_wrap(~soa, scales = "free_x", nrow = 1)
-p1.rt
-```
-
-
-error rate
-
-```{r}
-p1.er <- ggplot(data_er_pid, aes(x=soa, y = err_frac, fill=congruency, colour = congruency)) +
-   geom_jitter(position=position_jitterdodge(dodge.width =1), 
-               alpha = 1, colour = "darkgrey") +
-   geom_violin(alpha = 0.7) +
-   geom_point(data = data_er_group, 
-             aes(y = g_err_frac), size = 3, position=pd2, colour="black") +
-   geom_errorbar(data = data_er_group,
-                aes(y = g_err_frac, ymin = g_err_frac-sem, ymax = g_err_frac +sem),
-                width=.2, position=pd2, colour = "black") +
-    scale_y_continuous(limits = c(0,.3)) +
-   scale_fill_brewer(palette = "Dark2") +
-   scale_colour_brewer(palette = "Dark2") +
-   ggtitle("ERs") +
-   facet_wrap(~soa, scales = "free_x", nrow = 1)
-p1.er
-```
-
-Combine plots
-
-```{r}
-
-p1 <- (p1.rt ) / ( p1.er)
-
-p1
-```
-
-```{r}
-ggsave("Plots_Stroop_SOA/rt_er_violin.jpeg",
-       width = 18, height = 16)
-```
 
 
 # 10. Previous Congruency
