@@ -101,7 +101,7 @@ ptb_data <- hazard_data %>%
                       ifelse(condition1==100,3,4))),
          soa = factor(soa, levels = c(1,2,3,4)),
           pid = factor(pid, levels = c(1:20))) %>%
-  select(pid,event,prime,soa,timebin)
+  select(pid,trial,event,prime,soa,timebin)
 
 head(ptb_data,n=17)
 
@@ -132,11 +132,16 @@ Reduce data for testing
 
 ```{r}
 head(ptb_data)
-ptb_data_test <- ptb_data %>%
+ptb_data_test2 <- ptb_data %>%
   filter(as.integer(pid) < 7) %>%
-  filter(as.integer(soa) < 3) 
+  filter(as.integer(soa) < 3) %>%
+  filter(trial < 1001)
 
-summary(ptb_data_test)
+summary(ptb_data_test2)
+
+ptb_data_test2 <- ptb_data_test2 %>% select(pid,event,prime,soa,timebin)
+head(ptb_data_test2)
+summary(ptb_data_test2)
 ```
 
 
@@ -220,17 +225,122 @@ And these quick plots look sensible.
 ```{r}
 model_1 <- readRDS("models_stroop_soa/widebins_fit1_test.rds")
 fixef(model_1)
-
-
-
 ```
 
-# 4. save files for euler
+# 4. test 2
+
+## widebins-fit1-test2: less trials (14576 rows instead of 34238)
+
+formula
+
+```{r}
+formula = bf(
+  event ~  0 + timebin:prime:soa + (0 + timebin:prime:soa | pid)
+)
+```
+
+check the priors available
+
+```{r}
+get_prior(formula,
+          data = ptb_data_test, 
+          family = bernoulli(link="cloglog"))
+```
+
+set some priors 
+
+I set the Intercept as recommended in our tutorial paper.
+https://github.com/sven-panis/Tutorial_Event_History_Analysis
+This seemed reasonable as a starting point.
+
+```{r}
+priors <- c(
+  set_prior("skew_normal(-1,1,-2)", class = "b"),
+  set_prior("normal(0, 0.5)", class = "sd"),
+  set_prior("lkj(2)", class = "cor") 
+)
+```
+
+fit the model
+
+```{r}
+#| label: widebins-fit1-test2
+
+widebins_fit1_test2 <- brm(
+  formula = formula,
+  data = ptb_data_test2, 
+  family = bernoulli(link="cloglog"),
+  prior = priors,
+  chains = 4, cores = 8,
+  save_pars = save_pars(all=TRUE),
+  iter = 2000, warmup = 1000,
+  control = list(adapt_delta = 0.999, 
+                 step_size = 0.04, 
+                 max_treedepth = 12),
+  init = "0",
+  seed = 123,
+  file = "models_stroop_soa/widebins_fit1_test2")
+
+summary(widebins_fit1_test2)
+```
+
+This test took 1 hour and 28 minutes. 
+
+```{r}
+#| label: widebins-fit1-test2-plot
+
+plot(widebins_fit1_test2, ask = FALSE, nvariables=6)
+
+#plot(conditional_effects(widebins_fit1_test), points = FALSE)
+
+
+ptb_data_test2 <- ptb_data_test2 %>% mutate(groups = interaction(prime, soa))
+widebins_fit1_test2$data <- ptb_data_test2
+
+pp_check(widebins_fit1_test2, type = "dens_overlay_grouped", group = "soa",
+         ndraws = 100)
+```
+
+And these quick plots look sensible.
+
+
+```{r}
+model_2 <- readRDS("models_stroop_soa/widebins_fit1_test2.rds")
+fixef(model_2)
+```
+
+
+
+
+# 5. save files for euler
 
 First, save a data file with less trials per subject
+
+```{r}
+write_csv(ptb_data_test2, 
+          file="models_stroop_soa/dataforeulertest1.csv", 
+          col_names=F)
+```
 
 
 Second, read in file and prepare for euler (test).
 
+```{r}
+
+data <- read_csv(file="models_stroop_soa/dataforeulertest1.csv", 
+                  col_names=F)
+
+head(data) # all double
+
+data <- data %>% rename(pid=X1,event=X2,prime=X3,soa=X4,timebin=X5) %>%
+  mutate(timebin = factor(timebin, levels=c(4:10)),
+         prime = factor(prime, levels=c(1,2,3)),
+         soa = factor(soa, levels = c(1,2)),
+         pid = factor(pid, levels = c(1:6))) 
+
+head(data,n=17)
+
+summary(data) # 6 pids, 3 primes, 2 soa, 4-10 timebins
+```
 
 
