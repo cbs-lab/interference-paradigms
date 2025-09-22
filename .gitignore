@@ -3,3 +3,12 @@
 .RData
 .Ruserdata
 .DS_Store
+testEuler/
+plots_stroop_soa/
+Euler_manual/
+models_stroop_soa/
+Simon_datafiles/
+Stroop_SOA_1_DATAFILES/
+model_stroop_soa.qmd
+simon_descr.qmd
+Stroop_descr_soa.qmd

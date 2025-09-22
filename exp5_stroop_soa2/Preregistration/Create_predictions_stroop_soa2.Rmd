@@ -1,0 +1,456 @@
+---
+title: "Create_predictions_Stroop_soa2"
+author: "sven panis"
+date: "2025-09-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 1. Load the libraries that we will be using. 
+
+```{r load-pkg, results='hide'}
+pkg <- c("tidyverse", "patchwork")
+
+lapply(pkg, library, character.only = TRUE)
+```
+
+Theme settings for ggplot.
+
+```{r plot-settings, results='hide'}
+theme_set(
+  theme_bw() +
+    theme(text = element_text(size = 18, face = "bold"), #22
+          title = element_text(size = 18, face = "bold")) #22
+)
+
+## Set the amount of dodge in figures
+pd <- position_dodge(0.7)
+pd2 <- position_dodge(1)
+```
+
+# 2. Create fake data to plot NEGATIVE SOA predictions
+
+```{r}
+nbins = 10
+h0_comp <- c(0, 0, 0, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca0_comp <- c(NA,NA,NA,1,1,1,1,1,1,1,1,1)
+
+h0_inc <- c(0, 0, 0, .045, .08, .22, .48, .53, .51, .47, .46, .45)
+ca0_inc <- c(NA,NA,NA,0,0.2,.8,1,1,.99,.99,1,1)
+
+h50_comp <- c(0, .05, .03, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca50_comp <- c(NA,1,.8,.45,.45,.8,1,1,1,1,1,1)
+
+h50_inc <- c(0, .05, .04, .06, .14, .34, .48, .53, .51, .47, .46, .45)
+ca50_inc <- c(NA,0,.2,.55,.55,0.8,1,1,.99,.99,1,1)
+
+h100_comp <- c(.03, .07, .03, .06, .15, .35, .49, .53, .50, .48, .47, .46)
+ca100_comp <- c(1,1,.8,.45,.45,.8,1,1,1,1,1,1)
+
+h100_inc <- c(.03, .07, .03, .05, .14, .34, .48, .53, .51, .47, .46, .45)
+ca100_inc <- c(0,0,.2,.55,.55,0.8,1,1,.99,.99,1,1)
+
+data <- tibble(bins = 1:12,
+               h0c = h0_comp,
+               h0i = h0_inc,
+               c0c = ca0_comp,
+               c0i = ca0_inc,
+               h50c = h50_comp,
+               h50i = h50_inc,
+               c50c = ca50_comp,
+               c50i = ca50_inc,
+               h100c = h100_comp,
+               h100i = h100_inc,
+               c100c = ca100_comp,
+               c100i = ca100_inc)
+
+# hazard 0 SOA
+p1 <- ggplot(data, aes(x = bins-.5, y = h0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h0i)) +
+  
+  geom_point(aes(x = (bins)[4]-.5, y = h0c[4]), color = "green")+
+   geom_point(aes(x = (bins)[7]-.5, y = h0c[7]), color = "green")+
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50,
+                      limits=c(0,13)) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA 0 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# ca 0 SOA
+p2 <- ggplot(data, aes(x = bins, y = c0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c0i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+
+# hazard -100 SOA
+p3 <- ggplot(data, aes(x = bins, y = h50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA -100 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca -100 SOA
+p4 <- ggplot(data, aes(x = bins, y = c50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# hazard -150 SOA
+p5 <- ggplot(data, aes(x = bins, y = h100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "hazard",
+        title="SOA -150 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca -150 SOA
+p6 <- ggplot(data, aes(x = bins, y = c100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "conditional accuracy") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+(p5 + p3 +p1) / (p6 + p4 + p2)
+
+
+
+#  p1_theme <- p1 + theme(legend.position = "none")
+ # p2_theme <- p2 + theme(legend.position = "none")
+#  p3_theme <- p3 + theme(legend.position = "none")
+  
+#_theme / p4) + 
+  #  plot_annotation(title = title) +
+    plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+
+```{r save-plots, eval=F}
+# save the plots
+ggsave("Predictions_negativeSOA_ACTIVE_spatialStroop.png", width = 14, height = 10, dpi = 800)
+```
+
+
+# PASSIVE
+
+```{r}
+nbins = 10
+h0_comp <- c(0, 0, 0, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca0_comp <- c(NA,NA,NA,1,1,1,1,1,1,1,1,1)
+
+h0_inc <- c(0, 0, 0, .045, .08, .22, .48, .53, .51, .47, .46, .45)
+ca0_inc <- c(NA,NA,NA,0,0.2,.8,1,1,.99,.99,1,1)
+
+h50_comp <- c(0, .05, .03, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca50_comp <- c(NA,1,.8,.5,.5,.8,1,1,1,1,1,1)
+
+h50_inc <- c(0, .05, .04, .06, .14, .34, .48, .53, .51, .47, .46, .45)
+ca50_inc <- c(NA,0,.2,.5,.5,0.8,1,1,.99,.99,1,1)
+
+h100_comp <- c(.05, .03, .05, .06, .15, .35, .49, .53, .50, .48, .47, .46)
+ca100_comp <- c(1,.8,.5,.5,.5,.8,1,1,1,1,1,1)
+
+h100_inc <- c(.05, .03, .05, .05, .14, .34, .48, .53, .51, .47, .46, .45)
+ca100_inc <- c(0,0.2,.5,.5,.5,0.8,1,1,.99,.99,1,1)
+
+data <- tibble(bins = 1:12,
+               h0c = h0_comp,
+               h0i = h0_inc,
+               c0c = ca0_comp,
+               c0i = ca0_inc,
+               h50c = h50_comp,
+               h50i = h50_inc,
+               c50c = ca50_comp,
+               c50i = ca50_inc,
+               h100c = h100_comp,
+               h100i = h100_inc,
+               c100c = ca100_comp,
+               c100i = ca100_inc)
+
+# hazard 0 SOA
+p1 <- ggplot(data, aes(x = bins, y = h0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h0i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA 0 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# ca 0 SOA
+p2 <- ggplot(data, aes(x = bins, y = c0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c0i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+
+# hazard -100 SOA
+p3 <- ggplot(data, aes(x = bins, y = h50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA -100 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca -100 SOA
+p4 <- ggplot(data, aes(x = bins, y = c50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# hazard -150 SOA
+p5 <- ggplot(data, aes(x = bins, y = h100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "hazard",
+        title="SOA -150 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca -150 SOA
+p6 <- ggplot(data, aes(x = bins, y = c100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "conditional accuracy") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+(p5 + p3 + p1) / (p6 + p4 + p2)
+
+
+
+#  p1_theme <- p1 + theme(legend.position = "none")
+ # p2_theme <- p2 + theme(legend.position = "none")
+#  p3_theme <- p3 + theme(legend.position = "none")
+  
+#_theme / p4) + 
+  #  plot_annotation(title = title) +
+    plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+
+```{r save-plots, eval=F}
+# save the plots
+ggsave("Predictions_negativeSOA_PASSIVE_spatialStroop.png", width = 14, height = 10, dpi = 800)
+```
+
+
+
+
+
+
+# positive SOA predictions
+
+```{r}
+nbins = 12
+h0_comp <- c(0, 0, 0, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca0_comp <- c(NA,NA,NA,1,1,1,1,1,1,1,1,1)
+
+h0_inc <- c(0, 0, 0, .045, .08, .22, .48, .53, .51, .47, .46, .45)
+ca0_inc <- c(NA,NA,NA,0,0.2,.8,1,1,.99,.99,1,1)
+
+h_100_comp <- c(0, 0, 0, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca_100_comp <- c(NA,NA,NA,1,1,1,1,1,1,1,1,1)
+
+h_100_inc <- c(0, 0, 0, .05, .145, .28, .36, .52, .51, .47, .46, .45)
+ca_100_inc <- c(NA,NA,NA,1,0.8,.5,.8,1,.99,.99,1,1)
+
+h_150_comp <- c(0, 0, 0, .05, .15, .35, .49, .53, .50, .48, .47, .46)
+ca_150_comp <- c(NA,NA,NA,1,1,1,1,1,1,1,1,1)
+
+h_150_inc <- c(0, 0, 0, .05, .15, .345, .42, .4, .49, .47, .46, .45)
+ca_150_inc <- c(NA,NA,NA,1,1,0.8,.5,.8,1,.99,.99,1)
+
+data <- tibble(bins = 1:12,
+               h0c = h0_comp,
+               h0i = h0_inc,
+               c0c = ca0_comp,
+               c0i = ca0_inc,
+               h50c = h_100_comp,
+               h50i = h_100_inc,
+               c50c = ca_100_comp,
+               c50i = ca_100_inc,
+               h100c = h_150_comp,
+               h100i = h_150_inc,
+               c100c = ca_150_comp,
+               c100i = ca_150_inc)
+
+# hazard 0 SOA
+p1 <- ggplot(data, aes(x = bins, y = h0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h0i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA 0 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# ca 0 SOA
+p2 <- ggplot(data, aes(x = bins, y = c0c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c0i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+
+# hazard 50 SOA
+p3 <- ggplot(data, aes(x = bins, y = h50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA 50 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca 50 SOA
+p4 <- ggplot(data, aes(x = bins, y = c50c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c50i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+# hazard 100 SOA
+p5 <- ggplot(data, aes(x = bins, y = h100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=h100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,.6)) +
+   labs(x= "time bin endpoint",
+        y= "",
+        title="SOA 100 ms") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+# ca 100 SOA
+p6 <- ggplot(data, aes(x = bins, y = c100c)) +
+  geom_line(col="green") +
+  geom_line(col="red", aes(y=c100i)) +
+  
+   scale_x_continuous(breaks = (1:12),
+                      labels = 1:12*50) +
+   scale_y_continuous(limits = c(0,1)) +
+   labs(x= "time bin endpoint",
+        y= "") +
+   theme(panel.grid = element_blank(),
+         axis.text.x = element_text(angle=90))
+
+
+(p1 + p3 + p5) / (p2 + p4 + p6)
+
+
+
+#  p1_theme <- p1 + theme(legend.position = "none")
+ # p2_theme <- p2 + theme(legend.position = "none")
+#  p3_theme <- p3 + theme(legend.position = "none")
+  
+ 
+  #  plot_annotation(title = title) +
+    plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+
+```{r save-plots, eval=F}
+# save the plots
+ggsave("Predictions_positiveSOA_spatialStroop.png", width = 14, height = 10, dpi = 800)
+```
+
+
+
