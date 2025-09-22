@@ -62,14 +62,7 @@ person-trial-bin data
 ```{r}
 hazard_data <- read_csv("models_stroop_soa/inputfile_hazard_modeling_50ms.csv") 
 
-head(hazard_data)
-summary(hazard_data)
-
-ptb <- tibble(hazard_data)
-head(ptb)
-
-unique(ptb$condition2)
-unique(ptb$condition1)
+# 376456 rows
 
 ```
 
@@ -105,8 +98,69 @@ ptb_data <- hazard_data %>%
 
 head(ptb_data,n=17)
 
-summary(ptb_data)
+summary(ptb_data) # 228135
+
+unique(ptb_data$prime)
 ```
+
+# Select data for Scaling Study 1
+
+```{r}
+sum(table(ptb_data$pid))
+
+head(ptb_data) # 228135 rows
+
+ptb_data %>% group_by(pid) %>% summarize(max(trial))
+
+# 20% of 2400 trials = 480
+ptb_data_scaling_study1 <- ptb_data %>%
+  filter(trial < 481)
+
+summary(ptb_data_scaling_study1) # 47285 rows
+table(ptb_data_scaling_study1$pid,ptb_data_scaling_study1$prime,ptb_data_scaling_study1$soa)
+
+# save minimal file
+save_data_scaling1 <- ptb_data_scaling_study1 %>% 
+  select(pid,event,prime,soa,timebin)
+
+write_csv(save_data_scaling1, 
+          file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
+          col_names=F)
+
+# test
+datatest <- read_csv(file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
+                  col_names=F)
+
+head(datatest) # all double
+
+datatest <- datatest %>% rename(pid=X1,event=X2,prime=X3,soa=X4,timebin=X5) %>%
+  mutate(timebin = factor(timebin, levels=c(4:10)),
+         prime = factor(prime, levels=c(1,2,3)),
+         soa = factor(soa, levels = c(1,2,3,4)),
+         pid = factor(pid, levels = c(1:20))) 
+
+head(datatest,n=17)
+
+summary(datatest) # 20 pids, 3 primes, 4 soa, 4-10 timebins, 480 trials
+```
+
+# Select data for fitting full model
+
+```{r}
+ptb_data_red <- ptb_data %>% select(pid,event,prime,soa,timebin)
+
+head(ptb_data_red)
+
+summary(ptb_data_red) # 20 subjects, 3 primes, 4 soas, 7 time bins (4 to 10 or (150-500])
+
+write_csv(ptb_data_red, 
+          file="models_stroop_soa/dataforeuler_stroop_soa_full.csv", 
+          col_names=F)
+
+# Euler JOb ID = 42212594
+```
+
+
 
 
 #2 Check data with plot.
@@ -186,7 +240,7 @@ fit the model
 
 widebins_fit1_test <- brm(
   formula = formula,
-  data = ptb_data_test, 
+  data = ptb_data_test, # 6subjects, 2 soa, all trials
   family = bernoulli(link="cloglog"),
   prior = priors,
   chains = 4, cores = 8,
@@ -268,7 +322,7 @@ fit the model
 
 widebins_fit1_test2 <- brm(
   formula = formula,
-  data = ptb_data_test2, 
+  data = ptb_data_test2, # 6 subjects, 2 soa, 1000 trials
   family = bernoulli(link="cloglog"),
   prior = priors,
   chains = 4, cores = 8,
@@ -317,8 +371,12 @@ fixef(model_2)
 First, save a data file with less trials per subject
 
 ```{r}
-write_csv(ptb_data_test2, 
-          file="models_stroop_soa/dataforeulertest1.csv", 
+ptb_data_red <- ptb_data %>% select(pid,event,prime,soa,timebin)
+
+head(ptb_data_red)
+
+write_csv(ptb_data_red, 
+          file="models_stroop_soa/largedataforeuler.csv", 
           col_names=F)
 ```
 
@@ -327,7 +385,7 @@ Second, read in file and prepare for euler (test).
 
 ```{r}
 
-data <- read_csv(file="models_stroop_soa/dataforeulertest1.csv", 
+data <- read_csv(file="models_stroop_soa/largedataforeuler.csv", 
                   col_names=F)
 
 head(data) # all double
@@ -335,8 +393,8 @@ head(data) # all double
 data <- data %>% rename(pid=X1,event=X2,prime=X3,soa=X4,timebin=X5) %>%
   mutate(timebin = factor(timebin, levels=c(4:10)),
          prime = factor(prime, levels=c(1,2,3)),
-         soa = factor(soa, levels = c(1,2)),
-         pid = factor(pid, levels = c(1:6))) 
+         soa = factor(soa, levels = c(1,2,3,4)),
+         pid = factor(pid, levels = c(1:20))) 
 
 head(data,n=17)
 
