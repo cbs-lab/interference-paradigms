@@ -15,7 +15,7 @@ editor_options:
 knitr::opts_chunk$set(echo = TRUE)
 
 # load packages
-pkg <- c("tidyverse", "patchwork", "RColorBrewer")
+pkg <- c("tidyverse", "patchwork", "RColorBrewer","Rmisc","emmeans","afex")
 lapply(pkg, library, character.only = TRUE)
 
 ## Theme settings for ggplot
@@ -29,6 +29,21 @@ theme_set(
 ## Set the amount of dodge in figures
 pd <- position_dodge(0.7)
 pd2 <- position_dodge(1)
+
+# Color deficient safe palette with grey and black:
+cbPalette <- c("#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#000000")
+
+### FIGURE THEME:
+fig_theme <- theme_bw() + 
+  theme(
+    axis.text = element_text(size = 16),
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text.x = element_text(margin = margin(t = .2, unit = "cm")),
+    panel.border = element_rect(colour = "black", fill=NA, linewidth = 1.5),
+    plot.title = element_text(size = 16),
+    plot.subtitle = element_text(size=12),
+    plot.tag = element_text(size = 24, face = "bold"),
+    plot.margin = margin(0.2,1,0.1,0.1,"cm"))
 ```
 
 # 1. Read data 
@@ -103,21 +118,25 @@ data <- data %>%
                 ifelse(word == 2 & color == 2 & SOA == 4, 10, # congruent SOA 4
                 ifelse(word == 3 & SOA == 4, 12, NA)))))))))))))))))))),
                        
-                condition2 = ifelse(cond == 1 | cond == 4 | cond == 7 | cond == 10, 2,
+                temp = ifelse(cond == 1 | cond == 4 | cond == 7 | cond == 10, 2,
                              ifelse(cond == 3 | cond == 6 | cond == 9 | cond ==12, 1,3)),
-                condition2 = factor(condition2, levels=c(1,2,3),labels=c("neutral","congruent","incongruent")),
+         
+                condition2 = factor(temp, levels=c(1,2,3),labels=c("neutral","congruent","incongruent")),
                 
                 condition1 = factor(SOA, levels=c(1,2,3,4),labels=c("0","50","100","200"))
          )  
 
+
+
+
 # create trial_nr per subject
 data <- data %>%
   group_by(pid) %>%
-  mutate(trial = 1:n()) %>%
+  dplyr::mutate(trial = 1:n()) %>%
   ungroup()
 
 # change some variable names to required names: pid, trial, condition, rt, and acc.
-colnames(data) <- c("pid","bl","tr","word","color","soa","rt","acc","cond","condition2","condition1","trial") 
+colnames(data) <- c("pid","bl","tr","word","color","soa","rt","acc","cond","temp","condition2","condition1","trial") 
 
 # "pid" to indicate column with unique person IDs
 # "trial" must be a unique trial number per subject
@@ -138,7 +157,7 @@ Check percentage of right-censored obs. per subject
 data %>% 
   mutate(over600 = ifelse(rt > 600, 1, 0)) %>% 
   group_by(pid) %>% 
-  summarize(N = n(),
+  dplyr::summarize(N = n(),
             total = sum(over600),
             perc = total/N) %>%
   print(n=21)
@@ -226,14 +245,14 @@ summary(input_modeling_hazard)
 
 head(input_modeling_hazard) 
 
-input_modeling_hazard%>% print(n=30)
+input_modeling_hazard %>% print(n=30)
 ```
 
 ```{r}
 #| label: save-file-hazard-modeling
 #| eval: false
 
-write_csv(input_modeling_hazard, file="models_stroop_soa/inputfile_hazard_modeling.csv")
+write_csv(input_modeling_hazard, file="exp1_stroop_soa/models/inputfile_hazard_modeling_50msbins_exp1.csv")
 ```
 
 Create and save input file for fitting conditional accuracy models.
@@ -256,21 +275,17 @@ head(input_modeling_ca)
 #| label: save-file-ca-modeling
 #| eval: false
 
-write_csv(input_modeling_ca,   file="models_stroop_soa/inputfile_ca_modeling_50ms.csv")
+write_csv(input_modeling_ca,   file="exp1_stroop_soa/models/inputfile_ca_modeling_50msbins_exp1.csv")
 ```
 
-
-
-
-
-# 5. Setup life table for aggregated data (bin width = 25 ms)
+# 5. Life table for aggregated data
 
 ```{r}
 #| label: agg-data
 
 # create single subject number, and unique trial number
 data_agg <- data %>% ungroup() %>%
-  mutate(oldtrial=trial,
+  dplyr::mutate(oldtrial=trial,
          oldpid=pid,
          trial = 1:n(),
          pid = 1)
@@ -284,41 +299,468 @@ data_agg_nested <- data_agg %>%
   group_nest(pid)
 
 data_agg_final <- data_agg_nested %>% 
-    mutate(censored  = map(data, censor, 600, 25)) %>%
+    mutate(censored  = map(data, censor, 600, 50)) %>%
     mutate(ptb_data  = map(censored, ptb)) %>%          
     mutate(lifetable = map(ptb_data, setup_lt_2IV)) %>%      
     mutate(condacc   = map(censored, calc_ca_2IV)) %>%      
     mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%  
     # set haz_yaxis to .4, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
-    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .4, 1, T, 20)) 
+    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .8, 1, T, 20)) 
 ```
 
 ```{r}
-#| label: save-plot-agg
+#| label: plot-agg
 #| eval: false
 
 pluck(data_agg_final,8,1)
-
-# save the plots
-map2(paste0("plots_stroop_soa/Stroop_SOA_aggregated_N20_withstripedline.png"), data_agg_final$plot, ggsave, width = 14, height = 10, dpi = 800)
 ```
-
-
-
-
-
-
-# 6.  delta plots
-
-Trim trials without response
 
 ```{r}
-#| label: trim-data
+#| label: save-agg-plot
 
-summary(data)
-data_TR <- data %>% filter(rt < 10000) 
-summary(data_TR)
+# save the plot
+map2(paste0("exp1_stroop_soa/figures/stroop_soa_aggregated_N20.png"), data_agg_final$plot, ggsave, width = 14, height = 10, dpi = 800)
 ```
+
+# 6. Extract means and delta plots
+
+## Plot mean ERs
+
+```{r plots error rate by cong soa, echo=FALSE, message=FALSE, out.width='100%'}
+
+# remove trials without response..
+# and add soa and congruency variables
+dataER <- data %>% filter(acc != 10) %>% # 48000 -> 48991 
+  mutate(soa = condition1,
+         congruency = condition2)
+
+# Summarize mean error rate by cong and SOA, for each S
+er_by_cong_soa <- dataER %>%
+  group_by(pid, congruency, soa) %>%
+  dplyr::summarise(er = 1 - mean(acc), 
+            .groups = 'drop')
+
+# Calculate within-subjects standard error manually
+# First, calculate subject means across conditions for centering
+subj_means <- er_by_cong_soa %>%
+  group_by(pid) %>%
+  dplyr::summarise(subj_mean = mean(er), .groups = 'drop')
+
+# Add subject means and calculate normalized scores
+er_by_cong_soa_norm <- er_by_cong_soa %>%
+  left_join(subj_means, by = "pid") %>%
+  dplyr::mutate(er_norm = er - subj_mean + mean(er_by_cong_soa$er))
+
+# Calculate grand mean and within-subjects SE by condition
+er_cong_soa_ws <- er_by_cong_soa_norm %>%
+  group_by(congruency, soa) %>%
+  dplyr::summarise(
+    N = n(),
+    er = mean(er_norm),
+    sd = sd(er_norm),
+    se = sd(er_norm) / sqrt(n()),
+    .groups = 'drop'
+  )
+
+# Ensure congruency is a factor with desired order
+er_cong_soa_ws$congruency <- factor(er_cong_soa_ws$congruency, 
+                                   levels = c("congruent", "neutral", "incongruent"))
+
+# Line graph: Error Rate by condition
+er_plot <- ggplot(er_cong_soa_ws, aes(x = as.numeric(as.character(soa)), 
+                                       y = 100 * er, 
+                                       group = congruency)) +
+  
+  # Manual scales for three conditions
+  scale_linetype_manual(name = "Congruency",
+                       values = c("congruent" = "solid", 
+                                 "neutral" = "dotdash", 
+                                 "incongruent" = "dashed"),
+                       labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_color_manual(name = "Congruency",
+                    values = c("congruent" = cbPalette[4],    # green
+                              "neutral" = cbPalette[1],       # grey
+                              "incongruent" = cbPalette[7]),  # red/orange
+                    labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_fill_manual(name = "Congruency",
+                   values = c("congruent" = cbPalette[4], 
+                             "neutral" = cbPalette[1], 
+                             "incongruent" = cbPalette[7]),
+                   labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_shape_manual(name = "Congruency",
+                    values = c("congruent" = 22,      # square
+                              "neutral" = 23,         # diamond
+                              "incongruent" = 21),    # circle
+                    labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  # Plot elements with consistent positioning
+  geom_line(aes(color = congruency, linetype = congruency), 
+           linewidth = 1.25, 
+           position = position_dodge(width = 15)) +
+  
+  geom_errorbar(aes(ymin = 100 * (er - se), 
+                   ymax = 100 * (er + se), 
+                   color = congruency), 
+               width = 15, 
+               linewidth = 0.75, 
+               position = position_dodge(width = 15)) +
+  
+  geom_point(aes(shape = congruency, fill = congruency, color = congruency), 
+            size = 3, 
+            stroke = 0.8,
+            position = position_dodge(width = 15)) +
+  
+  # Axis settings
+  scale_x_continuous(breaks = c(0,50,100,200))+
+  scale_y_continuous(limits=c(0,20)) +
+  
+  # Labels
+  labs(x = "SOA (ms)",
+       y = "ER (%)") 
+
+#+
+#  theme(legend.position = "right",
+#        legend.title = element_text(size = 14, face = "bold"),
+#        legend.text = element_text(size = 12)) +
+  
+  # Combine legends
+#  guides(color = guide_legend(override.aes = list(linewidth = 1.5)),
+#         linetype = guide_legend(override.aes = list(linewidth = 1.5)),
+#         shape = guide_legend(override.aes = list(size = 3)),
+#         fill = guide_legend(override.aes = list(size = 3)))
+
+er_plot
+
+```
+
+### ANOVA on ER
+
+```{r anova er soa cong}
+
+# Test mixed model with group as between-subjects variable (Supp. Table 1)
+(mixed_anova <- aov_ez(
+  id = "pid",
+  dv = "er",
+  data = er_by_cong_soa,
+  within = c("soa","congruency"),
+  anova_table=list(es = "pes")
+))
+# Summarize mean error rate by group (Supp. Table 1)
+(er_group_means <- emmeans::emmeans(mixed_anova, ~(congruency)))
+
+# Averaging across groups, within-subjects SOA * Congruency ANOVA
+(anova_er<-afex::aov_car(er~ Error(pid/(soa*congruency)), 
+                        data=er_by_cong_soa,
+                      anova_table = list(es = "pes")))
+# Pairwise comparisons of simple effect of Congruency at each SOA
+means<-emmeans::emmeans(anova_er, ~(soa*congruency))
+out_er <- emmeans::contrast(means, "pairwise", simple="congruency", combine=TRUE, adjust="BH")
+summary(out_er, infer=TRUE, level=.95)
+
+```
+
+## Plot mean RTs
+
+```{r plots rt by cong soa, echo=FALSE, message=FALSE, out.width='100%'}
+
+# Summarize median rt by congruency & soa condition, for each S
+rt_by_cong_soa <- dataER %>%
+  group_by(pid,congruency,soa) %>%
+  filter(acc==1) %>% # Only use correct trials
+  filter(rt>200) %>%
+  dplyr::summarise(median_rt = median(rt), sd=sd(rt), n=n())
+
+# Average across subjects and generate within-S standard error
+rt_cong_soa_ws <- summarySEwithin(rt_by_cong_soa, measurevar="median_rt", withinvars=c("congruency","soa"),
+                        idvar="pid", na.rm=FALSE, conf.interval=.95)
+
+# Ensure congruency is a factor with desired order
+rt_cong_soa_ws$congruency <- factor(rt_cong_soa_ws$congruency, 
+                                   levels = c("congruent", "neutral", "incongruent"))
+
+
+# Figure: RT by SOA * Congruency 
+rt_plot<-ggplot(rt_cong_soa_ws, aes(x=as.numeric(as.character(soa)), y=median_rt, group = congruency)) +
+    
+    # Manual scales for three conditions
+  scale_linetype_manual(name = "Congruency",
+                       values = c("congruent" = "solid", 
+                                 "neutral" = "dotdash", 
+                                 "incongruent" = "dashed"),
+                       labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_color_manual(name = "Congruency",
+                    values = c("congruent" = cbPalette[4],    # green
+                              "neutral" = cbPalette[1],       # grey
+                              "incongruent" = cbPalette[7]),  # red/orange
+                    labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_fill_manual(name = "Congruency",
+                   values = c("congruent" = cbPalette[4], 
+                             "neutral" = cbPalette[1], 
+                             "incongruent" = cbPalette[7]),
+                   labels = c("Congruent", "Neutral", "Incongruent")) +
+  
+  scale_shape_manual(name = "Congruency",
+                    values = c("congruent" = 22,      # square
+                              "neutral" = 23,         # diamond
+                              "incongruent" = 21),    # circle
+                    labels = c("Congruent", "Neutral", "Incongruent")) +
+
+ 
+    # Plot elements with consistent positioning
+  geom_line(aes(linetype=congruency, color=congruency),
+            linewidth = 1.25, 
+            position = position_dodge(width = 0.15)) +
+    
+  geom_errorbar(aes(ymin = median_rt-se, 
+                    ymax = median_rt+se, 
+                    color = congruency),
+                width = 15,
+                linewidth = 0.75, 
+                position = position_dodge(width = 15)) +
+    
+  geom_point(aes(shape = congruency, fill=congruency, color = congruency), 
+             size = 3, 
+             stroke = 0.8,
+             position = position_dodge(width = 15)) +
+    
+  scale_x_continuous(breaks = c(0,50,100,200))+
+  scale_y_continuous(limits=c(325,400)) +
+  
+  labs(x = "SOA (ms)",
+       y = "RT (ms)") 
+
+#+
+#  theme(legend.position = "right",
+#        legend.title = element_text(size = 14, face = "bold"),
+#        legend.text = element_text(size = 12)) +
+  
+  # Combine legends
+#  guides(color = guide_legend(override.aes = list(linewidth = 1.5)),
+#         linetype = guide_legend(override.aes = list(linewidth = 1.5)),
+#         shape = guide_legend(override.aes = list(size = 3)),
+#         fill = guide_legend(override.aes = list(size = 3)))
+
+
+rt_plot
+
+```
+
+#### ANOVA on RTs
+
+```{r anova rt soa cong}
+# Test mixed model with group as between-subjects variable (Supp Table 1)
+(mixed_anova_rt <- aov_ez(
+  id = "pid",
+  dv = "median_rt",
+  data = rt_by_cong_soa,
+  within = c("soa","congruency"),
+  anova_table=list(es = "pes")
+))
+# Summarize mean rt by group (Supp Table 1)
+(rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~(congruency)))
+
+# Averaging across groups, within-subjects SOA * Congruency ANOVA
+(anova_rt<-afex::aov_car(median_rt~Error(pid/(soa*congruency)), 
+                        data=rt_by_cong_soa,
+                      anova_table = list(es = "pes")))
+
+means_rt<-emmeans::emmeans(anova_rt, ~(soa*congruency))
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust="BH")
+summary(out_rt, infer=TRUE, level=.95)
+
+```
+
+## Combine plots RT + acc
+
+```{r}
+# patchwork the plots
+p1_theme <- er_plot + theme(legend.position = "none")
+p2_theme <- rt_plot + theme(legend.position = "none")
+  
+(p1_theme / p2_theme) + 
+#plot_annotation(title = title) +
+plot_layout(guides = "collect", axes = "collect_x") & theme(legend.position = "bottom")
+```
+
+
+
+# 7. Delta plots 
+
+### Data preparation
+
+```{r delta plots data prep}
+
+deciles <- dataER %>%
+  #drop_na(trial_resp.rt) %>% # Remove trials where subject did not respond (no RT)
+  filter(acc==1) %>% # Only use correct trials
+  filter(rt>200) %>% # Remove trials where response was too fast
+  group_by(pid,congruency,soa) %>%
+  dplyr::summarise(quantile = scales::percent(seq(.1, .9, by = .1)),
+            rt = quantile(rt, seq(.1, .9, by = .1)))
+
+deciles_wide <- deciles %>% 
+  pivot_wider(names_from = congruency, values_from = rt) %>%
+  mutate(quantile_diff = incongruent-congruent,
+         quantile_avg = (incongruent+congruent)/2)
+
+# Average across subjects and generate within-S standard error
+delta_quants <- summarySEwithin(deciles_wide, measurevar="quantile_avg", withinvars=c("quantile","soa"),
+                        idvar="pid", na.rm=FALSE, conf.interval=.95)
+delta_cong <- summarySEwithin(deciles_wide, measurevar="quantile_diff", withinvars=c("quantile","soa"),
+                        idvar="pid", na.rm=FALSE, conf.interval=.95)
+
+delta <- delta_cong %>%
+  left_join(delta_quants, by=c("quantile","soa"))
+
+deciles_wide$quantile_num <- as.numeric(gsub("%", "", as.character(deciles_wide$quantile)))
+deciles_wide$quantile_c <- (deciles_wide$quantile_num/10)-5
+deciles_wide$quantile <- as.factor(deciles_wide$quantile)
+
+```
+
+### Figure
+
+```{r delta plots figures}
+
+delta_plot <- ggplot(data=delta, aes(x=quantile_avg, y=quantile_diff, group=soa, color=soa)) +
+    geom_errorbar(aes(ymin = (quantile_diff-se.x), ymax = (quantile_diff+se.x), width = 5, color=soa), size = 0.5, show.legend = FALSE) + 
+  geom_line(aes(color=soa, linetype=soa), linewidth=1) +
+  geom_point(aes(shape=soa, fill=soa), color="black", size=4) +
+  scale_color_manual(values=c(cbPalette[9],cbPalette[8],cbPalette[7],cbPalette[2]), labels=c("0ms","-50ms","-100ms","-200ms")) +
+  scale_fill_manual(values=c(cbPalette[9],cbPalette[8],cbPalette[7],cbPalette[2]), labels=c("0ms","-50ms","-100ms","-200ms")) +
+  scale_shape_manual(values=c(21, 22, 23, 24), labels=c("0ms","-50ms","-100ms","-200ms")) +
+  scale_linetype_manual(values= c("solid", "dashed", "twodash", "dotdash"), labels=c("0ms","-50ms","-100ms","-200ms")) +
+  scale_y_continuous(limits=c(-20,50)) +
+  xlim(260,480) +
+  labs(x="RT Quantile (ms)",
+       y=expression(bold(paste("FCE"[RT], " (ms)")))) +
+  #fig_theme +
+  theme(legend.direction="vertical",
+        legend.position.inside = c(0.1,0.8),
+        legend.title=element_text(size=12, face="bold"), 
+        legend.text=element_text(size=11),
+        legend.key.size = unit(2,"line"),
+        legend.spacing.y = unit(-0.35, "cm")) +
+    guides(color = guide_legend(override.aes = list(size = 3),
+                                byrow=TRUE,
+                                position="inside"),
+           linetype = guide_legend(override.aes = list(linewidth = 0.75),
+                                   byrow=TRUE,
+                                   position="inside"),
+           fill = guide_legend(position="inside"),
+           shape = guide_legend(position="inside")
+           )
+ 
+delta_plot
+```
+
+```{r}
+#| label: save-plot-delta
+ggsave("exp1_stroop_soa/figures/delta_plot_stroop_50ms.png", width = 14, height = 10, dpi = 800)
+```
+
+
+# 7. Plot delta-hazard functions for Stroop effect
+
+Collect hazard functions.
+
+```{r}
+nsubj=20
+data_delta = data.frame()
+
+for(cs in 1:12){
+
+  if(cs==1){s="0"; c = "neutral"}
+  if(cs==2){s="0"; c = "congruent"}
+  if(cs==3){s="0"; c = "incongruent"}
+  
+  if(cs==4){s="50"; c = "neutral"}
+  if(cs==5){s="50"; c = "congruent"}
+  if(cs==6){s="50"; c = "incongruent"}
+  
+  if(cs==7){s="100"; c = "neutral"}
+  if(cs==8){s="100"; c = "congruent"}
+  if(cs==9){s="100"; c = "incongruent"}
+  
+  if(cs==10){s="200"; c = "neutral"}
+  if(cs==11){s="200"; c = "congruent"}
+  if(cs==12){s="200"; c = "incongruent"}
+  
+    
+  temp <- data_agg_final$lifetable_ca[[1]] %>% filter(condition1==s & condition2 == c) %>% pull(hazard)
+  nbins <- length(temp)
+  data_delta[1:nbins,cs] <- temp
+}
+```
+
+Plot delta-hazard functions per soa for the Stroop effect (congruent - incongruent).
+
+```{r}
+data_delta %>%
+  mutate(S0 = V2 - V3, # congruent - incongruent
+         S50 = V5 - V6,
+         S100 = V8 - V9,
+         S200 = V11 - V12,
+         bin = c(1:12)) %>%
+  select(bin,S0:S200) %>%
+  pivot_longer(cols = S0:S200, 
+                names_to = "condition",
+                values_to = "delta_h") %>%
+  ggplot(aes(x = bin, y = delta_h, color=condition)) +
+  geom_line() +
+  scale_colour_brewer(palette = "Dark2") +
+  scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
+  scale_y_continuous(limits=c(-0.2,0.2), breaks = c(-0.2,-.1,0,.1,.2)) +
+  theme(axis.text.x = element_text(angle=90))
+```
+
+```{r}
+#| label: save-plot-delta-stroop
+ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png", width = 14, height = 10, dpi = 800)
+```
+
+
+Plot delta-hazard functions per soa for the facilitation and interference effects.
+
+```{r}
+data_delta %>%
+  mutate(F0 = V2 - V1, # congruent - neutral
+         I0 = V3 - V1,
+         F50 = V5 - V4,
+         I50 = V6 - V4,
+         F100 = V8 - V7,
+         I100 = V9 - V7,
+         F200 = V11 - V10,
+         I200 = V12 - V10,
+         bin = c(1:12)) %>%
+  select(bin,F0:I200) %>%
+  pivot_longer(cols = F0:I200, 
+                names_to = "condition",
+                values_to = "delta_h") %>%
+  filter(bin < 18) %>%
+  ggplot(aes(x = bin, y = delta_h, color=condition)) +
+  geom_line() +
+  scale_colour_brewer(palette = "Dark2") +
+  scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
+  scale_y_continuous(limits = c(-.12,.12), breaks = c(-.12,0,.12)) +
+  theme(axis.text.x = element_text(angle=90))
+```
+
+
+```{r}
+# save the plots
+ggsave("exp1_stroop_soa/figures/delta_hazard_fac_int_50ms.png", width = 14, height = 10, dpi = 800)
+```
+
+
+
+
+# 8.  Alternative delta plot for RT
 
 - apply quantile function to observed RTs of each combination of condition, pid
 - plot difference mean RT vs. average mean RT per quantile bin
@@ -326,20 +768,20 @@ summary(data_TR)
 ```{r}
 #| label: calc-delta-plot
 
-head(data_TR) 
-summary(data_TR$rt)
-hist(data_TR$rt)
+head(dataER) 
+summary(dataER$rt)
+hist(dataER$rt)
 
 # sort data per pid and condition
-data_TR <- data_TR %>% arrange(pid,cond)
+data_sort <- dataER %>% arrange(pid,cond)
 
-unique(data_TR$pid)
+unique(data_sort$pid)
 
 # create decile-variable per pid and condition
 dataC <- tibble()
 for(s in 1:20){
   for(c in 1:12){
-    temp <- data_TR[data_TR$pid==s & data_TR$cond==c,]
+    temp <- data_sort[data_sort$pid==s & data_sort$cond==c,]
     temp$decile <- ntile(temp$rt,10)
     
     dataC <- rbind(temp,dataC)
@@ -351,31 +793,82 @@ table(dataC$pid,dataC$cond,dataC$decile)
 
 # Calculate Mean RT per bin
 mean_per_bin <- dataC %>%
-  group_by(pid,cond,decile) %>%
-  summarize(MeanRTbin = mean(rt)) %>%
+  dplyr::group_by(pid,cond,decile) %>%
+  dplyr::summarize(MeanRTbin = mean(rt)) %>%
   ungroup()
 
 head(mean_per_bin,n=12)
+```
 
+Plot delta for Stroop...
+
+```{r}
  mean_per_bin %>%
   pivot_wider(names_from=cond,values_from=MeanRTbin) %>% 
-  mutate(F0 = `3` - `1`, # RTs!  congr < N < incongr
+  dplyr::mutate(F0 = `3` - `1`, # RTs!  congr < N < incongr
          I0 = `3` - `2`,
          F50 = `6` - `4`,
          I50 = `6` - `5`,
          F100 = `9` - `7`,
          I100 = `9` - `8`,
          F200 = `12` - `10`,
-         I200 = `12` - `11`) %>%
-  group_by(decile) %>%
-  summarise(F0av = mean(F0),
+         I200 = `12` - `11`,
+         S0 = `3` - `1`,
+         S50 = `6` - `4`,
+         S100 = `9` - `7`,
+         S200 = `12` - `10`) %>%
+  dplyr::group_by(decile) %>%
+  dplyr::summarise(F0av = mean(F0),
             I0av = mean(I0),
             F50av = mean(F50),
             I50av = mean(I50),
             F100av = mean(F100),
             I100av = mean(I100),
             F200av = mean(F200),
-            I200av = mean(I200)) %>%
+            I200av = mean(I200),
+            S0av = mean(S0),
+            S50av = mean(S50),
+            S100av = mean(S100),
+            S200av = mean(S200)) %>%
+   pivot_longer(cols=S0av:S200av, 
+                names_to = "condition",
+                values_to = "deltaRT") %>%
+  ggplot(aes(x = decile, y = deltaRT, color=condition)) +
+  geom_line() +
+  scale_colour_brewer(palette = "Dark2") +
+  scale_x_continuous(breaks = c(1:10))
+```
+
+Plot delta for facilitation vs. interference...
+
+```{r}
+ mean_per_bin %>%
+  pivot_wider(names_from=cond,values_from=MeanRTbin) %>% 
+  dplyr::mutate(F0 = `3` - `1`, # RTs!  congr < N < incongr
+         I0 = `3` - `2`,
+         F50 = `6` - `4`,
+         I50 = `6` - `5`,
+         F100 = `9` - `7`,
+         I100 = `9` - `8`,
+         F200 = `12` - `10`,
+         I200 = `12` - `11`,
+         S0 = `3` - `1`,
+         S50 = `6` - `4`,
+         S100 = `9` - `7`,
+         S200 = `12` - `10`) %>%
+  dplyr::group_by(decile) %>%
+  dplyr::summarise(F0av = mean(F0),
+            I0av = mean(I0),
+            F50av = mean(F50),
+            I50av = mean(I50),
+            F100av = mean(F100),
+            I100av = mean(I100),
+            F200av = mean(F200),
+            I200av = mean(I200),
+            S0av = mean(S0),
+            S50av = mean(S50),
+            S100av = mean(S100),
+            S200av = mean(S200)) %>%
    pivot_longer(cols=F0av:I200av, 
                 names_to = "condition",
                 values_to = "deltaRT") %>%
@@ -386,11 +879,13 @@ head(mean_per_bin,n=12)
 
 ```
 
+
+
 ```{r}
-#| label: save-delta-plots
+#| label: save-delta-plot
 #| eval: false
 
-# save the plots
+# save the plot
 ggsave("plots_stroop_soa/delta_plot.png", width = 14, height = 10, dpi = 800)
 ```
 
@@ -425,225 +920,19 @@ Delta-plot of Stroop effects (congruent vs. incongruent)
 ```
 
 
-# 7. delta-h(t) and delta-ca(t) plots for agg data (25 ms bins)
 
-```{r}
-nsubj=20
-data_delta = data.frame()
-
-for(cs in 1:12){
-
-  if(cs==1){s="0"; c = "neutral"}
-  if(cs==2){s="0"; c = "congruent"}
-  if(cs==3){s="0"; c = "incongruent"}
-  
-  if(cs==4){s="50"; c = "neutral"}
-  if(cs==5){s="50"; c = "congruent"}
-  if(cs==6){s="50"; c = "incongruent"}
-  
-  if(cs==7){s="100"; c = "neutral"}
-  if(cs==8){s="100"; c = "congruent"}
-  if(cs==9){s="100"; c = "incongruent"}
-  
-  if(cs==10){s="200"; c = "neutral"}
-  if(cs==11){s="200"; c = "congruent"}
-  if(cs==12){s="200"; c = "incongruent"}
-  
-    
-  temp <- data_agg_final$lifetable_ca[[1]] %>% filter(condition1==s & condition2 == c) %>% pull(hazard)
-  nbins <- length(temp)
-  data_delta[1:nbins,cs] <- temp
-
-}
-
-data_delta %>%
-  mutate(F0 = V2 - V1,
-         I0 = V3 - V1,
-         F50 = V5 - V4,
-         I50 = V6 - V4,
-         F100 = V8 - V7,
-         I100 = V9 - V7,
-         F200 = V11 - V10,
-         I200 = V12 - V10,
-         bin = c(1:24)) %>%
-  select(bin,F0:I200) %>%
-  pivot_longer(cols = F0:I200, 
-                names_to = "condition",
-                values_to = "delta_h") %>%
-  filter(bin < 18) %>%
- # filter(condition=="F200" | condition=="I200")%>%
-  ggplot(aes(x = bin, y = delta_h, color=condition)) +
-  geom_line() +
-      scale_colour_brewer(palette = "Dark2") +
-   scale_x_continuous(breaks = c(1:17), labels= c(1:17*25)) +
- geom_point(aes(x=11.5, y=0), colour="blue") +
- geom_point(aes(x=10.25, y=0.003), colour="blue") +
- geom_point(aes(x=9.25, y=0.0086), colour="blue") +
-     theme(axis.text.x = element_text(angle=90))
-```
-
-
-```{r}
-# save the plots
-#ggsave("Plots_Stroop_SOA/delta_hazard.png", width = 14, height = 10, dpi = 800)
-```
-
-Delta plot of Stroop effect per SOA
-
-```{r}
-data_delta %>%
-  mutate(S0 = V2 - V3,
-         S50 = V5 - V6,
-         S100 = V8 - V9,
-         S200 = V11 - V12,
-         bin = c(1:24)) %>%
-  select(bin,S0:S200) %>%
-  pivot_longer(cols = S0:S200, 
-                names_to = "condition",
-                values_to = "delta_h") %>%
-  filter(bin < 18) %>%
- # filter(condition=="F200" | condition=="I200")%>%
-  ggplot(aes(x = bin, y = delta_h, color=condition)) +
-  geom_line() +
-      scale_colour_brewer(palette = "Dark2") +
-   scale_x_continuous(breaks = c(1:17), labels= c(1:17*25)) +
-# geom_point(aes(x=11.5, y=0), colour="blue") +
-# geom_point(aes(x=10.25, y=0.003), colour="blue") +
-# geom_point(aes(x=9.25, y=0.0076), colour="blue") +
-     theme(axis.text.x = element_text(angle=90))
- 
-
-```
-
-
-# create delta plots for 50 ms bins in aggregated data
-
-```{r}
-#| label: agg-descr-50
-
-# apply functions
-data_agg_nested <- data_agg %>% 
-  group_nest(pid)
-
-data_agg_final_50 <- data_agg_nested %>% 
-    mutate(censored  = map(data, censor, 600, 50)) %>%
-    mutate(ptb_data  = map(censored, ptb)) %>%          
-    mutate(lifetable = map(ptb_data, setup_lt_2IV)) %>%      
-    mutate(condacc   = map(censored, calc_ca_2IV)) %>%      
-    mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%  
-    # set haz_yaxis to .4, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
-    mutate(plot = map2(.x=lifetable_ca, .y=pid, plot_eha_2IV, .7, 1, T, 20)) 
-```
-
-```{r}
-#| label: save-plots-50
-#| eval: false
-
-pluck(data_agg_final_50,8,1)
-
-pluck(data_agg_final_50,7,1) %>% print(n=13)
-
-
-# save the plots
-#map2(paste0("plots_stroop_soa/Stroop_SOA_aggregated_N20_bins50ms.png"), #data_agg_final_50$plot, ggsave, width = 14, height = 10, dpi = 800)
-```
-
-Create delta plots of Facilitation and Interference effects, per SOA
-
-```{r}
-nsubj=20
-data_delta = data.frame()
-
-for(cs in 1:12){
-
-  if(cs==1){s="0"; c = "neutral"}
-  if(cs==2){s="0"; c = "congruent"}
-  if(cs==3){s="0"; c = "incongruent"}
-  
-  if(cs==4){s="50"; c = "neutral"}
-  if(cs==5){s="50"; c = "congruent"}
-  if(cs==6){s="50"; c = "incongruent"}
-  
-  if(cs==7){s="100"; c = "neutral"}
-  if(cs==8){s="100"; c = "congruent"}
-  if(cs==9){s="100"; c = "incongruent"}
-  
-  if(cs==10){s="200"; c = "neutral"}
-  if(cs==11){s="200"; c = "congruent"}
-  if(cs==12){s="200"; c = "incongruent"}
-  
-    
-  temp <- data_agg_final_50$lifetable_ca[[1]] %>% filter(condition1==s & condition2 == c) %>% pull(hazard)
-  nbins <- length(temp)
-  data_delta[1:nbins,cs] <- temp
-
-}
-
-data_delta %>%
-  mutate(F0 = V2 - V1,
-         I0 = V3 - V1,
-         F50 = V5 - V4,
-         I50 = V6 - V4,
-         F100 = V8 - V7,
-         I100 = V9 - V7,
-         F200 = V11 - V10,
-         I200 = V12 - V10,
-         bin = c(1:12)) %>%
-  select(bin,F0:I200) %>%
-  pivot_longer(cols = F0:I200, 
-                names_to = "condition",
-                values_to = "delta_h") %>%
- filter(bin < 13) %>%
- # filter(condition=="F200" | condition=="I200")%>%
-  ggplot(aes(x = bin, y = delta_h, color=condition)) +
-  geom_line() +
-      scale_colour_brewer(palette = "Dark2") +
-   scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
-# geom_point(aes(x=11.5, y=0), colour="blue") +
-# geom_point(aes(x=10.25, y=0.003), colour="blue") +
-# geom_point(aes(x=9.25, y=0.0086), colour="blue") +
-     theme(axis.text.x = element_text(angle=90))
-```
-
-Delta plot of Stroop effect per SOA
-
-```{r}
-data_delta %>%
-  mutate(S0 = V2 - V3,
-         S50 = V5 - V6,
-         S100 = V8 - V9,
-         S200 = V11 - V12,
-         bin = c(1:12)) %>%
-  select(bin,S0:S200) %>%
-  pivot_longer(cols = S0:S200, 
-                names_to = "condition",
-                values_to = "delta_h") %>%
- # filter(bin < 18) %>%
- # filter(condition=="F200" | condition=="I200")%>%
-  ggplot(aes(x = bin, y = delta_h, color=condition)) +
-  geom_line() +
-      scale_colour_brewer(palette = "Dark2") +
-   scale_x_continuous(breaks = c(1:12), labels= c(1:12*50)) +
-# geom_point(aes(x=11.5, y=0), colour="blue") +
-# geom_point(aes(x=10.25, y=0.003), colour="blue") +
-# geom_point(aes(x=9.25, y=0.0076), colour="blue") +
-     theme(axis.text.x = element_text(angle=90))
- 
-
-```
-
-
-
-# 8. Means
+# 9. Means
 
 
 For RT, remove error trials, and rename and recode condition1 (soa) and condition2 (congruency)
 
 ```{r}
-data_rt <- data_TR %>% 
+
+
+data_rt <- dataER %>% 
   filter(acc == 1) %>%
-  mutate(soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
-         congruency = fct_relevel(condition2,"congruent")) %>%
+  #mutate(soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
+  #       congruency = fct_relevel(condition2,"congruent")) %>%
   filter(rt > 250.00)
 
 summary(data_rt) # 6014
@@ -652,10 +941,10 @@ summary(data_rt) # 6014
 For ER, add variable resperr, and rename and recode condition1 (soa) and condition2 (congruency)
 
 ```{r}
-data_er <- data_TR %>% 
-  mutate(resperr = 1 - acc,
-         soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
-         congruency = fct_relevel(condition2,"congruent"))
+data_er <- dataER %>% 
+  mutate(resperr = 1 - acc)
+         #soa = factor(soa, levels=c(1,2,3,4),labels=c('0','50','100','200')),
+         #congruency = fct_relevel(condition2,"congruent"))
 
 summary(data_er) # 6338
 ```
@@ -668,8 +957,8 @@ at the pid level
 
 ```{r}
 data_rt_pid <- data_rt %>% 
-  group_by(pid, soa,congruency) %>% 
-  summarise(meanRT = mean(rt),
+  dplyr::group_by(pid, soa,congruency) %>% 
+  dplyr::summarise(meanRT = mean(rt),
             sd = sd(rt),
             n = length(unique(trial)), 
             sem = (sd/sqrt(n)),
@@ -683,7 +972,7 @@ at the group level
 ```{r}
 data_rt_group <- data_rt_pid %>% 
   group_by(soa,congruency) %>% 
-  summarise(mean = mean(meanRT),
+  dplyr::summarise(mean = mean(meanRT),
             sd = sd(meanRT),
             n = length(unique(pid)), # n here is the total subjs
             sem = (sd/sqrt(n)),
@@ -699,7 +988,7 @@ at the pid level
 ```{r}
 data_er_pid <- data_er %>% 
   group_by(pid, soa, congruency) %>% 
-  summarise(err = sum(resperr),
+  dplyr::summarise(err = sum(resperr),
             sd = sd(resperr),
             n = length(unique(trial)), # 
             sem = (sd/sqrt(n)),
@@ -715,7 +1004,7 @@ at the group level
 ```{r}
 data_er_group <- data_er_pid %>% 
   group_by(soa, congruency) %>%
-  summarise(pid_n = n(),
+  dplyr::summarise(pid_n = n(),
             g_err_frac = mean(err_frac),
             sd = sd(err_frac),
             sem = (sd/sqrt(pid_n)),
@@ -784,7 +1073,7 @@ ggsave("plots_stroop_soa/rt_er_violin.jpeg",
 
 ##########################
 
-# 9. clustering
+# 10. clustering
 
 # collect hazard and ca(t) functions (12 conditions, 19 subjects)
 
@@ -1111,7 +1400,7 @@ map2(paste0("Plots_Stroop_SOA/Stroop_SOA_cl3_aggregated_N5.png"), data_agg_cl3_f
 
 
 
-# 10. Previous Congruency
+# 11. Previous Congruency
 
 # individuals
 

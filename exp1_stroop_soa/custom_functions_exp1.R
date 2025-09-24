@@ -8,7 +8,7 @@ censor <- function(df, timeout, bin_width){
   if(timeout < 0 | bin_width < 0){
     return("Both timeout and bin_width must be larger than 0!")
   }
-  df %>% mutate(right_censored = 0,
+  df %>% dplyr::mutate(right_censored = 0,
                 # censored response times
                 rtc = ifelse(rt > timeout, timeout, rt) %>% round(digits=2),
                 # 1 = right censored observation, 0 = observed rt
@@ -24,34 +24,34 @@ censor <- function(df, timeout, bin_width){
 ptb <- function(df){
   df %>% uncount(weights = drt) %>% # create drt rows per trial
     group_by(trial) %>% 
-    mutate(period = 1:n()) %>% # create time bin (or time period) ranks within each trial
-    mutate(event = if_else(period == max(period) & right_censored == 0, 1, 0)) %>% 
+    dplyr::mutate(period = 1:n()) %>% # create time bin (or time period) ranks within each trial
+    dplyr::mutate(event = if_else(period == max(period) & right_censored == 0, 1, 0)) %>% 
     # event = 1 indicates response occurrence
     ungroup()
 }
 
 # function setup_lt sets up a life table for each level of condition (1 independent variable)
 setup_lt <- function(ptb){
-  ptb %>% mutate(event = str_c("event", event)) %>%
+  ptb %>% dplyr::mutate(event = str_c("event", event)) %>%
     group_by(condition,period) %>% 
     count(event) %>% 
     ungroup() %>% 
     pivot_wider(names_from = event,
                 values_from = n) %>% 
     # replace NA with 0
-    mutate(event0 = ifelse(is.na(event0),0,event0), 
+    dplyr::mutate(event0 = ifelse(is.na(event0),0,event0), 
            event1 = ifelse(is.na(event1),0,event1),
            # define the risk set
            risk_set = event0 + event1) %>% 
     # calculate hazard estimate
-    mutate(hazard = (event1 / risk_set) %>% round(digits = 3)) %>% 
+    dplyr::mutate(hazard = (event1 / risk_set) %>% round(digits = 3)) %>% 
     # standard error for hazard, probability mass, and se for P(t)
-    mutate(se_haz = sqrt((hazard * (1 - hazard)) / risk_set) %>% round(digits = 4), 
+    dplyr::mutate(se_haz = sqrt((hazard * (1 - hazard)) / risk_set) %>% round(digits = 4), 
            pmass = event1/max(risk_set),
            se_pmass = sqrt((pmass * (1 - pmass)) / max(risk_set))) %>% 
-    group_by(condition) %>%
+    dplyr::group_by(condition) %>%
     # calculate survival estimate (Greenwood's (1926) approximation) and se of S(t)
-    mutate(survival = (cumprod(1-hazard)) %>% round(digits = 4), 
+    dplyr::mutate(survival = (cumprod(1-hazard)) %>% round(digits = 4), 
            term     = (cumsum(hazard / (risk_set * (1 - hazard)))) %>% round(digits = 7), 
            se_surv  = (survival * sqrt(term)) %>% round(digits = 5)) %>% 
     ungroup()
@@ -60,12 +60,12 @@ setup_lt <- function(ptb){
 # function calc_ca calculates the conditional accuracies 
 calc_ca <- function(df){
   df %>% filter(right_censored==0) %>%
-    group_by(condition,drt,cens_time,bin_width) %>%
-    summarize(ca = mean(acc) %>% round(digits = 2),
+    dplyr::group_by(condition,drt,cens_time,bin_width) %>%
+    dplyr::summarize(ca = mean(acc) %>% round(digits = 2),
               n = n(),
               .groups = 'drop') %>%
     ungroup() %>%
-    mutate(period = drt,
+    dplyr::mutate(period = drt,
            se_ca = sqrt((ca * (1-ca)) / n) %>% round(digits = 3)) %>%
     select(-drt)
 }
@@ -239,21 +239,21 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
 setup_lt_2IV <- function(ptb){
   
   ptb %>% 
-    mutate(event = str_c("event", event)) %>%
-    group_by(condition1,condition2,period) %>% 
-    count(event) %>% 
+    dplyr::mutate(event = str_c("event", event)) %>%
+    dplyr::group_by(condition1,condition2,period) %>% 
+    dplyr::count(event) %>% 
     ungroup() %>% 
     pivot_wider(names_from = event,
                 values_from = n) %>% 
-    mutate(event0 = ifelse(is.na(event0),0,event0),
+    dplyr::mutate(event0 = ifelse(is.na(event0),0,event0),
            event1 = ifelse(is.na(event1),0,event1),
            risk_set = event0 + event1) %>% 
-    mutate(hazard = (event1 / risk_set) %>% round(digits = 3)) %>% 
-    mutate(se_haz = sqrt((hazard * (1 - hazard)) / risk_set) %>% round(digits = 4),
+    dplyr::mutate(hazard = (event1 / risk_set) %>% round(digits = 3)) %>% 
+    dplyr::mutate(se_haz = sqrt((hazard * (1 - hazard)) / risk_set) %>% round(digits = 4),
            pmass = event1/max(risk_set),
            se_pmass = sqrt((pmass * (1 - pmass)) / max(risk_set))) %>% 
-    group_by(condition1,condition2) %>%
-    mutate(survival = (cumprod(1-hazard)) %>% round(digits = 4), 
+    dplyr::group_by(condition1,condition2) %>%
+    dplyr::mutate(survival = (cumprod(1-hazard)) %>% round(digits = 4), 
            term     = (cumsum(hazard / (risk_set * (1 - hazard)))) %>% round(digits = 7), 
            se_surv  = (survival * sqrt(term)) %>% round(digits = 5)  ) %>%
     ungroup() 
@@ -264,7 +264,7 @@ calc_ca_2IV <- function(df){
   df %>% 
     filter(right_censored==0) %>%
     group_by(condition1,condition2,drt,cens_time,bin_width) %>%
-    summarize(ca = mean(acc) %>% round(digits = 2),
+    dplyr::summarize(ca = mean(acc) %>% round(digits = 2),
               n = n(),
               .groups = 'drop') %>%
     ungroup() %>%
