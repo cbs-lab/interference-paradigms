@@ -40,6 +40,13 @@ Next, general packages for data wrangling and visualisation used in various scri
 install.packages(c("tidyverse", "RColorBrewer", "patchwork", "ggridges"))
 ```
 
+Next, package for code styling
+
+```{r}
+install.packages("styler")
+```
+
+
 Next, packages for simulation (Figures 1, 2, and 3)
 
 ```{r}
