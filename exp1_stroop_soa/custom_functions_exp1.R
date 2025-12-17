@@ -304,7 +304,11 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   
   # see plot_eha() for more information on the parameters.
   library(patchwork)
-  library(RColorBrewer)
+  #library(RColorBrewer)
+  
+  # Custom color palette for congruency conditions
+  # neutral = grey, congruent = green, incongruent = red
+  cbPalette <- c("#999999", "#009E73", "#D55E00")
   
   cutoff <- df %>% pull(cens_time) %>% max(na.rm=T)
   binsize <- df %>% pull(bin_width) %>% max(na.rm=T)
@@ -326,7 +330,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                                          labels=c("neutral","congruent","incongruent")),
                          soa = factor(rep(1:n_iv1, each=2*n_iv2),
                                        levels=c(1:4),
-                                       labels=c("0", "50", "100","200")))
+                                       labels=c("0 ms", "-50 ms", "-100 ms","-200 ms")))
   
   # Remove the first "first_bin_shown - 1" bins from the plots.
   df <- df %>% filter(period >= first_bin_shown)
@@ -334,7 +338,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   # create dataframe with x-intercepts per soa for plotting vertical lines
   anno <- data.frame(soa = factor(c(1,2,3,4), 
                                   levels=c(1:4),
-                                  labels=c("0", "50", "100","200")),
+                                  labels=c("0 ms", "-50 ms", "-100 ms","-200 ms")),
                      xint = c(14,12,10,6),
                      xint2 = 12) 
   
@@ -348,7 +352,8 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                size=1) + 
     geom_linerange(aes(ymin=hazard-se_haz, ymax=hazard+se_haz), 
                    show.legend = F) +
-    scale_color_brewer(palette = "Dark2") +
+    #scale_color_brewer(palette = "Dark2") +
+    scale_color_manual(values = cbPalette) +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = c(first_bin_shown:(cutoff/binsize)*binsize),
                        limits = c(first_bin_shown,cutoff/binsize)) +
@@ -379,7 +384,8 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
               data = data_medians, 
               linetype = 3, 
               show.legend = F) +
-    scale_color_brewer(palette = "Dark2") +
+    #scale_color_brewer(palette = "Dark2") +
+    scale_color_manual(values = cbPalette) +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = c(first_bin_shown:(cutoff/binsize)*binsize),
                        limits = c(first_bin_shown,cutoff/binsize)) +
@@ -405,7 +411,8 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                size=1) +
     geom_linerange(aes(ymin=ca-se_ca, ymax=ca+se_ca), 
                    show.legend = F) +
-    scale_color_brewer(palette = "Dark2") +
+    #scale_color_brewer(palette = "Dark2") +
+    scale_color_manual(values = cbPalette) +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = c(first_bin_shown:(cutoff/binsize)*binsize),
                        limits = c(first_bin_shown,cutoff/binsize)) +
@@ -431,7 +438,8 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                size=1) +
     geom_linerange(aes(ymin=pmass-se_pmass, ymax=pmass+se_pmass), 
                    show.legend = F) +
-    scale_color_brewer(palette = "Dark2") +
+    #scale_color_brewer(palette = "Dark2") +
+    scale_color_manual(values = cbPalette) +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = c(first_bin_shown:(cutoff/binsize)*binsize),
                        limits = c(first_bin_shown,cutoff/binsize)) +
@@ -456,5 +464,6 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   
   (p1_theme / p2_theme / p3) + 
     plot_annotation(title = title) +
-    plot_layout(guides = "collect") & theme(legend.position = "bottom")
+    plot_layout(guides = "collect", 
+                axes = "collect_x") & theme(legend.position = "bottom")
 }

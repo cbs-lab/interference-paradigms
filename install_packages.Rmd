@@ -46,6 +46,12 @@ Next, package for code styling
 install.packages("styler")
 ```
 
+Next, package to interact with OSF
+
+```{r}
+install.packages("osfr")
+```
+
 
 Next, packages for simulation (Figures 1, 2, and 3)
 
