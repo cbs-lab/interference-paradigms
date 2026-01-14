@@ -356,7 +356,7 @@ Save plot for aggregated data.
 ```{r}
 #| label: save-agg-plot
 #| eval: false
-map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png"),
+map2(paste0("exp7_flanker/figures/flanker_aggregated_N10.png"),
   results_eha_agg$plot, ggsave,
   width = 14, height = 10, dpi = 800
 )
