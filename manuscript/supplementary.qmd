@@ -1,0 +1,107 @@
+---
+title: "Supplementary Materials"
+subtitle: "A tutorial on setting up a reproducible workflow in R and R Studio with Quarto"
+running-head: "Reproducible workflow with Quarto"
+author:
+  - name: Richard Ramsey
+    email: richard.ramsey@hest.ethz.ch
+    orcid: 0000-0002-0329-2112
+    url: https://www.rich.ramsey.com
+    corresponding: true
+    equal-contributor: true
+    affiliation:
+      - ref: 1
+  - name: Second Author
+    email: mail@example.com
+    orcid: 
+    url: 
+    equal-contributor: true
+    affiliation:
+      - ref: 2
+      - ref: 3
+affiliations:
+  - id: 1
+    name: ETH Zurich
+    department: Department of Health Sciences and Technology
+  - id: 2
+    name: Example Institution
+    department: Department of Examples
+  - id: 3
+    name: Example Second Institution
+    department: Department of Examples
+keywords: [these are the key words]
+bibliography: references.bib
+csl: apa.csl
+functions: [place, appendix]
+format:
+  preprint-typst:
+    output-file: supplementary.pdf
+    fontsize: 11pt
+    mainfont: Libertinus Serif
+    toc: true
+    toc-depth: 3
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(tinytable)
+```
+
+
+::: {.appendix}
+
+# Appendix A: Supplementary Materials {.appendix}
+
+## Model formulas
+
+The regression formula for the full model (model b2):
+$rt \sim 1 + stimulus * compatibility + \ 
+(1 + stimulus * compatibility | pid)$
+
+*Note:* rt = reaction time (ms); stimulus = blah; compatibility = blah; pid = subject/participant identifier.
+
+## A supplementary table 
+
+Here, I just reproduce the table from the main manuscript to save time making anything else.
+But of course in a real paper, you wouldn't do this, you'd just show whatever you needed.
+It is labelled differently to reflect that it is a supplementary table (@tbl-s1).
+
+```{r}
+#| include: false
+
+fix_tab <- read_csv("../exp1/tables/b2_fix_tab.csv")
+```
+
+```{r}
+#| label: tbl-s1
+#| tbl-cap: Supplementary table created with `tinytable::tt()`
+#| echo: false
+
+tinytable::tt(
+  head(fix_tab, 2),
+  digits = 2,
+  notes = "Note. This is a footnote."
+)
+```
+
+## A supplementary figure 
+
+Let's take a look at the mixing of chains in the model.
+This is a useful model diagnostic check to see that the model built ok (@fig-s1).
+
+```{r}
+#| label: fig-s1
+#| fig-cap: Caterpillar plots showing the mixing of chains across parameters in model b2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1/figures/b2_chains.jpeg")
+```
+
+:::
