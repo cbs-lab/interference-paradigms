@@ -55,34 +55,10 @@ fig_theme <- theme_bw() +
   )
 ```
 
-# 1. Read pilot data 
+# 1. Read  data 
 
 ```{r}
 #| label: read-data
-# Read in data files from 3 participants
-raw <- read_delim(
-  file = "exp6_stopsignal/data/pilot1_stopsignal.txt",
-  delim = "\t",
-  col_names = F
-)
-for (i in 2:2) {
-  filename <- paste0("exp6_stopsignal/data/pilot", i,"_nospeedinstruc_stopsignal.txt")
-  temp <- read_delim(
-    file = filename,
-    delim = "\t",
-    col_names = F
-  )
-  raw <- bind_rows(raw, temp)
-}
-for (i in 3:3) {
-  filename <- paste0("exp6_stopsignal/data/pilot", i,"_newsoa_stopsignal.txt")
-  temp <- read_delim(
-    file = filename,
-    delim = "\t",
-    col_names = F
-  )
-  raw <- bind_rows(raw, temp)
-}
 
 # read in 20 experimental subjects
 
@@ -204,7 +180,7 @@ data %>%
     perc = total / N
   ) %>%
   filter(condition == "no stop-signal") %>%
-  print(n = 20)
+  print(n = 24)
 ```
 
 Trim data: remove trials without response.
