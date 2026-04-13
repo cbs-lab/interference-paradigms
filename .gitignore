@@ -3,24 +3,22 @@
 .RData
 .Ruserdata
 .DS_Store
-model_stroop_soa.qmd
-simon_descr.qmd
-Stroop_descr_soa.qmd
 testEuler/
-plots_stroop_soa/
 Euler_manual/
-models_stroop_soa/
-Simon_datafiles/
-Stroop_SOA_1_DATAFILES/
 exp1_stroop_soa/models/
-exp1_stroop_soa/wrangle_exp1_files/
-test_flanr/
-exp1_stroop_soa/figures/
+exp2_stroop_deadline/models/
+exp3_stroop_spatial/models/
+exp4_simon/models/
+exp5_stroop_soa2/models/
+exp6_stopsignal/models/
+exp7_flanker/models/
+
 exp2_stroop_deadline/figures/
 exp3_stroop_spatial/figures/
-exp4_simon/figures/
-exp5_stroop_soa2/figures/
-exp6_stopsignal/figures/
-exp7_flanker/figures/
+exp4_simon/figures/*subject*.png
+exp5_stroop_soa2/figures/*subject*.png
+exp6_stopsignal/figures/*subject*.png
+exp7_flanker/figures/*subject*.png
+
 
 
