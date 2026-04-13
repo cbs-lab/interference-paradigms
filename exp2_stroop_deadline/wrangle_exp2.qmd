@@ -270,7 +270,7 @@ Inspect plot per subject.
 ```{r}
 #| label: plot-data
 # Participant 1
-pluck(results_eha, 8, 1)
+pluck(results_eha, 8, 1) 
 # Participant 20
 pluck(results_eha, 8, 20) 
 ```
@@ -356,7 +356,7 @@ results_eha_agg <- data_agg %>%
   mutate(condacc = map(censored, calc_ca_2IV)) %>%
   mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%
   # set haz_yaxis to .8, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
-  mutate(plot = map2(.x = lifetable_ca, .y = pid, plot_eha_2IV, .8, 1, TRUE, 20))
+  mutate(plot = map2(.x = lifetable_ca, .y = pid, plot_eha_2IV, .6, 1, TRUE, 20))
 ```
 
 Show single plot.
@@ -365,6 +365,65 @@ Show single plot.
 #| label: plot-agg
 #| eval: false
 pluck(results_eha_agg, 8, 1)
+
+haz_NE <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "neutral") %>% 
+  select(hazard) %>% pull()
+
+haz_IC <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "incongruent") %>% 
+  select(hazard) %>% pull()
+
+rs_NE <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "neutral") %>% 
+  select(risk_set) %>% pull()
+
+rs_IC <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "incongruent") %>% 
+  select(risk_set) %>% pull()
+
+
+stderr_NE <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "neutral") %>% 
+  select(se_haz) %>% pull()
+
+stderr_IC <- pluck(results_eha_agg, 7, 1) %>% 
+  filter(condition1 == "2000 ms") %>%
+  filter(condition2 == "incongruent") %>% 
+  select(se_haz) %>% pull()
+
+
+temp <- tibble(ne = haz_NE,
+       ic = haz_IC,
+       bin = 1:24,
+       rsne = rs_NE,
+       rsic = rs_IC,
+       stderrne = stderr_NE*1.96,
+       stderric = stderr_IC*1.96) %>%
+  mutate(diff = ne - ic,
+         hr = ic/ne,
+         max_ne = ne + stderrne,
+         min_ne = ne - stderrne,
+         max_ic = ic - stderric,
+         min_ic = ic + stderric,
+         max_hr = max_ic/max_ne,
+         min_hr = min_ic/min_ne) 
+
+temp %>% print(n=13)
+
+temp %>% 
+  ggplot(aes(x=bin)) +
+  geom_line(y=temp$hr) + geom_point(y=temp$hr) +
+  geom_line(y=temp$max_hr, color = "green") + 
+  geom_line(y=temp$min_hr, color = "red") +
+  scale_y_continuous(limits=c(-3,3),
+                     breaks=c(0,.5,.75,1,2,3)) 
+  
 ```
 
 Save plot for aggregated data.
@@ -372,7 +431,7 @@ Save plot for aggregated data.
 ```{r}
 #| label: save-agg-plot
 #| eval: false
-map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 14, height = 10, dpi = 800)
+map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 10, dpi = 800)
 ```
 
 # 6. Means 
@@ -774,7 +833,7 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_y_continuous(limits = c(-20, 50)) +
-  xlim(260, 480) +
+  xlim(260, 500) +
   labs(
     x = "RT Quantile (ms)",
     #y = expression(bold(paste("FCE"[RT], " (ms)")))
@@ -809,7 +868,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp1_stroop_soa/figures/delta_plot_stroop.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_plot_stroop_deadline.png", width = 14, height = 10, dpi = 800)
 ```
 
 ## Delta plot per subject
@@ -1068,7 +1127,294 @@ Save delta-hazard plot.
 ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms.png", width = 14, height = 10, dpi = 800)
 ```
 
-# 9. Delta-hazard functions (fac. vs int.)
+
+# 9. Delta-hazard functions per subject
+
+## Collect hazard functions per subject
+
+```{r}
+#| label: collect-hazard-subj
+nsubj <- 20
+hazard_functions_subj <- data.frame()
+
+for (sub in 1:nsubj) {
+  for (cs in 1:9) {
+     if (cs == 1) {
+    s <- "2000 ms"
+    c <- "neutral"
+  }
+  if (cs == 2) {
+    s <- "2000 ms"
+    c <- "congruent"
+  }
+  if (cs == 3) {
+    s <- "2000 ms"
+    c <- "incongruent"
+  }
+  if (cs == 4) {
+    s <- "1200 ms"
+    c <- "neutral"
+  }
+  if (cs == 5) {
+    s <- "1200 ms"
+    c <- "congruent"
+  }
+  if (cs == 6) {
+    s <- "1200 ms"
+    c <- "incongruent"
+  }
+  if (cs == 7) {
+    s <- "800 ms"
+    c <- "neutral"
+  }
+  if (cs == 8) {
+    s <- "800 ms"
+    c <- "congruent"
+  }
+  if (cs == 9) {
+    s <- "800 ms"
+    c <- "incongruent"
+  }
+
+
+    # Extract hazards
+    temp_h <- results_eha[[7]][[sub]] %>%
+      filter(condition1 == s & condition2 == c) %>%
+      pull(hazard)
+    # Extract risk sets
+    temp_rs <- results_eha[[7]][[sub]] %>%
+      filter(condition1 == s & condition2 == c) %>%
+      pull(risk_set)
+    nbins <- length(temp_h)
+    # Collect data
+    hazard_functions_subj[1:nbins, cs + (cs - 1) + (sub - 1) * 18] <- temp_h
+    hazard_functions_subj[1:nbins, cs + cs + (sub - 1) * 18] <- temp_rs
+  } # loop across conditions
+} # loop across subjects
+
+# v1 = h2000 neutral, v2 = rs 20000 N, v3=h 20000 C, v4 = rs 2000 c, v5 = h 20000 ic, v6 = rs 20000 ic
+# 7                 8            9        10            11          12
+# 13                14            15       16            17          18
+# 19               20              21      22            23          24
+
+dim(hazard_functions_subj) # 24 360
+```
+
+## Calculate delta-hazard functions per subject
+
+```{r}
+#| label: delta-hazard-subj
+
+# diagnose
+# Check which column names actually exist
+#expected_cols <- map(col_indices, ~ paste0("V", c(.x, .x+1, .x+2, .x+3)))
+#missing_cols <- map(expected_cols, ~ .x[!.x %in% names(hazard_functions_subj)])
+##names(missing_cols) <- paste0("idx_", col_indices)
+#missing_cols[lengths(missing_cols) > 0]  # Print only the problematic ones
+
+
+
+
+#  Create column pair indices (starting at V3, V9, V15, etc.)
+col_indices <- seq(3, 360, by = 6)
+# Calculate both differences and standard errors
+delta_hazard_functions_subj <- map_dfc(col_indices, ~ {
+  v_a <- paste0("V", .x) # V3, V9, V15, ...
+  v_b <- paste0("V", .x + 1) # V4, V10, V16, ...
+  v_c <- paste0("V", .x + 2) # V5, V11, V17, ...
+  v_d <- paste0("V", .x + 3) # V6, V12, V18, ...
+
+  diff_name <- paste0("diff_V", .x, "_V", .x + 2)
+  se_name <- paste0("se_V", .x, "_group")
+
+  tibble(
+    !!diff_name := hazard_functions_subj[[v_a]] - hazard_functions_subj[[v_c]],
+    !!se_name := sqrt(
+      ((hazard_functions_subj[[v_a]] * (1 - hazard_functions_subj[[v_a]])) / hazard_functions_subj[[v_b]]) +
+        ((hazard_functions_subj[[v_c]] * (1 - hazard_functions_subj[[v_c]])) / hazard_functions_subj[[v_d]])
+    )
+  )
+})
+
+colnames(delta_hazard_functions_subj) # 24 x 120
+
+# Add time bin, subject, and soa
+delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
+  mutate(bin = c(1:24)) %>%
+  select(bin, diff_V3_V5:se_V357_group) %>%
+  pivot_longer(
+    cols = starts_with("diff"),
+    names_to = "soa_n",
+    values_to = "delta_h"
+  ) %>%
+  mutate(
+    subj = rep(rep(c(1:20), each = 3), 24),
+    soa = rep(c(1, 2, 3), 20 * 24)
+  )
+
+# Add se column
+delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
+  mutate(
+    se = case_when(
+      soa_n == "diff_V3_V5" ~ se_V3_group,
+      soa_n == "diff_V9_V11" ~ se_V9_group,
+      soa_n == "diff_V15_V17" ~ se_V15_group,
+      soa_n == "diff_V21_V23" ~ se_V21_group,
+      soa_n == "diff_V27_V29" ~ se_V27_group,
+      soa_n == "diff_V33_V35" ~ se_V33_group,
+      soa_n == "diff_V39_V41" ~ se_V39_group,
+      soa_n == "diff_V45_V47" ~ se_V45_group,
+      soa_n == "diff_V51_V53" ~ se_V51_group,
+      soa_n == "diff_V57_V59" ~ se_V57_group,
+      soa_n == "diff_V63_V65" ~ se_V63_group,
+      soa_n == "diff_V69_V71" ~ se_V69_group,
+      soa_n == "diff_V75_V77" ~ se_V75_group,
+      soa_n == "diff_V81_V83" ~ se_V81_group,
+      soa_n == "diff_V87_V89" ~ se_V87_group,
+      soa_n == "diff_V93_V95" ~ se_V93_group,
+      soa_n == "diff_V99_V101" ~ se_V99_group,
+      soa_n == "diff_V105_V107" ~ se_V105_group,
+      soa_n == "diff_V111_V113" ~ se_V111_group,
+      soa_n == "diff_V117_V119" ~ se_V117_group,
+      soa_n == "diff_V123_V125" ~ se_V123_group,
+      soa_n == "diff_V129_V131" ~ se_V129_group,
+      soa_n == "diff_V135_V137" ~ se_V135_group,
+      soa_n == "diff_V141_V143" ~ se_V141_group,
+      soa_n == "diff_V147_V149" ~ se_V147_group,
+      soa_n == "diff_V153_V155" ~ se_V153_group,
+      soa_n == "diff_V159_V161" ~ se_V159_group,
+      soa_n == "diff_V165_V167" ~ se_V165_group,
+      soa_n == "diff_V171_V173" ~ se_V171_group,
+      soa_n == "diff_V177_V179" ~ se_V177_group,
+      soa_n == "diff_V183_V185" ~ se_V183_group,
+      soa_n == "diff_V189_V191" ~ se_V189_group,
+      soa_n == "diff_V195_V197" ~ se_V195_group,
+      soa_n == "diff_V201_V203" ~ se_V201_group,
+      soa_n == "diff_V207_V209" ~ se_V207_group,
+      soa_n == "diff_V213_V215" ~ se_V213_group,
+      soa_n == "diff_V219_V221" ~ se_V219_group,
+      soa_n == "diff_V225_V227" ~ se_V225_group,
+      soa_n == "diff_V231_V233" ~ se_V231_group,
+      soa_n == "diff_V237_V239" ~ se_V237_group,
+      soa_n == "diff_V243_V245" ~ se_V243_group,
+      soa_n == "diff_V249_V251" ~ se_V249_group,
+      soa_n == "diff_V255_V257" ~ se_V255_group,
+      soa_n == "diff_V261_V263" ~ se_V261_group,
+      soa_n == "diff_V267_V269" ~ se_V267_group,
+      soa_n == "diff_V273_V275" ~ se_V273_group,
+      soa_n == "diff_V279_V281" ~ se_V279_group,
+      soa_n == "diff_V285_V287" ~ se_V285_group,
+      soa_n == "diff_V291_V293" ~ se_V291_group,
+      soa_n == "diff_V297_V299" ~ se_V297_group,
+      soa_n == "diff_V303_V305" ~ se_V303_group,
+      soa_n == "diff_V309_V311" ~ se_V309_group,
+      soa_n == "diff_V315_V317" ~ se_V315_group,
+      soa_n == "diff_V321_V323" ~ se_V321_group,
+      soa_n == "diff_V327_V329" ~ se_V327_group,
+      soa_n == "diff_V333_V335" ~ se_V333_group,
+      soa_n == "diff_V339_V341" ~ se_V339_group,
+      soa_n == "diff_V345_V347" ~ se_V345_group,
+      soa_n == "diff_V351_V353" ~ se_V351_group,
+      soa_n == "diff_V357_V359" ~ se_V357_group,
+      TRUE ~ NA_real_ # Keep existing value if no match
+    ),
+    soa = factor(soa,
+      levels = c(1, 2, 3),
+      labels = c("2000 ms", "1200 ms", "800 ms")
+    )
+  ) %>%
+  select(bin, soa, delta_h, se, subj)
+```
+
+## Plot delta-hazard functions per subject
+
+```{r}
+#| label: plot-delta-hazard-subj
+delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
+  ggplot(aes(x = bin, y = delta_h, color = soa, group = soa)) +
+  # geom_errorbar(
+  #  aes(
+  #    ymin = (delta_h - se),
+  #    ymax = (delta_h + se),
+  #    width = .1, color = soa_n
+  #  ),
+  #  linewidth = 0.5,
+  #  show.legend = FALSE
+  # ) +
+  geom_hline(yintercept = 0) +
+  geom_line(aes(color = soa, linetype = soa),
+    linewidth = 1
+  ) +
+  geom_point(aes(shape = soa, fill = soa),
+    color = "black",
+    size = 2
+  ) +
+  scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]),
+    labels = c("2000 ms", "1200 ms", "800 ms")
+  ) +
+  scale_fill_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]),
+    labels = c("2000 ms", "1200 ms", "800 ms")
+  ) +
+  scale_shape_manual(
+    values = c(21, 22, 23),
+    labels = c("2000 ms", "1200 ms", "800 ms")
+  ) +
+  scale_linetype_manual(
+    values = c("solid", "solid", "solid"),
+    labels = c("2000 ms", "1200 ms", "800 ms")
+  ) +
+  scale_x_continuous(breaks = c(1:24), labels = c(1:24 * 50), limits = c(1, 24)) +
+  scale_y_continuous(limits = c(-1.5, 1.5), breaks = c(-1.5, -.5, 0, .5, 1.5)) +
+  labs(
+    x = "time bin (upper bound in ms)",
+    y = "delta-hazard",
+    title = "Stroop effect"
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
+    legend.position = "bottom",
+    # legend.direction = "vertical",
+    # legend.position.inside = c(0.1, 0.8),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 11),
+    legend.key.size = unit(2, "line"),
+    legend.spacing.y = unit(-0.35, "cm")
+  ) +
+  guides(
+    color = guide_legend(
+      override.aes = list(size = 3),
+      byrow = TRUE
+      # position = "inside"
+    ),
+    linetype = guide_legend(
+      override.aes = list(linewidth = 0.75),
+      byrow = TRUE #
+      # position = "inside"
+    ) # ,
+    # fill = guide_legend(position = "inside"),
+    # shape = guide_legend(position = "inside")
+  ) +
+  facet_wrap(~subj)
+
+delta_hazard_plot_subj
+```
+
+Save delta-hazard per subject plot.
+
+```{r}
+#| label: save-plot-delta-hazard-subj
+#| eval: false
+ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_subj.png",
+  width = 14, height = 10, dpi = 800
+)
+```
+
+
+
+
+# 10. Delta-hazard functions (fac. vs int.)
 
 ## Calc. delta-hazard functions components
 

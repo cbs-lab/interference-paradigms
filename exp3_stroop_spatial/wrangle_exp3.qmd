@@ -948,7 +948,7 @@ ggsave("exp1_stroop_soa/figures/delta_plot_stroop_per_subject.png", width = 14, 
 ```
 
 
-# 8. Delta-hazard functions (Stroop effect)
+# 8. Delta-hazard functions (spatial Stroop effect)
 
 ## Collect hazard functions
 

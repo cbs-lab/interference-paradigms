@@ -135,7 +135,7 @@ dim(datatest) # 255006 rows
 
 # 3. Fit model in Euler
 
-To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 46480706.
+To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 60414939.
 
 In the Shell script named "submit_model_stroop_spatial_full.sh" we (a) specify the number of cpus, the requested time, and filenames, (b) load R, and (c) call the R script.
 

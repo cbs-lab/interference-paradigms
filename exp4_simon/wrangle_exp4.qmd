@@ -743,7 +743,7 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ggsave("exp1_stroop_soa/figures/means_stroop_soa.png", width = 14, height = 10, dpi = 800)
 ```
 
-# 7. Delta plots for RT (Stroop effect)
+# 7. Delta plots for RT (Simon effect)
 
 ## Data preparation
 

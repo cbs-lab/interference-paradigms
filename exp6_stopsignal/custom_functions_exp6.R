@@ -2,9 +2,9 @@
 # given a user-defined censoring time (timeout) and bin width in ms
 censor <- function(df, timeout, bin_width){
   
-  if(!(timeout %% bin_width == 0)){
-    return("The censoring time must be a multiple of the bin width!")
-  }
+  #if(!(timeout %% bin_width == 0)){
+  #  return("The censoring time must be a multiple of the bin width!")
+  #}
   if(timeout < 0 | bin_width < 0){
     return("Both timeout and bin_width must be larger than 0!")
   }
@@ -139,7 +139,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
                    show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = c(first_bin_shown:(cutoff/binsize)*binsize),
+                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,haz_yaxis)) +
     labs(x = "bin endpoints (ms)", 
@@ -170,7 +170,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
               show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = c(first_bin_shown:(cutoff/binsize)*binsize),
+                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,1)) +
     labs(x = "bin endpoints (ms)", 
@@ -189,7 +189,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
                    show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = c(first_bin_shown:(cutoff/binsize)*binsize),
+                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     
     scale_y_continuous(limits = c(0,1)) +
@@ -209,7 +209,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
                    show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = c(first_bin_shown:(cutoff/binsize)*binsize),
+                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,.5)) +
     labs(x = "bin endpoints (ms)", 
