@@ -456,10 +456,10 @@ er_comp_soa_ws$compatibility <- factor(er_comp_soa_ws$compatibility,
 
 # remove letters to use position dodge
 er_comp_soa_ws <- er_comp_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                      ifelse(soa=="50 ms", 2,
-                        ifelse(soa=="100 ms",3,
-                          ifelse(soa=="-100 ms",4,5)))),
+  mutate(soa_plot = ifelse(soa=="-200 ms", 1,
+                      ifelse(soa=="-100 ms", 2,
+                        ifelse(soa=="0 ms",3,
+                          ifelse(soa=="50 ms",4,5)))),
          soa_plot = factor(soa_plot,
                            levels = c(1,2,3,4,5))
   )
@@ -485,33 +485,29 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   scale_color_manual(
     name = "Compatibility",
     values = c(
-      "congruent"   = cbPalette[4], # green
-      "neutral"     = cbPalette[1], # grey
-      "incongruent" = cbPalette[7] # red/orange
+      "compatible"   = cbPalette[4], # green
+      "incompatible" = cbPalette[7] # red/orange
     ),
-    labels = c("Congruent", "Neutral", "Incongruent")
+    labels = c("Compatible", "Incompatible")  
   ) +
   scale_fill_manual(
     name = "Compatibility",
     values = c(
-      "congruent"   = cbPalette[4],
-      "neutral"     = cbPalette[1],
-      "incongruent" = cbPalette[7]
+      "compatible"   = cbPalette[4],
+      "incompatible" = cbPalette[7]
     ),
-    labels = c("Congruent", "Neutral", "Incongruent")
+  labels = c("Compatible", "Incompatible") 
   ) +
   scale_shape_manual(
     name = "Compatibility",
     values = c(
-      "congruent"   = 22, # square
-      "neutral"     = 23, # diamond
-      "incongruent" = 21 # circle
+      "compatible"   = 22, # square
+      "incompatible" = 21 # circle
     ),
-    labels = c("Congruent", "Neutral", "Incongruent")
-  ) +
+  labels = c("Compatible", "Incompatible")  ) +
 
   # Plot elements with consistent positioning
-  geom_line(aes(color = congruency, linetype = congruency),
+  geom_line(aes(color = compatibility, linetype = compatibility),
     linewidth = 1.25,
     position = position_dodge(width = .3)
   ) +
@@ -519,22 +515,22 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
     aes(
       ymin = 100 * (er - se),
       ymax = 100 * (er + se),
-      color = congruency
+      color = compatibility
     ),
     width = .2,
     linewidth = 0.75,
     position = position_dodge(width = .3)
   ) +
-  geom_point(aes(shape = congruency, fill = congruency, color = congruency),
+  geom_point(aes(shape = compatibility, fill = compatibility, color = compatibility),
     size = 3,
     stroke = 0.8,
     position = position_dodge(width = .3)
   ) +
 
   # Axis settings
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","-50","-100","-200")) +
-  scale_y_continuous(limits = c(0, 20)) +
+  scale_x_continuous(breaks = c(1, 2, 3, 4, 5),
+                     labels = c("-200","-100","0","50","100")) +
+  scale_y_continuous(limits = c(0, 15)) +
 
   # Labels
   labs(
@@ -553,105 +549,102 @@ er_plot
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
-  data = er_by_cong_soa,
-  within = c("soa", "congruency"),
+  data = er_by_comp_soa,
+  within = c("soa", "compatibility"),
   anova_table = list(es = "pes")
 ))
 # Summarize mean error rate by group (Supp. Table 1)
-(er_group_means <- emmeans::emmeans(mixed_anova, ~ (congruency)))
+(er_group_means <- emmeans::emmeans(mixed_anova, ~ (compatibility)))
 
 # Averaging across groups, within-subjects SOA * Congruency ANOVA
-(anova_er <- afex::aov_car(er ~ Error(pid / (soa * congruency)),
-  data = er_by_cong_soa,
+(anova_er <- afex::aov_car(er ~ Error(pid / (soa * compatibility)),
+  data = er_by_comp_soa,
   anova_table = list(es = "pes")
 ))
 # Pairwise comparisons of simple effect of Congruency at each SOA
-means <- emmeans::emmeans(anova_er, ~ (soa * congruency))
-out_er <- emmeans::contrast(means, "pairwise", simple = "congruency", combine = TRUE, adjust = "BH")
+means <- emmeans::emmeans(anova_er, ~ (soa * compatibility))
+out_er <- emmeans::contrast(means, "pairwise", simple = "compatibility", combine = TRUE, adjust = "BH")
 summary(out_er, infer = TRUE, level = .95)
 ```
 
 ## Plot mean RTs
 
 ```{r}
-#| label: plots-rt-by-cong-soa
+#| label: plots-rt-by-comp-soa
 #| echo: FALSE
 #| message: FALSE
 # Summarize median rt by congruency & soa condition, for each S
-rt_by_cong_soa <- data_trimmed %>%
-  group_by(pid, congruency, soa) %>%
+rt_by_comp_soa <- data_trimmed %>%
+  group_by(pid, compatibility, soa) %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   dplyr::summarise(median_rt = median(rt), sd = sd(rt), n = n())
 
 # Average across subjects and generate within-S standard error
-rt_cong_soa_ws <- summarySEwithin(rt_by_cong_soa,
-  measurevar = "median_rt", withinvars = c("congruency", "soa"),
+rt_comp_soa_ws <- summarySEwithin(rt_by_comp_soa,
+  measurevar = "median_rt", withinvars = c("compatibility", "soa"),
   idvar = "pid", na.rm = FALSE, conf.interval = .95
 )
 
 # Ensure congruency is a factor with desired order
-rt_cong_soa_ws$congruency <- factor(rt_cong_soa_ws$congruency,
-  levels = c("congruent", "neutral", "incongruent")
+rt_comp_soa_ws$compatibility <- factor(rt_comp_soa_ws$compatibility,
+  levels = c("compatible", "incompatible")
 )
 
 # remove letters to use position dodge
-rt_cong_soa_ws <- rt_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="-50 ms", 2,
-                                  ifelse(soa=="-100 ms",3,4))),
+rt_comp_soa_ws <- rt_comp_soa_ws %>% 
+  mutate(soa_plot = ifelse(soa=="-200 ms", 1,
+                      ifelse(soa=="-100 ms", 2,
+                        ifelse(soa=="0 ms",3,
+                          ifelse(soa=="50 ms",4,5)))),
          soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
+                           levels = c(1,2,3,4,5))
   )
 
 
-# Figure: RT by SOA * Congruency
-rt_plot <- ggplot(rt_cong_soa_ws, aes(
+# Figure: RT by SOA * compatibility
+rt_plot <- ggplot(rt_comp_soa_ws, aes(
   x = soa_plot, #as.numeric(as.character(soa)), 
   y = median_rt, 
-  group = congruency)) +
+  group = compatibility)) +
 
   # Manual scales for three conditions
   scale_linetype_manual(
-    name = "Congruency",
+    name = "Compatibility",
     values = c(
-      "congruent" = "solid",
-      "neutral" = "dotdash",
-      "incongruent" = "dashed"
+      "compatible"   = "solid",
+      "incompatible" = "dashed"
     ),
-    labels = c("Congruent", "Neutral", "Incongruent")
+    labels = c("Compatible", "Incompatible")
   ) +
   scale_color_manual(
-    name = "Congruency",
+    name = "Compatibility",
     values = c(
-      "congruent" = cbPalette[4], # green
-      "neutral" = cbPalette[1], # grey
-      "incongruent" = cbPalette[7]
-    ), # red/orange
-    labels = c("Congruent", "Neutral", "Incongruent")
+      "compatible"   = cbPalette[4], # green
+      "incompatible" = cbPalette[7] # red/orange
+    ),
+    labels = c("Compatible", "Incompatible")  
   ) +
   scale_fill_manual(
-    name = "Congruency",
+    name = "Compatibility",
     values = c(
-      "congruent" = cbPalette[4],
-      "neutral" = cbPalette[1],
-      "incongruent" = cbPalette[7]
+      "compatible"   = cbPalette[4],
+      "incompatible" = cbPalette[7]
     ),
-    labels = c("Congruent", "Neutral", "Incongruent")
+  labels = c("Compatible", "Incompatible") 
   ) +
   scale_shape_manual(
-    name = "Congruency",
+    name = "Compatibility",
     values = c(
-      "congruent" = 22, # square
-      "neutral" = 23, # diamond
-      "incongruent" = 21
-    ), # circle
-    labels = c("Congruent", "Neutral", "Incongruent")
-  ) +
+      "compatible"   = 22, # square
+      "incompatible" = 21 # circle
+    ),
+  labels = c("Compatible", "Incompatible")  ) +
+
 
 
   # Plot elements with consistent positioning
-  geom_line(aes(linetype = congruency, color = congruency),
+  geom_line(aes(linetype = compatibility, color = compatibility),
     linewidth = 1.25,
     position = position_dodge(width = .3)
   ) +
@@ -659,20 +652,20 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
     aes(
       ymin = median_rt - se,
       ymax = median_rt + se,
-      color = congruency
+      color = compatibility
     ),
     width = .2,
     linewidth = 0.75,
     position = position_dodge(width = .3)
   ) +
-  geom_point(aes(shape = congruency, fill = congruency, color = congruency),
+  geom_point(aes(shape = compatibility, fill = compatibility, color = compatibility),
     size = 3,
     stroke = 0.8,
     position = position_dodge(width = .3)
   ) +
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","-50","-100","-200")) +
-  scale_y_continuous(limits = c(325, 400)) +
+  scale_x_continuous(breaks = c(1, 2, 3, 4, 5),
+                     labels = c("-200","-100","0","50","100")) +
+  scale_y_continuous(limits = c(320, 360)) +
   labs(
     x = "SOA (ms)",
     y = "RT (ms)"
@@ -701,21 +694,21 @@ rt_plot
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
-  data = rt_by_cong_soa,
-  within = c("soa", "congruency"),
+  data = rt_by_comp_soa,
+  within = c("soa", "compatibility"),
   anova_table = list(es = "pes")
 ))
 # Summarize mean rt by group (Supp Table 1)
-(rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (congruency)))
+(rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (compatibility)))
 
 # Averaging across groups, within-subjects SOA * Congruency ANOVA
-(anova_rt <- afex::aov_car(median_rt ~ Error(pid / (soa * congruency)),
-  data = rt_by_cong_soa,
+(anova_rt <- afex::aov_car(median_rt ~ Error(pid / (soa * compatibility)),
+  data = rt_by_comp_soa,
   anova_table = list(es = "pes")
 ))
 
-means_rt <- emmeans::emmeans(anova_rt, ~ (soa * congruency))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust = "BH")
+means_rt <- emmeans::emmeans(anova_rt, ~ (soa * compatibility))
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "compatibility", adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 
@@ -740,7 +733,7 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ```{r}
 #| label: save-plot-means
 #| eval: false
-ggsave("exp1_stroop_soa/figures/means_stroop_soa.png", width = 14, height = 10, dpi = 800)
+ggsave("exp4_simon/figures/means_simon.png", width = 14, height = 10, dpi = 800)
 ```
 
 # 7. Delta plots for RT (Simon effect)
@@ -825,7 +818,7 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
   labs(
     x = "RT Quantile (ms)",
     # y = expression(bold(paste("FCE"[RT], " (ms)")))
-    y = "Stroop effect (ms)"
+    y = "Simon effect (ms)"
   ) +
   theme(
     legend.direction = "vertical",
@@ -856,7 +849,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp3_stroop_spatial/figures/delta_plot_stroop_spatial.png", width = 14, height = 10, dpi = 800)
+ggsave("exp4_simon/figures/delta_plot_simon.png", width = 14, height = 10, dpi = 800)
 ```
 
 ## Delta plot per subject
@@ -877,28 +870,28 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
     color = "black",
     size = 2
   ) +
-  scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
   scale_shape_manual(
-    values = c(21, 22, 23, 24),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(21, 22, 23, 24,25),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms","-200 ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "solid", "solid", "solid"),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c("solid", "solid", "solid", "solid","solid"),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
-  scale_y_continuous(limits = c(-25, 100)) +
+  scale_y_continuous(limits = c(-40, 80)) +
   xlim(200, 550) +
   labs(
     x = "RT Quantile (ms)",
     # y = expression(bold(paste("FCE"[RT], " (ms)")))
-    y = "Stroop effect (ms)"
+    y = "Simon effect (ms)"
   ) +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
   facet_wrap(~pid)
@@ -933,11 +926,11 @@ delta_plot_subj
 ```{r}
 #| label: save-delta-plot-subj
 #| eval: false
-ggsave("exp1_stroop_soa/figures/delta_plot_stroop_per_subject.png", width = 14, height = 10, dpi = 800)
+ggsave("exp4_simon/figures/delta_plot_simon_per_subject.png", width = 14, height = 10, dpi = 800)
 ```
 
 
-# 8. Delta-hazard functions (Stroop effect)
+# 8. Delta-hazard functions (Simon effect)
 
 ## Collect hazard functions
 
@@ -945,54 +938,46 @@ ggsave("exp1_stroop_soa/figures/delta_plot_stroop_per_subject.png", width = 14, 
 #| label: collect-hazard
 nsubj <- 20
 hazard_functions <- data.frame()
-for (cs in 1:12) {
+for (cs in 1:10) {
   if (cs == 1) {
     s <- "0 ms"
-    c <- "neutral"
+    c <- "compatible"
   }
   if (cs == 2) {
     s <- "0 ms"
-    c <- "congruent"
+    c <- "incompatible"
   }
   if (cs == 3) {
-    s <- "0 ms"
-    c <- "incongruent"
+    s <- "50 ms"
+    c <- "compatible"
   }
   if (cs == 4) {
-    s <- "-50 ms"
-    c <- "neutral"
+    s <- "50 ms"
+    c <- "incompatible"
   }
   if (cs == 5) {
-    s <- "-50 ms"
-    c <- "congruent"
+    s <- "100 ms"
+    c <- "compatible"
   }
   if (cs == 6) {
-    s <- "-50 ms"
-    c <- "incongruent"
+    s <- "100 ms"
+    c <- "incompatible"
   }
   if (cs == 7) {
     s <- "-100 ms"
-    c <- "neutral"
+    c <- "compatible"
   }
   if (cs == 8) {
     s <- "-100 ms"
-    c <- "congruent"
+    c <- "incompatible"
   }
   if (cs == 9) {
-    s <- "-100 ms"
-    c <- "incongruent"
+    s <- "-200 ms"
+    c <- "compatible"
   }
   if (cs == 10) {
     s <- "-200 ms"
-    c <- "neutral"
-  }
-  if (cs == 11) {
-    s <- "-200 ms"
-    c <- "congruent"
-  }
-  if (cs == 12) {
-    s <- "-200 ms"
-    c <- "incongruent"
+    c <- "incompatible"
   }
 
   temp_h <- results_eha_agg$lifetable_ca[[1]] %>%
@@ -1019,32 +1004,35 @@ for (cs in 1:12) {
 #| label: delta-hazard
 delta_hazard_functions <- hazard_functions %>%
   mutate(
-    `0` = V3 - V5, # congruent - incongruent
-    `50` = V9 - V11,
-    `100` = V15 - V17,
-    `200` = V21 - V23,
+   `0` = V1 - V3, # congruent - incongruent
+    `50` = V5 - V7,
+    `100` = V9 - V11,
+    `-100` = V13 - V15,
+    `-200` = V17 - V19,
     bin = c(1:12),
-    se0 = sqrt(((V3 * (1 - V3)) / V4) + ((V5 * (1 - V5)) / V6)),
-    se50 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
-    se100 = sqrt(((V15 * (1 - V15)) / V16) + ((V17 * (1 - V17)) / V18)),
-    se200 = sqrt(((V21 * (1 - V21)) / V22) + ((V23 * (1 - V23)) / V24)),
-    bin = c(1:12)
+    se0 = sqrt(((V1 * (1 - V1)) / V2) + ((V3 * (1 - V3)) / V4)),
+    se50 = sqrt(((V5 * (1 - V5)) / V6) + ((V7 * (1 - V7)) / V8)),
+    se100 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
+    sem100 = sqrt(((V13 * (1 - V13)) / V14) + ((V15 * (1 - V15)) / V16)),
+    sem200 = sqrt(((V17 * (1 - V17)) / V18) + ((V19 * (1 - V19)) / V20))
   ) %>%
-  select(bin, se0:se200, `0`:`200`) %>%
+  select(bin, se0:sem200, `0`:`-200`) %>%
   pivot_longer(
-    cols = `0`:`200`,
+    cols = `0`:`-200`,
     names_to = "soa",
     values_to = "delta_h"
   ) %>%
   mutate(
     se = ifelse(soa == "0", se0,
       ifelse(soa == "50", se50,
-        ifelse(soa == "100", se100, se200)
+        ifelse(soa == "100", se100, 
+          ifelse(soa == "-100", sem100, sem200)
+        )
       )
     ),
     soa = factor(soa,
-      levels = c(0, 50, 100, 200),
-      labels = c("0", "-50", "-100", "-200")
+      levels = c("0", "50", "100", "-100","-200"),
+      labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
     )
   ) %>%
   select(bin, soa, delta_h, se)
@@ -1074,28 +1062,28 @@ delta_hazard_plot <- delta_hazard_functions %>%
     color = "black",
     size = 4
   ) +
-  scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+ scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_shape_manual(
-    values = c(21, 22, 23, 24),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(21, 22, 23, 24, 25),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "dashed", "twodash", "dotdash"),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c("solid", "dashed", "twodash", "dotdash","solid"),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
-  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(4, 12)) +
-  scale_y_continuous(limits = c(-0.2, 0.2), breaks = c(-0.2, -.1, 0, .1, .2)) +
+  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
+  scale_y_continuous(limits = c(-0.15, 0.15), breaks = c(-0.14, -.07, 0, .07, .14)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard",
-    title = "Stroop effect"
+    title = "Simon effect"
   ) +
   theme(
     legend.direction = "vertical",
@@ -1128,7 +1116,7 @@ Save delta-hazard plot.
 ```{r}
 #| label: save-plot-delta-hazard
 #| eval: false
-ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png",
+ggsave("exp4_simon/figures/delta_hazard_simon_50ms.png",
   width = 14, height = 10, dpi = 800
 )
 ```
@@ -1143,55 +1131,47 @@ nsubj <- 20
 hazard_functions_subj <- data.frame()
 
 for (sub in 1:nsubj) {
-  for (cs in 1:12) {
-    if (cs == 1) {
-      s <- "0 ms"
-      c <- "neutral"
-    }
-    if (cs == 2) {
-      s <- "0 ms"
-      c <- "congruent"
-    }
-    if (cs == 3) {
-      s <- "0 ms"
-      c <- "incongruent"
-    }
-    if (cs == 4) {
-      s <- "-50 ms"
-      c <- "neutral"
-    }
-    if (cs == 5) {
-      s <- "-50 ms"
-      c <- "congruent"
-    }
-    if (cs == 6) {
-      s <- "-50 ms"
-      c <- "incongruent"
-    }
-    if (cs == 7) {
-      s <- "-100 ms"
-      c <- "neutral"
-    }
-    if (cs == 8) {
-      s <- "-100 ms"
-      c <- "congruent"
-    }
-    if (cs == 9) {
-      s <- "-100 ms"
-      c <- "incongruent"
-    }
-    if (cs == 10) {
-      s <- "-200 ms"
-      c <- "neutral"
-    }
-    if (cs == 11) {
-      s <- "-200 ms"
-      c <- "congruent"
-    }
-    if (cs == 12) {
-      s <- "-200 ms"
-      c <- "incongruent"
-    }
+  for (cs in 1:10) {
+   if (cs == 1) {
+    s <- "0 ms"
+    c <- "compatible"
+  }
+  if (cs == 2) {
+    s <- "0 ms"
+    c <- "incompatible"
+  }
+  if (cs == 3) {
+    s <- "50 ms"
+    c <- "compatible"
+  }
+  if (cs == 4) {
+    s <- "50 ms"
+    c <- "incompatible"
+  }
+  if (cs == 5) {
+    s <- "100 ms"
+    c <- "compatible"
+  }
+  if (cs == 6) {
+    s <- "100 ms"
+    c <- "incompatible"
+  }
+  if (cs == 7) {
+    s <- "-100 ms"
+    c <- "compatible"
+  }
+  if (cs == 8) {
+    s <- "-100 ms"
+    c <- "incompatible"
+  }
+  if (cs == 9) {
+    s <- "-200 ms"
+    c <- "compatible"
+  }
+  if (cs == 10) {
+    s <- "-200 ms"
+    c <- "incompatible"
+  }
     # Extract hazards
     temp_h <- results_eha[[7]][[sub]] %>%
       filter(condition1 == s & condition2 == c) %>%
@@ -1202,8 +1182,8 @@ for (sub in 1:nsubj) {
       pull(risk_set)
     nbins <- length(temp_h)
     # Collect data
-    hazard_functions_subj[1:nbins, cs + (cs - 1) + (sub - 1) * 24] <- temp_h
-    hazard_functions_subj[1:nbins, cs + cs + (sub - 1) * 24] <- temp_rs
+    hazard_functions_subj[1:nbins, cs + (cs - 1) + (sub - 1) * 20] <- temp_h
+    hazard_functions_subj[1:nbins, cs + cs + (sub - 1) * 20] <- temp_rs
   } # loop across conditions
 } # loop across subjects
 
@@ -1217,8 +1197,9 @@ for (sub in 1:nsubj) {
 
 ```{r}
 #| label: delta-hazard-subj
+colnames(hazard_functions_subj)
 #  Create column pair indices (starting at V3, V9, V15, etc.)
-col_indices <- seq(3, 477, by = 6)
+col_indices <- seq(1, 400, by = 4)
 # Calculate both differences and standard errors
 delta_hazard_functions_subj <- map_dfc(col_indices, ~ {
   v_a <- paste0("V", .x) # V3, V9, V15, ...
@@ -1243,106 +1224,162 @@ colnames(delta_hazard_functions_subj)
 # Add time bin, subject, and soa
 delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
   mutate(bin = c(1:12)) %>%
-  select(bin, diff_V3_V5:se_V477_group) %>%
+  select(bin, diff_V1_V3:se_V397_group) %>%
   pivot_longer(
     cols = starts_with("diff"),
     names_to = "soa_n",
     values_to = "delta_h"
   ) %>%
   mutate(
-    subj = rep(rep(c(1:20), each = 4), 12),
-    soa = rep(c(1, 2, 3, 4), 20 * 12)
+    subj = rep(rep(c(1:20), each = 5), 12),
+    soa = rep(c(1, 2, 3, 4, 5), 20 * 12)
   )
 
 # Add se column
 delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
   mutate(
     se = case_when(
-      soa_n == "diff_V3_V5" ~ se_V3_group,
+       soa_n == "diff_V1_V3" ~ se_V1_group,
+      soa_n == "diff_V5_V7" ~ se_V5_group,
       soa_n == "diff_V9_V11" ~ se_V9_group,
-      soa_n == "diff_V15_V17" ~ se_V15_group,
+      soa_n == "diff_V13_V15" ~ se_V13_group,
+      
+      soa_n == "diff_V17_V19" ~ se_V17_group,
       soa_n == "diff_V21_V23" ~ se_V21_group,
-      soa_n == "diff_V27_V29" ~ se_V27_group,
+      soa_n == "diff_V25_V27" ~ se_V25_group,
+      soa_n == "diff_V29_V31" ~ se_V29_group,
+      
       soa_n == "diff_V33_V35" ~ se_V33_group,
-      soa_n == "diff_V39_V41" ~ se_V39_group,
+      soa_n == "diff_V37_V39" ~ se_V37_group,
+      soa_n == "diff_V41_V43" ~ se_V41_group,
       soa_n == "diff_V45_V47" ~ se_V45_group,
-      soa_n == "diff_V51_V53" ~ se_V51_group,
+      
+      soa_n == "diff_V49_V51" ~ se_V49_group,
+      soa_n == "diff_V53_V55" ~ se_V53_group,
       soa_n == "diff_V57_V59" ~ se_V57_group,
-      soa_n == "diff_V63_V65" ~ se_V63_group,
+      soa_n == "diff_V61_V63" ~ se_V61_group,
+      
+      soa_n == "diff_V65_V67" ~ se_V65_group,
       soa_n == "diff_V69_V71" ~ se_V69_group,
-      soa_n == "diff_V75_V77" ~ se_V75_group,
+      soa_n == "diff_V73_V75" ~ se_V73_group,
+      soa_n == "diff_V77_V79" ~ se_V77_group,
+      
       soa_n == "diff_V81_V83" ~ se_V81_group,
-      soa_n == "diff_V87_V89" ~ se_V87_group,
+      soa_n == "diff_V85_V87" ~ se_V85_group,
+      soa_n == "diff_V89_V91" ~ se_V89_group,
       soa_n == "diff_V93_V95" ~ se_V93_group,
-      soa_n == "diff_V99_V101" ~ se_V99_group,
+      
+      soa_n == "diff_V97_V99" ~ se_V97_group,
+      soa_n == "diff_V101_V103" ~ se_V101_group,
       soa_n == "diff_V105_V107" ~ se_V105_group,
-      soa_n == "diff_V111_V113" ~ se_V111_group,
+      soa_n == "diff_V109_V111" ~ se_V109_group,
+      
+      soa_n == "diff_V113_V115" ~ se_V113_group,
       soa_n == "diff_V117_V119" ~ se_V117_group,
-      soa_n == "diff_V123_V125" ~ se_V123_group,
+      soa_n == "diff_V121_V123" ~ se_V121_group,
+      soa_n == "diff_V125_V127" ~ se_V125_group,
+      
       soa_n == "diff_V129_V131" ~ se_V129_group,
-      soa_n == "diff_V135_V137" ~ se_V135_group,
+      soa_n == "diff_V133_V135" ~ se_V133_group,
+      soa_n == "diff_V137_V139" ~ se_V137_group,
       soa_n == "diff_V141_V143" ~ se_V141_group,
-      soa_n == "diff_V147_V149" ~ se_V147_group,
+      
+      soa_n == "diff_V145_V147" ~ se_V145_group,
+      soa_n == "diff_V149_V151" ~ se_V149_group,
       soa_n == "diff_V153_V155" ~ se_V153_group,
-      soa_n == "diff_V159_V161" ~ se_V159_group,
+      soa_n == "diff_V157_V159" ~ se_V157_group,
+
+      soa_n == "diff_V161_V163" ~ se_V161_group,
       soa_n == "diff_V165_V167" ~ se_V165_group,
-      soa_n == "diff_V171_V173" ~ se_V171_group,
+      soa_n == "diff_V169_V171" ~ se_V169_group,
+      soa_n == "diff_V173_V175" ~ se_V173_group,
+      
+      
       soa_n == "diff_V177_V179" ~ se_V177_group,
-      soa_n == "diff_V183_V185" ~ se_V183_group,
+      soa_n == "diff_V181_V183" ~ se_V181_group,
+      soa_n == "diff_V185_V187" ~ se_V185_group,
       soa_n == "diff_V189_V191" ~ se_V189_group,
-      soa_n == "diff_V195_V197" ~ se_V195_group,
+      
+      soa_n == "diff_V193_V195" ~ se_V193_group,
+      soa_n == "diff_V197_V199" ~ se_V197_group,
       soa_n == "diff_V201_V203" ~ se_V201_group,
-      soa_n == "diff_V207_V209" ~ se_V207_group,
+      soa_n == "diff_V205_V207" ~ se_V205_group,
+      
+
+      soa_n == "diff_V209_V211" ~ se_V209_group,
       soa_n == "diff_V213_V215" ~ se_V213_group,
-      soa_n == "diff_V219_V221" ~ se_V219_group,
+      soa_n == "diff_V217_V219" ~ se_V217_group,
+      soa_n == "diff_V221_V223" ~ se_V221_group,
+      
+      
+      
+      
       soa_n == "diff_V225_V227" ~ se_V225_group,
-      soa_n == "diff_V231_V233" ~ se_V231_group,
+      soa_n == "diff_V229_V231" ~ se_V229_group,
+      soa_n == "diff_V233_V235" ~ se_V233_group,
       soa_n == "diff_V237_V239" ~ se_V237_group,
-      soa_n == "diff_V243_V245" ~ se_V243_group,
+      
+      
+      
+      
+      
+      soa_n == "diff_V241_V243" ~ se_V241_group,
+      soa_n == "diff_V245_V247" ~ se_V245_group,
       soa_n == "diff_V249_V251" ~ se_V249_group,
-      soa_n == "diff_V255_V257" ~ se_V255_group,
+      soa_n == "diff_V253_V255" ~ se_V253_group,
+      
+      soa_n == "diff_V257_V259" ~ se_V257_group,
       soa_n == "diff_V261_V263" ~ se_V261_group,
-      soa_n == "diff_V267_V269" ~ se_V267_group,
+      soa_n == "diff_V265_V267" ~ se_V265_group,
+      soa_n == "diff_V269_V271" ~ se_V269_group,
+      
       soa_n == "diff_V273_V275" ~ se_V273_group,
-      soa_n == "diff_V279_V281" ~ se_V279_group,
+      soa_n == "diff_V277_V279" ~ se_V277_group,
+      soa_n == "diff_V281_V283" ~ se_V281_group,
       soa_n == "diff_V285_V287" ~ se_V285_group,
-      soa_n == "diff_V291_V293" ~ se_V291_group,
+      
+      soa_n == "diff_V289_V291" ~ se_V289_group,
+      soa_n == "diff_V293_V295" ~ se_V293_group,
       soa_n == "diff_V297_V299" ~ se_V297_group,
-      soa_n == "diff_V303_V305" ~ se_V303_group,
+      soa_n == "diff_V301_V303" ~ se_V301_group,
+      
+      soa_n == "diff_V305_V307" ~ se_V305_group,
       soa_n == "diff_V309_V311" ~ se_V309_group,
-      soa_n == "diff_V315_V317" ~ se_V315_group,
+      soa_n == "diff_V313_V315" ~ se_V313_group,
+      soa_n == "diff_V317_V319" ~ se_V317_group,
+      
       soa_n == "diff_V321_V323" ~ se_V321_group,
-      soa_n == "diff_V327_V329" ~ se_V327_group,
+      soa_n == "diff_V325_V227" ~ se_V325_group,
+      soa_n == "diff_V229_V231" ~ se_V329_group,
       soa_n == "diff_V333_V335" ~ se_V333_group,
-      soa_n == "diff_V339_V341" ~ se_V339_group,
+      
+      
+      soa_n == "diff_V337_V339" ~ se_V337_group,
+      soa_n == "diff_V341_V343" ~ se_V341_group,
       soa_n == "diff_V345_V347" ~ se_V345_group,
-      soa_n == "diff_V351_V353" ~ se_V351_group,
+      soa_n == "diff_V349_V351" ~ se_V349_group,
+      
+      soa_n == "diff_V353_V355" ~ se_V353_group,
       soa_n == "diff_V357_V359" ~ se_V357_group,
-      soa_n == "diff_V363_V365" ~ se_V363_group,
+      soa_n == "diff_V361_V363" ~ se_V361_group,
+      soa_n == "diff_V365_V367" ~ se_V365_group,
+      
+      
       soa_n == "diff_V369_V371" ~ se_V369_group,
-      soa_n == "diff_V375_V377" ~ se_V375_group,
+      soa_n == "diff_V373_V375" ~ se_V373_group,
+      soa_n == "diff_V377_V379" ~ se_V377_group,
       soa_n == "diff_V381_V383" ~ se_V381_group,
-      soa_n == "diff_V387_V389" ~ se_V387_group,
+      
+      
+      soa_n == "diff_V385_V387" ~ se_V385_group,
+      soa_n == "diff_V389_V391" ~ se_V389_group,
       soa_n == "diff_V393_V395" ~ se_V393_group,
-      soa_n == "diff_V399_V401" ~ se_V399_group,
-      soa_n == "diff_V405_V407" ~ se_V405_group,
-      soa_n == "diff_V411_V413" ~ se_V411_group,
-      soa_n == "diff_V417_V419" ~ se_V417_group,
-      soa_n == "diff_V423_V425" ~ se_V423_group,
-      soa_n == "diff_V429_V431" ~ se_V429_group,
-      soa_n == "diff_V435_V437" ~ se_V435_group,
-      soa_n == "diff_V441_V443" ~ se_V441_group,
-      soa_n == "diff_V447_V449" ~ se_V447_group,
-      soa_n == "diff_V453_V455" ~ se_V453_group,
-      soa_n == "diff_V459_V461" ~ se_V459_group,
-      soa_n == "diff_V465_V467" ~ se_V465_group,
-      soa_n == "diff_V471_V473" ~ se_V471_group,
-      soa_n == "diff_V477_V479" ~ se_V477_group,
-      TRUE ~ NA_real_ # Keep existing value if no match
+      soa_n == "diff_V397_V399" ~ se_V397_group,
+         TRUE ~ NA_real_ # Keep existing value if no match
     ),
     soa = factor(soa,
-      levels = c(1, 2, 3, 4),
-      labels = c("0", "-50", "-100", "-200")
+      levels = c(1, 2, 3, 4, 5),
+      labels = c("0", "50", "100", "-100", "-200")
     )
   ) %>%
   select(bin, soa, delta_h, se, subj)
@@ -1369,30 +1406,32 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   ) +
   geom_point(aes(shape = soa, fill = soa),
     color = "black",
-    size = 2
+    size = 1
   ) +
-  scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+
+    scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_shape_manual(
-    values = c(21, 22, 23, 24),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c(21, 22, 23, 24, 25),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "solid", "solid", "solid"),
-    labels = c("0ms", "-50ms", "-100ms", "-200ms")
+    values = c("solid", "solid", "solid", "solid","solid"),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
-  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(4, 12)) +
-  scale_y_continuous(limits = c(-0.8, 0.8), breaks = c(-.8, -.4, 0, .4, .8)) +
+  
+  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
+  scale_y_continuous(limits = c(-0.7, 0.7), breaks = c(-.7, -.4, 0, .4, .7)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard",
-    title = "Stroop effect"
+    title = "Simon effect"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -1428,7 +1467,7 @@ Save delta-hazard per subject plot.
 ```{r}
 #| label: save-plot-delta-hazard-subj
 #| eval: false
-ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms_subj.png",
+ggsave("exp4_simon/figures/delta_hazard_simon_50ms_subj.png",
   width = 14, height = 10, dpi = 800
 )
 ```
