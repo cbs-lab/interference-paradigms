@@ -24,8 +24,8 @@ affiliations:
     department: Department of Health Sciences and Technology
 
 abstract: |
-  Conflict tasks such as Stroop, Simon, and flanker tasks have been central to understanding cognitive control, yet the mechanisms underlying detection and resolution of interference effects remain debated. Traditional accounts emphasize processing speed differences, automaticity, or selective attention failures, but these theories often lack precise temporal predictions. We propose a minimally sufficient framework for two-choice manual RT tasks, comprising parallel processing of task-relevant and -irrelevant information, differential speeds to response activation, dual response channels, and response competition and inhibition. Critically, this architecture predicts that conflict effects should be time-locked to the onset of task-irrelevant information rather than to relevant information or complete stimulus onset. We tested this prediction across six experiments (Stroop, accessory Simon, accessory spatial Stroop, flanker, and stop-signal tasks) using stimulus onset asynchrony (SOA) manipulations and delta-hazard plots derived from discrete-time response history analysis. We also tested whether premature response activation is passively decaying or actively inhibited, and how the response deadline affects the Stroop effect. In sharp contrast to classic delta-plots, delta-hazard plots reveal that in the Stroop and flanker tasks, interference effects emerge at a fixed latency following task-irrelevant visual information onset, independent of SOA (if SOA < 100 ms). In the stop-signal task, the suppression effect is time-locked to the stop-signal onset. Furthermore, our data are compatible with active premature response inhibition. Although these findings need to be replicated with a larger sample, they provide preliminary evidence for domain-general mechanisms of parallel processing and response inhibition, and demonstrate how event history analysis can adjudicate between cognitive control theories that make indistinguishable predictions using traditional mean RT comparisons.
-keywords: [conflict, interference, event history analysis, speed-of-processing]
+  Conflict tasks such as Stroop, Simon, and flanker tasks have been central to understanding cognitive control, yet the mechanisms underlying detection and resolution of interference effects remain debated. Traditional accounts emphasize processing speed differences, automaticity, or selective attention failures, but these theories often lack precise temporal predictions. We propose a minimally sufficient framework for two-choice manual RT tasks, comprising parallel processing of task-relevant and -irrelevant information, differential speeds to response activation, dual response channels, and response competition and inhibition. Critically, this architecture predicts that conflict effects should be time-locked to the onset of task-irrelevant information rather than to relevant information or complete stimulus onset. We tested this prediction across six experiments (Stroop, accessory Simon, accessory spatial Stroop, flanker, and stop-signal tasks) using stimulus onset asynchrony (SOA) manipulations and delta-hazard plots derived from discrete-time response history analysis. We also tested whether premature response activation is passively decaying or actively inhibited, and how the response deadline affects the Stroop effect. In sharp contrast to classic delta-plots, delta-hazard plots reveal that in the Stroop and flanker tasks, interference effects emerge at a fixed latency following task-irrelevant visual information onset, independent of SOA (if SOA < 100 ms). In the stop-signal task, the suppression effect is time-locked to the stop-signal onset. Furthermore, our data are compatible with active premature response inhibition. Although these findings need to be replicated with a larger sample, they provide preliminary evidence for domain-general mechanisms of parallel processing and active response inhibition, and demonstrate how event history analysis can adjudicate between cognitive control theories that make indistinguishable predictions using traditional mean RT comparisons.
+keywords: [conflict, interference, event history analysis, relative speed of processing, active response suppression]
 #filters:
 #  - typst-refs
 bibliography: references.bib
@@ -166,68 +166,69 @@ We report how we determined our sample size, all data exclusions (if any), all m
 20 people participated in each experiment, except for the flanker task (N=10).
 
 
-### Material
+### Equipment
 
-The experiments were performed in a dimly lit room. 
 
 Screen info, PC info, MilliKey response box, Psychtoolbox & Matlab.
 
 
-
-
 ## Experiment 1A. 
 
-In this manual Stroop task, we manipulated word-color SOA (0, -50, -100, -200 ms) and word-color congruency (congruent, neutral, incongruent). The experiment comprised 1 practise block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block.
-
-
+In this manual Stroop task, participants responded to color and we manipulated word-color SOA (0, -50, -100, -200 ms) and word-color congruency (congruent, neutral, incongruent). The experiment comprised 1 practise block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block.
 The screen background was grey (RGB: 128, 128, 128) and the fixation dot (2x2 mm) was black (RGB: 0, 0, 0).
 Words were 7 mm in height and 1.9 (RED), 3.3 (GREEN), or 2.5 (XXXX) cm in length.
-
-Each trial started with a fixation screen (400 ms). In the 0 ms SOA condition, this was followed by a blank screen for 450 ms and then the Stroop stimulus, i.e., one of three letter strings (RED, GREEN, XXXX) presented centrally in red (RGB: 128, 0, 0) or green (RGB: 0, 128, 0) color. 
-
+Each trial started with a fixation screen (400 ms). In the 0 ms SOA condition, this was followed by a blank screen for 450 ms and then the Stroop stimulus, i.e., one of three letter strings (RED, GREEN, XXXX) presented centrally in red (RGB: 128, 0, 0) or green (RGB: 0, 128, 0). 
 In the -50 (-100, -200) ms SOA condition, the fixation screen was followed by a blank screen for 400 (350, 250) ms, and then the word appeard in black for 50 (100, 200) ms, before the Stroop simulus was presented.
 The Stroop stimulus stayed on screen until the particpant responded, or the response deadline was reached.
-The response deadline in Experiment 1A was 600 ms.
-
+The response deadline was 600 ms. 
+Participants responded with a right button press to color red, and with a left button press to color green.
+At the end of each trial, feedback appeared for 300 ms ("correct", "error", "too slow").
 
 ## Experiment 1B. 
 
-In this manual Stroop task (cfr. Dyer, 19XX), we manipulated word-color congruency (congruent, neutral, incongruent) and the response deadline (2000, 1200, 800 ms). The experiment comprised 1 practise block and 39 experimental blocks, with 48 trials per block. 
-Each trial type (3 words x 2 colors) was presented eight times per block.
-The screen background was grey (RGB: 128, 128, 128) and the fixation cross was black (RGB: 0, 0, 0).
-Each trial started with a fixation screen (500 ms) followed by a blank screen for 450 ms and then the Stroop stimulus (same as in Experiment 1A).
-The response deadline was 2000 ms in the practise block, and the first 13 experimental blocks. In the next 13 experimental blocks the deadline was 1200 ms, and in the final 13 blocks it was 800 ms.
+Same as Experiment 1A, except that we manipulated word-color congruency (congruent, neutral, incongruent) and the response deadline (2000, 1200, 800 ms). The experiment comprised 1 practise block and 39 experimental blocks, with 48 trials per block. Each trial type (3 letter strings x 2 colors) was presented eight times per block.
+Each trial started with a fixation screen (500 ms) followed by a blank screen for 450 ms and then the Stroop stimulus. The response deadline was 2000 ms in the practise block, and the first 13 experimental blocks. In the next 13 experimental blocks the deadline was 1200 ms, and in the final 13 blocks it was 800 ms. Participants were informed when the deadline changed.
 
 ### Experiment 1C.
 
-Same as Experiment 1A, except (1) we used other SOA values (0, 33, 66, 100 ms), and (2) the response deadline was 1200 ms.
+Same as Experiment 1A, except (1) we used other SOA values (0, -33, -66, -100 ms), and (2) the response deadline was 1200 ms.
 
-### Experiment 2. 
+### Experiment 2. spatial Stroop
 
-In this manual, accessory spatial Stroop task, we manipulated word-color SOA (0, -50, -100, -200 ms) and word-color congruency (congruent, neutral, incongruent). The experiment comprised 1 practise block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block.
+In this manual, accessory spatial Stroop task, participants responded to the direction of two arrows and we manipulated the cue-arrows SOA (0, 50, 100, -150, -250 ms) and the compatibility between cue location and arrows direction (compatible, incompatible). The experiment comprised 1 practise block and 54 experimental blocks, with 40 trials per block. Each trial type (2 locations x 2 arrow directions x 5 SOAs) was presented twice per block.
+The screen background was black (RGB: 0, 0, 0). The fixation dot (2x2 mm) and each arrow (4x6 mm) were grey (RGB: 128, 128, 128). The cue was the white outline of a square (21x21mm).
+Each trial started with a fixation screen (750 ms). In the 0 ms SOA condition, the fixation screen continued for 250 ms, and then two identical arrows appeared (4.9 cm to the left and right of fixation) together with one cue (4.9 cm to the left or right of fixation) for 50 ms, after which only the fixation dot was visible. In the remaining SOA conditions, the cue appeared for 50 ms with the respective SOA relative to the onset of both arrows.
+The response deadline was 600 ms after the onset of both arrows.
+Participants pressed a right button for right-pointing arrows, and a left button for left-pointing arrows.
+At the end of each trial in the practise block, feedback appeared for 300 ms ("correct", "error", "too slow").
 
+### Experiment 3. Simon
 
-The screen background was grey (RGB: 128, 128, 128) and the fixation dot (2x2 mm) was black (RGB: 0, 0, 0).
-Words were 7 mm in height and 1.9 (RED), 3.3 (GREEN), or 2.5 (XXXX) cm in length.
-
-Each trial started with a fixation screen (400 ms). In the 0 ms SOA condition, this was followed by a blank screen for 450 ms and then the Stroop stimulus, i.e., one of three letter strings (RED, GREEN, XXXX) presented centrally in red (RGB: 128, 0, 0) or green (RGB: 0, 128, 0) color. 
-
-In the -50 (-100, -200) ms SOA condition, the fixation screen was followed by a blank screen for 400 (350, 250) ms, and then the word appeard in black for 50 (100, 200) ms, before the Stroop simulus was presented.
-The Stroop stimulus stayed on screen until the particpant responded, or the response deadline was reached.
-The response deadline in Experiment 1A was 600 ms.
-
-### Experiment 3.
+Same as Experiment 2, except that (a) participants responded to the color of two identical squares (2.1x2.1 cm) which could be green (RGB: 0,255,0) or red (RGB: 255,0,0), (b) we manipulated the cue-squares SOA (0, 50, 100, -150, -250 ms) and the compatibility between cue location and color (compatible, incompatible), and (c) participants pressed a right button for red, and a left button for green.
 
 
+### Experiment 4. flanker
 
-### Experiment 4. 
+In this manual flanker task, participants responded to central target arrow direction and we manipulated flanker-target SOA (0, 33, 67, 100 ms) and flanker-target congruency (congruent, incongruent). The experiment comprised 1 practise block and 40 experimental blocks, with 48 trials per block. Each trial type (2 target directions x 2 flanker directions x 4 SOAs) was presented tree times per block.
+The screen background was grey (RGB: 128, 128, 128). The fixation dot (2x2 mm) and each arrow (3x6 mm) were black (RGB: 0, 0, 0).
+Each trial started with a fixation screen (500 ms) followed by a blank screen (600 ms). In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows (up, right, down, left). The arrows stayed on screen until the particpant responded, or the response deadline was reached.
+In the 33 (67, 100) ms SOA condition, the flankers appeared with the respective SOA relative to central arrow onset. 
+Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow. The response deadline was 600 ms. 
+At the end of each trial in the practise block, feedback appeared for 300 ms ("correct", "error", "too slow").
 
-### Experiment 5. 
+### Experiment 5. stop-signal
 
+In this manual stop-signal task, participants responded to central target arrow direction and we manipulated target-stopsignal SOA or stop-signal delay (SSD: 100, 133, 167, 200, inf ms). The experiment comprised 1 practise block and 50 experimental blocks, with 40 trials per block. 
+Each block contained 24 trials without a stop signal, and 16 trials with a stop signal (4 per SSD).
+The screen background was grey (RGB: 155, 155, 155). The fixation dot (2x2 mm) and the target arrow (?x? mm) were black (RGB: 0, 0, 0). The stopsignal was a red outline of a square (?x? cm).
+Each trial started with a fixation screen (500 ms) followed by a blank screen (500 ms). In the inf ms SOA condition, this was followed by the central target arrow for 33 ms, after which a blank screen was presented. In the remaining finite SSD conditions (100, 133, 167, 200) ms SOA condition, the stop-signal appeared  with the respective SOA relative to central arrow onset. The stop-signal was presented for 33 ms. 
+Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow; They attempted to suppress this response when a stop-signal was detected. The response deadline was 600 ms. At the end of each trial in the practise block, feedback appeared for 300 ms ("correct", "error", "too slow"....).
+In the first practise block, no stopsignal was presented. In the second practise block, all conditions appeared.
 
 ## Procedure
 
-ok
+The experiments were performed in a dimly lit room. After signing the informed consent, participants performed one or two?? practise block. Most participants were tested individually in one session of 90 minutes. Viewing distance was ~60 cm.
+After each block of trials, a summary of their performance in the last block appeared (number of correct responses, mean accuracy, mean correct response time), and before each block participants were required to press a button to start the next block of trials.
 
 ## Data analysis
 
@@ -240,6 +241,11 @@ We preregistered the analyses for each experiment.
 # Results
 
 ok
+
+## Experiment 1
+
+(cfr. Dyer, 19XX),
+
 
 ## Descriptive statistics ##
 
