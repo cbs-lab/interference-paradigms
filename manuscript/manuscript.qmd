@@ -1,6 +1,5 @@
 ---
-title: "Time-Locking of Conflict Effects Across Response Selection Tasks:
-A Test of Parallel Processing and Response Competition using Delta-Hazard Plots"
+title: "Time-Locking of Conflict Effects Across Response Selection Tasks: A Test of Parallel Processing and Response Competition using Delta-Hazard Plots"
 running-head: "Time-locking of conflict effects"
 author:
   - name: Sven Panis
@@ -117,7 +116,6 @@ Our approach offers several methodological advantages. First, delta-hazard plots
 
 The results bear directly on longstanding theoretical debates about the locus and nature of conflict in cognitive control. If early conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel processing and response competition operating at the level of response selection. If time-locking varies across tasks, this would suggest that task-specific factors—such as whether dimensions are integral or separable, whether conflict is spatial or semantic, or whether irrelevant information is continuous or discrete—modulate the temporal dynamics of conflict. Such findings would inform computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.
 
-
 # Methods
 We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study [@simmons2012]. 
 
@@ -196,3 +194,28 @@ We used R version [@R-base] for all our analyses.
 
 ## Descriptive statistics ##
 
+
+# Results
+
+## Descriptive statistics
+
+
+
+
+# References
+
+:::{#refs}
+:::
+
+
+
+
+
+::: {.appendix}
+
+# Appendix A: Supplementary Materials {.appendix}
+
+
+
+
+:::
