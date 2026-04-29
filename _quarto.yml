@@ -1,0 +1,10 @@
+project:
+  title: "Time-Locking of Interference Effects Across Conflict Tasks? Testing the Relative-Speed-of-Processing and Response Inhibition Hypotheses using Delta-Hazard Plots"
+  render:
+    - manuscript/manuscript_richcode.qmd
+    - manuscript/supplementary.qmd
+  output-dir: docs
+
+execute:
+  cache: false
+  freeze: auto

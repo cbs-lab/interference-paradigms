@@ -63,6 +63,7 @@ format:
     fontsize: 11pt
     mainfont: Libertinus Serif
     section-numbering: "1."
+#    typst-opts: "--root .."
 #  preprint-docx:
 #    output-file: manuscript.docx
 editor_options: 
@@ -332,6 +333,26 @@ knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_aggregated_N20.pn
 
 When the word is pre-exposed in black for 200 ms, then (a) the hazard of response occurrence in bin 250 -- which emcompassed the time period between 200 and 250 ms after color onset -- is higher for ..
 
+```{r}
+#| label: fig-delta1
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png")
+```
+
+
+```{r}
+#| label: fig-model1
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/model_delta_hazard_exp1_95CI.png")
+```
 
 
 
