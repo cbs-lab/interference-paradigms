@@ -38,6 +38,8 @@ Next, general packages for data wrangling and visualisation used in various scri
 
 ```{r}
 install.packages(c("tidyverse", "RColorBrewer", "patchwork", "ggridges"))
+
+install.packages("here")
 ```
 
 Next, package for code styling

@@ -26,14 +26,11 @@ affiliations:
 abstract: |
   Conflict tasks such as Stroop, Simon, and flanker tasks have been central to understanding cognitive control, yet the mechanisms underlying detection and resolution of interference effects remain debated. Traditional accounts emphasize processing speed differences, automaticity, or selective attention failures, but these theories often lack precise temporal predictions. We propose a minimally sufficient framework for two-choice manual RT tasks, comprising parallel processing of task-relevant and -irrelevant information, differential speeds to response activation, dual response channels, and response competition and inhibition. Critically, this architecture predicts that conflict effects should be time-locked to the onset of task-irrelevant information rather than to relevant information or complete stimulus onset. We tested this prediction across six experiments (Stroop, accessory Simon, accessory spatial Stroop, flanker, and stop-signal tasks) using stimulus onset asynchrony (SOA) manipulations and delta-hazard plots derived from discrete-time response history analysis. We also tested whether premature response activation is passively decaying or actively inhibited, and how the response deadline affects the Stroop effect. In sharp contrast to classic delta-plots, delta-hazard plots reveal that in our Stroop and flanker tasks, interference effects emerge at a fixed latency following task-irrelevant visual information onset, independent of SOA (if SOA < 100 ms). In the stop-signal task, the suppression effect is time-locked to the stop-signal onset. Furthermore, our data are compatible with active premature response inhibition. Although these findings need to be replicated with a larger sample, they (a) provide preliminary evidence for domain-general mechanisms of parallel processing and active response inhibition, (b) visualize inter-individual differences in strategies, and (c) demonstrate how event history analysis can adjudicate between cognitive control theories that make indistinguishable predictions using traditional mean RT comparisons.
 keywords: [conflict, interference, event history analysis, relative speed of processing, active response suppression]
-#filters:
-#  - typst-refs
 bibliography: references.bib
 csl: apa.csl
-#suppress-bibliography: true
 authornote: This is an example author note.
 wordcount: true
-#functions: [place, appendix]
+functions: [place, appendix]
 format:
 #  html:
 #    # Inherits all settings from root _quarto.yml
@@ -61,13 +58,12 @@ format:
 #      - text: OSF Repository
 #        href: https://osf.io/
 #        icon: archive
-  typst:  #preprint-typst does not work
+  preprint-typst:
     output-file: manuscript.pdf
     fontsize: 11pt
     mainfont: Libertinus Serif
     section-numbering: "1."
-    #keep-typ: true
-#  docx:  #preprint-docx:
+#  preprint-docx:
 #    output-file: manuscript.docx
 editor_options: 
   chunk_output_type: console
@@ -79,6 +75,7 @@ editor_options:
 
 library(tidyverse)
 library(tinytable)
+
 ```
 
 \newpage
@@ -321,13 +318,24 @@ In the first practise block, 40 go-trials were presented to practise the primary
 
 ## Experiment 1A. Stroop task.
 
-(cfr. Dyer, 19XX),
+In Experiment 1A we study the manual Stroop task and pre-expose the word in black for various durations (Dyer, ...). @fig-agg1 shows the descriptive statistics at the group level, i.e., sample-based discrete-time hazard functions [h(t) = P(RT=t|RT>=t)], survivor functions [S(t) = P(RT > t)], and conditional accuracy functions [ca(t) = P(correct|RT=t)] for each combination of word-color Congruency and SOA. The first 600 ms after color onset are divided in 12 time bins with a width of 50 ms.
 
-hazard + ca plots
+```{r}
+#| label: fig-agg1
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
 
-delta plots + delta-hazard plot
+knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_aggregated_N20.png")
+```
 
-model-based plots
+When the word is pre-exposed in black for 200 ms, then (a) the hazard of response occurrence in bin 250 -- which emcompassed the time period between 200 and 250 ms after color onset -- is higher for ..
+
+
+
+
+
 
 ## Experiment 1B
 
@@ -387,49 +395,6 @@ model-based plots
 
 
 
-Accuracy by condition violin plot <!-- (@fig-accuracy-plot).-->
-
-```{r}
-#| label: fig-accuracy-plot
-#| echo: false
-
-test=1
-
-#knitr::include_graphics("../exp1/figures/acc_violin.png")
-```
-
-Reaction time by condition violin plot <!--(@fig-rt-plot).-->
-
-```{r}
-#| label: fig-rt-plot
-#| echo: false
-
-test=2
-
-#knitr::include_graphics("../exp1/figures/rt_violin.png")
-```
-
-Reaction time by difference scores violin plot <!--(@fig-rt-diff-plot).-->
-
-```{r}
-#| label: fig-rt-diff-plot
-#| echo: false
-
-#knitr::include_graphics("../exp1/figures/diff_violin.png")
-
-test=3
-```
-
-Reaction time by difference scores density plot with quantiles <!--(@fig-rt-dens-plot).-->
-
-```{r}
-#| label: fig-rt-dens-plot
-#| echo: false
-
-#knitr::include_graphics("../exp1/figures/diff_dens_q.png")
-
-test=4
-```
 
 ## Inferential statistics ##
 
