@@ -83,6 +83,22 @@ colnames(raw) <- c(
 # Inspect data
 head(raw)
 dim(raw) # 21 subjects * 51 blocks * 48 trials =  51408 rows
+
+# age information
+raw %>%
+  distinct(pid, age) %>%   # one row per subject
+  filter(pid != 8) %>%
+  summarise(
+    mean_age = mean(age, na.rm = TRUE),
+    sd_age   = sd(age, na.rm = TRUE)
+  )
+
+
+# gender information
+raw %>%
+  distinct(pid,gen) %>%
+  print(n=21)
+
 ```
 
 # 2. Wrangle data 

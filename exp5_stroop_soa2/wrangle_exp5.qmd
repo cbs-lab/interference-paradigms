@@ -189,6 +189,22 @@ colnames(data) <- c(
 # Inspect data.
 summary(data) # 48000 rows (20 subjects)
 head(data)
+
+
+# age information
+raw %>%
+  distinct(pid, age) %>%   # one row per subject
+ # filter(pid != 8) %>%
+  summarise(
+    mean_age = mean(age, na.rm = TRUE),
+    sd_age   = sd(age, na.rm = TRUE)
+  )
+
+
+# gender information
+raw %>%
+  distinct(pid,gen) %>%
+  print(n=21)
 ```
 
 Check percentage of right-censored obs. per subject
