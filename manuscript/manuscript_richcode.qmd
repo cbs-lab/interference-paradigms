@@ -63,6 +63,8 @@ format:
     fontsize: 11pt
     mainfont: Libertinus Serif
     section-numbering: "1."
+    bibliography-style: apa
+    citeproc: true
 #    typst-opts: "--root .."
 #  preprint-docx:
 #    output-file: manuscript.docx
@@ -414,58 +416,19 @@ model-based plots
 
 # Discussion.
 
+Overview findings regarding TL, AI, and deadline.
 
+In @fig-agg1 and @fig-s1 we see that...
 
+Discuss relative speed of processing/estimate duration/ ...
 
-## Inferential statistics ##
+Models (papers researchgate) for conflict: test case
 
-Now we plot and tabulate parameters from the posterior distribution.
+Individual differences (paper researchgate): strategies, subcomponents...
 
-Fixed effects from model b2 
-
-```{r}
-#| label: fixef-plot
-#| echo: false
-
-#knitr::include_graphics("../exp1/figures/b2_fixef.png")
-
-invisible(NULL)
-```
-
-Here are a couple of example tables displaying fixed effects 
-
-```{r}
-#| include: false
-
-#fix_tab <- read_csv("../exp1/tables/b2_fix_tab.csv")
-
-invisible(NULL)
-```
-
-```{r}
-#| label: example1
-#| echo: false
-
-#tinytable::tt(
-#  head(fix_tab, 2),
-#  digits = 2,
-#  notes = "Note. This is a footnote."
-#)
-
-invisible(NULL)
-```
-
-```{r}
-#| label: example2
-#| echo: false
-
-#knitr::kable(
-#  head(fix_tab, 2),
-#  digits = 2
-#)
-
-invisible(NULL)
-```
+Recommendations:
+- focus on single subjects -> small-N design (papers)
+- ...
 
 ## Referring to supplementary figures and tables ##
 
@@ -510,19 +473,19 @@ And here's the output:
 
 
 
-# Disclosures #
+# Disclosures
 
-## Data and code availability ##
+## Data and code availability
 
 Raw data and analysis scripts are available at 
 
-## Author contributions ##
+## Author contributions
 
 We follow the Credit system. <https://credit.niso.org/>
 
 Blah.
 
-## Competing interests ##
+## Competing interests
 
 Blah.
 
@@ -531,63 +494,129 @@ Blah.
 :::{#refs}
 :::
 
-```{=typst}
-#pagebreak()
-```
-
-# Appendix A: Supplementary Materials {.appendix}
-
-## Model formulas
-
-The regression formula for the full model (model b2):
-$rt \sim 1 + stimulus * compatibility + \ 
-(1 + stimulus * compatibility | pid)$
-
-*Note:* rt = reaction time (ms); stimulus = blah; compatibility = blah; pid = subject/participant identifier.
-
-## A supplementary table 
-
-Here, I just reproduce the table from the main manuscript to save time making anything else.
-But of course in a real paper, you wouldn't do this, you'd just show whatever you needed.
-It is labelled differently to reflect that it is a supplementary table <!--(@tbl-s1).-->
-
-```{r}
-#| include: false
-
-#fix_tab <- read_csv("../exp1/tables/b2_fix_tab.csv")
-
-invisible(NULL)
-```
-
-```{r}
-#| label: s1=tbl
-#| echo: false
-
-#tinytable::tt(
-#  head(fix_tab, 2),
-#  digits = 2,
-#  notes = "Note. This is a footnote."
-#)
-
-invisible(NULL)
-```
-
-## A supplementary figure 
-
-Let's take a look at the mixing of chains in the model.
-This is a useful model diagnostic check to see that the model built ok <!--(@fig-s1).-->
-
-```{r}
-#| label: s1fig
-#| echo: false
-
-#knitr::include_graphics("../exp1/figures/b2_chains.jpeg")
-
-test=5
-```
 
 
+\newpage
 
 ```{=typst}
-// end
+#show: appendix.with(prefix: "A")
 ```
+
+# Appendix: Supplementary Materials
+
+## Means
+
+### Experiment 1A
+
+@fig-s1 shows the means for Experiment 1A.
+
+```{r}
+#| label: fig-s1
+#| fig-cap: Means for Experiment 1A.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/means_stroop_soa.png")
+```
+
+### Experiment 1B
+
+@fig-s2 shows the means for Experiment 1B.
+
+```{r}
+#| label: fig-s2
+#| fig-cap: Means for Experiment 1B.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/means_stroop_deadline.png")
+```
+
+
+### Experiment 1C
+
+@fig-s3 shows the means for Experiment 1C.
+
+```{r}
+#| label: fig-s3
+#| fig-cap: Means for Experiment 1C.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/means_stroop_soa2.png")
+```
+
+
+### Experiment 2
+
+@fig-s4 shows the means for Experiment 2.
+
+```{r}
+#| label: fig-s4
+#| fig-cap: Means for Experiment 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp3_stroop_spatial/figures/means_stroop_spatial.png")
+```
+
+
+### Experiment 3
+
+@fig-s5 shows the means for Experiment 3.
+
+```{r}
+#| label: fig-s5
+#| fig-cap: Means for Experiment 3.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp4_simon/figures/means_simon.png")
+```
+
+
+### Experiment 4
+
+@fig-s6 shows the means for Experiment 4.
+
+```{r}
+#| label: fig-s6
+#| fig-cap: Means for Experiment 4.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp7_flanker/figures/means_flanker.png")
+```
+
+
+### Experiment 5
+
+@fig-s7 shows the means for Experiment 5.
+
+```{r}
+#| label: fig-s7
+#| fig-cap: Means for Experiment 5.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp6_stopsignal/figures/means_stopsignaltask.png")
+```
+
+
+## Delta-plots per subject
+
+
+
+
+## Delta-hazard plots per subject
+
+
+
+
