@@ -6,6 +6,7 @@ author:
     email: sven.panis@hest.ethz.ch
     orcid: 0000-0002-6321-583X
     url: https://sven-panis@github.io
+    corresponding: true
     equal-contributor: true
     affiliation:
       - ref: 1
@@ -13,7 +14,6 @@ author:
     email: richard.ramsey@hest.ethz.ch
     orcid: 0000-0002-0329-2112
     url: https://www.rich.ramsey.com
-    corresponding: true
     equal-contributor: true
     affiliation:
       - ref: 1
@@ -93,7 +93,7 @@ The present study leverages this temporal precision to adjudicate between theore
 
 ```{r}
 #| label: fig-framework
-#| fig-cap: Motor arrival times and implied distributional shapes. The task-relevant stimulus information can arrive at the motor level before (a), at the same time as (b), or after (c) the task-irrelevant information. When they arrive at the same time, (e) the hazard functions immediately diverge due to response competition in incongruent conditions, and (h) the conditional accuracy for the fastest responses will equal 1 for congruent conditions, and .5 for incongruent conditions. With increasing waiting time, the conflict effect will reduce and disappear. When the task-relevant information arrives first, the first responses will not show conflict in hazard (d and g). Conflict only appears as soon as the task-irrelevant information arrives. When the task-irrelevant information arrives first, then again (f) the first responses will not show conflict in hazard, while (i) the conditional accuracy for the fastest responses will equal 1 for congruent conditions, but 0 for incongruent conditions. Conflict appears only as soon as the task-relevant information arrives. Furthermore, we assume that the premature task-irrelevant response activation is actively inhibited, so that conditional accuracy reaches chance level in both congruency conditions, before increasing to 1. This active inhibition will also disinhibit the opposite response, so that a higher hazard and conditional accuracy can appear in the incongruent conditions for slow responses.
+#| fig-cap: Motor arrival times and implied distributional shapes. The task-relevant stimulus information can arrive at the motor level before (a), at the same time as (b), or after (c) the task-irrelevant information. When they arrive at the same time, (e) the hazard functions immediately diverge due to response competition in incongruent conditions, and (h) the conditional accuracy for the fastest responses will equal 1 for congruent conditions, and .5 for incongruent conditions. With increasing waiting time, the conflict effect will peak, reduce and disappear. When the task-relevant information arrives first, the first responses will not show conflict in hazard (d and g). Conflict only appears as soon as the task-irrelevant information arrives. When the task-irrelevant information arrives first, then again (f) the first responses will not show conflict in hazard, while (i) the conditional accuracy for the fastest responses will equal 1 for congruent conditions, but 0 for incongruent conditions. Conflict appears only as soon as the task-relevant information arrives. Furthermore, we assume that the premature task-irrelevant response activation is actively inhibited, so that conditional accuracy reaches chance level in both congruency conditions, before increasing to 1. This active inhibition will also disinhibit the opposite response, so that a higher hazard and conditional accuracy can appear in the incongruent conditions for slow responses. Following convention, we code the SOA as positive (negative) when the relevant information appears first (last). 
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -102,22 +102,21 @@ knitr::include_graphics("speed_of_processing_fig.png")
 ```
 
 
-Consider the manual Stroop task, where participants respond to letter color using left or right keypresses while ignoring word meaning. When a color word appears (e.g., RED), both color and word information begin processing in parallel. If color information reaches the response activation/selection stage (e.g., basal ganglia circuitry) before word information, the earliest responses will be driven purely by color, producing equivalent response hazard patterns for congruent (RED in red color) and incongruent (GREEN in red color) trials. However, when word information subsequently arrives at response selection approximately 450 milliseconds after word onset, it activates its associated response channel. On incongruent trials, this word-driven activation competes with color-driven activation in the opposite response channel, creating response competition, and thus an increase in the global threshold and a lower hazard of overt response occurrence. Crucially, this response competition should emerge at a fixed latency relative to when the irrelevant information (word) appears, not relative to when the relevant information (color) appears or when the complete stimulus is presented.
+Consider the manual Stroop task, where participants respond to letter color using left or right keypresses while ignoring word meaning. When a color word appears (e.g., RED), both color and word information begin processing in parallel. If color information reaches the response activation/selection stage (e.g., basal ganglia circuitry) before word information, the earliest responses will be driven purely by color, producing equivalent response hazard patterns for congruent (RED in red color) and incongruent (GREEN in red color) trials. However, when word information subsequently arrives at response selection approximately 400 milliseconds after word onset, it activates its associated response channel. On incongruent trials, this word-driven activation competes with color-driven activation in the opposite response channel, creating response competition, and thus an increase in the global threshold and a lower hazard of overt response occurrence. Crucially, this response competition should emerge at a fixed latency relative to when the irrelevant information (word) appears, not relative to when the relevant information (color) appears or when the complete stimulus is presented.
 
 This time-locking prediction can be tested *directly* using stimulus onset asynchrony (SOA) manipulations combined with delta-hazard analysis. By pre-exposing the irrelevant dimension (e.g., presenting the word in black before adding color), we can vary when irrelevant information becomes available while holding constant when relevant information appears. If conflict emerges at a fixed latency from irrelevant information onset regardless of SOA, this supports the parallel processing and response competition account. Alternative theories make different predictions. Pure automaticity accounts emphasize the involuntary nature of processing irrelevant information but do not specify temporal dynamics precisely enough to predict time-locking. Simple selective attention accounts focus on filtering failures but typically do not commit to when such failures manifest in the response time course. Even pure relative-speed-of-processing accounts, while noting that different information types are processed at different rates, do not necessarily predict that conflict onset is time-locked to irrelevant information appearance unless combined with specific architectural assumptions about response competition, emission, and inhibition. 
 
 Note that there are several sources of *indirect* evidence for the importance of the relative speed of processing of stimulus dimensions. First, while the relative-speed-of-processing account has been rejected as the sole explanation of the presence and size of Stroop effects [@macleodHalfCenturyResearch1991], it has reappeared as an explanation for various other effects in the last decades [@cohenIssuesConcerningRelative1997; @gengRelativeSpeedProcessing2014; @forrinRelativeSpeedProcessing2017; @schmidtBestNotBet2018]. Second, the temporal overlap hypothesis states that 
 "a decrease in the Simon effect is caused by every experimental manipulation that markedly increases the temporal distance between the coding of the relevant stimulus information and that of the irrelevant stimulus location" [@hommelRelationshipStimulusProcessing1993]. Third, the early, negative-polarity, central-parietal deflection in the ERP difference waves indexing Stroop effects is time-locked to (or shifts with) SOA [].
 
-The generalizability of time-locking, if observed, would have important theoretical implications. If conflict effects across multiple paradigms all show time-locking to the onset of irrelevant information, this would suggest a common underlying mechanism of parallel processing and response competition. Alternatively, different tasks might show different temporal signatures, suggesting that seemingly similar "conflict effects" arise from distinct processing bottlenecks or architectural constraints (ref on conflict-specifiicity).
+The generalizability of time-locking across conflict tasks, if observed, would have important theoretical implications. If conflict effects across multiple paradigms all show time-locking to the onset of irrelevant information, this would suggest a common underlying mechanism of parallel processing and response competition. Alternatively, different tasks might show different temporal signatures, suggesting that seemingly similar "conflict effects" arise from distinct processing bottlenecks or architectural constraints (ref on conflict-specifiicity).
 
-Furthermore, hazard functions of manual response occurrence are known to be shaped by response inhibition processes [@panisWhatShapingRT2016]. We assume that the basal ganglia play a part in response selection and emission through value-based gating of responses, inhibition of specific responses (direct and indirect pathway) and regulation of a global response threshold (hyperdirect pathway). Especially in incongruent conditions with negative SOAs (irrelevant first), when the initial gated response must be replaced with a response based on the slower arriving relevant information, do we expect to see large modulations of the shape of the hazard functions, with an early positive conflict effect possibly reversing its sign for later responses (@fig-framework). 
+Furthermore, hazard functions of manual response occurrence are known to be shaped by response inhibition processes [@panisWhatShapingRT2016]. The basal ganglia -- a subcortical collection of nuclei including the striatum and subthalamic nucleus -- are involved in overt response selection and emission [ref Frank, etc.], through value-based gating of responses, inhibition of specific responses (direct and indirect pathway) and regulation of a global response threshold (hyperdirect pathway). Especially in incongruent conditions with negative SOAs (irrelevant first), when the initial gated response must be replaced with a response based on the slower arriving relevant information, do we expect to see large modulations of the shape of the hazard functions, with an early positive conflict effect possibly reversing its sign for later responses (@fig-framework). 
 
-Another unresolved issue in the literature is whether premature response activation is passively decaying [@hommelSpontaneousDecayResponsecode1994] or actively inhibited or suppressed [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005]. In both our accessory tasks (Simon, spatial Stroop), we included two negative (cue-stimulus) SOAs to distinguish between these hypotheses. Passive decay implies an effect time-locked to the cue; active inhibition implies an effect time-locked to the stimulus which signals that any cue-triggered response activation is premature [@panisWhatShapingRT2016]. 
+Another unresolved issue in the literature is whether premature response activation is passively decaying [@hommelSpontaneousDecayResponsecode1994] or actively inhibited or suppressed [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005]. In both our accessory tasks (Simon, spatial Stroop), we included two negative (cue-target) SOAs to distinguish between these hypotheses. Passive decay implies an effect time-locked to the initial cue; active inhibition implies an effect time-locked to the subsequent target which signals that any cue-triggered response activation is premature [@panisWhatShapingRT2016]. 
 
-<!--![Differential arrival times and implied distributional shapes.](speed_of_processing_fig.png){#fig-sop width=95%}-->
-
-We report five experiments examining conflict tasks that vary in the nature of relevant and irrelevant information (@tbl-methods). Experiment 1 uses the manual Stroop task, where word meaning (irrelevant) and ink color (relevant) are integrated features of the same object. Experiment 2 employs the accessory Simon task, where two identical color patches appear to the left and right of fixation, and participants respond to the color identity while a location cue (irrelevant) provides spatially compatible or incompatible information. Experiment 3 investigates the accessory spatial Stroop task, where two identical arrows (both pointing left or both pointing right) appear to the left and right of fixation, and participants respond to arrow direction while a location cue in the form of an outline white square (irrelevant) appears around one of the arrows. Experiment 4 uses the Eriksen flanker task, where a central arrow pointing left or right is surrounded by four flanking arrows (positioned above, below, left, and right of the central arrow) that point either in the same direction (congruent) or opposite direction (incongruent) as the target. Experiment 5 applies the approach to the stop-signal task, where a stop signal (irrelevant to the primary go task but relevant to inhibitory control) appears at varying delays after the go stimulus.
+We report five experiments examining conflict tasks that vary in the nature of relevant and irrelevant information (@tbl-methods). Experiment 1 uses the manual Stroop task, where word meaning (irrelevant) and ink color (relevant) are integrated features of the same object. Experiment 2 employs the accessory spatial Stroop task, where two identical arrows (both pointing left or both pointing right) appear to the left and right of fixation, and participants respond to arrow direction while a location cue in the form of an outline white square (irrelevant) appears around one of the arrows. 
+Experiment 3 employs the accessory Simon task, where two identical color patches appear to the left and right of fixation, and participants respond to the color identity while a location cue (irrelevant) provides spatially compatible or incompatible information. Experiment 4 uses the Eriksen flanker task, where a central arrow pointing left or right is surrounded by four flanking arrows (positioned above, below, to the left, and right of the central arrow) that point either in the same (congruent) or opposite direction (incongruent) as the target. Experiment 5 applies the approach to the stop-signal task, where a stop signal (irrelevant to the primary go task but relevant to inhibitory control) appears at varying delays after the go stimulus.
 
 
 ```{r}
@@ -195,7 +194,7 @@ The experiments were performed in a dimly lit room. Information on gender, age, 
 
 ### Statistical Analysis
 
-We used R version [@R-base] for all our analyses. Data were analyzed using Bayesian generalized mixed effects regression models with the *brms* package (ref). Effect sizes are reported with 90% credible intervals.
+We used R version [@R-base] for all our analyses. Data were analyzed using Bayesian generalized mixed effects regression models with the *brms* package (ref). Effect sizes are reported with 95% credible intervals, unless mentioned otherwise.
 
 ## Experiment 1A. Stroop task.
 
@@ -212,8 +211,8 @@ We employed a factorial within-subjects design with two factors: word-color cong
 The Stroop experiment comprised 1 practise block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block. The screen background was grey (RGB: 128, 128, 128) and the fixation dot (2x2 mm) was black (RGB: 0, 0, 0).
 Words were 7 mm in height and 1.9 (RED), 3.3 (GREEN), or 2.5 (XXXX) cm in length.
 Each trial started with a fixation screen (400 ms). In the 0 ms SOA condition, this was followed by a blank screen for 450 ms and then the Stroop stimulus, i.e., one of three letter strings (RED, GREEN, XXXX) presented centrally in red (RGB: 128, 0, 0) or green (RGB: 0, 128, 0). 
-In the -50 (-100, -200) ms SOA condition, the fixation screen was followed by a blank screen for 400 (350, 250) ms, and then the word appeard in black for 50 (100, 200) ms, before the Stroop simulus was presented.
-The Stroop stimulus stayed on screen until the particpant responded, or the response deadline was reached.
+In the -50 (-100, -200) ms SOA condition, the fixation screen was followed by a blank screen for 400 (350, 250) ms, and then the word appeared in black for 50 (100, 200) ms, before the Stroop simulus was presented.
+The Stroop stimulus stayed on screen until the participant responded, or the response deadline was reached.
 The response deadline was 600 ms. 
 Participants responded to color red by pressing a right button with their right index finger, and to color green by pressing a left button with their left index finger. At the end of each trial, feedback appeared for 300 ms ("ok", "wrong", "too slow").
 
@@ -262,7 +261,7 @@ The experiment comprised 2 practise blocks and 54 experimental blocks, with 40 t
 The screen background was black (RGB: 0, 0, 0). The instructions, feedback, fixation dot (2x2 mm) and each arrow (4x6 mm) were grey (RGB: 128, 128, 128). The cue was a white (RGB: 255, 255, 255) outline of a square (21x21 mm; thickness 3 mm).
 Each trial started with a fixation screen (750 ms). In the 0 ms SOA condition, the fixation screen continued for 250 ms, and then two identical arrows appeared (4.9 cm to the left *and* right of fixation) together with one cue (4.9 cm to the left *or* right of fixation) for 50 ms, after which only the fixation dot remained visible. In the remaining SOA conditions, the cue appeared for 50 ms with the respective SOA relative to the onset of both arrows. The response deadline was 600 ms after the onset of both arrows.
 Participants pressed a right button for right-pointing arrows, and a left button for left-pointing arrows.
-At the end of each trial in the first practise block, feedback appeared for 300 ms ("ok", "wrong", "too slow"). In the second practise block and experimental blocks, "too slow" appeared when particpants did not respond before the response deadline.
+At the end of each trial in the first practise block, feedback appeared for 300 ms ("ok", "wrong", "too slow"). In the second practise block and experimental blocks, "too slow" appeared when participants did not respond before the response deadline.
 
 ## Experiment 3. Accessory Simon task.
 
@@ -290,12 +289,12 @@ We employed a factorial within-subjects design with two factors: flanker-target 
 
 ### Materials and Procedure
 
-The experiment comprised 1 practise block and 40 experimental blocks, with 48 trials per block. Each trial type (2 target directions x 2 flanker directions x 4 SOAs) was presented tree times per block.
+The experiment comprised 1 practise block and 40 experimental blocks, with 48 trials per block. Each trial type (2 target directions x 2 flanker directions x 4 SOAs) was presented three times per block.
 The screen background was grey (RGB: 128, 128, 128). The fixation dot (2x2 mm) and each arrow (3x6 mm) were black (RGB: 0, 0, 0).
-Each trial started with a fixation screen (500 ms) followed by a blank screen (600 ms). In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows (up, right, down, left). The arrows stayed on screen until the particpant responded, or the response deadline was reached.
+Each trial started with a fixation screen (500 ms) followed by a blank screen (600 ms). In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows (up, right, down, left). The arrows stayed on screen until the participant responded, or the response deadline was reached.
 In the 33 (67, 100) ms SOA condition, the flankers appeared with the respective SOA relative to central arrow onset. 
 Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow. The response deadline was 600 ms. 
-At the end of each trial in the practise block, feedback appeared for 300 ms ("ok", "wrong", "too slow"). In the experimental blocks, "too slow" appeared when particpants did not respond before the response deadline.
+At the end of each trial in the practise block, feedback appeared for 300 ms ("ok", "wrong", "too slow"). In the experimental blocks, "too slow" appeared when participants did not respond before the response deadline.
 
 ## Experiment 5. Stop-signal task.
 
@@ -337,81 +336,249 @@ When the word is pre-exposed in black for 200 ms, then (a) the hazard of respons
 
 ```{r}
 #| label: fig-delta1
-#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png")
+knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
 ```
 
 
 ```{r}
 #| label: fig-model1
+#| fig-cap: Model-based contrasts. (A) Interference effect per SOA. (B) Comparing interference effects between SOAs.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/model_results_fig1_95CI.png")
+```
+
+## Experiment 1B
+
+
+
+```{r}
+#| label: fig-agg2
 #| fig-cap: Descriptive statistics, aggregated data (N=20).
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp1_stroop_soa/figures/model_delta_hazard_exp1_95CI.png")
+knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta2
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model2
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+```
+
+
+## Experiment 1C
+
+
+
+```{r}
+#| label: fig-agg3
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta3
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model3
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_fig1_95CI.png")
+```
+
+
+## Experiment 2. Accessory spatial Stroop task.
+
+
+
+```{r}
+#| label: fig-agg4
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta4
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model4
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+```
+
+
+
+## Experiment 3. Accessory Simon task.
+
+
+
+```{r}
+#| label: fig-agg5
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta5
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model5
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+```
+
+
+
+## Experiment 4. Flanker task.
+
+
+```{r}
+#| label: fig-agg6
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta6
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model6
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
 ```
 
 
 
 
-
-## Experiment 1B
-
-
-hazard + ca plots
-
-delta plots + delta-hazard plot
-
-model-based plots
-
-## Experiment 1C
-
-hazard + ca plots
-
-delta plots + delta-hazard plot
-
-model-based plots
-
-## Experiment 2. Accessory spatial Stroop task.
-
-hazard + ca plots
-
-delta plots + delta-hazard plot
-
-model-based plots
-
-
-## Experiment 3. Accessory Simon task.
-
-hazard + ca plots
-
-delta plots + delta-hazard plot
-
-model-based plots
-
-
-## Experiment 4. Flanker task.
-
-hazard + ca plots
-
-delta plots + delta-hazard plot
-
-model-based plots
-
-
-
 ## Experiment 5. Stop-signal task.
 
-hazard + ca plots
 
-delta plots + delta-hazard plot
 
-model-based plots
+```{r}
+#| label: fig-agg7
+#| fig-cap: Descriptive statistics, aggregated data (N=20).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+```
+
+
+```{r}
+#| label: fig-delta7
+#| fig-cap: (A) Delta plot. (B) Delta-hazard plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+```
+
+
+```{r}
+#| label: fig-model7
+#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+```
+
 
 
 # Discussion.
@@ -477,17 +644,16 @@ And here's the output:
 
 ## Data and code availability
 
-Raw data and analysis scripts are available at 
+Raw data and analysis scripts are available at https://github.com/sven-panis/Interference_paradigms.
 
 ## Author contributions
 
-We follow the Credit system. <https://credit.niso.org/>
-
-Blah.
+We follow the Credit system (<https://credit.niso.org/>).
+S. Panis: Conceptualization, Methodology, Software, Investigation, Visualization, Formal Analysis, Writing – original draft, Writing – review & editing. R. Ramsey: Supervision, Resources, Writing – review & editing.
 
 ## Competing interests
 
-Blah.
+The authors declare that they have no conflict of interest.
 
 # References
 
@@ -612,10 +778,215 @@ knitr::include_graphics("../exp6_stopsignal/figures/means_stopsignaltask.png")
 
 ## Delta-plots per subject
 
+### Experiment 1A
+
+@fig-s8 shows the delta-plots for each subject in Experiment 1A.
+
+```{r}
+#| label: fig-s8
+#| fig-cap: Subject-specific delta plots for Experiment 1A.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/delta_plot_stroop_per_subject.png")
+```
+
+### Experiment 1B
+
+@fig-s9 shows the delta-plots for each subject in Experiment 1B.
+
+```{r}
+#| label: fig-s9
+#| fig-cap: Subject-specific delta plots for Experiment 1B.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plot_stroop_deadline_per_subject.png")
+```
+
+
+### Experiment 1C
+
+@fig-s10 shows the delta-plots for each subject in Experiment 1C.
+
+```{r}
+#| label: fig-s10
+#| fig-cap: Subject-specific delta plots for Experiment 1C.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plot_stroop_soa2_per_subject.png")
+```
+
+
+### Experiment 2
+
+@fig-s11 shows the delta-plots for each subject in Experiment 2.
+
+```{r}
+#| label: fig-s11
+#| fig-cap: Subject-specific delta plots for Experiment 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plot_spatial_stroop_per_subject.png")
+```
+
+
+### Experiment 3
+
+@fig-s12 shows the delta-plots for each subject in Experiment 3.
+
+```{r}
+#| label: fig-s12
+#| fig-cap: Subject-specific delta plots for Experiment 3.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp4_simon/figures/delta_plot_simon_per_subject.png")
+```
+
+
+### Experiment 4
+
+@fig-s13 shows the delta-plots for each subject in Experiment 4.
+
+```{r}
+#| label: fig-s13
+#| fig-cap: Subject-specific delta plots for Experiment 4.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp7_flanker/figures/delta_plot_flanker_per_subject.png")
+```
+
+
+### Experiment 5
+
+@fig-s14 shows the delta-plots for each subject in Experiment 5.
+
+```{r}
+#| label: fig-s14
+#| fig-cap: Subject-specific delta plots for Experiment 5.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp6_stopsignal/figures/delta_plot_stopsignal_per_subject.png")
+```
 
 
 
 ## Delta-hazard plots per subject
+
+### Experiment 1A
+
+@fig-s15 shows the delta-hazard plots for each subject in Experiment 1A.
+
+```{r}
+#| label: fig-s15
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 1A.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_stroop_50ms_subj.png")
+```
+
+### Experiment 1B
+
+@fig-s16 shows the delta-hazard plots for each subject in Experiment 1B.
+
+```{r}
+#| label: fig-s16
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 1B.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_subj.png")
+```
+
+
+### Experiment 1C
+
+@fig-s17 shows the delta-hazard plots for each subject in Experiment 1C.
+
+```{r}
+#| label: fig-s17
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 1C.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_subj.png")
+```
+
+
+### Experiment 2
+
+@fig-s18 shows the delta-hazard plots for each subject in Experiment 2.
+
+```{r}
+#| label: fig-s18
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp3_stroop_spatial/figures/delta_hazard_stroop_spatial_50ms_subj.png")
+```
+
+
+### Experiment 3
+
+@fig-s19 shows the delta-hazard plots for each subject in Experiment 3.
+
+```{r}
+#| label: fig-s19
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 3.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp4_simon/figures/delta_hazard_simon_50ms_subj.png")
+```
+
+
+### Experiment 4
+
+@fig-s20 shows the delta-hazard plots for each subject in Experiment 4.
+
+```{r}
+#| label: fig-s20
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 4.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp7_flanker/figures/delta_hazard_flanker_33ms_subj.png")
+```
+
+
+### Experiment 5
+
+@fig-s21 shows the delta-hazard plots for each subject in Experiment 5.
+
+```{r}
+#| label: fig-s21
+#| fig-cap: Subject-specific delta-hazard plots for Experiment 5.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp6_stopsignal/figures/delta_hazard_stopsignal_33ms_subj.png")
+```
 
 
 

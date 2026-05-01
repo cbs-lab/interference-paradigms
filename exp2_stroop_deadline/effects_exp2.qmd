@@ -718,7 +718,7 @@ Save the combined plot.
 #ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 800)
 ```
 
-### Create Figure for revised ms.
+### Create Figure for  ms.
 
 ```{r fig-revision, eval=F}
 # combine 3 plots
@@ -868,7 +868,7 @@ epreds_grand_diffs_summary <- epreds_grand_diffs %>%
 ```
 
 ```{r}
-p11 <- ggplot(epreds_grand_diffs, aes(
+p13 <- ggplot(epreds_grand_diffs, aes(
   x = timebin, y = diff,
   fill = contrast
 )) +
@@ -899,7 +899,7 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
   facet_grid(rows = vars(contrast), cols = vars(deadline))
 
-p11
+p13
 ```
 
 
@@ -924,7 +924,7 @@ my_colors <- c(
   "100vs200" = "#999999"
 )
 
-p12 <- ggplot(epreds_grand_diffs_soa, aes(
+p14 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
 )) +
@@ -957,7 +957,7 @@ p12 <- ggplot(epreds_grand_diffs_soa, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
   facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
-p12
+p14
 ```
 
 
@@ -966,4 +966,18 @@ p12
 ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_95CI.png", width = 12, height = 8, dpi = 800)
 ```
 
+## Create 1 Figure with model-based plots
+
+```{r fig-revision, eval=F}
+# combine 2 plots
+#p11_theme <- p11 + theme(legend.position = "none")
+
+(p13 | p14) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-revision, eval=F}
+ggsave("exp2_stroop_deadline/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 800)
+```
 

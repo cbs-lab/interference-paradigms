@@ -1145,6 +1145,23 @@ ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms.png", wid
 ```
 
 
+
+Combine delta and delta-hazard plots in 1 Figure.
+
+```{r fig-paper, eval=F}
+# combine 2 plots
+(delta_plot | delta_hazard_plot) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-paper, eval=F}
+ggsave("exp2_stroop_deadline/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 800)
+```
+
+
+
+
 # 9. Delta-hazard functions per subject
 
 ## Collect hazard functions per subject
