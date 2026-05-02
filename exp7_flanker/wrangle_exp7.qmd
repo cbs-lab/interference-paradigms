@@ -313,7 +313,7 @@ Save plot per subject.
 #| eval: false
 map2(paste0("exp7_flanker/figures/flanker_33msbins_subject", results_eha$pid, ".png"),
   results_eha$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -364,7 +364,7 @@ Save plot for aggregated data.
 #| eval: false
 map2(paste0("exp7_flanker/figures/flanker_aggregated_N10.png"),
   results_eha_agg$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -510,8 +510,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
   scale_y_continuous(limits = c(-0.2, 0.3), breaks = c(-.2,-0.1, 0, .1,.2,.3)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Flanker effect: 2 sessions"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -546,7 +545,7 @@ Save delta-hazard plot.
 #| label: save-plot-delta-hazard
 #| eval: false
 ggsave("exp7_flanker/figures/delta_hazard_flanker_33ms.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -772,8 +771,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   scale_y_continuous(limits = c(-0.6, 0.7), breaks = c(-.6,-.3,0,.3,.6)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "2 sessions"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -811,9 +809,10 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 ggsave("exp7_flanker/figures/delta_hazard_flanker_33ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
+
 
 
 
@@ -861,7 +860,7 @@ Save plot per subject.
 #| eval: false
 #map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_33msbins_subject", results_eha$pid, ".png"),
 #  results_eha$plot, ggsave,
-#  width = 14, height = 10, dpi = 800
+#  width = 14, height = 10, dpi = 400
 #)
 ```
 
@@ -912,7 +911,7 @@ Save plot for aggregated data.
 #| eval: false
 #map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.#png"),
 #  results_eha_agg$plot, ggsave,
-##  width = 14, height = 10, dpi = 800
+##  width = 14, height = 10, dpi = 400
 #)
 ```
 
@@ -1095,7 +1094,7 @@ Save delta-hazard plot.
 #| label: save-plot-delta-hazard
 #| eval: false
 ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_33ms.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1328,7 +1327,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 #ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_33ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1379,7 +1378,7 @@ Save plot per subject.
 #| eval: false
 map2(paste0("exp7_stroop_soa2/figures/stroop_soa2_33msbins_subject", results_eha$pid, ".png"),
   results_eha$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1430,7 +1429,7 @@ Save plot for aggregated data.
 #| eval: false
 map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png"),
   results_eha_agg$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1613,7 +1612,7 @@ Save delta-hazard plot.
 #| label: save-plot-delta-hazard
 #| eval: false
 ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_33ms.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1845,7 +1844,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 #ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_33ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -2256,7 +2255,7 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ```{r}
 #| label: save-plot-means
 #| eval: false
-ggsave("exp7_flanker/figures/means_flanker.png", width = 14, height = 10, dpi = 800)
+ggsave("exp7_flanker/figures/means_flanker.png", width = 14, height = 10, dpi = 400)
 ```
 
 # 7. Delta plots for RT (Flanker effect)
@@ -2374,7 +2373,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp7_flanker/figures/delta_plot_flanker.png", width = 14, height = 10, dpi = 800)
+ggsave("exp7_flanker/figures/delta_plot_flanker.png", width = 14, height = 10, dpi = 400)
 ```
 
 ## Delta plot per subject
@@ -2451,7 +2450,20 @@ delta_plot_subj
 ```{r}
 #| label: save-delta-plot-subj
 #| eval: false
-ggsave("exp7_flanker/figures/delta_plot_flanker_per_subject.png", width = 14, height = 10, dpi = 800)
+ggsave("exp7_flanker/figures/delta_plot_flanker_per_subject.png", width = 14, height = 10, dpi = 400)
+```
+
+Combine delta and delta-hazard plots in 1 Figure.
+
+```{r fig-paper, eval=F}
+# combine 2 plots
+(delta_plot | delta_hazard_plot) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-paper, eval=F}
+ggsave("exp7_flanker/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
 
