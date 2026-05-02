@@ -510,7 +510,7 @@ knitr::include_graphics("../exp4_simon/figures/delta_plots_combined.png")
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp4_simon/figures/model_results_fig1_95CI.png")
 ```
 
 
