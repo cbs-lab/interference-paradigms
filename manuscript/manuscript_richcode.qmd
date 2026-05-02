@@ -198,6 +198,14 @@ The experiments were performed in a dimly lit room. Information on gender, age, 
 
 We used R version [@R-base] for all our analyses. Data were analyzed using Bayesian generalized mixed effects regression models with the *brms* package (ref). Effect sizes are reported with 95% credible intervals, unless mentioned otherwise.
 
+### Sample size determination
+
+We ...
+
+### High Performance Computing
+
+We ...
+
 ## Experiment 1A. Stroop task.
 
 ### Participants
@@ -464,7 +472,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plots_combined.png
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp1_stroop_soa/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_fig1_95CI.png")
 ```
 
 

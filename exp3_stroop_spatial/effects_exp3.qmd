@@ -854,12 +854,12 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 ```{r}
 epreds_grand_diffs_summary <- epreds_grand_diffs %>%
   group_by(timebin, soa, contrast) %>%
-  median_qi(diff, .width = 0.6) %>%
+  median_qi(diff, .width = 0.95) %>%
   mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
 ```
 
 ```{r}
-p11 <- ggplot(epreds_grand_diffs, aes(
+p13 <- ggplot(epreds_grand_diffs, aes(
   x = timebin, y = diff,
   fill = contrast
 )) +
@@ -890,7 +890,7 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
   facet_grid(rows = vars(contrast), cols = vars(soa))
 
-p11
+p13
 ```
 
 
@@ -904,7 +904,7 @@ ggsave("exp3_stroop_spatial/figures/model_delta_hazard_exp3_60CI.png", width = 1
 ```{r}
 epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = 0.6) %>%
+  median_qi(diff2, .width = 0.95) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 ```
 
@@ -915,7 +915,7 @@ my_colors <- c(
   "-100vs-200" = "#999999"
 )
 
-p12 <- ggplot(epreds_grand_diffs_soa, aes(
+p14 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
 )) +
@@ -948,7 +948,7 @@ p12 <- ggplot(epreds_grand_diffs_soa, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
   facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
-p12
+p14
 ```
 
 
@@ -957,4 +957,18 @@ p12
 ggsave("exp3_stroop_spatial/figures/model_delta_spatial_hazard_soa_exp3_60CI.png", width = 12, height = 8, dpi = 800)
 ```
 
+## Create 1 Figure with model-based plots
+
+```{r fig-revision, eval=F}
+# combine 2 plots
+#p11_theme <- p11 + theme(legend.position = "none")
+
+(p13 | p14) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-revision, eval=F}
+ggsave("exp3_stroop_spatial/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 800)
+```
 
