@@ -442,7 +442,7 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_fig1_95CI.png
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+knitr::include_graphics("../exp3_stroop_spatial/figures/stroop_spatial_aggregated_N20.png")
 ```
 
 
@@ -453,18 +453,18 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbin
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plots_combined.png")
 ```
 
 
 ```{r}
 #| label: fig-model4
-#| fig-cap: Model-based contrasts. (A) Interference effect per deadline (B) Comparing interference effects between deadlines.
+#| fig-cap: Model-based contrasts. (A) Interference effect per SOA. (B) Comparing interference effects between SOAs.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp1_stroop_soa/figures/model_results_fig1_95CI.png")
 ```
 
 
