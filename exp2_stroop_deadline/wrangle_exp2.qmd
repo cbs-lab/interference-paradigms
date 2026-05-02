@@ -298,7 +298,7 @@ Save plot per subject.
 #| label: save-plots
 #| eval: false
 map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_subject", results_eha$pid, ".png"), 
-     results_eha$plot, ggsave, width = 14, height = 10, dpi = 800)
+     results_eha$plot, ggsave, width = 14, height = 10, dpi = 400)
 ```
 
 # 4. Create model input files
@@ -448,7 +448,7 @@ Save plot for aggregated data.
 ```{r}
 #| label: save-agg-plot
 #| eval: false
-map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 10, dpi = 800)
+map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 10, dpi = 400)
 ```
 
 # 6. Means 
@@ -773,7 +773,7 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ```{r}
 #| label: save-plot-means
 #| eval: false
-ggsave("exp2_stroop_deadline/figures/means_stroop_deadline.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/means_stroop_deadline.png", width = 14, height = 10, dpi = 400)
 ```
 
 # 7. Delta plots for RT (Stroop effect)
@@ -885,7 +885,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp2_stroop_deadline/figures/delta_plot_stroop_deadline.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_plot_stroop_deadline.png", width = 14, height = 10, dpi = 400)
 ```
 
 ## Delta plot per subject
@@ -962,7 +962,7 @@ delta_plot_subj
 ```{r}
 #| label: save-delta-plot-subj
 #| eval: false
-ggsave("exp2_stroop_deadline/figures/delta_plot_stroop_deadline_per_subject.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_plot_stroop_deadline_per_subject.png", width = 14, height = 10, dpi = 400)
 ```
 
 
@@ -1106,8 +1106,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
   scale_y_continuous(limits = c(-0.2, 0.2), breaks = c(-0.2, -.1, 0, .1, .2)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stroop effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1),
@@ -1141,7 +1140,7 @@ Save delta-hazard plot.
 ```{r}
 #| label: save-plot-delta-hazard
 #| eval: false
-ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms.png", width = 14, height = 10, dpi = 400)
 ```
 
 
@@ -1156,7 +1155,7 @@ Combine delta and delta-hazard plots in 1 Figure.
 ```
 
 ```{r save-fig-paper, eval=F}
-ggsave("exp2_stroop_deadline/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
 
@@ -1403,8 +1402,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   scale_y_continuous(limits = c(-1.5, 1.5), breaks = c(-1.5, -.5, 0, .5, 1.5)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stroop effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -1441,7 +1439,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1543,8 +1541,7 @@ delta_hazard_plot_comp <- delta_hazard_functions_comp %>%
   scale_y_continuous(limits = c(-0.31, 0.21), breaks = c(-0.2, -.1, 0, .1, .2)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Facilitation and interference effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1),
@@ -1578,7 +1575,7 @@ Save delta-hazard component plot.
 ```{r}
 #| label: save-plot-delta-hazard-comp
 #| eval: false
-ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_components.png", width = 14, height = 10, dpi = 800)
+ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_components.png", width = 14, height = 10, dpi = 400)
 ```
 
 
