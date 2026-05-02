@@ -586,7 +586,7 @@ knitr::include_graphics("../exp6_stopsignal/figures/delta_plots_combined.png")
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp6_stopsignal/figures/model_results_fig1_95CI.png")
 ```
 
 

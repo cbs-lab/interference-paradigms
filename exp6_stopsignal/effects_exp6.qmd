@@ -246,7 +246,7 @@ p_tidy_fixed
 Save the posterior distribution plot.
 
 ```{r save-post, eval=F}
-ggsave("exp6_stopsignal/figures/posterior_distr_exp6.png", width = 10, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/posterior_distr_exp6.png", width = 10, height = 8, dpi = 400)
 ```
 
 ## Expected value of the posterior predictive distribution
@@ -313,7 +313,7 @@ Save plot of predicted hazard.
 ```{r}
 #| label: save-pred-hazard
 #| eval: false
-ggsave("exp6_stopsignal/figures/predicted_hazard_exp6.png", width = 10, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/predicted_hazard_exp6.png", width = 10, height = 8, dpi = 400)
 ```
 
 
@@ -404,7 +404,7 @@ Save the predicted hazard functions for 6 subjects.
 ```{r}
 #| label: save-pred-hazard-subj
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/pred_hazard_soa2_first6subj_exp5.png", width = 10, height = 14, dpi = 800)
+ggsave("exp6_stopsignal/figures/pred_hazard_stop_first6subj_exp6.png", width = 10, height = 14, dpi = 400)
 ```
 
 
@@ -429,7 +429,7 @@ Save the combined plot.
 
 ```{r save-combined-pred, eval=F}
 # save combined plot
-# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 800)
+# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 400)
 ```
 
 ## Average marginal effects (AMEs)
@@ -524,7 +524,7 @@ p11
 Save the posterior Stroop effects plot.
 
 ```{r save-post, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6.png", width = 12, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6.png", width = 12, height = 8, dpi = 400)
 ```
 
 ### Compare Stroop effects between SOA pairs
@@ -610,7 +610,7 @@ p11
 Save the posterior Stroop-across-soa effects plot.
 
 ```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -693,7 +693,7 @@ p22
 
 
 ```{r save-post, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_first6subj.png", width = 12, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_first6subj.png", width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -712,7 +712,7 @@ Save the combined plot.
 
 ```{r save-combined-ames, eval=F}
 # save combined plot
-#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 400)
 ```
 
 ### Create Figure for revised ms.
@@ -727,7 +727,7 @@ Save the combined plot.
 ```
 
 ```{r save-fig-revision, eval=F}
-#ggsave("exp1_stroop_soa/figures/Revision_results_hazard.png", #width = 14, height = 20, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/Revision_results_hazard.png", #width = 14, height = 20, dpi = 400)
 ```
 
 
@@ -865,7 +865,7 @@ epreds_grand_diffs_summary <- epreds_grand_diffs %>%
 ```
 
 ```{r}
-p11 <- ggplot(epreds_grand_diffs, aes(
+p13 <- ggplot(epreds_grand_diffs, aes(
   x = timebin, y = diff,
   fill = contrast
 )) +
@@ -897,12 +897,12 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard with no stop-signal") +
   facet_grid(rows = vars(contrast))
 
-p11
+p13
 ```
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_stopsignal_exp6_95CI.png", width = 12, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/model_delta_hazard_stopsignal_exp6_95CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -911,7 +911,7 @@ ggsave("exp6_stopsignal/figures/model_delta_hazard_stopsignal_exp6_95CI.png", wi
 ```{r}
 epreds_grand_diffs_ssd_summary <- epreds_grand_diffs_ssd %>%
   group_by(timebin, contrast2) %>%
-  median_qi(diff2, .width = 0.8) %>%
+  median_qi(diff2, .width = 0.95) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 ```
 
@@ -922,7 +922,7 @@ my_colors <- c(
   "167vs200" = "#999999"
 )
 
-p12 <- ggplot(epreds_grand_diffs_ssd, aes(
+p14 <- ggplot(epreds_grand_diffs_ssd, aes(
   x = timebin, y = diff2,
   fill = contrast2
 )) +
@@ -955,13 +955,27 @@ p12 <- ggplot(epreds_grand_diffs_ssd, aes(
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
   facet_grid(cols = vars(contrast2))
 
-p12
+p14
 ```
 
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_ssds_exp6_80CI.png", width = 12, height = 8, dpi = 800)
+ggsave("exp6_stopsignal/figures/model_delta_hazard_ssds_exp6_95CI.png", width = 12, height = 8, dpi = 400)
 ```
 
+## Create 1 Figure with model-based plots
+
+```{r fig-revision, eval=F}
+# combine 2 plots
+#p11_theme <- p11 + theme(legend.position = "none")
+
+(p13 | p14) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-revision, eval=F}
+ggsave("exp6_stopsignal/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 400)
+```
 
