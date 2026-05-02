@@ -1403,8 +1403,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   scale_y_continuous(limits = c(-0.8, 0.8), breaks = c(-.8, -.4, 0, .4, .8)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stroop effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
