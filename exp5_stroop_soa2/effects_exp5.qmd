@@ -252,7 +252,7 @@ p_tidy_fixed
 Save the posterior distribution plot.
 
 ```{r save-post, eval=F}
-ggsave("exp5_stroop_soa2/figures/posterior_distr_exp5.png", width = 10, height = 8, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/posterior_distr_exp5.png", width = 10, height = 8, dpi = 400)
 ```
 
 ## Expected value of the posterior predictive distribution
@@ -325,7 +325,7 @@ Save plot of predicted hazard.
 ```{r}
 #| label: save-pred-hazard
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/predicted_hazard_exp5.png", width = 10, height = 8, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/predicted_hazard_exp5.png", width = 10, height = 8, dpi = 400)
 ```
 
 
@@ -416,7 +416,7 @@ Save the predicted hazard functions for 6 subjects.
 ```{r}
 #| label: save-pred-hazard-subj
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/pred_hazard_soa2_first6subj_exp5.png", width = 10, height = 14, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/pred_hazard_soa2_first6subj_exp5.png", width = 10, height = 14, dpi = 400)
 ```
 
 
@@ -441,7 +441,7 @@ Save the combined plot.
 
 ```{r save-combined-pred, eval=F}
 # save combined plot
-# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 800)
+# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 400)
 ```
 
 ## Average marginal effects (AMEs)
@@ -532,7 +532,7 @@ p11
 Save the posterior Stroop effects plot.
 
 ```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1.png", #width = 12, height = 8, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1.png", #width = 12, height = 8, dpi = 400)
 ```
 
 ### Compare Stroop effects between SOA pairs
@@ -616,7 +616,7 @@ p11
 Save the posterior Stroop-across-soa effects plot.
 
 ```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -711,7 +711,7 @@ Save the combined plot.
 
 ```{r save-combined-ames, eval=F}
 # save combined plot
-#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 400)
 ```
 
 ### Create Figure for revised ms.
@@ -726,7 +726,7 @@ Save the combined plot.
 ```
 
 ```{r save-fig-revision, eval=F}
-#ggsave("exp1_stroop_soa/figures/Revision_results_hazard.png", #width = 14, height = 20, dpi = 800)
+#ggsave("exp1_stroop_soa/figures/Revision_results_hazard.png", #width = 14, height = 20, dpi = 400)
 ```
 
 
@@ -900,7 +900,7 @@ p13
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_exp5_95CI.png", width = 12, height = 8, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_exp5_95CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -959,7 +959,7 @@ p14
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_soas_exp5_80CI.png", width = 12, height = 8, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_soas_exp5_95CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 ## Create 1 Figure with model-based plots
@@ -974,6 +974,6 @@ ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_soas_exp5_80CI.png", wi
 ```
 
 ```{r save-fig-revision, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 400)
 ```
 
