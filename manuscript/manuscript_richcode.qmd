@@ -564,7 +564,7 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
+knitr::include_graphics("../exp6_stopsignal/figures/stopsignal_aggregated_N20.png")
 ```
 
 
@@ -575,7 +575,7 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbin
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
+knitr::include_graphics("../exp6_stopsignal/figures/delta_plots_combined.png")
 ```
 
 

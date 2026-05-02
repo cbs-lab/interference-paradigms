@@ -276,7 +276,7 @@ Save plot per subject.
 #| eval: false
 map2(paste0("exp6_stopsignal/figures/stopsignal_33msbins_subject", results_eha$pid, ".png"),
   results_eha$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -373,7 +373,7 @@ Save plot for aggregated data.
 #| eval: false
 map2(paste0("exp6_stopsignal/figures/stopsignal_aggregated_N20.png"),
   results_eha_agg$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -426,13 +426,13 @@ er_cong_soa_ws$condition <- factor(er_cong_soa_ws$condition,
 )
 
 # remove letters to use position dodge
-er_cong_soa_ws <- er_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="-50 ms", 2,
-                                  ifelse(soa=="-100 ms",3,4))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
-  )
+#er_cong_soa_ws <- er_cong_soa_ws %>% 
+#  mutate(soa_plot = ifelse(soa=="0 ms", 1,
+#                           ifelse(soa=="-50 ms", 2,
+#                                  ifelse(soa=="-100 #ms",3,4))),
+#         soa_plot = factor(soa_plot,
+#                           levels = c(1,2,3,4))
+#  )
 
 
 
@@ -657,10 +657,10 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ```{r}
 #| label: save-plot-means
 #| eval: false
-ggsave("exp6_stopsignal/figures/means_stopsignaltask.png", width = 14, height = 10, dpi = 800)
+ggsave("exp6_stopsignal/figures/means_stopsignaltask.png", width = 14, height = 10, dpi = 400)
 ```
 
-# 7. Delta plots for RT (Stroop effect)
+# 7. Delta plots for RT (suppression effect)
 
 ## Data preparation
 
@@ -743,7 +743,7 @@ deciles_wide$quantile <- as.factor(deciles_wide$quantile)
 #| label: delta-plot-figure
 
 
-delta_plot <- ggplot(data = deciles_long, aes(x = quantile_avg, y = quantile_diff, group = ssd, color = ssd)) +
+delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, group = ssd, color = ssd)) +
   geom_errorbar(
     aes(
       ymin = (quantile_diff - se.x),
@@ -781,7 +781,7 @@ delta_plot <- ggplot(data = deciles_long, aes(x = quantile_avg, y = quantile_dif
   labs(
     x = "RT Quantile (ms)",
     # y = expression(bold(paste("FCE"[RT], " (ms)")))
-    y = "Inhibition effect (ms)"
+    y = "Suppression effect (ms)"
   ) +
   theme(
     legend.direction = "vertical",
@@ -812,7 +812,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp6_stopsignal/figures/delta_plot_stopsignal.png", width = 14, height = 10, dpi = 800)
+ggsave("exp6_stopsignal/figures/delta_plot_stopsignal.png", width = 14, height = 10, dpi = 400)
 ```
 
 ## Delta plot per subject
@@ -901,7 +901,7 @@ delta_plot_subj
 ```{r}
 #| label: save-delta-plot-subj
 #| eval: false
-ggsave("exp6_stopsignal/figures/delta_plot_stopsignal_per_subject.png", width = 14, height = 10, dpi = 800)
+ggsave("exp6_stopsignal/figures/delta_plot_stopsignal_per_subject.png", width = 14, height = 10, dpi = 400)
 ```
 
 
@@ -1027,8 +1027,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
   scale_y_continuous(limits = c(-0.1, 0.5), breaks = c(-0.2, -.1, 0, .1, .2,.3,.4,.5)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stop-signal effect"
+    y = "delta-hazard"
   ) +
   theme(
     legend.direction = "vertical",
@@ -1062,9 +1061,26 @@ Save delta-hazard plot.
 #| label: save-plot-delta-hazard
 #| eval: false
 ggsave("exp6_stopsignal/figures/delta_hazard_stopsignal_33ms.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
+
+
+Combine delta and delta-hazard plots in 1 Figure.
+
+```{r fig-paper, eval=F}
+# combine 2 plots
+(delta_plot | delta_hazard_plot) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-paper, eval=F}
+ggsave("exp6_stopsignal/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
+```
+
+
+
 
 # 9. Delta-hazard functions per subject
 
@@ -1262,8 +1278,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   scale_y_continuous(limits = c(-0.2, 0.8), breaks = c(0, .4, .8)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Suppression effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -1300,7 +1315,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 ggsave("exp6_stopsignal/figures/delta_hazard_stopsignal_33ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
