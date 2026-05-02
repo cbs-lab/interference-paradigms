@@ -293,7 +293,7 @@ Save plot per subject.
 #| eval: false
 map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_33msbins_subject", results_eha$pid, ".png"),
   results_eha$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -387,7 +387,7 @@ Save plot for aggregated data.
 #| eval: false
 map2(paste0("exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png"),
   results_eha_agg$plot, ggsave,
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -725,7 +725,7 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 ```{r}
 #| label: save-plot-means
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/means_stroop_soa2.png", width = 14, height = 10, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/means_stroop_soa2.png", width = 14, height = 10, dpi = 400)
 ```
 
 # 7. Delta plots for RT (Stroop effect)
@@ -841,7 +841,7 @@ delta_plot
 ```{r}
 #| label: save-delta-plot
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/delta_plot_stroop_soa2.png", width = 14, height = 10, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/delta_plot_stroop_soa2.png", width = 14, height = 10, dpi = 400)
 ```
 
 ## Delta plot per subject
@@ -918,7 +918,7 @@ delta_plot_subj
 ```{r}
 #| label: save-delta-plot-subj
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/delta_plot_stroop_soa2_per_subject.png", width = 14, height = 10, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/delta_plot_stroop_soa2_per_subject.png", width = 14, height = 10, dpi = 400)
 ```
 
 
@@ -1080,11 +1080,10 @@ delta_hazard_plot <- delta_hazard_functions %>%
     labels = c("0ms", "-33ms", "-67ms", "-100ms")
   ) +
   scale_x_continuous(breaks = c(1:15), labels = round(c(1:15 * 33.3333)), limits = c(1, 15)) +
-  scale_y_continuous(limits = c(-0.1, 0.1), breaks = c(-0.1, -.05, 0, .05, .1)) +
+  scale_y_continuous(limits = c(-0.05, 0.15), breaks = c( -.05, 0, .05, .1, .15)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stroop effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -1119,7 +1118,7 @@ Save delta-hazard plot.
 #| label: save-plot-delta-hazard
 #| eval: false
 ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1135,7 +1134,7 @@ Combine delta and delta-hazard plots in 1 Figure.
 ```
 
 ```{r save-fig-paper, eval=F}
-ggsave("exp5_stroop_soa2/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
 
@@ -1399,8 +1398,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   scale_y_continuous(limits = c(-0.3, 0.3), breaks = c(-.3,0,.3)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Stroop effect"
+    y = "delta-hazard"
   ) +
   theme(
     axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
@@ -1437,7 +1435,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_subj.png",
-  width = 14, height = 10, dpi = 800
+  width = 14, height = 10, dpi = 400
 )
 ```
 
@@ -1545,8 +1543,7 @@ delta_hazard_plot_comp <- delta_hazard_functions_comp %>%
   scale_y_continuous(limits = c(-0.08, 0.08), breaks = c( -.08, 0, .08)) +
   labs(
     x = "time bin (upper bound in ms)",
-    y = "delta-hazard",
-    title = "Facilitation and interference effect"
+    y = "delta-hazard"
   ) +
   theme(
     legend.direction = "horizontal",
@@ -1579,7 +1576,7 @@ Save delta-hazard component plot.
 ```{r}
 #| label: save-plot-delta-hazard-comp
 #| eval: false
-ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_components.png", width = 14, height = 10, dpi = 800)
+ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_components.png", width = 14, height = 10, dpi = 400)
 ```
 
 
