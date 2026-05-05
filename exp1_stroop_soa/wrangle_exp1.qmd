@@ -1006,6 +1006,14 @@ for (cs in 1:12) {
 # 19               20              21      22            23          24
 ```
 
+Save as table to test for TL.
+
+```{r save-hazard-functions, eval = F}
+write_csv(hazard_functions, file = "exp1_stroop_soa/figures/table_emp_hazard.csv")
+```
+
+
+
 ## Calculate delta-hazard functions
 
 ```{r}

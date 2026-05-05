@@ -477,7 +477,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, soa) %>%
-  mean_qi(.width = c(.8,.95)) %>%
+  median_qi(.width = c(.8,.9,.95)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -490,7 +490,7 @@ Save summary as table.
 
 head(table)
 
-write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_80_90_95.csv")
 ```
 
 Show table.
@@ -564,7 +564,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
-  mean_qi(.width = c(.8,.95)) %>%
+  median_qi(.width = c(.8,.9,.95)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -574,7 +574,7 @@ head(table)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_soas.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_soas_80_90_95.csv")
 ```
 
 Show table.
@@ -649,7 +649,7 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  mean_qi(.width = .95) %>%
+  median_qi(.width = .8,.9,.95) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
@@ -659,7 +659,7 @@ head(table)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table, file = "exp1_stroop_soa/figures/tabl_stroop_effects_pid.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/tabl_stroop_effects_pid_80_90_95.csv")
 ```
 
 Show table.
@@ -843,7 +843,7 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 ```{r}
 epreds_grand_diffs_summary <- epreds_grand_diffs %>%
   group_by(timebin, soa, contrast) %>%
-  median_qi(diff, .width = 0.95) %>%
+  median_qi(diff, .width = 0.8) %>%
   mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
 ```
 
@@ -855,7 +855,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "mean_qi",
-    .width = c(.8, .95)
+    .width = c(.8, .7)
   ) +
   # Significance rug: horizontal segment at top of each panel
   geom_segment(
@@ -884,7 +884,7 @@ p13
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1_95CI.png", width = 12, height = 8, dpi = 400)
+ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1_80CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -893,7 +893,7 @@ ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1_95CI.png", width = 12, h
 ```{r}
 epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = 0.95) %>%
+  median_qi(diff2, .width = 0.8) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 ```
 
@@ -911,7 +911,7 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "mean_qi",
-    .width = c(.8, .95)
+    .width = c(.8, .7)
   ) +
   geom_segment(
   data = epreds_grand_diffs_soa_summary %>% 
@@ -943,7 +943,7 @@ p14
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1_95CI.png", width = 12, height = 8, dpi = 400)
+ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1_80CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 ## Create 1 Figure with model-based plots
@@ -958,6 +958,6 @@ ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1_95CI.png", width = 1
 ```
 
 ```{r save-fig-revision, eval=F}
-ggsave("exp1_stroop_soa/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 400)
+ggsave("exp1_stroop_soa/figures/model_results_fig1_80CI.png", width = 20, height = 14, dpi = 400)
 ```
 

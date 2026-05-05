@@ -429,6 +429,20 @@ for (cs in 1:8) {
 # 19               20              21      22            23          24
 ```
 
+
+Save as table to test for TL
+
+
+```{r save-hazard-functions, eval = F}
+
+
+write_csv(hazard_functions, file = "exp7_flanker/figures/table_emp_hazard.csv")
+```
+
+
+
+
+
 #### Calculate delta-hazard functions
 
 ```{r}
@@ -467,6 +481,8 @@ delta_hazard_functions <- hazard_functions %>%
 
 delta_hazard_functions$soa
 ```
+
+
 
 #### Plot delta-hazard functions
 
