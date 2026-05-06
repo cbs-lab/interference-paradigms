@@ -376,7 +376,7 @@ Panel B in @fig-model1 shows the extent to which Stroop effects change size (get
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp1_stroop_soa/figures/model_results_fig1_90CI.png")
+knitr::include_graphics("../exp1_stroop_soa/figures/model_results_80_90CI.png")
 ```
 
 In @tbl-contrasts1 we show the ...
@@ -563,7 +563,8 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_fig1_95CI.png
 
 ## Experiment 2. Accessory spatial Stroop task.
 
-It has been argued that the Stroop effect based on word meaning can differ too widely among participants to ... (ref). In Experiment 2 we therefore select the spatial Stroop task, in which participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref).
+It has been argued that the Stroop effect based on word meaning can differ too widely among participants to ... (ref). In Experiment 2 we therefore select the spatial Stroop task, in which participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref) where two identical target arrows are presented to the left and right of fixation, and the location and cue-arrow SOA is manipulated. To test for time-locking of the spatial (cue-)-location-(arrow)-direction compatibility effect, we include cue-arrow SOAs of 0, 50, and 100 ms (i.e., relevant arrow first). 
+Finally, to test for active inhibition we include two negative cue-arrow SOAs (-250 ms, -150 ms; irrelevant cue first).
 
 @fig-agg4 shows the sample-based functions.
 
