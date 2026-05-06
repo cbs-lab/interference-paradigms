@@ -519,7 +519,7 @@ We then selected a 200-800 ms analysis window, a bin width of 50 ms, and fitted 
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_80_95CI.png")
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_80_90CI.png")
 ```
 
 ## Experiment 1C
@@ -557,7 +557,7 @@ The model-based contrasts ..
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_80_90CI.png")
 ```
 
 
