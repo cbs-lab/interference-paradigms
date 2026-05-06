@@ -379,7 +379,7 @@ Panel B in @fig-model1 shows the extent to which Stroop effects change size (get
 knitr::include_graphics("../exp1_stroop_soa/figures/model_results_80_90CI.png")
 ```
 
-In @tbl-contrasts1 we show the ...
+In @tbl-contrasts1-exp1 we show the ...
 
 ```{r}
 #| label: tbl-contrasts1-exp1
@@ -432,7 +432,7 @@ tinytable::tt(
 
 ### Exploratory analyses
 
-In @tbl-contrasts1-emp we show the sample-based delta-hazard estimates with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
+In @tbl-contrasts1-emp-exp1 we show the sample-based delta-hazard estimates with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
 
 ```{r}
 #| label: tbl-contrasts1-emp-exp1
@@ -468,7 +468,7 @@ tinytable::tt(
   )
 ```
 
-In @fig-expl1 we show the sample-based functions for subject 2. Note how (a) conditional accuracy equals 0 for incongruent conditions with an SOA of -200 ms, (b) the higher hazard for word-present conditions compared to neutral conditions in bin x for SOA -200, and (c) the onset of Stroop effect (congruent > incongruent) in hazard shifts to an earlier time bin as SOA decreases from 0 over -50 to -100 ms. 
+In @fig-expl1-exp1 we show the sample-based functions for subject 2. Note how (a) conditional accuracy equals 0 for incongruent conditions with an SOA of -200 ms, (b) the higher hazard for word-present conditions compared to neutral conditions in bin x for SOA -200, and (c) the onset of Stroop effect (congruent > incongruent) in hazard shifts to an earlier time bin as SOA decreases from 0 over -50 to -100 ms. 
 
 ```{r}
 #| label: fig-expl1-exp1
@@ -480,7 +480,7 @@ In @fig-expl1 we show the sample-based functions for subject 2. Note how (a) con
 knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_50msbins_subject2.png")
 ```
 
-In summary, (a) no Stroop effect was detected for SOA 0, (b) SOAs -50 and -100 show evidence for *partial* time-locking, and (c) SOA -200 generates a Stroop effect but the earliest responses display a (nonsignificant?) higher hazard for congruent and incongruent conditions compared to neutral. As expected based on Panis & Schmidt (2016), who used a response priming paradigm and prime-target SOA manipulations, for a large negative SOA the earliest responses (in the left tail of the RT-hazard distribution) will be triggered only by the word meaning (@fig-expl1). In other words, if processing meaning takes about 400 ms and processing color about 250 ms to activate a manual response channel, then we expect that tracking the time-locking of manual Stroop effects by increasing word pre-exposure is possible to up about -150 ms, that is, as long as it is solely the relevant color information that triggers the earliest responses in the left tail of the RT-hazard distribution. 
+In summary, (a) no Stroop effect was detected for SOA 0, (b) SOAs -50 and -100 show evidence for *partial* time-locking, and (c) SOA -200 generates a Stroop effect but the earliest responses display a (nonsignificant?) higher hazard for congruent and incongruent conditions compared to neutral. As expected based on Panis & Schmidt (2016), who used a response priming paradigm and prime-target SOA manipulations, for a large negative SOA the earliest responses (in the left tail of the RT-hazard distribution) will be triggered only by the word meaning (@fig-expl1-exp1). In other words, if processing meaning takes about 400 ms and processing color about 250 ms to activate a manual response channel, then we expect that tracking the time-locking of manual Stroop effects by increasing word pre-exposure is possible to up about -150 ms, that is, as long as it is solely the relevant color information that triggers the earliest responses in the left tail of the RT-hazard distribution. 
 
 ## Experiment 1B
 
