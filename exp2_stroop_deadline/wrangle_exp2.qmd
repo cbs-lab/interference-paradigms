@@ -1024,10 +1024,6 @@ for (cs in 1:9) {
   hazard_functions[1:nbins, cs + cs] <- temp_rs
 }
 
-# v1 = h 0 neutral, v2 = rs 0 N, v3=h 0 C, v4 = rs 0 c, v5 = h 0 ic, v6 = rs 0 ic
-# 7                 8            9        10            11          12
-# 13                14            15       16            17          18
-# 19               20              21      22            23          24
 ```
 
 ## Calculate delta-hazard functions
@@ -1224,29 +1220,12 @@ for (sub in 1:nsubj) {
     hazard_functions_subj[1:nbins, cs + cs + (sub - 1) * 18] <- temp_rs
   } # loop across conditions
 } # loop across subjects
-
-# v1 = h2000 neutral, v2 = rs 20000 N, v3=h 20000 C, v4 = rs 2000 c, v5 = h 20000 ic, v6 = rs 20000 ic
-# 7                 8            9        10            11          12
-# 13                14            15       16            17          18
-# 19               20              21      22            23          24
-
-dim(hazard_functions_subj) # 24 360
 ```
 
 ## Calculate delta-hazard functions per subject
 
 ```{r}
 #| label: delta-hazard-subj
-
-# diagnose
-# Check which column names actually exist
-#expected_cols <- map(col_indices, ~ paste0("V", c(.x, .x+1, .x+2, .x+3)))
-#missing_cols <- map(expected_cols, ~ .x[!.x %in% names(hazard_functions_subj)])
-##names(missing_cols) <- paste0("idx_", col_indices)
-#missing_cols[lengths(missing_cols) > 0]  # Print only the problematic ones
-
-
-
 
 #  Create column pair indices (starting at V3, V9, V15, etc.)
 col_indices <- seq(3, 360, by = 6)
@@ -1351,12 +1330,12 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
       soa_n == "diff_V357_V359" ~ se_V357_group,
       TRUE ~ NA_real_ # Keep existing value if no match
     ),
-    soa = factor(soa,
+    deadline = factor(soa,
       levels = c(1, 2, 3),
       labels = c("2000 ms", "1200 ms", "800 ms")
     )
   ) %>%
-  select(bin, soa, delta_h, se, subj)
+  select(bin, deadline, delta_h, se, subj)
 ```
 
 ## Plot delta-hazard functions per subject
@@ -1364,7 +1343,7 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
 ```{r}
 #| label: plot-delta-hazard-subj
 delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
-  ggplot(aes(x = bin, y = delta_h, color = soa, group = soa)) +
+  ggplot(aes(x = bin, y = delta_h, color = deadline, group = deadline)) +
   # geom_errorbar(
   #  aes(
   #    ymin = (delta_h - se),
@@ -1375,10 +1354,10 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   #  show.legend = FALSE
   # ) +
   geom_hline(yintercept = 0) +
-  geom_line(aes(color = soa, linetype = soa),
+  geom_line(aes(color = deadline, linetype = deadline),
     linewidth = 1
   ) +
-  geom_point(aes(shape = soa, fill = soa),
+  geom_point(aes(shape = deadline, fill = deadline),
     color = "black",
     size = 2
   ) +
