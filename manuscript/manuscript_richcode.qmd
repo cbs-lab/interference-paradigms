@@ -638,7 +638,7 @@ Split up panel B for negative vs. positive + 0 SOAs...
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp4_simon/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI.png")
 ```
 
 
