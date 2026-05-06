@@ -548,7 +548,7 @@ Again, in contrast to the delta-quantile functions in panel A of @fig-delta2, th
 knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plots_combined.png")
 ```
 
-The model-based contrasts ..
+We then selected a 200-500 ms analysis window, a bin width of 33 ms, and fitted a discrete-time hazard model. The model-based contrasts ..
 
 ```{r}
 #| label: fig-model3
@@ -590,7 +590,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/stroop_spatial_aggregate
 knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plots_combined.png")
 ```
 
-The model-based contrasts in @fig-model4 also fail to show...
+We then selected a 150-600 ms analysis window, a bin width of 50 ms, and fitted a discrete-time hazard model. The model-based contrasts in @fig-model4 also fail to show...
 
 ```{r}
 #| label: fig-model4
@@ -599,7 +599,7 @@ The model-based contrasts in @fig-model4 also fail to show...
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.png")
 ```
 
 ADD CONDITIONAL ACCURACY MODEL TO TEST ACTIVE INHIBITION HYPOTHESIS !!!
