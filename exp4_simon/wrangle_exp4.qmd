@@ -793,11 +793,11 @@ deciles_wide$quantile_c <- (deciles_wide$quantile_num / 10) - 5
 deciles_wide$quantile <- as.factor(deciles_wide$quantile)
 ```
 
-## Delta plot aggregated
+## Delta plot aggregated, separately for negative and nonnegative soas
 
 ```{r}
-#| label: delta-plot-figure
-delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
+#| label: delta-plot-figure-nonnegative
+delta_plot_pos <- ggplot(data = delta %>% filter(soa == "0 ms" | soa == "50 ms" | soa == "100 ms"), aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
   geom_errorbar(
     aes(
       ymin = (quantile_diff - se.x),
@@ -860,8 +860,99 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
     shape = guide_legend(position = "inside")
   )
 
-delta_plot
+delta_plot_pos
+
+
+delta$soa
 ```
+
+
+```{r}
+#| label: delta-plot-figure-nonnegative
+delta_plot_neg <- ggplot(data = delta %>% filter(soa == "-200 ms" | soa == "-100 ms"), aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
+  geom_errorbar(
+    aes(
+      ymin = (quantile_diff - se.x),
+      ymax = (quantile_diff + se.x),
+      width = 5, color = soa
+    ),
+    linewidth = 0.5,
+    show.legend = FALSE
+  ) +
+  geom_line(aes(color = soa, linetype = soa),
+    linewidth = 1
+  ) +
+  geom_point(aes(shape = soa, fill = soa),
+    color = "black",
+    size = 4
+  ) +
+  scale_color_manual(
+    values = c(cbPalette[2], cbPalette[1]),
+    labels = c("-100 ms", "-200 ms")
+  ) +
+  scale_fill_manual(
+    values = c( cbPalette[2], cbPalette[1]),
+    labels = c("-100 ms", "-200 ms")
+  ) +
+  scale_shape_manual(
+    values = c( 24,25),
+    labels = c("-100 ms","-200 ms")
+  ) +
+  scale_linetype_manual(
+    values = c("dotdash","solid"),
+    labels = c("-100 ms", "-200 ms")
+  ) +
+  scale_y_continuous(limits = c(-20, 20)) +
+  xlim(250, 480) +
+  labs(
+    x = "RT Quantile (ms)",
+    # y = expression(bold(paste("FCE"[RT], " (ms)")))
+    y = "Simon effect (ms)"
+  ) +
+  theme(
+    legend.direction = "vertical",
+    legend.position.inside = c(0.1, 0.8),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 11),
+    legend.key.size = unit(2, "line"),
+    legend.spacing.y = unit(-0.35, "cm")
+  ) +
+  guides(
+    color = guide_legend(
+      override.aes = list(size = 3),
+      byrow = TRUE,
+      position = "inside"
+    ),
+    linetype = guide_legend(
+      override.aes = list(linewidth = 0.75),
+      byrow = TRUE,
+      position = "inside"
+    ),
+    fill = guide_legend(position = "inside"),
+    shape = guide_legend(position = "inside")
+  )
+
+delta_plot_neg
+```
+
+Combine both plots.
+
+```{r}
+#| label: combine-plots
+
+# patchwork the plots
+#er_theme <- er_plot + theme(legend.position = "none")
+#rt_theme <- rt_plot + theme(legend.position = "none")
+
+leftpartplot <- (delta_plot_pos / delta_plot_neg) +
+  # plot_annotation(title = title) +
+  plot_layout(
+    #guides = "collect",
+    axes = "collect_x"
+  ) #&
+  #theme(legend.position = "bottom")
+```
+
 
 ```{r}
 #| label: save-delta-plot
@@ -1057,11 +1148,11 @@ delta_hazard_functions <- hazard_functions %>%
 delta_hazard_functions$soa
 ```
 
-## Plot delta-hazard functions
+## Plot delta-hazard functions, separately for negative and nonnegative soas
 
 ```{r}
-#| label: plot-delta-hazard
-delta_hazard_plot <- delta_hazard_functions %>%
+#| label: plot-delta-hazard-pos
+delta_hazard_plot_pos <- delta_hazard_functions %>% filter(soa == "0 ms"|soa == "50 ms"|soa == "100 ms") %>%
   ggplot(aes(x = bin, y = delta_h, color = soa, group = soa)) +
   geom_errorbar(
     aes(
@@ -1124,7 +1215,93 @@ delta_hazard_plot <- delta_hazard_functions %>%
     shape = guide_legend(position = "inside")
   )
 
-delta_hazard_plot
+delta_hazard_plot_pos
+```
+
+```{r}
+#| label: plot-delta-hazard-neg
+delta_hazard_plot_neg <- delta_hazard_functions %>% filter(soa == "-200 ms"|soa == "-100 ms") %>%
+  ggplot(aes(x = bin, y = delta_h, color = soa, group = soa)) +
+  geom_errorbar(
+    aes(
+      ymin = (delta_h - se),
+      ymax = (delta_h + se),
+      width = .1, color = soa
+    ),
+    linewidth = 0.5,
+    show.legend = FALSE
+  ) +
+  geom_line(aes(color = soa, linetype = soa),
+    linewidth = 1
+  ) +
+  geom_point(aes(shape = soa, fill = soa),
+    color = "black",
+    size = 4
+  ) +
+ scale_color_manual(
+    values = c( cbPalette[2], cbPalette[1]),
+    labels = c("-100 ms", "-200ms")
+  ) +
+  scale_fill_manual(
+    values = c(cbPalette[2], cbPalette[1]),
+    labels = c("-100 ms", "-200ms")
+  ) +
+  scale_shape_manual(
+    values = c(24, 25),
+    labels = c("-100 ms", "-200ms")
+  ) +
+  scale_linetype_manual(
+    values = c("dotdash","solid"),
+    labels = c("-100 ms", "-200ms")
+  ) +
+  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
+  scale_y_continuous(limits = c(-0.15, 0.15), breaks = c(-0.14, -.07, 0, .07, .14)) +
+  labs(
+    x = "time bin (upper bound in ms)",
+    y = "delta-hazard"
+  ) +
+  theme(
+    legend.direction = "vertical",
+    legend.position.inside = c(0.1, 0.8),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 11),
+    legend.key.size = unit(2, "line"),
+    legend.spacing.y = unit(-0.35, "cm")
+  ) +
+  guides(
+    color = guide_legend(
+      override.aes = list(size = 3),
+      byrow = TRUE,
+      position = "inside"
+    ),
+    linetype = guide_legend(
+      override.aes = list(linewidth = 0.75),
+      byrow = TRUE,
+      position = "inside"
+    ),
+    fill = guide_legend(position = "inside"),
+    shape = guide_legend(position = "inside")
+  )
+
+delta_hazard_plot_neg
+```
+
+Combine both plots.
+
+```{r}
+#| label: combine-delta-hazard-plots
+
+# patchwork the plots
+#er_theme <- er_plot + theme(legend.position = "none")
+#rt_theme <- rt_plot + theme(legend.position = "none")
+
+rightpartplot <- (delta_hazard_plot_pos / delta_hazard_plot_neg) +
+  # plot_annotation(title = title) +
+  plot_layout(
+    #guides = "collect",
+    axes = "collect_x"
+  ) #&
+  #theme(legend.position = "bottom")
 ```
 
 Save delta-hazard plot.
@@ -1142,7 +1319,7 @@ Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r fig-paper, eval=F}
 # combine 2 plots
-(delta_plot | delta_hazard_plot) +
+(leftpartplot | rightpartplot) +
   plot_annotation(tag_levels = "A") +
   theme(legend.position = "bottom")
 ```
@@ -1504,6 +1681,6 @@ ggsave("exp4_simon/figures/delta_hazard_simon_50ms_subj.png",
 )
 ```
 
-
+#
 
 # End of File
