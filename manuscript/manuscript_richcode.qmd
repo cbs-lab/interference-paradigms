@@ -382,7 +382,7 @@ knitr::include_graphics("../exp1_stroop_soa/figures/model_results_80_90CI.png")
 In @tbl-contrasts1 we show the ...
 
 ```{r}
-#| label: tbl-contrasts1
+#| label: tbl-contrasts1-exp1
 #| tbl-cap: Model-based contrasts for testing time-locking.
 #| echo: false
 
@@ -435,7 +435,7 @@ tinytable::tt(
 In @tbl-contrasts1-emp we show the sample-based delta-hazard estimates with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
 
 ```{r}
-#| label: tbl-contrasts1-emp
+#| label: tbl-contrasts1-emp-exp1
 #| tbl-cap: Sample-based contrasts for testing time-locking.
 #| echo: false
 
@@ -471,7 +471,7 @@ tinytable::tt(
 In @fig-expl1 we show the sample-based functions for subject 2. Note how (a) conditional accuracy equals 0 for incongruent conditions with an SOA of -200 ms, (b) the higher hazard for word-present conditions compared to neutral conditions in bin x for SOA -200, and (c) the onset of Stroop effect (congruent > incongruent) in hazard shifts to an earlier time bin as SOA decreases from 0 over -50 to -100 ms. 
 
 ```{r}
-#| label: fig-expl1
+#| label: fig-expl1-exp1
 #| fig-cap: Sample-based functions for participant 2.
 #| fig-height: 3
 #| fig-width: 7
@@ -559,6 +559,8 @@ We then selected a 200-500 ms analysis window, a bin width of 33 ms, and fitted 
 
 knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_80_90CI.png")
 ```
+
+
 
 
 ## Experiment 2. Accessory spatial Stroop task.
@@ -677,7 +679,7 @@ knitr::include_graphics("../exp7_flanker/figures/delta_plots_combined.png")
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp7_flanker/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp7_flanker/figures/model_results_80_90CI.png")
 ```
 
 
