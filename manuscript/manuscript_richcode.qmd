@@ -722,7 +722,7 @@ For the first time, the model-based contrasts are consistent with *perfect* time
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp6_stopsignal/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp6_stopsignal/figures/model_results_80_90CI.png")
 ```
 
 # Discussion.
