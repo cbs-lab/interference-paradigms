@@ -296,7 +296,7 @@ Summarize predicted hazard values.
 ```{r epred-grand-summary}
 epreds_grand %>%
   group_by(timebin, word, deadline) %>%
-  median_qi(.width = 0.95)
+  median_qi(.width = 0.9)
 ```
 
 Plot predicted hazard values.
@@ -308,7 +308,7 @@ p1 <- ggplot(epreds_grand, aes(
 )) +
   stat_lineribbon(aes(linetype = word),
     point_interval = "median_qi",
-    .width = c(.8, .95),
+    .width = c(.8, .9),
     alpha = 0.5
   ) +
   scale_fill_brewer(palette = "Dark2") +
@@ -387,7 +387,7 @@ Summarize and plot predicted hazard values.
 ```{r epred-pid-summary}
 epreds_pid %>%
   group_by(pid, timebin, word, deadline) %>%
-  median_qi(.width = 0.95)
+  median_qi(.width = 0.9)
 ```
 
 ```{r epred-pid-plot}
@@ -402,7 +402,7 @@ p2 <- ggplot(epreds_pid_subset, aes(
 )) +
   stat_lineribbon(aes(linetype = word),
     point_interval = "median_qi",
-    .width = c(.8, .95),
+    .width = c(.9),
     alpha = 0.5
   ) +
   scale_fill_brewer(palette = "Dark2") +
@@ -424,30 +424,6 @@ Save the predicted hazard functions for 6 subjects.
 ggsave("exp2_stroop_deadline/figures/pred_hazard_first6subj_exp2.png", width = 10, height = 14, dpi = 400)
 ```
 
-
-Combine the plots.
-
-```{r}
-#| label: save-epred-combined
-#| eval: false
-# combine 2 plots
-p1_theme <- p1 + theme(legend.position = "none")
-
-(p1_theme / p2) +
-  plot_annotation(tag_levels = "A") +
-  plot_layout(
-    guides = "collect",
-    axes = "collect_x"
-  ) &
-  theme(legend.position = "bottom")
-```
-
-Save the combined plot.
-
-```{r save-combined-pred, eval=F}
-# save combined plot
-# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 400)
-```
 
 ## Average marginal effects (AMEs)
 
@@ -484,7 +460,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, deadline) %>%
-  mean_qi(.width = c(.8,.95)) %>%
+  median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -497,7 +473,7 @@ Save summary as table.
 
 head(table)
 
-write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects.csv")
+write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_80_90.csv")
 ```
 
 Show table.
@@ -515,8 +491,8 @@ p11 <- ggplot(epreds_grand_diffs, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_hline(
     yintercept = 0,
@@ -570,7 +546,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
-  mean_qi(.width = c(.8,.95)) %>%
+  median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -598,8 +574,8 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_hline(
     yintercept = 0,
@@ -655,7 +631,7 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table <- epreds_pid_diffs %>%
   group_by(pid, timebin, deadline, contrast) %>%
-  mean_qi(.width = .95) %>%
+  median_qi(.width = .8,.9) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
@@ -683,8 +659,8 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
 )) +
   stat_lineribbon(aes(linetype = contrast),
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   # stat_halfeye(point_interval = "mean_qi",.width=c(.8,.95)) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
@@ -698,39 +674,6 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
   facet_grid(cols = vars(deadline), rows = vars(pid))
 
 p22
-```
-
-Combine the plots.
-
-```{r save-ames-combined, eval=F}
-# combine 2 plots
-p11_theme <- p11 + theme(legend.position = "none")
-
-(p11_theme / p22) +
-  plot_annotation(tag_levels = "A") +
-  theme(legend.position = "bottom")
-```
-
-Save the combined plot.
-
-```{r save-combined-ames, eval=F}
-# save combined plot
-#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 400)
-```
-
-### Create Figure for  ms.
-
-```{r fig-revision, eval=F}
-# combine 3 plots
-#p11_theme <- p11 + theme(legend.position = "none")
-
-##(p_tidy_fixed / p1 / p11) +
-#  plot_annotation(tag_levels = "A") +
-#  theme(legend.position = "bottom")
-```
-
-```{r save-fig-revision, eval=F}
-#ggsave("exp1_stroop_soa/figures/Revision_results_hazard.png", #width = 14, height = 20, dpi = 400)
 ```
 
 
@@ -863,7 +806,7 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 ```{r}
 epreds_grand_diffs_summary <- epreds_grand_diffs %>%
   group_by(timebin, deadline, contrast) %>%
-  median_qi(diff, .width = 0.95) %>%
+  median_qi(diff, .width = c(.8,.9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
 ```
 
@@ -874,16 +817,27 @@ p13 <- ggplot(epreds_grand_diffs, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   # Significance rug: horizontal segment at top of each panel
   geom_segment(
-    data = epreds_grand_diffs_summary %>% filter(significant),
+    data = epreds_grand_diffs_summary %>% filter(.width == .9) %>% filter(significant),
     aes(
-      x = as.numeric(timebin) - 0.9, #0.4
-      xend = as.numeric(timebin) + 0., #0.4
+      x = as.numeric(timebin) - 0.9, 
+      xend = as.numeric(timebin) + 0, 
       y = 0.23, yend = 0.23,
+      color = contrast
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+    geom_segment(
+    data = epreds_grand_diffs_summary %>% filter(.width == .8) %>% filter(significant),
+    aes(
+      x = as.numeric(timebin) - 0.9, 
+      xend = as.numeric(timebin) + 0, 
+      y = -0.23, yend = -0.23,
       color = contrast
     ),
     linewidth = 1.5,
@@ -904,7 +858,7 @@ p13
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp2_stroop_deadline/figures/model_delta_hazard_exp2_95CI.png", width = 12, height = 8, dpi = 400)
+ggsave("exp2_stroop_deadline/figures/model_delta_hazard_exp2_80_90CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -913,7 +867,7 @@ ggsave("exp2_stroop_deadline/figures/model_delta_hazard_exp2_95CI.png", width = 
 ```{r}
 epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = 0.95) %>%
+  median_qi(diff2, .width = c(.8,.9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 ```
 
@@ -930,17 +884,30 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_segment(
-  data = epreds_grand_diffs_soa_summary %>% 
+  data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>%
     filter(significant) %>%
     mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
     aes(
       x = as.numeric(timebin) - 0.9,
       xend = as.numeric(timebin) + 0,
       y = 0.27, yend = 0.27,
+      color = contrast2
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+    ) +
+  geom_segment(
+  data = epreds_grand_diffs_soa_summary %>% filter(.width == .8) %>%
+    filter(significant) %>%
+    mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = -0.27, yend = -0.27,
       color = contrast2
     ),
     linewidth = 1.5,
@@ -963,7 +930,7 @@ p14
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_95CI.png", width = 12, height = 8, dpi = 400)
+ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_80_90CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 ## Create 1 Figure with model-based plots
@@ -978,6 +945,6 @@ ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_95CI.png"
 ```
 
 ```{r save-fig-revision, eval=F}
-ggsave("exp2_stroop_deadline/figures/model_results_fig1_95CI.png", width = 20, height = 14, dpi = 400)
+ggsave("exp2_stroop_deadline/figures/model_results_80_95CI.png", width = 20, height = 14, dpi = 400)
 ```
 

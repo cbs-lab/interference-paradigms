@@ -289,7 +289,7 @@ Summarize predicted hazard values.
 ```{r epred-grand-summary}
 epreds_grand %>%
   group_by(timebin, word, soa) %>%
-  median_qi(.width = 0.95)
+  median_qi(.width = 0.9)
 ```
 
 Plot predicted hazard values.
@@ -301,7 +301,7 @@ p1 <- ggplot(epreds_grand, aes(
 )) +
   stat_lineribbon(aes(linetype = word),
     point_interval = "median_qi",
-    .width = c(.8, .95),
+    .width = c(.8, .9),
     alpha = 0.5
   ) +
   scale_fill_brewer(palette = "Dark2") +
@@ -380,7 +380,7 @@ Summarize and plot predicted hazard values.
 ```{r epred-pid-summary}
 epreds_pid %>%
   group_by(pid, timebin, word, soa) %>%
-  median_qi(.width = 0.95)
+  median_qi(.width = 0.9)
 ```
 
 ```{r epred-pid-plot}
@@ -395,7 +395,7 @@ p2 <- ggplot(epreds_pid_subset, aes(
 )) +
   stat_lineribbon(aes(linetype = word),
     point_interval = "median_qi",
-    .width = c(.8, .95),
+    .width = c(.8, .9),
     alpha = 0.5
   ) +
   scale_fill_brewer(palette = "Dark2") +
@@ -417,30 +417,6 @@ Save the predicted hazard functions for 6 subjects.
 ggsave("exp1_stroop_soa/figures/pred_hazard_first6subj_exp1.png", width = 10, height = 14, dpi = 400)
 ```
 
-
-Combine the plots.
-
-```{r}
-#| label: save-epred-combined
-#| eval: false
-# combine 2 plots
-p1_theme <- p1 + theme(legend.position = "none")
-
-(p1_theme / p2) +
-  plot_annotation(tag_levels = "A") +
-  plot_layout(
-    guides = "collect",
-    axes = "collect_x"
-  ) &
-  theme(legend.position = "bottom")
-```
-
-Save the combined plot.
-
-```{r save-combined-pred, eval=F}
-# save combined plot
-# ggsave("exp1_stroop_soa/figures/M1i_pred_combined.png", width = 10, height = 12, dpi = 400)
-```
 
 ## Average marginal effects (AMEs)
 
@@ -477,7 +453,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, soa) %>%
-  median_qi(.width = c(.8,.9,.95)) %>%
+  median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -488,9 +464,7 @@ Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
 
-head(table)
-
-write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_80_90_95.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_80_90.csv")
 ```
 
 Show table.
@@ -508,8 +482,8 @@ p11 <- ggplot(epreds_grand_diffs, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_hline(
     yintercept = 0,
@@ -524,13 +498,6 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   facet_grid(rows=vars(contrast),cols=vars(soa))
 
 p11
-```
-
-
-Save the posterior Stroop effects plot.
-
-```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1.png", #width = 12, height = 8, dpi = 400)
 ```
 
 ### Compare Stroop effects between SOA pairs
@@ -564,7 +531,7 @@ Summarize.
 ```{r epred-grand-diff-summary}
 table <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
-  median_qi(.width = c(.8,.9,.95)) %>%
+  median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval))
 
@@ -574,7 +541,7 @@ head(table)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_soas_80_90_95.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_soas_80_90.csv")
 ```
 
 Show table.
@@ -592,8 +559,8 @@ p12 <- ggplot(epreds_grand_diffs_soa, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_hline(
     yintercept = 0,
@@ -609,14 +576,6 @@ p12 <- ggplot(epreds_grand_diffs_soa, aes(
 
 p12
 ```
-
-
-Save the posterior Stroop-across-soa effects plot.
-
-```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 400)
-```
-
 
 
 ### Subject-specific Stroop effects
@@ -649,7 +608,7 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  median_qi(.width = .8,.9,.95) %>%
+  median_qi(.width = .8,.9) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
@@ -659,7 +618,7 @@ head(table)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table, file = "exp1_stroop_soa/figures/tabl_stroop_effects_pid_80_90_95.csv")
+write_csv(table, file = "exp1_stroop_soa/figures/tabl_stroop_effects_pid_80_90.csv")
 ```
 
 Show table.
@@ -677,8 +636,8 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
 )) +
   stat_lineribbon(aes(linetype = contrast),
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .95)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   # stat_halfeye(point_interval = "mean_qi",.width=c(.8,.95)) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
@@ -693,25 +652,6 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
 
 p22
 ```
-
-Combine the plots.
-
-```{r save-ames-combined, eval=F}
-# combine 2 plots
-p11_theme <- p11 + theme(legend.position = "none")
-
-(p11_theme / p22) +
-  plot_annotation(tag_levels = "A") +
-  theme(legend.position = "bottom")
-```
-
-Save the combined plot.
-
-```{r save-combined-ames, eval=F}
-# save combined plot
-#ggsave("exp1_stroop_soa/figures/M1i_ame_combined.png", width = #10, height = 12, dpi = 400)
-```
-
 
 
 
@@ -854,7 +794,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
+    point_interval = "median_qi",
     .width = c(.8, .9)
   ) +
   # Significance rug: horizontal segment at top of each panel
@@ -923,8 +863,8 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
 )) +
   stat_lineribbon(
     alpha = 0.4,
-    point_interval = "mean_qi",
-    .width = c(.8, .7)
+    point_interval = "median_qi",
+    .width = c(.8, .9)
   ) +
   geom_segment(
   data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>%

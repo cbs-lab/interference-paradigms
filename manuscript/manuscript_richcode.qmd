@@ -364,7 +364,7 @@ In @fig-delta1 we compare the classic delta plot -- or delta-quantile plot -- wi
 knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
 ```
 
-To evaluate our hypothesis about time-locking, we fitted a Bayesian discrete-time hazard model and computed a series of contrasts using the model estimates from the posterior distribution. Because we do not want to make assumptions about how the hazard of response occurrence changes over time, we fitted a Bayesian regression model to the data that specifies an intercept for each combination of time bin, congruency condition, and SOA (and each intercept is allowed to vary across participants). 
+To evaluate our hypothesis about time-locking, we selected a 200-500 ms analysis window and a bin width of 50 ms, fitted a Bayesian discrete-time hazard model, and computed a series of contrasts using the model estimates from the posterior distribution. Because we do not want to make assumptions about how the hazard of response occurrence changes over time, we fitted a regression model to the data that specifies an intercept for each combination of time bin, congruency condition, and SOA (and each intercept is allowed to vary across participants). 
 
 Panel A in @fig-model1 shows the extent to which the Stroop effect (congruent minus incongruent), the facilitation effect (congruent minus neutral), and the interference effect are present for each combination of time bin and SOA, in terms of median point estimates and 90% Credible Intervals (CIs). In this preregistered context, the Stroop effect (congruent minus incongruent) is present in bin 400 for SOA -50 ms, in bins 300 to 450 for SOA -100 ms, and in bins 300 to 400 for SOA -200 ms; The Stroop facilitation effect (congruent minus neutral) is present in bin 350 for SOA -100 ms, and in bins 250 to 350 for SOA -200 ms; The Stroop interference effect (incongruent minus neutral) is present in bins 350 to 450 for SOA -200 ms.
 Panel B in @fig-model1 shows the extent to which Stroop effects change size (get smaller or larger) as a function of SOA and time bin. No significant differences except one were detected. As only the monotonicity criterium is ..., we interpret these findings as evidence for partial time-locking.
@@ -510,7 +510,7 @@ In @fig-delta2 we compare the classic delta-quantile plot with the delta-hazard 
 knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
 ```
 
-When the response deadline is 2 seconds, the model-based contrast detect a Stroop effect from x ot x ms after stimulus onset. 
+We then selected a 200-800 ms analysis window, a bin width of 50 ms, and fitted a discrete-time hazard model. When the response deadline is 2 seconds, the model-based contrast detect a Stroop effect from x ot x ms after stimulus onset. 
 
 ```{r}
 #| label: fig-model2
@@ -519,7 +519,7 @@ When the response deadline is 2 seconds, the model-based contrast detect a Stroo
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI.png")
+knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_80_95CI.png")
 ```
 
 ## Experiment 1C
