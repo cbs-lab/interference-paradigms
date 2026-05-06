@@ -387,8 +387,8 @@ In @tbl-contrasts1 we show the ...
 #| echo: false
 
 # Read in first-level and second-level contrasts
-contrasts1_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_80_90_95.csv", show_col_types = F)
-contrasts2_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_soas_80_90_95.csv", show_col_types = F)
+contrasts1_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_80_90.csv", show_col_types = F)
+contrasts2_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_soas_80_90.csv", show_col_types = F)
 
 
 # select relevant time bins and width for contrasts1
@@ -440,7 +440,7 @@ In @tbl-contrasts1-emp we show the sample-based delta-hazard estimates with appr
 #| echo: false
 
 # Read in sample-based, first-level contrasts
-contrasts1emp_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_emp_60_70_80_90_95_99.csv", show_col_types = F)
+contrasts1emp_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_emp_80_90.csv", show_col_types = F)
 
 # select relevant time bins and width for contrasts1emp
 contrasts1emp_table <- contrasts1emp_table %>%

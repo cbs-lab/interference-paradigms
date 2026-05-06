@@ -239,7 +239,7 @@ table(tidy_fixed$timebin, tidy_fixed$condition,tidy_fixed$soa)
 p_tidy_fixed <- ggplot(tidy_fixed, aes(x = timebin, y = value, fill = condition)) +
   stat_halfeye(
     point_interval = "median_qi",
-    .width = c(0.80, 0.95),
+    .width = c(0.80, 0.9),
     alpha = 0.7,
     size = 1
   ) +
@@ -510,12 +510,6 @@ p11
 ```
 
 
-Save the posterior Stroop effects plot.
-
-```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1.png", #width = 12, height = 8, dpi = 400)
-```
-
 ### Compare Stroop effects between SOA pairs
 
 ```{r epred-grand-diff}
@@ -556,7 +550,7 @@ head(table)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_deadlines.csv")
+write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_deadlines_80_90CI.csv")
 ```
 
 Show table.
@@ -590,13 +584,6 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
   facet_grid(rows=vars(contrast),cols=vars(contrast2))
 
 p11
-```
-
-
-Save the posterior Stroop-across-soa effects plot.
-
-```{r save-post, eval=F}
-#ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1.png", #width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -641,7 +628,7 @@ head(table)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_pid.csv")
+write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_pid_80_90CI.csv")
 ```
 
 Show table.
@@ -945,6 +932,6 @@ ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_80_90CI.p
 ```
 
 ```{r save-fig-revision, eval=F}
-ggsave("exp2_stroop_deadline/figures/model_results_80_95CI.png", width = 20, height = 14, dpi = 400)
+ggsave("exp2_stroop_deadline/figures/model_results_80_90CI.png", width = 20, height = 14, dpi = 400)
 ```
 

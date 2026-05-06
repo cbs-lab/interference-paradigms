@@ -165,7 +165,7 @@ effects_emp <- bind_rows(
 
 
 # save
-write_csv(effects_emp, file = "exp1_stroop_soa/figures/table_stroop_effects_emp_60_70_80_90_95_99.csv")
+write_csv(effects_emp, file = "exp1_stroop_soa/figures/table_stroop_effects_emp_80_90.csv")
 
 
 ###################################################################
