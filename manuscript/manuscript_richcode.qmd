@@ -350,9 +350,9 @@ For an SOA of 0 ms, the overall Stroop effect (congruent > incongruent) emerges 
 
 Note that for SOA -200 ms, the hazard of response occurrence in bin 250 is higher for the congruent and incongruent conditions compared to the neutral condition; Furthermore, if a response occurs in bin 250, then the conditional accuracy of that response is lower than .5 for the incongruent condition, and larger than .5 for the congruent condition. This pattern suggests that the word information can activate response channels.
 
-For SOA 0 ms, we actually observe a *task conflict* effect, where the hazard of response occurrence is higher for neutral trials compared to congruent and incongruent trials. This effect has been observed before [refs].
+For SOA 0 ms, we also observe a *task conflict* effect, where the hazard of response occurrence is higher for neutral trials compared to congruent and incongruent trials. This effect has been observed before [refs].
 
-In @fig-delta1 we compare the classic delta plot -- or delta-quantile plot -- with the delta-hazard plot. While the delta-quantile functions increase over time for negative SOAs, the corresponding delta-hazard functions actually show a peak and then decrease towards 0.
+In @fig-delta1 we compare the classic delta plot -- or delta-quantile plot -- with the delta-hazard plot. While the delta-quantile functions increase over time for negative SOAs, the corresponding delta-hazard functions actually show a peak and then decrease towards 0. Also, if the delta-hazard estimate in bin 400 for SOA 0 ms would be somewhat higher, then that would constitute evidence for perfect time-locking, with the Stroop effect appearing in bin 400 for SOA 0, in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms.
 
 ```{r}
 #| label: fig-delta1
@@ -366,7 +366,8 @@ knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
 
 To evaluate our hypothesis about time-locking, we fitted a Bayesian discrete-time hazard model and computed a series of contrasts using the model estimates from the posterior distribution. Because we do not want to make assumptions about how the hazard of response occurrence changes over time, we fitted a Bayesian regression model to the data that specifies an intercept for each combination of time bin, congruency condition, and SOA (and each intercept is allowed to vary across participants). 
 
-Panel A in @fig-model1 shows the extent to which the Stroop effect (congruent minus incongruent), the facilitation effect (congruent minus neutral), and the interference effect are present for each combination of time bin and SOA, in terms of median point estimates and 90% Credible Intervals (CIs). For example, the Stroop effect (congruent minus incongruent) is present in bin 400 for SOA -33 ms, in bins 400 and 350 for SOA -67 ms, and in bins 400, 350, and 300 for SOA -200 ms.
+Panel A in @fig-model1 shows the extent to which the Stroop effect (congruent minus incongruent), the facilitation effect (congruent minus neutral), and the interference effect are present for each combination of time bin and SOA, in terms of median point estimates and 90% Credible Intervals (CIs). In this preregistered context, the Stroop effect (congruent minus incongruent) is present in bin 400 for SOA -50 ms, in bins 300 to 450 for SOA -100 ms, and in bins 300 to 400 for SOA -200 ms; The Stroop facilitation effect (congruent minus neutral) is present in bin 350 for SOA -100 ms, and in bins 250 to 350 for SOA -200 ms; The Stroop interference effect (incongruent minus neutral) is present in bins 350 to 450 for SOA -200 ms.
+Panel B in @fig-model1 shows the extent to which Stroop effects change size (get smaller or larger) as a function of SOA and time bin. No significant differences except one were detected. As only the monotonicity criterium is ..., we interpret these findings as evidence for partial time-locking.
 
 ```{r}
 #| label: fig-model1
@@ -377,8 +378,6 @@ Panel A in @fig-model1 shows the extent to which the Stroop effect (congruent mi
 
 knitr::include_graphics("../exp1_stroop_soa/figures/model_results_fig1_90CI.png")
 ```
-
-Panel B in @fig-model1 shows the extent to which Stroop effects change size (get smaller or larger) as a function of SOA and time bin. No significant differences were detected.
 
 In @tbl-contrasts1 we show the ...
 
@@ -433,7 +432,7 @@ tinytable::tt(
 
 ### Exploratory analyses
 
-In @tbl-contrasts1-emp we show sample-based first-level contrasts with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than .05 and confidence interval excludes zero) show a first effet in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
+In @tbl-contrasts1-emp we show the sample-based delta-hazard estimates with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
 
 ```{r}
 #| label: tbl-contrasts1-emp
@@ -481,7 +480,7 @@ In @fig-expl1 we show the sample-based functions for subject 2. Note how (a) con
 knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_50msbins_subject2.png")
 ```
 
-In summary, (a) no Stroop effect was detected for SOA 0, (b) SOAs -50 and -100 show evidence for time-locking, and (c) SOA -200 generates a Stroop effect but the earliest responses show a higher hazard for congruent and incongruent conditions compared to neutral. As expected based on Panis & Schmidt (2016), who used a response priming paradigm and prime-target SOA manipulations, for a large negative SOA the earliest responses (in the left tail of the RT-hazard distribution) will be triggered only by the word meaning (@fig-expl1). In other words, if processing meaning takes about 400 ms and processing color about 250 ms to activate a manual response channel, then we expect that tracking the time-locking of manual Stroop effects by increasing word pre-exposure is possible to up about -150 ms, that is, as long as it is solely the relevant color information that triggers the earliest responses in the left tail of the RT-hazard distribution. 
+In summary, (a) no Stroop effect was detected for SOA 0, (b) SOAs -50 and -100 show evidence for *partial* time-locking, and (c) SOA -200 generates a Stroop effect but the earliest responses display a (nonsignificant?) higher hazard for congruent and incongruent conditions compared to neutral. As expected based on Panis & Schmidt (2016), who used a response priming paradigm and prime-target SOA manipulations, for a large negative SOA the earliest responses (in the left tail of the RT-hazard distribution) will be triggered only by the word meaning (@fig-expl1). In other words, if processing meaning takes about 400 ms and processing color about 250 ms to activate a manual response channel, then we expect that tracking the time-locking of manual Stroop effects by increasing word pre-exposure is possible to up about -150 ms, that is, as long as it is solely the relevant color information that triggers the earliest responses in the left tail of the RT-hazard distribution. 
 
 ## Experiment 1B
 
@@ -525,7 +524,7 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_fig1_95CI
 
 ## Experiment 1C
 
-Experiment 1C is a resplication of Experiment 1A, except that (a) we used word-color SOAs of 0, -33, -67, and -100 ms, and (b) we used a fixed response deadlinen of 1200 ms.
+Experiment 1C is a resplication of Experiment 1A, except that (a) we used word-color SOAs of 0, -33, -67, and -100 ms, and (b) we increased the fixed response deadline to 1200 ms.
 
 ```{r}
 #| label: fig-agg3
@@ -549,7 +548,7 @@ Again, in contrast to the delta-quantile functions in panel A of @fig-delta2, th
 knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plots_combined.png")
 ```
 
-The model-based contrasts 
+The model-based contrasts ..
 
 ```{r}
 #| label: fig-model3
@@ -564,7 +563,7 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_fig1_95CI.png
 
 ## Experiment 2. Accessory spatial Stroop task.
 
-It has been argued that Stroop effect based on word meaning can differ widely among participants (ref). In Experiment 2 we therefore select the spatial Stroop task, in which participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref).
+It has been argued that the Stroop effect based on word meaning can differ too widely among participants to ... (ref). In Experiment 2 we therefore select the spatial Stroop task, in which participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref).
 
 @fig-agg4 shows the sample-based functions.
 
@@ -629,6 +628,7 @@ knitr::include_graphics("../exp4_simon/figures/simon_aggregated_N20.png")
 knitr::include_graphics("../exp4_simon/figures/delta_plots_combined.png")
 ```
 
+Split up panel B for negative vs. positive + 0 SOAs...
 
 ```{r}
 #| label: fig-model5
@@ -644,7 +644,7 @@ knitr::include_graphics("../exp4_simon/figures/model_results_fig1_95CI.png")
 
 ## Experiment 4. Flanker task.
 
-Another famous conflict task is the Eriksen flanker task (ref).
+Another famous conflict task is the Eriksen flanker task (ref). Here we use arrows as target and flankers, so that relevant and irrelevant information will arrive at about the same time for an SOA of 0 ms.
 
 
 ```{r}
@@ -710,7 +710,7 @@ Again, ...
 knitr::include_graphics("../exp6_stopsignal/figures/delta_plots_combined.png")
 ```
 
-For the first time, the model-based contrasts are consistent with perfect time-locking (@fig-model7). First, ...
+For the first time, the model-based contrasts are consistent with *perfect* time-locking (@fig-model7). First, ...
 
 ```{r}
 #| label: fig-model7
@@ -722,9 +722,10 @@ For the first time, the model-based contrasts are consistent with perfect time-l
 knitr::include_graphics("../exp6_stopsignal/figures/model_results_fig1_95CI.png")
 ```
 
-
-
 # Discussion.
+
+To study time-locking and active interference in conflict tasks, we decided to spread our resources across 6 different tasks.
+
 
 Overview findings regarding TL, AI, and deadline.
 
@@ -738,7 +739,17 @@ Individual differences (paper researchgate): strategies, subcomponents...
 
 Recommendations:
 - focus on single subjects -> small-N design (papers)
-- ...
+- use trained subjects
+
+In hind-sight, given the small effect sizes in all Experiments except Experiment 5 (stopsignal task), future studies should increase N.
+
+However, as power is also influenced by the number of repeated measures, a power simulation should be performed.
+
+Effect size (delta-hazard) equals .1 ? .3? in consectureive bins??!!
+
+
+
+- 
 
 ## Referring to supplementary figures and tables ##
 
