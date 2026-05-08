@@ -568,8 +568,8 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_80_90CI.png")
 
 ## Experiment 2. Accessory spatial Stroop task.
 
-It has been argued that the Stroop effect based on word meaning can differ too widely among participants to ... (ref). In Experiment 2 we therefore select the spatial Stroop task, in which participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref) where two identical target arrows are presented to the left and right of fixation, and the location and cue-arrow SOA is manipulated. To test for time-locking of the spatial (cue-)-location-(arrow)-direction compatibility effect, we include cue-arrow SOAs of 0, 50, and 100 ms (i.e., relevant arrow first). 
-Finally, to test for active inhibition we include two negative cue-arrow SOAs (-250 ms, -150 ms; irrelevant cue first).
+It has been argued that the Stroop effect based on word meaning can differ too widely among participants to ... (ref). In Experiment 2 we therefore select the spatial Stroop task (). In the standard version, participants have to respond to arrow direction which can be congruent with arrow location relative to fixation. In order to manipulate SOA, we use the accessory spatial Stroop task (ref) where two identical target arrows are presented to the left and right of fixation, and the cue location and cue-arrow SOA are manipulated. To test for time-locking of the spatial (cue-)location-(arrow)direction compatibility effect, we include cue-arrow SOAs of 100, 50, and 0 ms (i.e., relevant arrows first or simultaneous). 
+Finally, to test for passive decay versus active inhibition of cue-triggered (premature or target-irrelevant response) activation we include two negative cue-arrow SOAs (-250 ms, -150 ms; irrelevant cue first).
 
 @fig-agg4 shows the sample-based functions.
 
@@ -595,7 +595,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/stroop_spatial_aggregate
 knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plots_combined.png")
 ```
 
-We then selected a 150-600 ms analysis window, a bin width of 50 ms, and fitted a discrete-time hazard model. The model-based contrasts in @fig-model4 also fail to show any systematic effects.
+We then selected a 100-600 ms analysis window, a bin width of 50 ms, and fitted a discrete-time hazard model. The model-based contrasts in @fig-model4 also fail to show any systematic effects.
 
 ```{r}
 #| label: fig-model4
@@ -607,11 +607,22 @@ We then selected a 150-600 ms analysis window, a bin width of 50 ms, and fitted 
 knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.png")
 ```
 
-ADD CONDITIONAL ACCURACY MODEL TO TEST ACTIVE INHIBITION HYPOTHESIS !!!
+We fitted a conditional accuracy model to test for active inhibition vs. passive decay of cue-triggered activation. No differences were detected between SOAs -150 and -250 in terms of early spatial Stroop effects in conditional accuracy. This is consistent with an active inhibition account, where target-irrelevant premature response activation due to cue presentation is starting to get top-down inhibited as soon as target onset is detected. In other words, any difference in the spatial Stroop effect in conditional accuracy in one early bin in terms of a larger effect for SOA -150 compared to SOA -250 -- passive decay would finish sooner in SOA -250 relative to arrow onset -- would indicate passive decay time-locked to cue presentation.
+
+```{r}
+#| label: fig-camodel4
+#| fig-cap: Model-based contrasts. (A) Spatial Stroop effects per SOA. (B) Comparing spatial Stroop effects between SOAs. Each estimate in a median point estimate, and the shaded areas represent 80% and 90% credible intervals. The upper horizontal segments indicate time bins for which the 90% credible interval excludes zero. The lower horizontal segments indicate time bins for which the 80% credible interval excludes zero. 
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI_ca.png")
+```
+
 
 ## Experiment 3. Accessory Simon task.
 
-Another common conflict task with location as the task-irrelevant information, is the Simon task. To manipulate the SOA between location and color information, we employ the accessory Simon task in Experiment 3. @fig-agg5 shows the descriptive statistics.
+Another common conflict task with location as the task-irrelevant information, is the Simon task. To manipulate the SOA between location and color information, we employ the accessory Simon task in Experiment 3. Just as in Experiment 2 we test for time-locking of the Simon effect in hazard of response occurrence using non-negative SOAs (0, 50, 100 ms), and for passive decay versus active inhibition negative SOAs (-150, -250 ms) and conditional accuracy. @fig-agg5 shows the descriptive statistics.
 
 ```{r}
 #| label: fig-agg5
@@ -623,7 +634,7 @@ Another common conflict task with location as the task-irrelevant information, i
 knitr::include_graphics("../exp4_simon/figures/simon_aggregated_N20.png")
 ```
 
-Panel C in @fig-delta5 shows evidence for perfect time-locking when comparing the three non-negative SOAs. In particular, the Simon effect appears in bin 300 for an SOA 0f 0 ms, in bin 350 for an SOA of 50 ms, and in bin 400 for an SOA of 100 ms.
+Panel C in @fig-delta5 shows evidence for perfect time-locking when comparing the three non-negative SOAs. In particular, the Simon effect appears in bin 300 for an SOA of 0 ms, in bin 350 for an SOA of 50 ms, and in bin 400 for an SOA of 100 ms.
 
 ```{r}
 #| label: fig-delta5
@@ -647,6 +658,17 @@ The model-based contrasts in @fig-model5 fail to show any systematic effects due
 knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI.png")
 ```
 
+A conditional accuracy model was fitted to test for active inhibition vs. passive decay of cue-triggered activation. No differences were detected between SOAs -150 and -250 in terms of early Simon effects in conditional accuracy. This is consistent with an active inhibition account and inconsistent with a passive decay account.
+
+```{r}
+#| label: fig-camodel5
+#| fig-cap: Conditional accuracy model-based contrasts. (A) Accessory Simon effects per SOA. (B) Comparing Accessory Simon effects between SOAs. Each estimate in a median point estimate, and the shaded areas represent 80% and 90% credible intervals. The upper horizontal segments indicate time bins for which the 90% credible interval excludes zero. The lower horizontal segments indicate time bins for which the 80% credible interval excludes zero. 
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI.png")
+```
 
 
 ## Experiment 4. Flanker task.
@@ -693,7 +715,7 @@ knitr::include_graphics("../exp7_flanker/figures/model_results_80_90CI.png")
 
 ## Experiment 5. Stop-signal task.
 
-While the previous Experiments focused on the timing of response activation processes, the basal ganglia also implement active and selective response inhibition via the same cortico-ganglio-thalamo-cortical loops. Can we observe response suppression effects time-locked to the onset of a stop signal in a manual stop-signal task? Will the stop-signal RT differ with stop-signal delay?
+While the previous Experiments focused on the timing of automatic response activation due to task-relevant and task-irrelevant stimulus dimensions, the basal ganglia also implement *active and selective response inhibition* via similar cortico-ganglio-thalamo-cortical loops. Can we observe behavioral response suppression effects that are time-locked to the onset of a stop signal in a manual stop-signal task? 
 
 @fig-agg7 shows the sample-based functions. 
 
@@ -731,12 +753,14 @@ For the first time, the model-based contrasts are consistent with *perfect* time
 knitr::include_graphics("../exp6_stopsignal/figures/model_results_80_90CI.png")
 ```
 
+
+
 # Discussion.
 
 TODO
 - finish results exp 4 and 5
 - add exploratory analysis parts, eg individual plots and discuss interindividual differences
-- fit ca(t) models for Experiments 2 and 3 !! and add model-based contrasts plot
+- fit ca(t) models for Experiments Simon 
 - add discussion
 - add more references
 - move more to general methods (eg general hazard model info,...)
