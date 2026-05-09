@@ -610,7 +610,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.pn
 We fitted a conditional accuracy model to test for active inhibition vs. passive decay of cue-triggered activation. No differences were detected between SOAs -150 and -250 in terms of early spatial Stroop effects in conditional accuracy. This is consistent with an active inhibition account, where target-irrelevant premature response activation due to cue presentation is starting to get top-down inhibited as soon as target onset is detected. In other words, any difference in the spatial Stroop effect in conditional accuracy in one early bin in terms of a larger effect for SOA -150 compared to SOA -250 -- passive decay would finish sooner in SOA -250 relative to arrow onset -- would indicate passive decay time-locked to cue presentation.
 
 ```{r}
-#| label: fig-camodel4
+#| label: fig-ca-model4
 #| fig-cap: Model-based contrasts. (A) Spatial Stroop effects per SOA. (B) Comparing spatial Stroop effects between SOAs. Each estimate in a median point estimate, and the shaded areas represent 80% and 90% credible intervals. The upper horizontal segments indicate time bins for which the 90% credible interval excludes zero. The lower horizontal segments indicate time bins for which the 80% credible interval excludes zero. 
 #| fig-height: 3
 #| fig-width: 7
@@ -618,6 +618,8 @@ We fitted a conditional accuracy model to test for active inhibition vs. passive
 
 knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI_ca.png")
 ```
+
+We do see evidence for ...
 
 
 ## Experiment 3. Accessory Simon task.
@@ -669,6 +671,8 @@ A conditional accuracy model was fitted to test for active inhibition vs. passiv
 
 knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI.png")
 ```
+
+
 
 
 ## Experiment 4. Flanker task.
@@ -758,12 +762,21 @@ knitr::include_graphics("../exp6_stopsignal/figures/model_results_80_90CI.png")
 # Discussion.
 
 TODO
-- finish results exp 4 and 5
+- finish results exp 3, 4 and 5: saturday
 - add exploratory analysis parts, eg individual plots and discuss interindividual differences
-- fit ca(t) models for Experiments Simon 
-- add discussion
-- add more references
-- move more to general methods (eg general hazard model info,...)
+- fit ca(t) models for Simon !! friday night!
+- add discussion: sunday
+- add more references: sunday
+- move more to general methods (eg general hazard model info,...): sunday
+- correct effects spatial stroop (250 vs 200 etc): saturday
+
+- add ca models to osf
+- clean (rystyler, effects files, etc.) and send rich email to pull..
+
+- collect EULER files...
+
+
+
 
 
 

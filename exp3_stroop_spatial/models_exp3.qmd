@@ -74,10 +74,10 @@ Wrangle data.
 
 ptb_data <- ptb_raw %>% 
 # Select analysis time range: (100,600] with 10 bins (time bin ranks 3 to 12)
-  filter(period > 2) %>%
+ # filter(period > 2) %>%
   
 # Create categorical predictor for TIME named "timebin" with index coding
-  mutate(timebin = factor(period,levels=c(3:12)),
+  mutate(timebin = factor(period,levels=c(1:12)),
          
 # Create categorical predictor "prime" with index-coding
          compatibility2 = ifelse(condition2=="compatible",1, 2),
@@ -282,10 +282,10 @@ Wrangle data.
 
 ca_data <- ca_raw %>% 
 # Select analysis time range: (100,600] with 10 bins (time bin ranks 3 to 12)
-  filter(drt > 2) %>%
+#  filter(drt > 2) %>%
   
 # Create categorical predictor for TIME named "timebin" with index coding
-  mutate(timebin = factor(drt,levels=c(3:12)),
+  mutate(timebin = factor(drt,levels=c(1:12)),
          
 # Create categorical predictor "prime" with index-coding
          compatibility2 = ifelse(condition2=="compatible",1, 2),
