@@ -869,7 +869,7 @@ delta$soa
 
 ```{r}
 #| label: delta-plot-figure-nonnegative
-delta_plot_neg <- ggplot(data = delta %>% filter(soa == "-200 ms" | soa == "-100 ms"), aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
+delta_plot_neg <- ggplot(data = delta %>% filter(soa == "-250 ms" | soa == "-150 ms"), aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
   geom_errorbar(
     aes(
       ymin = (quantile_diff - se.x),
@@ -1072,19 +1072,19 @@ for (cs in 1:10) {
     c <- "incompatible"
   }
   if (cs == 7) {
-    s <- "-100 ms"
+    s <- "-150 ms"
     c <- "compatible"
   }
   if (cs == 8) {
-    s <- "-100 ms"
+    s <- "-150 ms"
     c <- "incompatible"
   }
   if (cs == 9) {
-    s <- "-200 ms"
+    s <- "-250 ms"
     c <- "compatible"
   }
   if (cs == 10) {
-    s <- "-200 ms"
+    s <- "-250 ms"
     c <- "incompatible"
   }
 
@@ -1115,18 +1115,18 @@ delta_hazard_functions <- hazard_functions %>%
    `0` = V1 - V3, # congruent - incongruent
     `50` = V5 - V7,
     `100` = V9 - V11,
-    `-100` = V13 - V15,
-    `-200` = V17 - V19,
+    `-150` = V13 - V15,
+    `-250` = V17 - V19,
     bin = c(1:12),
     se0 = sqrt(((V1 * (1 - V1)) / V2) + ((V3 * (1 - V3)) / V4)),
     se50 = sqrt(((V5 * (1 - V5)) / V6) + ((V7 * (1 - V7)) / V8)),
     se100 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
-    sem100 = sqrt(((V13 * (1 - V13)) / V14) + ((V15 * (1 - V15)) / V16)),
-    sem200 = sqrt(((V17 * (1 - V17)) / V18) + ((V19 * (1 - V19)) / V20))
+    sem150 = sqrt(((V13 * (1 - V13)) / V14) + ((V15 * (1 - V15)) / V16)),
+    sem250 = sqrt(((V17 * (1 - V17)) / V18) + ((V19 * (1 - V19)) / V20))
   ) %>%
-  select(bin, se0:sem200, `0`:`-200`) %>%
+  select(bin, se0:sem250, `0`:`-250`) %>%
   pivot_longer(
-    cols = `0`:`-200`,
+    cols = `0`:`-250`,
     names_to = "soa",
     values_to = "delta_h"
   ) %>%
@@ -1134,13 +1134,13 @@ delta_hazard_functions <- hazard_functions %>%
     se = ifelse(soa == "0", se0,
       ifelse(soa == "50", se50,
         ifelse(soa == "100", se100, 
-          ifelse(soa == "-100", sem100, sem200)
+          ifelse(soa == "-100", sem100, sem250)
         )
       )
     ),
     soa = factor(soa,
-      levels = c("0", "50", "100", "-100","-200"),
-      labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+      levels = c("0", "50", "100", "-150","-250"),
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
   ) %>%
   select(bin, soa, delta_h, se)
@@ -1187,7 +1187,7 @@ delta_hazard_plot_pos <- delta_hazard_functions %>% filter(soa == "0 ms"|soa == 
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
-  scale_y_continuous(limits = c(-0.15, 0.15), breaks = c(-0.14, -.07, 0, .07, .14)) +
+  scale_y_continuous(limits = c(-0.1, 0.1), breaks = c(-0.1, -.05, 0, .05, .1)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
@@ -1220,7 +1220,7 @@ delta_hazard_plot_pos
 
 ```{r}
 #| label: plot-delta-hazard-neg
-delta_hazard_plot_neg <- delta_hazard_functions %>% filter(soa == "-200 ms"|soa == "-100 ms") %>%
+delta_hazard_plot_neg <- delta_hazard_functions %>% filter(soa == "-250 ms"|soa == "-150 ms") %>%
   ggplot(aes(x = bin, y = delta_h, color = soa, group = soa)) +
   geom_errorbar(
     aes(
@@ -1240,19 +1240,19 @@ delta_hazard_plot_neg <- delta_hazard_functions %>% filter(soa == "-200 ms"|soa 
   ) +
  scale_color_manual(
     values = c( cbPalette[2], cbPalette[1]),
-    labels = c("-100 ms", "-200ms")
+    labels = c("-150 ms", "-250ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[2], cbPalette[1]),
-    labels = c("-100 ms", "-200ms")
+    labels = c("-150 ms", "-250ms")
   ) +
   scale_shape_manual(
     values = c(24, 25),
-    labels = c("-100 ms", "-200ms")
+    labels = c("-150 ms", "-250ms")
   ) +
   scale_linetype_manual(
     values = c("dotdash","solid"),
-    labels = c("-100 ms", "-200ms")
+    labels = c("-150 ms", "-250ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
   scale_y_continuous(limits = c(-0.15, 0.15), breaks = c(-0.14, -.07, 0, .07, .14)) +
