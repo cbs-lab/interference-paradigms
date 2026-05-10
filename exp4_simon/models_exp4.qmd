@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-This file fits a Bayesian glmer to the Simon task data. We used the HPC named Euler to fit models.
+This file fits a Bayesian glmer to the Simon task hazard (and ca) data. We used the HPC named Euler to fit models.
 
 # 0. Setup
 
@@ -75,7 +75,7 @@ Wrangle data.
 
 ptb_data <- ptb_raw %>% 
 # Select analysis time range: (0,600] with 12 bins (time bin ranks 1 to 12)
- # filter(period > 2) %>%
+# filter(period > 2) %>%
   
 # Create categorical predictor for TIME named "timebin" with index coding
   mutate(timebin = factor(period,levels=c(1:12)),
@@ -260,7 +260,105 @@ To fit the same model on a normal PC, you can run the following code (depending 
 
 
 
+# 5. Read in the ca data and/or models
 
+Read in person-trial-bin data.
+
+
+```{r}
+#| label: read-data
+# 340494 rows
+ca_raw <- read_csv("exp4_simon/models/inputfile_ca_modeling_50msbins_exp4.csv") 
+# Inspect values
+head(ca_raw)
+unique(ca_raw$pid) # 1:20
+unique(ca_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
+unique(ca_raw$condition2) # "compatible", "incompatible
+unique(ca_raw$drt) # 1:12
+
+summary(ca_raw)
+```
+
+Read in a fitted model...
+
+```{r}
+# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
+```
+
+Wrangle data.
+
+```{r}
+#| label: wrangle-data
+
+ca_data <- ca_raw %>% 
+# Select analysis time range: (0,600] with 12 bins (time bin ranks 1 to 12)
+ # filter(period > 2) %>%
+  
+# Create categorical predictor for TIME named "timebin" with index coding
+  mutate(timebin = factor(drt,levels=c(1:12)),
+         
+# Create categorical predictor "prime" with index-coding
+         compatibility2 = ifelse(condition2=="compatible",1, 2),
+         compatibility = factor(compatibility2,levels=c(1,2)),
+# Create index-coded soa variable
+         soa2 = ifelse(condition1=="0 ms",1, 
+                      ifelse(condition1=="50 ms",2,
+                      ifelse(condition1=="100 ms",3,
+                      ifelse(condition1=="-150 ms",4,5)))),
+         soa = factor(soa2, levels = c(1,2,3,4,5)),
+         pid = factor(pid, levels = c(1:20))) %>%
+  select(pid,trial,acc,compatibility,soa,timebin)
+
+# Inspect
+head(ca_data,n=17)
+summary(ca_data) # 255006 rows
+```
+
+# 2. Select data for fitting full model with HPC Euler
+
+```{r}
+#| label: select-data
+
+ca_data_sel <- ca_data %>% 
+  select(pid,acc,compatibility,soa,timebin)
+
+# Inspect
+head(ca_data_sel)
+summary(ca_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 10 time bins (3 to 12 or (100-600])
+
+
+# Save
+write_csv(ca_data_sel, 
+          file="exp4_simon/models/dataforeuler_simon_full_ca.csv", 
+          col_names=F)
+```
+
+Test wrangling data before writing R script (see below).
+
+```{r}
+#| label: test-data
+
+# Read in data
+datatest <- read_csv(file="exp4_simon/models/dataforeuler_simon_full_ca.csv", col_names=F)
+head(datatest)
+# Recode variables
+datatest <- datatest %>% 
+  dplyr::rename(pid=X1,acc=X2,compatibility=X3,soa=X4,timebin=X5) %>%
+  mutate(timebin = factor(timebin, levels=c(1:12)),
+         compatibility = factor(compatibility, levels=c(1,2)),
+         soa = factor(soa, levels = c(1,2,3,4,5)),
+         pid = factor(pid, levels = c(1:20))) 
+head(datatest)
+dim(datatest) # 327203 rows
+```
+
+# 3. Fit model in Euler
+
+To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 65931288 (may 9 26)
+
+
+
+########
 
 # 5. Old stuff...
 
