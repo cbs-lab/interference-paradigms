@@ -185,7 +185,7 @@ data <- data %>%
     ),
     condition1 = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms","50 ms","100 ms","-100 ms","-200 ms")
+      labels = c("0 ms","50 ms","100 ms","-150 ms","-250 ms")
     )
   )
 head(data)
