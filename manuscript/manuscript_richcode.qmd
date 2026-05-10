@@ -485,7 +485,7 @@ tinytable::tt(
 
 ### Exploratory analyses
 
-In @tbl-contrasts1-emp-exp1 we show the sample-based delta-hazard estimates with approximate 99% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms. This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
+In @tbl-contrasts1-emp-exp1 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .02 and confidence interval excludes zero) show a first effect in bin 350 for SOA -50 ms, and in bin 300 for SOA -100 ms (and SOA -200 ms). This suggests it takes about 400 ms for a letter string to activate a manual response channel based on its word meaning. 
 
 ```{r}
 #| label: tbl-contrasts1-emp-exp1
@@ -498,7 +498,7 @@ contrasts1emp_table <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects
 # select relevant time bins and width for contrasts1emp
 contrasts1emp_table <- contrasts1emp_table %>%
   filter(timebin > 4 & timebin < 13) %>%
-  filter(width == .99) %>%
+  filter(width == .9) %>%
   mutate(timebin = timebin*50) %>%
   dplyr::arrange(soa_num,timebin)
 
@@ -506,13 +506,13 @@ contrasts1emp_table <- contrasts1emp_table %>%
 # highlight_rows <- which(head(contrasts1emp_table, 32)$lower > 0)
 highlight_rows <- which(
   head(contrasts1emp_table, 32)$lower > 0 & 
-  head(contrasts1emp_table, 32)$diff > 0.05
+  head(contrasts1emp_table, 32)$diff > 0.02
 )
 
 tinytable::tt(
   head(contrasts1emp_table, 32),
   digits = 2,
-  notes = "Note. Rows where the difference > .05 and the approximate 99% confidence interval excludes 0 are highlighted in yellow."
+  notes = "Note. Rows where the difference > .02 and the approximate 90% confidence interval excludes 0 are highlighted in yellow."
 ) |>
   tinytable::style_tt(
     i = highlight_rows,
@@ -751,6 +751,46 @@ Given that we detected no difference in 4 out of 5 early bins, these findings ag
 knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI_ca.png")
 ```
 
+### Exploratory analyses
+
+In @tbl-contrasts1-emp-exp3 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first Simon effect in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 400 for an SOA of 67 ms, and in bin 433 for an SOA of 100 ms. 
+
+These findings satisfy the shift, null-predecessor, and monotonicity criteria for *perfect* time-locking. Furthermore, they suggests it takes about 300-333 ms for an arrow to activate a manual response channel based on its horizontal direction. 
+
+```{r}
+#| label: tbl-contrasts1-emp-exp3
+#| tbl-cap: Sample-based contrasts for testing time-locking.
+#| echo: false
+
+# Read in sample-based, first-level contrasts
+contrasts1emp_table <- read_csv("../exp4_simon/figures/table_simon_effects_emp_cis.csv", show_col_types = F)
+
+# select relevant time bins and width for contrasts1emp
+contrasts1emp_table <- contrasts1emp_table %>%
+  filter(timebin > 4 & timebin < 13) %>%
+  filter(soa == "0 ms"|soa == "50 ms"|soa == "100 ms") %>%
+  filter(width == .9) %>%
+  mutate(timebin = timebin*50) %>%
+  dplyr::arrange(soa_num,timebin) %>%
+  select(-c(soa_num))
+
+# find which rows to highlight (based on the displayed 32 rows)
+highlight_rows <- which(
+  head(contrasts1emp_table, 32)$lower > 0 & 
+  head(contrasts1emp_table, 32)$diff > 0.05
+)
+
+tinytable::tt(
+  head(contrasts1emp_table, 32),
+  digits = 2,
+  notes = "Note. Rows where difference > .05 and the approximate 90% confidence interval excludes 0 are highlighted in yellow."
+) |>
+  tinytable::style_tt(
+    i = highlight_rows,
+    background = "yellow",
+    bold = TRUE
+  )
+```
 
 
 
@@ -769,7 +809,7 @@ Another famous conflict task is the Eriksen flanker task (ref). Here we use left
 knitr::include_graphics("../exp7_flanker/figures/flanker_aggregated_N10.png")
 ```
 
-Panel B in @fig-delta6 shows perfect time-locking: the flanker effect appears in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 367 for an SOA of 67 ms, and in bin 400 for an SOA of 100 ms.
+Panel B in @fig-delta6 provides evidence for perfect time-locking: the flanker effect tends to appear in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 367 for an SOA of 67 ms, and in bin 400 for an SOA of 100 ms.
 
 ```{r}
 #| label: fig-delta6
@@ -780,10 +820,6 @@ Panel B in @fig-delta6 shows perfect time-locking: the flanker effect appears in
 
 knitr::include_graphics("../exp7_flanker/figures/delta_plots_combined.png")
 ```
-
-Insert table.. ci
-
-
 
 
 The model-based contrasts in @fig-model6 show that ...
@@ -913,7 +949,7 @@ tinytable::tt(
 
 
 
-For the first time, the model-based contrasts are also consistent with *perfect* time-locking (@fig-model7). The suppression effect emerges in bin 333 for an stop-signal delay (SSD) of 100 ms, in bin 367 for an SSD of 133 ms, in bin 400 for an SSD of 167 ms, and in bin 400 for an SSD of 200 ms. Also, the suppression effect in bin 333 is larger for an SSD of 100 ms compared to an SSD of 133 ms; the suppression effect in bin 367 is larger for an SSD of 133 ms compared to the 167 ms SSD; and the suppression effect in bin 400 is larger for an SSD of 167 ms compared to the 200 ms SSD (see panel B in @fig-model7). These results satisfy the shift (within one bin), null-predecessor, and monotonicity criteria for perfect time-locking. 
+For the first time, the model-based contrasts are also consistent with *perfect* time-locking (@fig-model7). The suppression effect emerges in bin 333 for an stop-signal delay (SSD) of 100 ms, in bin 367 for an SSD of 133 ms, in bin 400 for an SSD of 167 ms, and in bin 400 for an SSD of 200 ms. Also, the suppression effect in bin 333 is larger for an SSD of 100 ms compared to an SSD of 133 ms; the suppression effect in bin 367 is larger for an SSD of 133 ms compared to the 167 ms SSD; and the suppression effect in bin 400 is larger for an SSD of 167 ms compared to the 200 ms SSD (see panel B in @fig-model7). These results satisfy the shift (within one bin), null-predecessor, and monotonicity criteria for perfect time-locking, and suggest it takes about ~233 ms between stop-signal onset and onset of the behavioral suppression effect.
 
 ```{r}
 #| label: fig-model7
@@ -928,14 +964,17 @@ knitr::include_graphics("../exp6_stopsignal/figures/model_results_80_90CI.png")
 # Discussion.
 
 TODO
-- add emprical delta-hazard with ci table for simon and soa2?
+- add emprical delta-hazard with ci table for  soa2?
+
+- change exp1.  emp ci from 99% to 90%...
+
 - correct SOA labels in exp3 & exp4: -150 -250 (not -100 and -200)
+
 - add sample-based delta-ca plots in exps 2 and 3 (sptial stroop and simon)
 - add exploratory analysis parts, eg individual plots and discuss interindividual differences
 - write discussion
 - add more references
-- add ca models to osf
-- clean (rstyler, effects files, etc.)
+- add ca models to osf. And clean code (rstyler, effects files, etc.)
 
 
 
