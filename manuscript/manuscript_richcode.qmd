@@ -753,9 +753,8 @@ knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI_ca.png")
 
 ### Exploratory analyses
 
-In @tbl-contrasts1-emp-exp3 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first Simon effect in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 400 for an SOA of 67 ms, and in bin 433 for an SOA of 100 ms. 
-
-These findings satisfy the shift, null-predecessor, and monotonicity criteria for *perfect* time-locking. Furthermore, they suggests it takes about 300-333 ms for an arrow to activate a manual response channel based on its horizontal direction. 
+In @tbl-contrasts1-emp-exp3 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first Simon effect in bin 400 for an SOA of 0 ms and in bin 450 for an SOA of 50 ms.
+These findings satisfy the shift, null-predecessor, and monotonicity criteria for perfect time-locking, although no Simon effect was detected for SOA 100 ms. 
 
 ```{r}
 #| label: tbl-contrasts1-emp-exp3
@@ -822,7 +821,9 @@ knitr::include_graphics("../exp7_flanker/figures/delta_plots_combined.png")
 ```
 
 
-The model-based contrasts in @fig-model6 show that ...
+The model-based contrasts in @fig-model6 show that the flanker effect is present in bins 300 to 367 for an SOA of 0 ms, and in bins 400 and 433 for an SOA of 33 ms.
+These findings satisfy the null-predecessor and monotonicity criteria, and thus constitute evidence for partial time-locking.
+Furthermore, a reversed flanker effect was detected in bins 567 and 600 when the SOA was 0 ms.
 
 ```{r}
 #| label: fig-model6
@@ -837,7 +838,7 @@ knitr::include_graphics("../exp7_flanker/figures/model_results_80_90CI.png")
 
 ### Exploratory analyses
 
-In @tbl-contrasts1-emp-exp4 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 400 for an SOA of 67 ms, and in bin 433 for an SOA of 100 ms. These findings satisfy the shift, null-predecessor, and monotonicity criteria for *perfect* time-locking. Furthermore, they suggests it takes about 300-333 ms for an arrow to activate a manual response channel based on its horizontal direction. 
+In @tbl-contrasts1-emp-exp4 we show the sample-based delta-hazard estimates with approximate 90% confidence intervals. The yellow delta-hazard estimates (larger than a hard threshold of .05 and confidence interval excludes zero) show a first effect in bin 300 for an SOA of 0 ms, in bin 333 for an SOA of 33 ms, in bin 400 for an SOA of 67 ms, and in bin 433 for an SOA of 100 ms. These findings satisfy the shift, null-predecessor, and monotonicity criteria for *perfect* time-locking. Furthermore, they suggests it takes about 300 ms for flanking arrow to activate a manual response channel based on their horizontal directions. 
 
 ```{r}
 #| label: tbl-contrasts1-emp-exp4
@@ -965,8 +966,6 @@ knitr::include_graphics("../exp6_stopsignal/figures/model_results_80_90CI.png")
 
 TODO
 - add emprical delta-hazard with ci table for  soa2?
-
-- change exp1.  emp ci from 99% to 90%...
 
 - correct SOA labels in exp3 & exp4: -150 -250 (not -100 and -200)
 
