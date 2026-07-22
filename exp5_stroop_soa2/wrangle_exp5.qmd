@@ -205,6 +205,12 @@ raw %>%
 raw %>%
   distinct(pid,gen) %>%
   print(n=21)
+
+
+# vision information
+raw %>%
+  distinct(pid,glasses) %>%
+  print(n=21)
 ```
 
 Check percentage of right-censored obs. per subject

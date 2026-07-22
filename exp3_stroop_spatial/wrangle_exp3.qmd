@@ -105,7 +105,13 @@ raw %>%
 raw %>%
   distinct(pid,gen) %>%
   print(n=25)
-```
+
+# visio correction info
+raw %>%
+  distinct(pid,glasses) %>%
+  print(n=25)
+
+4*```
 
 # 2. Wrangle data 
 

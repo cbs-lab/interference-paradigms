@@ -105,6 +105,13 @@ raw %>%
 raw %>%
   distinct(pid,gen) %>%
   print(n=25)
+
+# vision information
+raw %>%
+  distinct(pid,glasses) %>%
+  print(n=25)
+
+
 ```
 
 # 2. Wrangle data 
@@ -181,6 +188,9 @@ summary(data$rt)
 # remove trials with RT < 0
 data <- data %>%
   filter(rt > 0)
+
+
+
 
 ```
 

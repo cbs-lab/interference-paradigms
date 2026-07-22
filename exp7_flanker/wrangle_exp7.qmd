@@ -113,6 +113,11 @@ raw %>%
 raw %>%
   distinct(pid,gen) %>%
   print(n=25)
+
+# vision information
+raw %>%
+  distinct(pid,glasses) %>%
+  print(n=25)
 ```
 
 # 2. Wrangle data 

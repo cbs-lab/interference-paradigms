@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-In this manual, accessory, Simon experiment, we manipulate the SOA between color onset and task-irrelevant location onset, next to the direction-location congruency.
+In this manual, accessory, Simon experiment, we manipulate the SOA between color onset and task-irrelevant location onset, next to the direction-location compatibility.
 
 # 0. Setup
 
@@ -101,6 +101,11 @@ raw %>%
 # gender information
 raw %>%
   distinct(pid,gen) %>%
+  print(n=25)
+
+# vision information
+raw %>%
+  distinct(pid,glasses) %>%
   print(n=25)
 ```
 
