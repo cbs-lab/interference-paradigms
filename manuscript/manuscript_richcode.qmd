@@ -129,7 +129,7 @@ Second, is the onset of the conflict build-up phase time-locked to the onset of 
 
 ```{r}
 #| label: fig-intro
-#| fig-cap: Trial design in each conflict paradigm. In the Stroop task, the word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the white spatial cue can appear before, during, or after the target display. In the flanker task, the flankers can appear together or after the central tareget. In the stop-signal task, the stop-signal appears after the go-stimulus. 
+#| fig-cap: Trial design in each conflict paradigm. In the Stroop task, the word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the white spatial cue can appear before, during, or after the target display. In the flanker task, the flankers can appear together or after the central target. In the stop-signal task, the stop-signal appears after the go-stimulus. 
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
