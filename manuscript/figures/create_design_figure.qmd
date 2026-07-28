@@ -1,0 +1,261 @@
+---
+title: "create_design_figure"
+format: html
+---
+
+```{r}
+## ---------------------------------------------------------------
+## Trial structure schematic for 5 conflict paradigms
+## (Stroop, Spatial Stroop, Simon, Flanker, Stop-signal)
+##
+## Each panel shows two overlapping "frames" (Frame 1 = first display,
+## Frame 2 = second display, shifted up-right and drawn behind Frame 1)
+## with a 45-degree "SOA" arrow placed to the RIGHT of the frame pair.
+##
+## Run in RStudio. Requires: tidyverse, patchwork
+## ---------------------------------------------------------------
+
+library(tidyverse)
+library(patchwork)
+# Note: unit() and arrow() come from grid, but ggplot2 already imports
+# and re-exports them, so no separate library(grid) call is needed
+# (and calling it explicitly can trigger namespace-unload errors on
+# some R/package-cache setups).
+
+# -----------------------------------------------------------------
+# 1. Global layout parameters
+# -----------------------------------------------------------------
+
+# shift is deliberately large: Frame 2's own stimuli must sit OUTSIDE
+# Frame 1's rectangle, otherwise they get drawn "inside" Frame 1's
+# opaque area and look like they belong to Frame 1.
+shift       <- 0.85    # how far Frame 2 is shifted up-right relative to Frame 1
+frame_w     <- 1.6      # frame width (horizontal rectangle, not square)
+frame_h     <- 1.0      # frame height
+dot_size    <- 2.2      # fixation dot size
+arrow_len   <- 0.08     # length of stimulus arrows (spatial stroop / flanker / stop-signal)
+sq_side       <- 0.18    # side length of small stimulus squares (e.g. Simon's red squares)
+sq_side_cue   <- 0.36    # the white-outline "target cue" square (Spatial Stroop F2 / Simon F1) --
+                          # deliberately larger than the arrows/squares in the other frame
+sq_side_stop  <- 0.32    # stop-signal square (enlarged)
+offset        <- 0.38    # horizontal distance of flanking stimuli from the fixation dot
+                          # (Spatial Stroop / Simon only -- increased per feedback)
+
+frame_border_colour <- "black"  # both Frame 1 and Frame 2 use the same border
+frame_border_lwd    <- 1
+
+# arrowhead / line styling -- made deliberately large so heads are
+# clearly visible in the final composite figure
+head_len_stim <- unit(0.28, "cm")   # arrowheads for in-frame stimulus arrows
+head_len_soa  <- unit(0.30, "cm")   # arrowheads for the (double-headed) SOA arrow
+lwd_stim      <- 1.3
+lwd_soa       <- 1.1
+
+# -----------------------------------------------------------------
+# 2. Small helper functions to draw stimuli
+# -----------------------------------------------------------------
+
+draw_dot <- function(x, y) {
+  annotate("point", x = x, y = y, size = dot_size, colour = "black")
+}
+
+draw_square <- function(x, y, colour = "black", fill = NA, side = sq_side) {
+  annotate("rect",
+           xmin = x - side / 2, xmax = x + side / 2,
+           ymin = y - side / 2, ymax = y + side / 2,
+           colour = colour, fill = fill, linewidth = 0.9)
+}
+
+draw_arrow <- function(x, y, direction = c("left", "right"),
+                        len = arrow_len, colour = "black",
+                        linewidth = lwd_stim) {
+  direction <- match.arg(direction)
+  half <- len / 2
+  if (direction == "left") {
+    x0 <- x + half; x1 <- x - half
+  } else {
+    x0 <- x - half; x1 <- x + half
+  }
+  annotate("segment",
+           x = x0, xend = x1, y = y, yend = y,
+           arrow = arrow(length = head_len_stim, type = "closed", angle = 25),
+           linewidth = linewidth, colour = colour, lineend = "round")
+}
+
+# Chevron: arrowhead ONLY, no shaft -- two short segments meeting at a
+# 90-degree angle (like a bare "<" or ">"). Used for Spatial Stroop,
+# Flanker, and Stop-signal per feedback. Both segments are drawn in a
+# single annotate() call (vector-valued x/y/xend/yend), so this still
+# returns one layer, just like the other draw_* helpers.
+draw_chevron <- function(x, y, direction = c("left", "right"),
+                          arm = arrow_len, colour = "black",
+                          linewidth = lwd_stim) {
+  direction <- match.arg(direction)
+  d <- arm / sqrt(2)   # horizontal AND vertical projection of each 45-degree arm
+  if (direction == "left") {
+    tip_x <- x - d; back_x <- x + d
+  } else {
+    tip_x <- x + d; back_x <- x - d
+  }
+  annotate("segment",
+           x = c(tip_x, tip_x), y = c(y, y),
+           xend = c(back_x, back_x), yend = c(y + d, y - d),
+           colour = colour, linewidth = linewidth, lineend = "round")
+}
+
+# -----------------------------------------------------------------
+# 3. Shared "scaffold": the two frames + SOA arrow (right side)
+# -----------------------------------------------------------------
+
+base_frames <- function(fill1 = "white", fill2 = "white") {
+  list(
+    # Frame 2 -- drawn first so it appears to sit BEHIND Frame 1,
+    # shifted up and to the right
+    annotate("rect",
+             xmin = shift, xmax = shift + frame_w,
+             ymin = shift, ymax = shift + frame_h,
+             fill = fill2, colour = frame_border_colour,
+             linewidth = frame_border_lwd, linetype = "solid"),
+
+    # Frame 1 -- drawn on top, in front
+    annotate("rect",
+             xmin = 0, xmax = frame_w,
+             ymin = 0, ymax = frame_h,
+             fill = fill1, colour = frame_border_colour, linewidth = frame_border_lwd),
+
+    # SOA arrow: double-headed, running exactly from Frame 1's
+    # bottom-right corner (frame_w, 0) to Frame 2's bottom-right
+    # corner (frame_w + shift, shift). Since both coordinates are
+    # offset by the same "shift", the segment is automatically at 45
+    # degrees, and it touches both frames' corners exactly.
+    annotate("segment",
+             x = frame_w, y = 0,
+             xend = frame_w + shift, yend = shift,
+             arrow = arrow(length = head_len_soa, type = "closed",
+                           angle = 25, ends = "both"),
+             linewidth = lwd_soa, lineend = "round"),
+
+    # "SOA" label just above/right of the arrow's midpoint
+    annotate("text",
+             x = frame_w + shift / 2 + 0.12,
+             y = shift / 2 + 0.06,
+             label = "SOA", fontface = "italic", size = 3.6, hjust = 0)
+  )
+}
+
+panel_theme <- theme_void() +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 12),
+        plot.margin = margin(8, 8, 8, 8))
+
+make_panel <- function(stimuli, title, fill1 = "white", fill2 = "white") {
+  ggplot() +
+    base_frames(fill1, fill2) +
+    stimuli +
+    coord_fixed(xlim = c(-0.25, 3.1), ylim = c(-0.25, 2.2), clip = "off") +
+    labs(title = title) +
+    panel_theme
+}
+
+# frame centers (used repeatedly below)
+c1 <- c(frame_w / 2, frame_h / 2)                 # Frame 1 centre
+c2 <- c(frame_w / 2 + shift, frame_h / 2 + shift)  # Frame 2 centre
+
+# -----------------------------------------------------------------
+# 4. Panel 1: Stroop
+#    F1: "GREEN" in black   |   F2: "GREEN" in green
+# -----------------------------------------------------------------
+
+stroop_stimuli <- list(
+  annotate("text", x = c1[1], y = c1[2], label = "GREEN",
+           colour = "black", size = 6.5, fontface = "bold"),
+  annotate("text", x = c2[1], y = c2[2], label = "GREEN",
+           colour = "forestgreen", size = 6.5, fontface = "bold")
+)
+
+p_stroop <- make_panel(stroop_stimuli, "Stroop")
+
+# -----------------------------------------------------------------
+# 5. Panel 2: Spatial Stroop
+#    F1: fixation dot + left-pointing arrow on each side (both point left)
+#    F2: fixation dot + white square outline to the left
+# -----------------------------------------------------------------
+
+spatial_stroop_stimuli <- list(
+  draw_dot(c1[1], c1[2]),
+  draw_chevron(c1[1] - offset, c1[2], direction = "left"),
+  draw_chevron(c1[1] + offset, c1[2], direction = "left"),
+
+  draw_dot(c2[1], c2[2]),
+  draw_square(c2[1] - offset, c2[2], colour = "white", fill = NA, side = sq_side_cue)
+)
+
+p_spatial_stroop <- make_panel(spatial_stroop_stimuli, "Accessory Spatial Stroop",
+                                fill1 = "grey80", fill2 = "grey80")
+
+# -----------------------------------------------------------------
+# 6. Panel 3: Simon
+#    F1: fixation dot + white square outline to the left
+#    F2: fixation dot + red square to the left AND right (negative SOA)
+# -----------------------------------------------------------------
+
+simon_stimuli <- list(
+  draw_dot(c1[1], c1[2]),
+  draw_square(c1[1] - offset, c1[2], colour = "white", fill = NA, side = sq_side_cue),
+
+  draw_dot(c2[1], c2[2]),
+  draw_square(c2[1] - offset, c2[2], colour = "red", fill = "red", side = sq_side),
+  draw_square(c2[1] + offset, c2[2], colour = "red", fill = "red", side = sq_side)
+)
+
+p_simon <- make_panel(simon_stimuli, "Accssory Simon", fill1 = "grey80", fill2 = "grey80")
+
+# -----------------------------------------------------------------
+# 7. Panel 4: Flanker
+#    F1: central left-pointing arrow (target)
+#    F2: same target + 4 right-pointing flankers (top/bottom/left/right)
+# -----------------------------------------------------------------
+
+flanker_offset <- 0.26
+
+flanker_stimuli <- list(
+  draw_chevron(c1[1], c1[2], direction = "left"),
+
+  draw_chevron(c2[1], c2[2], direction = "left"),                       # target (unchanged)
+  draw_chevron(c2[1], c2[2] + flanker_offset, direction = "right"),     # top
+  draw_chevron(c2[1], c2[2] - flanker_offset, direction = "right"),     # bottom
+  draw_chevron(c2[1] - flanker_offset, c2[2], direction = "right"),     # left
+  draw_chevron(c2[1] + flanker_offset, c2[2], direction = "right")      # right
+)
+
+p_flanker <- make_panel(flanker_stimuli, "Flanker")
+
+# -----------------------------------------------------------------
+# 8. Panel 5: Stop-signal
+#    F1: left-pointing arrow (go stimulus)
+#    F2: red square outline in the centre (stop-signal)
+# -----------------------------------------------------------------
+
+stopsignal_stimuli <- list(
+  draw_chevron(c1[1], c1[2], direction = "left"),
+  draw_square(c2[1], c2[2], colour = "red", fill = NA, side = sq_side_stop)
+)
+
+p_stopsignal <- make_panel(stopsignal_stimuli, "Stop-signal")
+
+# -----------------------------------------------------------------
+# 9. Combine all 5 panels in a single row and save as PNG
+# -----------------------------------------------------------------
+
+final_figure <- (p_stroop | p_spatial_stroop | p_simon | p_flanker | p_stopsignal) +
+  plot_annotation(
+    title = "Trial structure across paradigms",
+    theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 15))
+  )
+
+ggsave(
+  filename = "manuscript/figures/trial_structure_figure.png",
+  plot     = final_figure,
+  width    = 20, height = 4.6, dpi = 300, bg = "white"
+)
+```
+

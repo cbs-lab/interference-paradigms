@@ -23,7 +23,9 @@ affiliations:
     name: ETH Zurich
     department: Department of Health Sciences and Technology
 abstract: |
-  Conflict tasks such as the Stroop, Simon, and flanker tasks have been central to understanding cognitive control, yet the mechanisms underlying the emergence and resolution of interference effects remain debated. Traditional accounts emphasize processing speed differences, automaticity, or selective attention failures, but these theories typically lack precise temporal predictions about when in the response time distribution conflict should emerge. We ground our predictions in the dual-route and activation-suppression frameworks, which hold (a) that task-relevant and task-irrelevant stimulus dimensions are processed in parallel through separate pathways (automatic and controlled, resp.) with potentially different transmission speeds, and that their convergence on dual manual response channels triggers response competition and a global increase in response threshold, and (b) that inhibition of automatic response activation is detectable in the slower responses. Critically, this architecture predicts that (a) conflict effects should be time-locked to the onset of task-irrelevant information — shifting by an amount equal to any SOA manipulation — rather than being locked to relevant information onset or complete stimulus onset, and (b) that premature response activation should not passively decay. We tested these prediction across five experiments (manual Stroop, accessory spatial Stroop, accessory Simon, flanker, and stop-signal tasks) using SOA manipulations and delta-hazard plots derived from discrete-time event history analysis. We additionally tested how the response deadline affects the Stroop effect. In sharp contrast to classic delta-plots, delta-hazard plots reveal that interference effects in the flanker task emerge at a fixed latency following task-irrelevant stimulus onset, shifting predictably with SOA. In the stop-signal task, the suppression effect is also completely time-locked to stop-signal onset, suggesting that the basal ganglia implement a common time-locked architecture for both response activation and inhibition processes. In the Stroop and Simon tasks, we so far found evidence for at least partial time-locking. Furthermore, our data for negative SOAs in the spatial Stroop and Simon tasks are more compatible with active inhibition than passive decay of premature response activation. Although these findings require replication with larger samples, they provide preliminary evidence for domain-general mechanisms of parallel processing and active response inhibition across conflict paradigms, visualize inter-individual differences in processing strategies, and demonstrate how event history analysis can adjudicate between cognitive control theories that make indistinguishable predictions when using traditional mean RT comparisons.
+  Goal-directed behavior requires cognitive control processes to deal with conflicting information. Recently, several computational models of conflict processing in the Stroop, Simon, and flanker tasks have appeared. To select between these models, and given the existence of error-cancellation processes operating within 100 ms, we need a response time (RT) data analysis method with much higher temporal resolution than orthodox methods (mean RT, quantile plot, delta plot).
+  Here we apply event history and speed-accuracy tradeoff analyses to manual RT and accuracy data from seven experiments spanning five conflict paradigms — Stroop, spatial Stroop, Simon, flanker, and stop-signal — in which we manipulate the stimulus-onset-asynchrony between task-relevant and task-irrelevant stimulus dimensions (e.g., word and color in Stroop; go-stimulus and stop-signal in stop-signal).
+  In contrast to classic delta plots, our results reveal (a) a conflict build-up phase followed by a conflict resolution phase within a trial; (b) time-locking of the onset of the task-irrelevant dimension's effect on performance — congruency effects for Stroop, Simon, flanker, and spatial Stroop, and suppression effects for stop-signal — to its presentation (perfect for flanker and stop-signal; partial for Stroop and Simon; absent for our spatial Stroop task); and (c) that premature location-triggered response activation in the Simon and spatial Stroop tasks is actively inhibited. The implications for a temporal science of behavior and for computational model development and selection are discussed.
 keywords: [conflict, interference, event history analysis, relative speed of processing, active response suppression]
 bibliography: references.bib
 csl: apa.csl
@@ -84,7 +86,67 @@ library(tinytable)
 
 # Introduction
 
-Cognitive control tasks that measure conflict between competing sources of information have been fundamental to understanding selective attention, inhibitory control, and executive function [@macleodHalfCenturyResearch1991; @luInfluenceIrrelevantLocation1995; @kornblumDimensionalOverlapCognitive1990]. Classic paradigms such as the Stroop task, Simon task, and flanker task share a common feature: they present relevant task information alongside irrelevant information that can either facilitate or interfere with the correct response [@eriksenEffectsNoiseLetters1974; @simonReactionsSourceStimulation1969; @stroopStudiesInterferenceSerial1935]. Despite decades of research, the precise mechanisms underlying the emergence and resolution of conflict effects remain debated, with competing accounts emphasizing processing speed differences, automaticity, attentional selection, and/or response-level competition [@macleodHalfCenturyResearch1991; @proctorReactionTimeDistribution2011].
+Goal-directed behavior requires the active maintenance of a task set and cognitive control processes such as the detection and resolution of possible conflict, including suppression of premature or habitual responses (Kornblum, 1991; Ridderinkhof, 2002; Proctor, Miles, & Baroni, 2011). Classic conflict paradigms such as the Stroop, Simon, and flanker tasks tap into these processes: they present task-relevant information alongside task-irrelevant information that can either facilitate or interfere with the correct response (Eriksen & Eriksen, 1974; Simon, 1968; Stroop, 1969). For example, in the classic Stroop task participants are asked to name the color in which color words are written while ignoring the meaning of the word. The congruency or conflict effect is defined as the difference in mean response time (RT) between two conditions: people respond faster when stimulus dimensions match (congruent condition; e.g., the word GREEN presented in green color) compared to mismatch (incongruent condition; e.g., the word RED presented in green color). We selected five conflict paradigms — Stroop, Simon, flanker, spatial Stroop, and stop-signal — because they differ in relevant and irrelevant stimulus dimensions, allowing a convergent test of whether the temporal principles we investigate generalize across paradigms rather than reflecting an artifact of any single task.
+
+While early theories did not make precise temporal predictions about when conflict emerges, peaks, and resolves, more recent computational models do (Hübner, Steinhauser, & Lehle, 2010; Janczyk, MacKenzie, Ulrich, & Koob, 2026; Lee & Sewell, 2024; Miller & Schwarz, 2021; Mittelstädt et al., 2022; Ulrich, Schröter, Leuthold, & Birngruber, 2015; White, Ratcliff, & Starns, 2011). Selecting between these models is difficult for two reasons: model mimicry, whereby architecturally distinct accounts fit the same aggregate RT data equally well, and the fact that error-cancellation processes operate within 100 ms (Varga et al., 2025) — a timescale that orthodox RT summary methods (mean RT, quantile plots, delta plots) are not built to resolve. What is needed is an RT analysis tool with substantially higher temporal resolution.
+
+Discrete-time event history analysis (EHA) provides such a tool: it studies the occurrence and timing of events, such as button-press responses (Panis, Schmidt, Wolkersdorfer, & Schmidt, 2020), by binning post-stimulus-onset time and modelling the discrete-time hazard function of event occurrence (Panis & Ramsey, 2026). Where mean RT discards all temporal information and the quantile-based delta plot downplays the passage of absolute time, the hazard function yields an online measure of performance — analogous to reaching movements or gaze trajectories — by estimating the conditional probability of a response in bin t given no prior response, tracked as a function of accumulating waiting time. Rather than the forced-response methodology used elsewhere (Sellers, Zhang, Zhou, Jonides, & Lee, 2026), we employ free-RT paradigms with a relatively short response deadline, capturing the earliest responses already around 200 ms post-stimulus (Panis & Schmidt, 2016). We extend this with a speed-accuracy tradeoff analysis, plotting conditional accuracy functions (CAFs) — accuracy as a function of RT (Heitz, 2014).
+
+Using this approach across a series of experiments (see @tbl-intro), we address three research questions about the temporal dynamics of conflict processing.
+
+
+```{r}
+#| label: tbl-intro
+#| tbl-cap: Overview experiments.
+#| echo: false
+
+methods_table <- data.frame(
+  Exp = c("1A", "1B", "1C", "2", "3", "4", "5"),
+  Name       = c("Stroop_soa1", "Stroop_deadline", "Stroop_soa2", "accessory spatial Stroop", "accessory Simon", "Flanker", "Stop-signal"),
+  N     = c(20, 20, 20, 20, 20, 10, 20),
+  SOAs       = c("0 / -50 / -100 / -200",   # plain string, no paste needed
+                 "0",                          # empty cell
+                 "0 / -33 / -67 / -100",
+                 "0 / 50 / 100 / -150 / -250",
+                 "0 / 50 / 100 / -150 / -250",
+                 "0 / 33 / 67 / 100",
+                 "100 / 133 / 167 / 200"),
+  Deadline = c("600", "2000/1200/800", "1200", "600", "600", "600", "600"),
+  Relevant = c("color", "color", "color", "arrow direction", "color", "arrow direction", "arrow direction"),
+  Irrelevant = c("word", "word", "word", "location", "location", "arrow direction", "stop-signal")
+)
+
+tinytable::tt(
+  head(methods_table, 7),
+  digits = 2,
+  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first."
+)
+```
+
+First, what is the time course of conflict effects in the hazard function of response occurrence? Because EHA can reveal successive temporal phases or states within a RT distribution, it might allow us to separate the overall interference effect within a trial into an early conflict build-up phase and a later conflict resolution phase. We will compare delta plots with delta-hazard plots in their ability to reveal such temporally precise phases in RT data.
+
+Second, is the onset of the conflict build-up phase time-locked to the onset of the task-irrelevant stimulus dimension? According to dual-route theories, relevant and irrelevant stimulus dimensions are processed in parallel through an "automatic" and a "controlled" pathway, respectively, during the initial feed-forward sweep of processing from vision to response selection (De Jong, Liang, & Lauber, 1994; Ridderinkhof, 1994). Because each route's transmission time is fixed relative to its own input onset, any shift in the onset of the irrelevant dimension should produce an equivalent shift in the moment response competition appears in the RT-hazard distribution — that is, the conflict effect should be time-locked to irrelevant-dimension onset. We use stimulus-onset-asynchrony (SOA) manipulations to test for time-locking (@fig-intro). Furthermore, if a conflict effect proves perfectly time-locked to irrrelevant-dimension onset, this also yields a behavioral estimate of the minimal time a stimulus dimension needs to initiate a hazard-detectable response-conflict effect — a "sensor-to-motor time" that future studies could use to benchmark other dimensions and paradigms.
+
+```{r}
+#| label: fig-intro
+#| fig-cap: Trial design in each conflict paradigm. In the Stroop task, the word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the white spatial cue can appear before, during, or after the target display. In the flanker task, the flankers can appear together or after the central tareget. In the stop-signal task, the stop-signal appears after the go-stimulus. 
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("figures/trial_structure_figure.png")
+```
+
+
+Third, is automatic, premature, location-triggered response activation — as seen in the Simon and spatial Stroop tasks — selectively and actively inhibited, or does it passively decay (Hommel, 1994; Liu & Proctor, 1995)? In these task, a surface feature of the target is relevant and its location irrelevant. In the accessory versions of the Simon and spatial Stroop tasks, the irrelevant location information is provided by a separate spatial cue (@fig-intro). According to the activation-suppression account, automatic activation from irrelevant location information is selectively suppressed, and this suppression requires some time to build up (Ridderinkhof, 2002); it should be visible in the CAFs as a temporally localized, early dip for *congruent* conditions (the suppression profile), given appropriate negative SOAs (Panis, 2020). Testing whether this profile is time-locked to the target or to the spatial cue lets us adjudicate between the two accounts: passive decay predicts time-locking to the location cue, while active, target-triggered inhibition predicts time-locking to the target (Panis & Schmidt, 2016). 
+
+We extend this logic to a second form of suppression by including a stop-signal task, in which the go-stimulus is the relevant dimension and the later stop-signal serves as the irrelevant dimension. If global suppression is triggered by stop-signal detection, then the onset of the resulting suppression effect in the hazard function — relative to target-only (no stop-signal) trials — should be time-locked to stop-signal onset, providing a direct comparison of selective and global suppression timing within the same analytic framework.
+
+In sum, by analyzing manual choice RT and timed accuracy data using EHA and CAFs, respectively, we aim to (a) provide a fresh view on the time course of interference effects across Stroop, Simon, flanker, and spatial Stroop tasks, (b) use SOA manipulations to test whether their onset in the RT distribution is time-locked to the appearance of the task-irrelevant stimulus dimension, and (c) compare the time-locking of selective (Simon, spatial Stroop) and global (stop-signal) response suppression effects. Note that Experiment 1B is a follow-up on 1A, and Experiment 1C is a direct replication of 1A with a different response deadline and different SOA values.
+
+
+
+<!--Cognitive control tasks that measure conflict between competing sources of information have been fundamental to understanding selective attention, inhibitory control, and executive function [@macleodHalfCenturyResearch1991; @luInfluenceIrrelevantLocation1995; @kornblumDimensionalOverlapCognitive1990]. Classic paradigms such as the Stroop task, Simon task, and flanker task share a common feature: they present relevant task information alongside irrelevant information that can either facilitate or interfere with the correct response [@eriksenEffectsNoiseLetters1974; @simonReactionsSourceStimulation1969; @stroopStudiesInterferenceSerial1935]. Despite decades of research, the precise mechanisms underlying the emergence and resolution of conflict effects remain debated, with competing accounts emphasizing processing speed differences, automaticity, attentional selection, and/or response-level competition [@macleodHalfCenturyResearch1991; @proctorReactionTimeDistribution2011].
 
 A critical limitation of traditional analyses is their reliance on mean reaction times (RTs) aggregated across trials. While mean RT differences between congruent and incongruent conditions demonstrate that conflict exists, they provide limited insight into the temporal dynamics of how conflict emerges and resolves during information processing. Recent methodological advances, particularly the application of event history analysis to RT distributions, offer a more temporally precise window into cognitive processing [@allisonDiscreteTimeMethodsAnalysis1982; @panisAnalyzingResponseTimes2020; @panisEventHistoryAnalysis2025]. Delta-hazard plots, which depict the difference in response probability between two conditions conditional on a certain amount of waiting time, can reveal when conflict effects emerge and peak relative to stimulus presentation [@panisHowCanWe2020].
 
@@ -123,41 +185,12 @@ Finally, if the basal ganglia implement (active and selective) response inhibiti
 We report five experiments examining conflict tasks that vary in the nature of relevant and irrelevant information (@tbl-methods). Experiment 1 uses the manual Stroop task, where word meaning (irrelevant) and ink color (relevant) are integrated features of the same object. Experiment 2 employs the accessory spatial Stroop task, where two identical arrows appear to the left and right of fixation and participants respond to arrow direction while a location cue in the form of an outline white square (irrelevant) appears around one of the arrows. Experiment 3 employs the accessory Simon task, where two identical color patches appear to the left and right of fixation and participants respond to color identity while a location cue (irrelevant) provides spatially compatible or incompatible information. Experiment 4 uses the Eriksen flanker task, where a central arrow is surrounded by four flanking arrows that point either in the same (congruent) or opposite (incongruent) direction as the target. Experiment 5 applies the approach to the stop-signal task, where a stop signal appears at varying delays after the go stimulus and participants must withhold their response. Across all experiments, participants performed speeded two-choice manual response tasks while we manipulated the SOA between relevant and irrelevant information.
 
 
-```{r}
-#| label: tbl-methods
-#| tbl-cap: Overview experiments.
-#| echo: false
-
-methods_table <- data.frame(
-  Exp = c("1A", "1B", "1C", "2", "3", "4", "5"),
-  Name       = c("Stroop_soa1", "Stroop_deadline", "Stroop_soa2", "accessory spatial Stroop", "accessory Simon", "Flanker", "Stop-signal"),
-  N     = c(20, 20, 20, 20, 20, 10, 20),
-  SOAs       = c("0 / -50 / -100 / -200",   # plain string, no paste needed
-                 "0",                          # empty cell
-                 "0 / -33 / -67 / -100",
-                 "0 / 50 / 100 / -150 / -250",
-                 "0 / 50 / 100 / -150 / -250",
-                 "0 / 33 / 67 / 100",
-                 "100 / 133 / 167 / 200"),
-  Deadline = c("600", "2000/1200/800", "1200", "600", "600", "600", "600"),
-  Relevant = c("color", "color", "color", "arrow direction", "color", "arrow direction", "arrow direction"),
-  Irrelevant = c("word", "word", "word", "location", "location", "arrow direction", "stop-signal")
-)
-
-tinytable::tt(
-  head(methods_table, 7),
-  digits = 2,
-  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first."
-)
-
-
-```
-
-
 
 We analyzed RT distributions using discrete-time event history analysis, computing discrete-time hazard functions that represent the probability of responding within each time bin conditional on not having responded earlier [@panisEventHistoryAnalysis2025]. By subtracting hazard functions between conditions, we obtain delta-hazard plots that reveal precisely when conflict effects emerge and how they evolve, dissolve, or reverse over time within a trial. This approach offers several methodological advantages over traditional analyses. First, delta-hazard plots preserve the entire temporal structure of conflict effects rather than collapsing them into single mean values or a set of quantiles as in classic delta-plots [@proctorReactionTimeDistribution2011]. Second, SOA manipulations allow us to dissociate when different sources of information become available, providing a critical test of time-locking predictions once arrival times are taken into account. Third, examining multiple conflict paradigms allows us to assess whether a common temporal signature exists across tasks or whether different tasks recruit distinct processing mechanisms. Fourth, the same approach can be used to create delta-ca plots, i.e., the difference in response accuracy between two conditions conditional on response occurrence in a small time period.
 
-The results bear directly on longstanding theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. If early response conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel processing and response competition operating at the level of response selection. If time-locking varies across tasks, this would suggest that task-specific factors — such as whether dimensions are integral or separable, whether conflict is spatial or semantic, or whether irrelevant information is continuous or discrete — modulate the temporal dynamics of conflict. Such findings would inform computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.
+The results bear directly on longstanding theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. If early response conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel processing and response competition operating at the level of response selection. If time-locking varies across tasks, this would suggest that task-specific factors — such as whether dimensions are integral or separable, whether conflict is spatial or semantic, or whether irrelevant information is continuous or discrete — modulate the temporal dynamics of conflict. Such findings would inform computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.-->
+
+
 
 <!-- old intro
 
