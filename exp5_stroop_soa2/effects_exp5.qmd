@@ -513,8 +513,8 @@ epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   ) %>% # 80000 x 5
   mutate(
     `0vs33` = `-33 ms` - `0 ms`,
-    `33vs67` = `-33 ms` - `-67 ms`,
-    `67vs100` = `-67 ms` - `-100 ms`
+    `33vs67` = `-67 ms` - `-33 ms`,
+    `67vs100` = `-100 ms` - `-67 ms`
   ) %>%
   select(-c(`0 ms`, `-33 ms`, `-67 ms`, `-100 ms`)) %>%
   pivot_longer(

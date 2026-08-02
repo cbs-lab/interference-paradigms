@@ -19,7 +19,7 @@ from the models_exp1.qmd script.
 ## load packages
 pkg <- c(
   "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr"
+  "tidybayes", "bayesplot", "future", "modelr", "osfr"
 )
 
 lapply(pkg, library, character.only = TRUE)
@@ -499,6 +499,540 @@ p11 <- ggplot(epreds_grand_diffs, aes(
 
 p11
 ```
+
+### Test joint probabilities.
+
+```{r}
+# ── 1. Setup: target contrast and helper to pull aligned draw-vectors ──
+target_contrast <- "congr-incongr"
+
+get_diff <- function(tb, soa_label) {
+  epreds_grand_diffs %>%
+    filter(contrast == target_contrast, timebin == tb, soa == soa_label) %>%
+    arrange(.draw) %>%
+    pull(diff)
+}
+
+# ── 2. Build per-SOA draw matrices (bins 4–10) ──
+bins <- 4:10  # bins modeled in qmd (200–500ms)
+
+build_matrix <- function(soa_label, bins = 4:10) {
+  mat <- sapply(bins, function(b) get_diff(b, soa_label))
+  colnames(mat) <- bins
+  mat
+}
+
+mat_200 <- build_matrix("-200 ms")
+mat_100 <- build_matrix("-100 ms")
+mat_50  <- build_matrix("-50 ms")
+mat_0   <- build_matrix("0 ms")
+
+# ── 3. Noise-floor threshold for "reliably positive" (used in shift & monotonicity) ──
+sd_full_range <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", timebin %in% 4:10) %>%
+  dplyr::group_by(timebin) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop")
+
+sd_full_range
+
+noise_floor_bin4 <- sd_full_range %>% filter(timebin == 4) %>% pull(sd_diff)
+noise_floor_bin4  # 0.00298
+
+threshold_3sd <- noise_floor_bin4 * 3
+threshold_3sd  # 0.008929799
+
+# ── 4. ROPE for null-predecessor criterion ──
+sd_per_cell <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr") %>%
+  dplyr::group_by(timebin, soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::arrange(soa, timebin)
+
+noise_floor <- sd_per_cell %>%
+  filter(timebin %in% 4:7) %>%
+  summarise(mean_sd = mean(sd_diff)) %>%
+  pull(mean_sd)
+
+rope <- noise_floor * 0.5
+rope  # 0.008086899
+
+# ── 5. Locate each SOA's empirical onset bin, per posterior draw ──
+threshold <- threshold_3sd  # 0.008929799
+
+first_positive_bin <- function(mat, bins = 4:10, thresh = threshold) {
+  apply(mat, 1, function(row) {
+    idx <- which(row > thresh)
+    if (length(idx) == 0) return(NA_integer_)
+    bins[min(idx)]
+  })
+}
+
+onset_200 <- first_positive_bin(mat_200)
+onset_100 <- first_positive_bin(mat_100)
+onset_50  <- first_positive_bin(mat_50)
+onset_0   <- first_positive_bin(mat_0)
+
+# ── 6. Criterion 1 — Shift (±1 bin tolerance) ──
+predicted_onset <- c(`-200 ms` = 4, `-100 ms` = 6, `-50 ms` = 7, `0 ms` = 8)
+
+shift_200 <- abs(onset_200 - predicted_onset["-200 ms"]) <= 1
+shift_100 <- abs(onset_100 - predicted_onset["-100 ms"]) <= 1
+shift_50  <- abs(onset_50  - predicted_onset["-50 ms"])  <= 1
+shift_0   <- abs(onset_0   - predicted_onset["0 ms"])    <= 1
+
+p_shift <- mean(shift_200 & shift_100 & shift_50 & shift_0, na.rm = TRUE)
+p_shift
+
+# ── 7. Criterion 2 — Null-predecessor (single bin, per SOA) ──
+c2_200 <- abs(get_diff(4, "-200 ms")) < rope
+c2_100 <- abs(get_diff(5, "-100 ms")) < rope
+c2_50  <- abs(get_diff(6, "-50 ms"))  < rope
+c2_0   <- abs(get_diff(7, "0 ms"))    < rope
+
+p_null_predecessor <- mean(c2_200 & c2_100 & c2_50 & c2_0)
+p_null_predecessor
+
+# ── 8. Criterion 3 — Monotonicity (onset-bin ordering) ──
+monotonic <- (onset_200 <= onset_100) & (onset_100 <= onset_50) & (onset_50 <= onset_0)
+p_monotonic <- mean(monotonic, na.rm = TRUE)
+p_monotonic
+
+# ── 9. Marginal diagnostics ──
+tibble(
+  criterion = c("shift_200","shift_100","shift_50","shift_0",
+                "null_200","null_100","null_50","null_0"),
+  p_marginal = c(mean(shift_200, na.rm=TRUE), mean(shift_100, na.rm=TRUE),
+                 mean(shift_50, na.rm=TRUE), mean(shift_0, na.rm=TRUE),
+                 mean(c2_200), mean(c2_100), mean(c2_50), mean(c2_0))
+)
+
+tibble(
+  comparison = c("200<=100", "100<=50", "50<=0"),
+  p_marginal = c(mean(onset_200 <= onset_100, na.rm=TRUE),
+                 mean(onset_100 <= onset_50, na.rm=TRUE),
+                 mean(onset_50  <= onset_0,  na.rm=TRUE))
+)
+
+# ── 10. Supplementary: ROPE sensitivity check (for null-predecessor) ──
+rope_values <- c(0.005, noise_floor * 0.5, 0.02)
+
+sensitivity <- map_dfr(rope_values, function(r) {
+  tibble(
+    rope = r,
+    soa200 = mean(abs(get_diff(4, "-200 ms")) < r),
+    soa100 = mean(abs(get_diff(5, "-100 ms")) < r),
+    soa50  = mean(abs(get_diff(6, "-50 ms"))  < r),
+    soa0   = mean(abs(get_diff(7, "0 ms"))    < r)
+  )
+})
+sensitivity
+```
+
+test fixed latency hyposthesis
+
+```{r}
+# Re-express each SOA's empirical onset bin (color-onset-referenced, in bin units)
+# as an absolute latency from WORD onset, in ms.
+
+soa_ms <- c(`-200 ms` = 200, `-100 ms` = 100, `-50 ms` = 50, `0 ms` = 0)
+
+latency_200 <- (onset_200 * 50) + soa_ms["-200 ms"]
+latency_100 <- (onset_100 * 50) + soa_ms["-100 ms"]
+latency_50  <- (onset_50  * 50) + soa_ms["-50 ms"]
+latency_0   <- (onset_0   * 50) + soa_ms["0 ms"]
+
+# Per-draw spread across the four word-onset-referenced latencies:
+# a truly fixed latency implies these four values should be nearly equal within a draw.
+latency_mat <- cbind(latency_200, latency_100, latency_50, latency_0)
+
+latency_range <- apply(latency_mat, 1, function(x) max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
+
+tolerance <- 50  # one bin-width; justify via noise floor if possible
+p_fixed_latency <- mean(latency_range <= tolerance, na.rm = TRUE)
+p_fixed_latency
+
+# Descriptive summary: does the estimated latency actually converge around ~400ms?
+tibble(
+  soa = c("-200 ms", "-100 ms", "-50 ms", "0 ms"),
+  mean_latency   = c(mean(latency_200, na.rm=TRUE), mean(latency_100, na.rm=TRUE),
+                      mean(latency_50,  na.rm=TRUE), mean(latency_0,   na.rm=TRUE)),
+  median_latency = c(median(latency_200, na.rm=TRUE), median(latency_100, na.rm=TRUE),
+                      median(latency_50,  na.rm=TRUE), median(latency_0,   na.rm=TRUE))
+)
+```
+
+```{r}
+# Convergence test excluding -200ms: does -100/-50/0ms cluster tightly on their own?
+latency_mat_3 <- cbind(latency_100, latency_50, latency_0)
+
+latency_range_3 <- apply(latency_mat_3, 1, function(x) max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
+
+tolerance <- 50  # same as before, one bin-width
+p_fixed_latency_3 <- mean(latency_range_3 <= tolerance, na.rm = TRUE)
+p_fixed_latency_3
+
+# For comparison: how much does -200ms alone widen the range?
+# (mean/median difference between the 4-SOA range and the 3-SOA range)
+latency_range_4 <- apply(cbind(latency_200, latency_100, latency_50, latency_0), 1,
+                          function(x) max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
+
+tibble(
+  version = c("4 SOAs (incl. -200ms)", "3 SOAs (excl. -200ms)"),
+  mean_range   = c(mean(latency_range_4, na.rm=TRUE), mean(latency_range_3, na.rm=TRUE)),
+  median_range = c(median(latency_range_4, na.rm=TRUE), median(latency_range_3, na.rm=TRUE)),
+  p_within_50ms = c(mean(latency_range_4 <= 50, na.rm=TRUE), mean(latency_range_3 <= 50, na.rm=TRUE))
+)
+```
+
+
+
+same for three
+
+```{r}
+# ── 1. Setup: target contrast and helper to pull aligned draw-vectors ──
+target_contrast <- "congr-incongr"
+
+get_diff <- function(tb, soa_label) {
+  epreds_grand_diffs %>%
+    filter(soa != "-200 ms") %>%
+    filter(contrast == target_contrast, timebin == tb, soa == soa_label) %>%
+    arrange(.draw) %>%
+    pull(diff)
+}
+
+# ── 2. Build per-SOA draw matrices (bins 4–10) ──
+bins <- 4:10  # bins modeled in qmd (200–500ms)
+
+build_matrix <- function(soa_label, bins = 4:10) {
+  mat <- sapply(bins, function(b) get_diff(b, soa_label))
+  colnames(mat) <- bins
+  mat
+}
+
+
+mat_100 <- build_matrix("-100 ms")
+mat_50  <- build_matrix("-50 ms")
+mat_0   <- build_matrix("0 ms")
+
+# ── 3. Noise-floor threshold for "reliably positive" (used in shift & monotonicity) ──
+sd_full_range <- epreds_grand_diffs %>%
+  filter(soa != "-200 ms") %>%
+  dplyr::filter(contrast == "congr-incongr", timebin %in% 4:10) %>%
+  dplyr::group_by(timebin) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop")
+
+sd_full_range
+
+noise_floor_bin4 <- sd_full_range %>% filter(timebin == 4) %>% pull(sd_diff)
+noise_floor_bin4  # 0.00298
+
+threshold_3sd <- noise_floor_bin4 * 3
+threshold_3sd  # 0.008929799
+
+# ── 4. ROPE for null-predecessor criterion ──
+sd_per_cell <- epreds_grand_diffs %>%
+  dplyr::filter(soa != "-200 ms") %>%
+  dplyr::filter(contrast == "congr-incongr") %>%
+  dplyr::group_by(timebin, soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::arrange(soa, timebin)
+
+noise_floor <- sd_per_cell %>%
+  filter(timebin %in% 4:7) %>%
+  summarise(mean_sd = mean(sd_diff)) %>%
+  pull(mean_sd)
+
+rope <- noise_floor * 0.5
+rope  # 0.008086899
+
+# ── 5. Locate each SOA's empirical onset bin, per posterior draw ──
+threshold <- threshold_3sd  # 0.008929799
+
+first_positive_bin <- function(mat, bins = 4:10, thresh = threshold) {
+  apply(mat, 1, function(row) {
+    idx <- which(row > thresh)
+    if (length(idx) == 0) return(NA_integer_)
+    bins[min(idx)]
+  })
+}
+
+
+onset_100 <- first_positive_bin(mat_100)
+onset_50  <- first_positive_bin(mat_50)
+onset_0   <- first_positive_bin(mat_0)
+
+# ── 6. Criterion 1 — Shift (±1 bin tolerance) ──
+predicted_onset <- c(`-100 ms` = 6, `-50 ms` = 7, `0 ms` = 8)
+
+
+shift_100 <- abs(onset_100 - predicted_onset["-100 ms"]) <= 1
+shift_50  <- abs(onset_50  - predicted_onset["-50 ms"])  <= 1
+shift_0   <- abs(onset_0   - predicted_onset["0 ms"])    <= 1
+
+p_shift <- mean(shift_100 & shift_50 & shift_0, na.rm = TRUE)
+p_shift
+
+# ── 7. Criterion 2 — Null-predecessor (single bin, per SOA) ──
+
+c2_100 <- abs(get_diff(5, "-100 ms")) < rope
+c2_50  <- abs(get_diff(6, "-50 ms"))  < rope
+c2_0   <- abs(get_diff(7, "0 ms"))    < rope
+
+p_null_predecessor <- mean(c2_100 & c2_50 & c2_0)
+p_null_predecessor
+
+# ── 8. Criterion 3 — Monotonicity (onset-bin ordering) ──
+monotonic <- (onset_100 <= onset_50) & (onset_50 <= onset_0)
+p_monotonic <- mean(monotonic, na.rm = TRUE)
+p_monotonic
+
+# ── 9. Marginal diagnostics ──
+tibble(
+  criterion = c("shift_100","shift_50","shift_0",
+                "null_100","null_50","null_0"),
+  p_marginal = c(mean(shift_100, na.rm=TRUE),
+                 mean(shift_50, na.rm=TRUE), mean(shift_0, na.rm=TRUE),
+                 mean(c2_100), mean(c2_50), mean(c2_0))
+)
+
+tibble(
+  comparison = c("100<=50", "50<=0"),
+  p_marginal = c(mean(onset_100 <= onset_50, na.rm=TRUE),
+                 mean(onset_50  <= onset_0,  na.rm=TRUE))
+)
+
+# ── 10. Supplementary: ROPE sensitivity check (for null-predecessor) ──
+rope_values <- c(0.005, noise_floor * 0.5, 0.02)
+
+sensitivity <- map_dfr(rope_values, function(r) {
+  tibble(
+    rope = r,
+    soa100 = mean(abs(get_diff(5, "-100 ms")) < r),
+    soa50  = mean(abs(get_diff(6, "-50 ms"))  < r),
+    soa0   = mean(abs(get_diff(7, "0 ms"))    < r)
+  )
+})
+sensitivity
+```
+
+
+
+
+
+
+
+
+
+
+
+
+old...
+
+
+First, locate each SOA's empirical onset bin, per posterior draw
+
+
+```{r}
+bins <- 4:10  # bins modeled in your qmd (200–500ms)
+
+build_matrix <- function(soa_label, bins = 4:10) {
+  mat <- sapply(bins, function(b) get_diff(b, soa_label))
+  colnames(mat) <- bins
+  mat
+}
+
+mat_200 <- build_matrix("-200 ms")
+mat_100 <- build_matrix("-100 ms")
+mat_50  <- build_matrix("-50 ms")
+mat_0   <- build_matrix("0 ms")
+
+# per-draw first bin where delta-hazard turns positive
+first_positive_bin <- function(mat, bins = 4:10) {
+  apply(mat, 1, function(row) {
+    idx <- which(row > 0.05)
+    if (length(idx) == 0) return(NA_integer_)
+    bins[min(idx)]
+  })
+}
+
+onset_200 <- first_positive_bin(mat_200)
+onset_100 <- first_positive_bin(mat_100)
+onset_50  <- first_positive_bin(mat_50)
+onset_0   <- first_positive_bin(mat_0)
+```
+
+Criterion 1 — Shift (±1 bin tolerance)
+
+```{r}
+predicted_onset <- c(`-200 ms` = 5, `-100 ms` = 6, `-50 ms` = 7, `0 ms` = 8)
+
+shift_200 <- abs(onset_200 - predicted_onset["-200 ms"]) <= 1
+shift_100 <- abs(onset_100 - predicted_onset["-100 ms"]) <= 1
+shift_50  <- abs(onset_50  - predicted_onset["-50 ms"])  <= 1
+shift_0   <- abs(onset_0   - predicted_onset["0 ms"])    <= 1
+
+p_shift <- mean(shift_200 & shift_100 & shift_50 & shift_0, na.rm = TRUE)
+p_shift
+```
+
+Criterion 2 — Null-predecessor (single bin only, as you specified)
+
+```{r}
+rope <- 0.008086899  # your data-driven ROPE
+
+c2_200 <- abs(get_diff(4, "-200 ms")) < rope
+c2_100 <- abs(get_diff(5, "-100 ms")) < rope
+c2_50  <- abs(get_diff(6, "-50 ms"))  < rope
+c2_0   <- abs(get_diff(7, "0 ms"))    < rope
+
+p_null_predecessor <- mean(c2_200 & c2_100 & c2_50 & c2_0)
+p_null_predecessor
+```
+
+Criterion 3 — Monotonicity (onset-bin ordering, not magnitude)
+
+```{r}
+monotonic <- (onset_200 <= onset_100) & (onset_100 <= onset_50) & (onset_50 <= onset_0)
+
+p_monotonic <- mean(monotonic, na.rm = TRUE)
+p_monotonic
+```
+
+Marginal
+
+```{r}
+tibble(
+  criterion = c("shift_200","shift_100","shift_50","shift_0",
+                "null_200","null_100","null_50","null_0"),
+  p_marginal = c(mean(shift_200, na.rm=TRUE), mean(shift_100, na.rm=TRUE),
+                 mean(shift_50, na.rm=TRUE), mean(shift_0, na.rm=TRUE),
+                 mean(c2_200), mean(c2_100), mean(c2_50), mean(c2_0))
+)
+
+# pairwise monotonicity components
+tibble(
+  comparison = c("200<=100", "100<=50", "50<=0"),
+  p_marginal = c(mean(onset_200 <= onset_100, na.rm=TRUE),
+                 mean(onset_100 <= onset_50, na.rm=TRUE),
+                 mean(onset_50  <= onset_0,  na.rm=TRUE))
+)
+```
+
+
+```{r}
+target_contrast <- "congr-incongr"
+
+get_diff <- function(tb, soa_label) {
+  epreds_grand_diffs %>%
+    filter(contrast == target_contrast, timebin == tb, soa == soa_label) %>%
+    arrange(.draw) %>%
+    pull(diff)
+}
+
+
+
+sd_full_range <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", timebin %in% 4:10) %>%
+  dplyr::group_by(timebin) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop")
+
+sd_full_range
+```
+
+```{r}
+noise_floor_bin4 <- sd_full_range %>% filter(timebin == 4) %>% pull(sd_diff)
+noise_floor_bin4  # 0.00298
+
+threshold_3sd <- noise_floor_bin4 * 3
+threshold_3sd
+```
+
+
+
+```{r}
+sd_per_cell <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr") %>%
+  dplyr::group_by(timebin, soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::arrange(soa, timebin)
+
+colnames(sd_per_cell)  # sanity check
+
+
+noise_floor <- sd_per_cell %>%
+  filter(timebin %in% 4:7) %>%
+  summarise(mean_sd = mean(sd_diff)) %>%
+  pull(mean_sd)
+
+rope <- noise_floor * 0.5
+rope
+
+```
+
+```{r}
+rope_values <- c(0.005, noise_floor * 0.5, 0.02)
+
+sensitivity <- map_dfr(rope_values, function(r) {
+  tibble(
+    rope = r,
+    soa200 = mean(abs(get_diff(4, "-200 ms")) < r),
+    soa100 = mean(abs(get_diff(5, "-100 ms")) < r),
+    soa50  = mean(abs(get_diff(6, "-50 ms"))  < r),
+    soa0   = mean(abs(get_diff(7, "0 ms"))    < r)
+  )
+})
+sensitivity
+```
+
+new test
+
+```{r}
+threshold <- threshold_3sd  # 0.008929799
+
+first_positive_bin <- function(mat, bins = 4:10, thresh = threshold) {
+  apply(mat, 1, function(row) {
+    idx <- which(row > thresh)
+    if (length(idx) == 0) return(NA_integer_)
+    bins[min(idx)]
+  })
+}
+
+onset_200 <- first_positive_bin(mat_200)
+onset_100 <- first_positive_bin(mat_100)
+onset_50  <- first_positive_bin(mat_50)
+onset_0   <- first_positive_bin(mat_0)
+
+# Shift criterion
+predicted_onset <- c(`-200 ms` = 5, `-100 ms` = 6, `-50 ms` = 7, `0 ms` = 8)
+
+shift_200 <- abs(onset_200 - predicted_onset["-200 ms"]) <= 1
+shift_100 <- abs(onset_100 - predicted_onset["-100 ms"]) <= 1
+shift_50  <- abs(onset_50  - predicted_onset["-50 ms"])  <= 1
+shift_0   <- abs(onset_0   - predicted_onset["0 ms"])    <= 1
+
+p_shift <- mean(shift_200 & shift_100 & shift_50 & shift_0, na.rm = TRUE)
+p_shift
+
+# Monotonicity criterion
+monotonic <- (onset_200 <= onset_100) & (onset_100 <= onset_50) & (onset_50 <= onset_0)
+p_monotonic <- mean(monotonic, na.rm = TRUE)
+p_monotonic
+
+# Marginals
+tibble(
+  criterion = c("shift_200","shift_100","shift_50","shift_0"),
+  p_marginal = c(mean(shift_200, na.rm=TRUE), mean(shift_100, na.rm=TRUE),
+                 mean(shift_50, na.rm=TRUE), mean(shift_0, na.rm=TRUE))
+)
+
+tibble(
+  comparison = c("200<=100", "100<=50", "50<=0"),
+  p_marginal = c(mean(onset_200 <= onset_100, na.rm=TRUE),
+                 mean(onset_100 <= onset_50, na.rm=TRUE),
+                 mean(onset_50  <= onset_0,  na.rm=TRUE))
+)
+```
+
 
 ### Compare Stroop effects between SOA pairs
 
