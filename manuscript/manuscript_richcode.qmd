@@ -1,5 +1,5 @@
 ---
-title: "Time-Locking of Interference Effects Across Conflict Tasks? Testing the Relative-Speed-of-Processing and Response Inhibition Hypotheses using Delta-Hazard Plots"
+title: "Beyond delta-quantile plots: Conflict onset, resolution, and time-locking studied using delta-hazard functions integrate relative speed-of-processing and rapid-chase theories"
 running-head: "Time-locking of conflict effects"
 author:
   - name: Sven Panis
@@ -23,9 +23,9 @@ affiliations:
     name: ETH Zurich
     department: Department of Health Sciences and Technology
 abstract: |
-  When a stimulus feature relevant to a task is accompanied by an irrelevant one, responses slow or speed depending on whether the two agree. Two accounts disagree about what determines the timing of this interference. The relative speed-of-processing hypothesis holds that whichever feature's processing finishes first by default controls the response. Rapid-chase theory instead holds that whichever feature physically arrives first controls an initial stretch of the response, with the other feature's influence entering only once its own transmission delay has passed. Its predictions have generally been tested in masked response-priming designs where both stimuli are similar objects - with similar transmission times -, so it has remained unclear whether processing speed or presentation order actually governs which feature leads.
-  Using discrete-time hazard-function analysis of response and accuracy data across Stroop, Simon, spatial Stroop, flanker, and stop-signal tasks, we show that these two factors combine into a single race: which feature controls the initial response depends jointly on each dimension's processing speed and their SOA. In the Stroop task, the faster color dimension initially controls the response even when the word appears first, unless the word's head start is large enough to overcome its slower processing. In flanker, and accessory Simon and spatial Stroop, where the target is presented first, an early stretch of responses is uncontaminated by the irrelevant dimension, with interference emerging only once the irrelevant dimension's own delay has elapsed. In Simon and spatial Stroop specifically, this design also lets us ask whether the initial, location-triggered response tendency is actively suppressed once the target is detected, or instead decays passively on its own.
-  Together, these results unify the relative speed-of-processing hypothesis and rapid-chase theory into a single, multiple-route-activation-suppression model, offer a template for choosing stimulus timings in future work, and open the question of whether other proposed sources of conflict follow races of their own.
+  When a stimulus feature relevant to a task is accompanied by an irrelevant one, responses slow or speed depending on whether the two agree. Two accounts disagree about what determines this timing: the relative speed-of-processing hypothesis holds that whichever feature finishes processing first controls the response by default; rapid-chase theory holds that whichever feature physically arrives first controls an initial stretch of the response. Because these accounts have mostly been tested with stimuli of similar processing speed, whether speed or order actually governs which feature leads has remained unclear.
+  Using discrete-time hazard-function analysis across Stroop, Simon, spatial Stroop, flanker, and stop-signal tasks, we show these two factors combine into a single race, jointly determined by each dimension's speed and their stimulus onset asynchrony (SOA). In Stroop, the faster color dimension initially controls the response even when the word appears first, unless its head start is large enough to overcome slower processing. In flanker and accessory Simon, an early stretch of responses is uncontaminated by the irrelevant dimension until its own delay has elapsed; spatial Stroop shows this only weakly. In Simon and spatial Stroop, when the irrelevant cue precedes the target, converging evidence points to active suppression of the resulting premature response, rather than passive decay. The same logic applied to a stop-signal task yields a directly estimated, near-constant stop-signal response time (~233-234 ms), one of the first such estimates derived from a hazard effect's own onset rather than race-model fitting.
+  Together, these results unify the relative speed-of-processing hypothesis and rapid-chase theory into a single, activation-suppression model, and offer a template for choosing stimulus timings in future work.
 keywords: [conflict, interference, event history analysis, relative speed of processing, active response suppression]
 bibliography: references.bib
 csl: apa.csl
@@ -205,6 +205,67 @@ We extend this logic to a second form of suppression by including a stop-signal 
 
 In sum, by analyzing manual choice RT and timed accuracy data using EHA and CAFs, respectively, we aim to (a) provide a fresh view on the time course of interference effects across Stroop, Simon, flanker, and spatial Stroop tasks, (b) use SOA manipulations to test whether their onset in the RT distribution is time-locked to the appearance of the task-irrelevant stimulus dimension, and (c) compare the time-locking of selective (Simon, spatial Stroop) and global (stop-signal) response suppression effects. Note that Experiment 1B is a follow-up on 1A, and Experiment 1C is a direct replication of 1A with a different response deadline and different SOA values.
 
+Version 2:
+
+Goal-directed behavior often requires resolving conflict between a currently intended action and a competing, task-irrelevant tendency -- ignoring the meaning of a word to name its ink color, withholding a habitual response, or overriding a spatially compatible but task-irrelevant location. Understanding how the cognitive system detects and resolves such conflict is a long-standing question in cognitive science, and it splits into several more specific ones. At what level, or levels, of processing does conflict arise -- perceptual, semantic, or at the level of response selection itself (Kornblum, 1991)? Is conflict resolved by a single, general-purpose mechanism, or by multiple, task- or dimension-specific mechanisms operating on different timescales? And what determines not just whether conflict occurs, but precisely *when*, within the unfolding time course of a single trial, it first emerges, peaks, and is resolved?
+
+This last question -- the temporal dynamics of conflict -- has received comparatively little direct empirical attention, largely for methodological reasons. Classic conflict paradigms such as the Stroop, Simon, and flanker tasks (Eriksen & Eriksen, 1974; Simon, 1968; Stroop, 1969) present task-relevant information alongside task-irrelevant information that can facilitate or interfere with the correct response, and the resulting congruency effect is conventionally summarized as a single difference in mean response time (RT) between conditions in which the two dimensions agree (congruent) or disagree (incongruent). A single mean RT difference, however, collapses an entire, potentially structured time course into one number, discarding exactly the information needed to ask when conflict emerges and how it evolves within a trial.
+
+While early theories of conflict did not make precise temporal predictions, more recent computational models do (Hübner, Steinhauser, & Lehle, 2010; Janczyk, MacKenzie, Ulrich, & Koob, 2026; Lee & Sewell, 2024; Miller & Schwarz, 2021; Mittelstädt et al., 2022; Ulrich, Schröter, Leuthold, & Birngruber, 2015; White, Ratcliff, & Starns, 2011). Selecting between these models is difficult for two reasons: model mimicry, whereby architecturally distinct accounts fit the same aggregate RT data equally well, and the fact that error-cancellation processes operate within 100 ms (Varga et al., 2025) -- a timescale that orthodox RT summary methods (mean RT, quantile plots, delta plots) are not built to resolve. Progress on the deeper questions above -- the locus of conflict, whether resolution mechanisms are unitary or multiple, and the architecture underlying them -- is therefore constrained by the resolution of the analytic tools available. What is needed is an RT analysis tool with substantially higher temporal resolution.
+
+Discrete-time event history analysis (EHA) provides such a tool: it studies the occurrence and timing of events, such as button-press responses (Panis, Schmidt, Wolkersdorfer, & Schmidt, 2020), by binning post-stimulus-onset time and modelling the discrete-time hazard function of event occurrence (Panis & Ramsey, 2026). Where mean RT discards all temporal information and the quantile-based delta plot downplays the passage of absolute time, the hazard function yields an online measure of performance -- analogous to reaching movements or gaze trajectories -- by estimating the conditional probability of a response in bin t given no prior response, tracked as a function of accumulating waiting time. Rather than the forced-response methodology used elsewhere (Sellers, Zhang, Zhou, Jonides, & Lee, 2026), we employ free-RT paradigms with a relatively short response deadline, capturing the earliest responses already around 200 ms post-stimulus (Panis & Schmidt, 2016). We extend this with a speed-accuracy tradeoff analysis, plotting conditional accuracy functions (CAFs) -- accuracy as a function of RT (Heitz, 2014).
+
+To test whether the temporal principles we investigate generalize across paradigms, rather than reflecting an artifact of any single task, we apply this approach across five conflict paradigms that differ in their relevant and irrelevant stimulus dimensions: Stroop, Simon, flanker, spatial Stroop, and stop-signal (see @tbl-intro2). The specific paradigms are secondary to the questions they let us ask; each is chosen as a well-controlled instrument for testing the three questions below, not as an object of interest in its own right.
+
+```{r}
+#| label: tbl-intro2
+#| tbl-cap: Overview experiments.
+#| echo: false
+
+methods_table <- data.frame(
+  Exp = c("1A", "1B", "1C", "2", "3", "4", "5"),
+  Name       = c("Stroop_soa1", "Stroop_deadline", "Stroop_soa2", "Spatial Stroop", "Simon", "Flanker", "Stop-signal"),
+  N     = c(20, 20, 20, 20, 20, 10, 20),
+  SOAs       = c("0 / -50 / -100 / -200",   # plain string, no paste needed
+                 "0",                          # empty cell
+                 "0 / -33 / -67 / -100",
+                 "0 / 50 / 100 / -150 / -250",
+                 "0 / 50 / 100 / -150 / -250",
+                 "0 / 33 / 67 / 100",
+                 "100 / 133 / 167 / 200"),
+  Deadline = c("600", "2000/1200/800", "1200", "600", "600", "600", "600"),
+  Relevant = c("color", "color", "color", "arrow direction", "color", "arrow direction", "arrow direction"),
+  Irrelevant = c("word", "word", "word", "location", "location", "arrow direction", "stop-signal")
+)
+
+tinytable::tt(
+  head(methods_table, 7),
+  digits = 2,
+  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first."
+)
+```
+
+First, what is the time course of conflict effects in the hazard function of response occurrence? Because EHA can reveal successive temporal phases or states within a RT distribution, it might allow us to separate the overall interference effect within a trial into an early conflict build-up phase and a later conflict resolution phase. We compare classic delta plots with delta-hazard plots in their ability to reveal such temporally precise phases in RT data.
+
+Second, is the onset of the conflict build-up phase time-locked to the onset of the task-irrelevant stimulus dimension? Rapid-chase theory specifies three criteria for how a first-arriving stimulus should shape a response distribution before a second, later-arriving stimulus exerts any influence: an *onset* criterion (the first-arriving stimulus determines the onset of the response distribution), a *take-over* criterion (the second stimulus's influence appears before the response distribution is fully resolved), and an *independence* criterion (the response is initially independent of the second stimulus's congruency with the first) (Schmidt et al., XXXX). These criteria have typically been tested using masked response-priming paradigms in which prime and target are similar, same-type stimuli -- most often, two arrows -- processed at similar speeds, so that "first-arriving" and "first-presented" coincide. This equivalence applies directly to our flanker, Simon, and spatial Stroop tasks under positive SOAs, where relevant and irrelevant dimensions are again same-type, comparably fast stimuli (arrow direction, location). It breaks down, however, in the manual Stroop task, where color and word meaning are processed at markedly different speeds: even when the word is physically presented first, color -- the faster-processing dimension -- may still be the one that sets the onset of the response distribution and the one the earliest responses are independent of, with word only "taking over" once its own, slower processing has caught up. Testing rapid-chase's criteria across our five tasks therefore lets us ask whether "first-arriving" must be understood not as "first-presented," but as first to reach the response system -- jointly determined by presentation time and each dimension's own processing speed, in line with the relative-speed-of-processing hypothesis (Zhang, XXXX) -- a joint dependency that could not be revealed by prior tests using equal-speed stimuli, where presentation order and processing-speed order were always confounded.
+
+We use stimulus-onset-asynchrony (SOA) manipulations to test time-locking directly (@fig-intro2). This approach also offers a second contribution beyond testing rapid-chase's criteria: rather than relying on separately estimated speed values for different stimulus dimensions -- for example, location processing is generally assumed to be markedly faster (around 150 ms) than color or arrow-direction processing (around 250-300 ms) in the Simon and spatial Stroop literatures -- our approach lets us directly estimate each dimension's own processing speed from where the conflict effect's onset falls in the hazard function itself, within the same task and analytic framework used to test time-locking. This yields a behavioral, "sensor-to-motor" estimate for each dimension that can be compared against, and used to benchmark, estimates from prior work.
+
+```{r}
+#| label: fig-intro2
+#| fig-cap: Trial design in each conflict paradigm. In the Stroop task, the word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the white spatial cue can appear before, during, or after the target display. In the flanker task, the flankers can appear together or after the central target. In the stop-signal task, the stop-signal appears after the go-stimulus. 
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("figures/trial_structure_figure.png")
+```
+
+Third, is automatic, premature, location-triggered response activation — as seen in the Simon and spatial Stroop tasks — selectively and actively inhibited, or does it passively decay (Hommel, 1994; Liu & Proctor, 1995)? In these tasks, a surface feature of the target is relevant and its location irrelevant. In the accessory versions of the Simon and spatial Stroop tasks, the irrelevant location information is provided by a separate spatial cue (@fig-intro). According to the activation-suppression account, automatic activation from irrelevant location information is selectively suppressed, and this suppression requires some time to build up (Ridderinkhof, 2002); it should be visible in the CAFs as a temporally localized, early dip for *congruent* conditions (the suppression profile), given appropriate negative SOAs (Panis, 2020). Testing whether this profile is time-locked to the target or to the spatial cue lets us adjudicate between the two accounts: passive decay predicts time-locking to the location cue, while active, target-triggered inhibition predicts time-locking to the target (Panis & Schmidt, 2016).
+
+We extend this logic to a second form of suppression by including a stop-signal task, in which the go-stimulus is the relevant dimension and the later stop-signal serves as the irrelevant dimension. If global suppression is triggered by stop-signal detection, then the onset of the resulting suppression effect in the hazard function — relative to target-only (no stop-signal) trials — should be time-locked to stop-signal onset, providing a direct comparison of selective and global suppression timing within the same analytic framework.
+
+In sum, by analyzing manual choice RT and timed accuracy data using EHA and CAFs, respectively, we aim to (a) provide a fresh view on the time course of interference effects across Stroop, Simon, flanker, and spatial Stroop tasks, (b) use SOA manipulations to test whether their onset in the RT distribution is time-locked to the appearance of the task-irrelevant stimulus dimension, and (c) compare the time-locking of selective (Simon, spatial Stroop) and global (stop-signal) response suppression effects. Note that Experiment 1B is a follow-up on 1A, and Experiment 1C is a direct replication of 1A with a different response deadline and different SOA values.
 
 
 <!--
@@ -638,6 +699,7 @@ To evaluate our hypothesis about time-locking, we selected a 200-500 ms analysis
 ```{r}
 #| label: compute-p-direction
 #| echo: false
+#| message: false
 
 library(brms)
 library(tidybayes)
@@ -752,7 +814,7 @@ Interference estimates remain small in magnitude and close to chance in directio
 
 We note that the descriptive pattern in bins 200-250 for SOA -200 ms described above (Descriptive statistics, point 3) is well reflected in these model-based estimates: both the facilitation estimate (congruent minus neutral) and the interference estimate (incongruent minus neutral) at bin 250 favor a positive direction with reasonable to high certainty (p(positive) ≈ `r get_p_1a(250, "-200 ms", "congr-neutral")` and ≈ `r get_p_1a(250, "-200 ms", "incongr-neutral")`, respectively), indicating that both congruent and incongruent trials show an elevated hazard relative to neutral trials at this early bin, consistent with the pattern observed descriptively. Given that word meaning is estimated to require roughly 350-400 ms to activate a response channel (see Discussion below), this pattern is temporally plausible only for SOA -200 ms, where 450 ms have elapsed since word onset by bin 250; for SOA 0, -50, and -100 ms, only 250-350 ms have elapsed since word onset by this bin, below the estimated minimum, so this word-driven account does not extend to those conditions.
 
-**SOA-difference contrasts, Panel B in @fig-model1.** Across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude and estimated with limited precision, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level Stroop-effect intervals at the same bins. The 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). Full numeric values for both the per-SOA and SOA-difference contrasts are reported in Supplementary Tables (@tbl-contrasts1-exp1a-supp and @tbl-contrasts2-exp1a-supp).
+**SOA-difference contrasts, Panel B in @fig-model1.** Across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude and estimated with limited precision, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level Stroop-effect intervals at the same bins. The 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). Full numeric values for both the per-SOA and SOA-difference contrasts are reported in Supplementary Tables S1 and S2.
 
 ```{r}
 #| label: fig-model1
@@ -2517,9 +2579,9 @@ The authors declare that they have no conflict of interest.
 
 ## Experiment 1A
 
-### S1. Full inferential statistics
+### S1/S2. Full inferential statistics
 
-In @tbl-contrasts1-exp1a-supp we show the numeric values of the delta-hazard estimates, 90% credible intervals, interval width, and posterior probability of a positive effect, per time bin and SOA. @tbl-contrasts2-exp1a-supp shows the corresponding SOA-difference contrasts.
+Table S1 shows the numeric values of the delta-hazard estimates, 90% credible intervals, interval width, and posterior probability of a positive effect, per time bin and SOA. Table S2 shows the corresponding SOA-difference contrasts.
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp
