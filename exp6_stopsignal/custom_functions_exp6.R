@@ -132,6 +132,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   
   # plot the hazard functions
   p1 <- df %>% ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
     geom_point(aes(y=hazard), 
                size=1) + 
@@ -145,12 +146,13 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
     labs(x = "bin endpoints (ms)", 
          y = "h(t)",
          color = "Condition") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90))
   
   # plot the survivor functions
   p2 <-df %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
     geom_point(aes(y=survival), 
                size=1) +
@@ -176,12 +178,13 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
     labs(x = "bin endpoints (ms)", 
          y = "S(t)",
          color = "Condition") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90))
   
   # plot the conditional accuracy functions
   p3 <-df %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
     geom_point(aes(y=ca), 
                size=1) +
@@ -196,7 +199,7 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
     labs(x = "bin endpoints (ms)", 
          y = "ca(t)",
          color = "Condition") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90))
   
   # plot the probability mass functions
@@ -228,9 +231,8 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   # patchwork the plots
   p1_theme <- p1 + theme(legend.position = "none")
   p2_theme <- p2 + theme(legend.position = "none")
-  p3_theme <- p3 + theme(legend.position = "none")
-  
-  p1_theme + p2_theme + p3_theme + p4 + 
+   
+  p1_theme + p2_theme + p3 + 
     plot_annotation(title = title) +
     plot_layout(guides = "collect") & theme(legend.position = "bottom")
   
