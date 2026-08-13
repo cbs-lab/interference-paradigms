@@ -752,9 +752,9 @@ deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
-  dplyr::summarise(
-    quantile = scales::percent(seq(.1, .9, by = .1)),
-    rt = quantile(rt, seq(.1, .9, by = .1))
+  dplyr::reframe(
+    rt = quantile(rt, seq(.1, .9, by = .1)),
+    quantile = scales::percent(seq(.1, .9, by = .1))
   )
 
 deciles_wide <- deciles %>%
@@ -1140,7 +1140,7 @@ ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png",
 ```
 
 
-Combine delta and delta-hazard plots in 1 Figure.
+# Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r fig-paper, eval=F}
 # combine 2 plots
@@ -1149,12 +1149,110 @@ Combine delta and delta-hazard plots in 1 Figure.
   theme(legend.position = "bottom")
 ```
 
-```{r save-fig-paper, eval=F}
-ggsave("exp1_stroop_soa/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
+
+--
+Combine delta and delta-hazard plots in 1 Figure using `facet_wrap()`,
+with each panel keeping all 4 SOA lines (as in the original single-panel
+plots), matching the rotated x-axis-label format of the aggregated figure.
+
+Stack the two data frames into one long format with a `measure` column to
+facet on. Convert the delta-hazard `bin` index to milliseconds so both
+panels share a common "time (ms)" x-axis unit (facet scales are left free
+since the two measures differ in both x-range and y-range/units).
+
+```{r}
+#| label: delta-hazard-relabel
+delta_hazard_functions <- delta_hazard_functions %>%
+  mutate(soa = factor(soa,
+    levels = c("0", "-50", "-100", "-200"),
+    labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+  ))
+```
+
+```{r}
+#| label: combine-delta-data
+combined_delta_df <- bind_rows(
+  delta %>%
+    transmute(
+      measure = "Delta plot (Stroop effect, ms)",
+      x = quantile_avg,
+      y = quantile_diff,
+      se = se.x,
+      soa
+    ),
+  delta_hazard_functions %>%
+    transmute(
+      measure = "Delta-hazard plot (\u0394 hazard)",
+      x = bin * 50, # convert bin index to ms (matches bin-width used elsewhere)
+      y = delta_h,
+      se = se,
+      soa
+    )
+) %>%
+  mutate(measure = factor(measure, levels = c(
+    "Delta plot (Stroop effect, ms)",
+    "Delta-hazard plot (\u0394 hazard)"
+  )))
+```
+
+
+```{r}
+#| label: combine-delta-plot
+delta_plots_combined <- combined_delta_df %>%
+  ggplot(aes(x = x, y = y, color = soa, group = soa)) +
+  geom_hline(yintercept = 0, linetype = 3) +
+  geom_errorbar(
+    aes(ymin = y - se, ymax = y + se, color = soa),
+    width = 5, linewidth = 0.5, show.legend = FALSE
+  ) +
+  geom_line(aes(linetype = soa), linewidth = 1) +
+  geom_point(aes(shape = soa, fill = soa), color = "black", size = 3) +
+  scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
+    labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+  ) +
+  scale_fill_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
+    labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+  ) +
+  scale_shape_manual(
+    values = c(21, 22, 23, 24),
+    labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+  ) +
+  scale_linetype_manual(
+    values = c("solid", "dashed", "twodash", "dotdash"),
+    labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+  ) +
+  scale_x_continuous(breaks = scales::breaks_width(50)) +
+  labs(x = "time (ms)", y = NULL, color = "SOA", fill = "SOA", shape = "SOA", linetype = "SOA") +
+  facet_wrap(~measure, scales = "free", nrow = 1) +
+  # Match plot_eha_2IV exactly: no fig_theme font overrides here, so the
+  # figure inherits the same global theme_set() fonts (size 22, bold).
+# Match plot_eha_2IV's look: thin grey border box around each panel.
+  # Relying on the inherited theme_bw() default panel.border didn't
+  # actually render here (no border showed at all), so it's set
+  # explicitly instead.
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(angle = 90),
+    legend.position = "bottom",
+    panel.border = element_rect(colour = "grey20", fill = NA, linewidth = 0.5)
+  ) +
+  guides(
+    color = guide_legend(override.aes = list(size = 3)),
+    linetype = guide_legend(override.aes = list(linewidth = 0.75))
+  )
+
+delta_plots_combined
 ```
 
 
 
+```{r save-fig-paper, eval=F}
+ggsave("exp1_stroop_soa/figures/delta_plots_combined.png",
+  plot = delta_plots_combined, width = 20, height = 10, dpi = 400
+)
+```
 
 
 

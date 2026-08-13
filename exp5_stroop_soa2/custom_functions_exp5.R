@@ -352,6 +352,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,       # Create correctly named factor (here: soa)
            congruency = condition2) %>%  # Create correctly named factor (here: congruency)
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
     geom_point(aes(y=hazard), 
                size=1) + 
@@ -370,7 +371,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "h(t)", 
          color = "Congruency") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90, size=8)) +
     facet_wrap(~soa,nrow=1,ncol=4) # Apply correctly named factor  
   
@@ -379,6 +380,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,      # Create correctly named factor
            congruency = condition2) %>% # Create correctly named factor
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
     geom_point(aes(y=survival), 
                size=1) +
@@ -402,7 +404,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "S(t)",
          color = "Congruency") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90, size=8)) +
     facet_wrap(~soa,nrow=1,ncol=4) # Apply correctly named factor
   
@@ -411,6 +413,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,       # Create correctly named factor
            congruency = condition2) %>%  # Create correctly named factor
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
     geom_point(aes(y=ca), 
                size=1) +
@@ -429,7 +432,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "ca(t)",
          color = "Congruency") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90, size=8)) +
     facet_wrap(~soa,nrow=1,ncol=4) # Apply correctly named factor
   

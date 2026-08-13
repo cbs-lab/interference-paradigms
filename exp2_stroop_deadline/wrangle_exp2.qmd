@@ -404,7 +404,13 @@ Show single plot.
 #| label: plot-agg
 #| eval: false
 pluck(results_eha_agg, 8, 1)
+```
 
+
+```{r}
+#| label: estimate 95% confidence intervals...
+#| eval: false
+#| 
 haz_NE <- pluck(results_eha_agg, 7, 1) %>% 
   filter(condition1 == "2000 ms") %>%
   filter(condition2 == "neutral") %>% 

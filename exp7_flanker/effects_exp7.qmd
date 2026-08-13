@@ -55,8 +55,6 @@ If stored locally:
 #| label: read-model
 # Load a local model
 m1 <- readRDS("exp7_flanker/models/model_flanker_full2.rds")
-
-summary(m1)
 ```
 
 # 2. look at the point and interval estimates for model m1
@@ -451,11 +449,16 @@ epreds_grand_diffs # 160 000 rows
 Summarize.
 
 ```{r epred-grand-diff-summary}
+p_direction_first <- epreds_grand_diffs %>%
+  group_by(timebin, soa) %>%
+  dplyr::summarise(p_positive = mean(diff > 0), .groups = "drop")
+
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, soa) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
-  select(-c(.point, .interval))
+  select(-c(.point, .interval)) %>%
+  left_join(p_direction_first, by = c("timebin", "soa"))
 
 table %>% print(n=24)
 ```
@@ -529,11 +532,16 @@ epreds_grand_diffs_soa # 160 000 rows
 Summarize.
 
 ```{r epred-grand-diff-summary}
+p_direction_second <- epreds_grand_diffs_soa %>%
+  group_by(timebin, contrast2) %>%
+  dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
+
 table <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
-  select(-c(.point, .interval))
+  select(-c(.point, .interval)) %>%
+  left_join(p_direction_second, by = c("timebin", "contrast2"))
 
 head(table)
 ```
@@ -808,17 +816,17 @@ p13 <- ggplot(epreds_grand_diffs, aes(
     linewidth = 1.5,
     inherit.aes = FALSE
   ) +
-   geom_segment(
-    data = epreds_grand_diffs_summary %>% filter(.width == .8) %>%  filter(significant),
-    aes(
-      x = as.numeric(timebin) - 0.9, #0.4
-      xend = as.numeric(timebin) + 0., #0.4
-      y = -0.32, yend = -0.32,
-      color = contrast
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-  ) +
+  #  geom_segment(
+  #   data = epreds_grand_diffs_summary %>% filter(.width == .8) %>%  filter(significant),
+  #   aes(
+  #     x = as.numeric(timebin) - 0.9, #0.4
+  #     xend = as.numeric(timebin) + 0., #0.4
+  #     y = -0.32, yend = -0.32,
+  #     color = contrast
+  #   ),
+  #   linewidth = 1.5,
+  #   inherit.aes = FALSE
+  # ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
   scale_y_continuous(limits = c(-0.35, 0.35)) +
   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
@@ -876,19 +884,19 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
     linewidth = 1.5,
     inherit.aes = FALSE
     ) +
-     geom_segment(
-  data = epreds_grand_diffs_soa_summary %>% filter(.width == .8) %>% 
-    filter(significant) %>%
-    mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
-    aes(
-      x = as.numeric(timebin) - 0.9,
-      xend = as.numeric(timebin) + 0,
-      y = -0.3, yend = -0.3,
-      color = contrast2
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-    ) +
+  #    geom_segment(
+  # data = epreds_grand_diffs_soa_summary %>% filter(.width == .8) %>% 
+  #   filter(significant) %>%
+  #   mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
+  #   aes(
+  #     x = as.numeric(timebin) - 0.9,
+  #     xend = as.numeric(timebin) + 0,
+  #     y = -0.3, yend = -0.3,
+  #     color = contrast2
+  #   ),
+  #   linewidth = 1.5,
+  #   inherit.aes = FALSE
+  #   ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
   scale_y_continuous(limits = c(-0.3, 0.3)) +
   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
