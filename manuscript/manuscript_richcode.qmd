@@ -1,6 +1,6 @@
 ---
-title: "Beyond delta-quantile plots: Conflict onset, resolution, and time-locking studied using higher-resolution delta-hazard functions"
-running-head: "Time-locking of conflict effects"
+title: "Revealing sequential states of conflict build-up and resolution in RT distributions using delta-hazard plots: Linking various accounts of conflict processing through the passage of time"
+running-head: "Sequential states in conflict task performance"
 author:
   - name: Sven Panis
     email: sven.panis@hest.ethz.ch
@@ -83,6 +83,8 @@ library(brms)
 library(tidybayes)
 library(modelr)
 
+source("text_helpers_all.R")
+
 ```
 
 \newpage
@@ -135,54 +137,12 @@ methods_table <- data.frame(
 tinytable::tt(
   head(methods_table, 7),
   digits = 2,
-  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first."
+  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Experiment 1B is a follow-up on 1A. Experiment 1C is a replication of 1A using a different response deadline and different SOA values."
 )
 ```
 
-By comparing different tasks, we want to test the generality of time-locking and active suppression phenomena. After presenting and discussing the results of each Experiment separately, we then discuss the broader implications of our findings for theories of cognitive control, and how our findings relate to existing accounts. 
+By comparing different cognitive control tasks, we want to test the generality of time-locking and active suppression phenomena. Note that the stop-signal task is typically not treated as a conflict task, because the participant has to process the go-stimulus *and* perform a second task, namely suppressing the upcoming response when detecting the stop-signal. We included it to see how the timing and time-locking of global response suppression as measured in this task, compares to that of selective response suppression as measured in the negative SOA conditions of the accessory Simon and spatial Stroop tasks. Furthermore, the estimated FSMT in a stop-signal task is a behavioral estimate of the famous stop-signal response time (SSRT), which so far has only been estimated by fitting race models to data. After presenting and discussing the results of each Experiment separately, we then provide a general discussion on how our findings relate and integrate existing accounts, their limitations, and how EHA/SAT provides an effective response to the call for a temporal science of behavior [@abneyAdvancingTemporalScience2025].
 
-
-# Discussion
-
-  Increasing the temporal resolution of the RT data analysis method reveals the presence of several motor states visited during a conflict task trial: a conflict-free state, a conflict build-up state, and a conflict resolution state. Also, manipulating SOA in our tasks and applying EHA/SAT reveals that premature, location-triggered response activation is active suppressed instead of passively decaying, and that conflict seems to emerge at a predictable point in time: conflict onset time (relative to relevant-dimension onset) = SOA + FSMT. 
-
-2 links to theoretical frameworks / inference from results...
-
-- consistent with temporal overlap hypothesis
-
-- validates the activation-suppression account. + fast + EHA/SAT provides a better view on when conflict peaks, how fast it resolves, and whether inhibitory control overshoots.
-
-- Why is the temporal profile of facilitation and interference effect relative to a neutral condition similar in the Stroop task with -200 SOA (see inferential figure Exp 1A) and in a response priming paradigm with a prime-target SOA of -187 ms (see Figure X in Panis and Ramsey, 2026)? Our results suggest that (a) there is a difference in the feedforward processing time (FSMT) of both features in the Stroop task (word, color) but not in the response priming paradigm (both arrows), and (b) as a result, both task with those SOAs actually administer the same order of arrival *at the response level*: in the Stoop task, the word arrives ~180 ms (FSMT word = 400, minus FSMT color = 220) after the color; in the response priming task, the target arrives about 187 ms after the prime. In both situations, the first task-irrelevant prime/word feature activates the response, the second task-relevant feature takes over at a certain SOA- and FSMT-dependent time point, and the initial stretch of the RT distribution is independent from properties of the second stimulus. A similar similarity between the Simon effect and cue-priming studies has been observed by @burleDynamicsFacilitationInterference2005.
-
-  These are exactly, the three criteria that Rapid-Chase Theory uses to explain the shape of response trajectories and hazard distributions when two signals chase each other along the feedforward sweep for control over the response, *as assumed by dual-route architectures of cognitive control (ref...)*. While this theory of unconscious visual perception has mainly been tested with response priming tasks using same-category features, our results show that the criteria also hold for (a) two features with dissimilar processing times or FSMTs (as long as they arrive within 100 ms from each other??), and (b) for situations where the task-relevant feature is presented first (stop-signal task, and the positive SOAs in the Simon, spatial Stroop, and flanker tasks). Reassuringly, Rapid-Chase Theory also predicts the presence of suppression effects when the negative SOA becomes too long (<-100 ms for similar FSMTs), as we observed in both negative SOA conditions in the accessory Simon and spatial Stroop tasks. 
-  Thus, in studies that manipulate SOA and study its effect on mean RT, the similar patter obtained in Stroop tasks (Fig x in xx) and word-color priming studies (fix x in ...) suggest indeed that RT and accuracy distributions in conflict tasks are mainly shaped mainly by the control processes dealing with conflicting automatic response actiation, and thus not completely determined by the specific task employed (@burleDynamicsFacilitationInterference2005).
-
-Future Directions
-
-- Template for choosing stimulus presentation times in future studies that manipulate SOA; testing for time-locking also provides a direct empirical measure of the time it takes a feature to traverse the feedforward sweep of initial sensory processing - its "sensor-to-motor" time.
-For example, our detected link between Rapid-Chase Theory and conflict processing states predicts that SOAs of about -250 or smallerin our Stroop task would result in this sequence: a word-activation state, a selective suppression stage, and a color-activation state, just as observed in our accessory Simon and spatial Stroop tasks.
-
-- first establish temporal profiles, then target search in absolute time for neural correlates; time-varying or jm; EEG, MEG
-For example, EEG reveals two ...
-
-- detection of conflict and its motor resoltion seem to occur unconsciously - some participants were not aware of the presence of word pre-exposure durations in the Stroop Experiments. 
-
-- Computational models -> to profit from the increased resolution provided by EHA/SAT when selecting between process models of conflict (), the model-to-data fitting procedure must use hazard and CAFs, instead of quantile-based delta plots for RT and accuracy.
-
-Limitations
-
-- not enough power for small effects in spatial Stroop, Simon, and manual Stroop tasks; future studies should increase sample size and/or the number of repeated measures in each condition...
-
-- Analytic choice for general specification of the effect of time.
-Future modeling studies could use splines to ...
-
-
-- Multiple-loci accounts were ignored. On the one hand, there is growing evidence that the overall Stroop effect is composed of task, semantic, and response conflict (refs). 
-On the other hand, there are multiple pieces of evidence that the initial sign of conflict is located at the response selection level.
-First, @martinonDistributionalAnalysesReveal2024
-Second,
-Third,
-Future studies can now employ EHA/SAT to better characterize the temporal dynamics 
 
 
 
@@ -241,7 +201,7 @@ Are both dimensions processed in parallel, and is their bottom-up processing spe
 Are the same states visited in these conflict paradigms, or does the temporal profile of different conflict effects differ?
 
 
--->
+
 
 
 
@@ -326,7 +286,7 @@ We extend this logic to a second form of suppression by including a stop-signal 
 
 In sum, by analyzing manual choice RT and timed accuracy data using EHA and CAFs, respectively, we aim to (a) provide a fresh view on the time course of interference effects across Stroop, Simon, flanker, and spatial Stroop tasks, (b) use SOA manipulations to test whether their onset in the RT distribution is time-locked to the appearance of the task-irrelevant stimulus dimension, and (c) compare the time-locking of selective (Simon, spatial Stroop) and global (stop-signal) response suppression effects. Note that Experiment 1B is a follow-up on 1A, and Experiment 1C is a direct replication of 1A with a different response deadline and different SOA values.
 
-
+-->
 <!--
 
   A central question in cognitive conflict research is whether interference from task-irrelevant stimulus information reflects a purely automatic process, or whether - and when - its trajectory within a trial is additionally shaped by controlled, strategic mechanisms. Classic accounts diverge: the relative speed-of-processing hypothesis and dual-route models attribute interference solely to a fixed-speed automatic route, predicting a time-locked onset with no subsequent modulation, whereas activation-suppression models posit that this initial conflict effect is subsequently modulated by controlled suppression, predicting a later phase of active inhibition that can attenuate or reverse the effect at slower response times. These predictions are rarely tested against the resolution they require: orthodox analyses — mean RT, quantile plots, delta plots — distort the passage of absolute time, making it difficult to establish time-locking or detect a later reversal and measure its onset and size directly. We argue that discrete-time event history analysis (EHA), applied to response occurrence and timed accuracy, offers the resolution these questions demand. Across experiments spanning Stroop, Simon, spatial Stroop, flanker, and stop-signal paradigms, we provide, to our knowledge, the first application of hazard-function analysis to formally test time-locking, showing that delta-hazard onset shifts systematically with SOAs as small as 33 ms, consistent with a stimulus-driven automatic component common to all three accounts, together with a later reversal in several tasks due to inhibitory control feedback processes, uniquely supporting activation-suppression accounts. We discuss our findings in terms of rapid-chase theory, and argue that hazard-based analysis offers a diagnostic framework for characterizing the temporal architecture of conflict processing, and strong constraints for computational process model development.
@@ -437,7 +397,7 @@ We report how we determined our sample size, all data exclusions (if any), all m
 
 ## Preregistration and Open Science
 
-All studies reported in this paper were preregistered prior to data collection. Preregistration documents, fitted models, raw data, and analysis code are publicly available as detailed below.
+All studies reported in this paper were preregistered prior to data collection. Preregistration documents, fitted models, raw data, and analysis code are publicly available as detailed in @tbl-resources. Each experiment was preregistered via OSF. Supplementary Table 1 summarizes all deviations from each preregistered analysis plan, along with justifications; analyses not listed there follow the preregistered plan as specified. Brief in-text pointers to this Supplementary Table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.
 
 ```{r}
 #| label: tbl-resources
@@ -480,60 +440,6 @@ resources %>%
   tinytable::tt()
 
 ```
-
-## Deviations from preregistration
-
-Each experiment was preregistered via OSF (see links above). @tbl-deviations summarizes all deviations from each preregistered analysis plan, along with justifications; analyses not listed there follow the preregistered plan as specified. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.
-
-```{r}
-#| label: tbl-deviations
-#| tbl-cap: "Deviations from preregistered analysis plans"
-#| echo: false
-
-deviations <- tibble(
-  Experiment = c(
-    "1A (Stroop SOA)",
-    "1A (Stroop SOA)",
-    "1B (Stroop deadline)",
-    "1B (Stroop deadline)",
-    "1C (Stroop SOA2)"
-  ),
-  `Deviation type` = c(
-    "Time-bin width", "Number of models",
-    "Model structure and bin width",
-    "Number of models","Number of models"
-  ),
-  `Preregistered plan` = c(
-    "25 ms bins, analysis window 225\u2013600 ms (15 bins)",
-    "Fitting hazard and conditional accuracy models",
-    "Three separate hazard models (one per response deadline), each with its own analysis window and bin width (e.g., 100 ms bins across 700\u20131700 ms for the 2000 ms deadline; 75 ms bins across 400\u20131150 ms for 1200 ms; 50 ms bins across 250\u2013750 ms for 800 ms)",
-    "Fitting hazard and conditional accuracy models",
-    "Fitting hazard and conditional accuracy models"
-  ),
-  `Actual analysis` = c(
-    "50 ms bins, bins 4\u201310 (200\u2013500 ms)",
-    "No conditional accuracy model was fitted",
-    "A single model with a common, uniform 50 ms bin width and a common analysis window (250\u2013800 ms after color onset) applied across all three deadlines",
-    "No conditional accuracy model was fitted",
-    "No conditional accuracy model was fitted"
-  ),
-  Justification = c(
-    "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the ceiling effect in the sample-based conditional accuracy functions observed for SOA -50 ms around bin 400 will prevent to show any time-locking",
-    "Practical simplification; a single common model was judged sufficient to test the core hypothesis (presence/absence of a Stroop effect per deadline) without requiring deadline-specific windows",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stoop effects in conditional accuracy are very small",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stoop effects in conditional accuracy are very small"
-  )
-)
-
-deviations %>%
-  tinytable::tt(
-    notes = "Note. General policy: all analyses not listed here follow the preregistered plan as specified. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
-    width = c(0.10, 0.13, 0.28, 0.28, 0.21)  # sums to ~1 = \linewidth
-  ) %>%
-  tinytable::style_tt(fontsize = 0.75)
-```
-
 
 ## General
 
@@ -705,11 +611,11 @@ For Experiment 1A we replicated Dyer (1971) and preregistered the following hypo
 
 ### Descriptive statistics
 
-@fig-agg1 shows the descriptive statistics at the group level: sample-based discrete-time hazard, survivor, and conditional accuracy functions (see 2.3.4 for definitions) for each combination of word-color Congruency and SOA. The first 600 ms after color onset are divided into 12 time bins with a width of 50 ms. The survivor function is shown alongside the hazard function for three reasons. First, it provides context for interpreting the hazard function: h(t) is experienced by S(t-1) percent of the trials. Second, the percentile S(t)~.50~ gives the estimated median RT (see dotted vertical lines). Third, it visualizes the horizontal differences between conditions that are captured by the classic delta plot for RT (see below).
+@fig-agg1 shows the descriptive statistics at the group level: sample-based discrete-time hazard, survivor, and conditional accuracy functions (see 2.2.4 for definitions) for each combination of word-color Congruency and SOA. The first 600 ms after color onset are divided into 12 time bins with a width of 50 ms. The survivor function is shown alongside the hazard function for three reasons. First, it provides context for interpreting the hazard function: h(t) is experienced by S(t-1) percent of the trials. Second, the percentile S(t)~.50~ gives the estimated median RT (see dotted vertical lines). Third, it visualizes the horizontal differences between conditions that are captured by the classic delta plot for RT (see below).
 
 ```{r}
 #| label: fig-agg1
-#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1A. Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The hazard (top), survival (middle), and conditional accuracy (bottom) estimates are plotted at the upper bound of each time bin. Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion.
+#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1A. Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The estimated hazard (top), survival (middle), and conditional accuracy (bottom) probabilities are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -723,9 +629,9 @@ Visual inspection of @fig-agg1 reveals the following patterns.
 
 2. In the first 150 ms after color onset (grey shaded area), few responses occur: hazard estimates are very small or zero, and conditional accuracy estimates are close to .5 or show no clear pattern, consistent with a floor of very few observed responses in this window.
 
-3. At SOA -200 ms specifically, the congruent and incongruent conditions both show a somewhat higher hazard than the neutral condition already in bins 200 and 250; in the same window, conditional accuracy for responses that do occur is above chance for the congruent condition and below chance for the incongruent condition.
+3. At SOA -200 ms specifically, the congruent and incongruent conditions both show a somewhat higher hazard than the neutral condition already in bins 200 and 250; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
 
-This pattern in bins 200-250 for SOA -200 ms suggests that word information may be priming a response channel before color information has had time to trigger a reliable response of its own: if the color signal is what normally gates the release of a response, then the earliest responses that do occur in this window are disproportionately word-primed responses to color, which are correct when word and color agree (congruent) and incorrect when they disagree (incongruent). Only once color processing itself becomes strong enough to compete with this early word-driven activation, around 250-300 ms, does the overall Stroop congruency effect become apparent in the hazard functions.
+The pattern in bin 200 for SOA -200 ms suggests that word information may be priming (i.e., activating) a response channel before color information has had time to trigger a reliable response of its own: if the color signal is what normally gates the release of a response, then the earliest responses that do occur in this window are disproportionately word-primed responses to color, which are correct when word and color agree (congruent) and incorrect when they disagree (incongruent). Only once color processing itself becomes strong enough to compete with this early word-driven activation, sometime in bin 300, does the overall Stroop congruency effect become apparent in the hazard functions, and does the conditional accuracy function in the incongruent condition start to rise towards 1, as color takes over the response. For the other SOAs, conditional accuracy is at chance in bin 200, and rises above chance in bin 250, suggesting pure color-primed responses in their left tails.
 
 At SOA 0 ms, we additionally observe a pattern resembling a *task conflict* effect, in which the hazard of response occurrence is higher for neutral trials than for congruent and incongruent trials. Similar effects have previously been reported in mean RTs under specific conditions (refs).
 
@@ -733,9 +639,9 @@ At SOA 0 ms, we additionally observe a pattern resembling a *task conflict* effe
 
 In @fig-delta1 we compare the classic delta plot -- or delta-quantile plot -- with the delta-hazard plot for the congruent-incongruent contrast.
 
-Panel A shows the classic delta plot, plotting the Stroop effect (incongruent RT minus congruent RT, in ms) against RT quantile (average of incongruent and congruent RTs). For SOA 0 ms, the Stroop effect remains close to zero across the whole quantile range. For SOA -50 ms and SOA -100 ms, the Stroop effect increases steadily and roughly monotonically with RT quantile, from close to zero at the fastest quantiles to approximately 17 ms (SOA -50 ms) and 30 ms (SOA -100 ms) at the slowest quantiles. For SOA -200 ms, the Stroop effect rises steeply from the fastest quantiles (approximately 29 ms) to approximately 38-39 ms by RT quantile 330-345 ms, and then flattens into a plateau across the middle quantiles (approximately 345-390 ms), before rising again toward the slowest quantiles (reaching approximately 42 ms). This flattening constitutes a "knick," or change in slope, in the SOA -200 ms delta-quantile function.
+Panel A shows the classic delta plot, plotting the Stroop effect (incongruent RT minus congruent RT, in ms) against RT quantile (average of incongruent and congruent RTs). For SOA 0 ms, the Stroop effect remains close to zero across the whole quantile range. For SOA -50 ms and SOA -100 ms, the Stroop effect increases steadily and roughly monotonically with RT quantile, from close to zero (SOA -50 ms) and 12 ms (SOA -100 ms) at the fastest quantiles to approximately 17 ms (SOA -50 ms) and 28 ms (SOA -100 ms) at the slowest quantiles. For SOA -200 ms, the Stroop effect rises steeply from the fastest quantiles (approximately 28 ms) to approximately 38 ms at about 345 ms, and then flattens into a plateau across the middle quantiles, before rising again toward the slowest quantiles (reaching approximately 42 ms). This flattening constitutes a "knick," or change in slope, in the SOA -200 ms delta-quantile function, and has been interpreted as the effect of selective response inhibition (Ridderinkhof, xxxx).
 
-This knick occurs at approximately the same location, in time, as the peak of the corresponding delta-hazard function for SOA -200 ms (bin 350; Panel B). This makes sense, since both the delta-plot and the delta-hazard plot are derived from the same underlying RT distributions. Critically, however, only the delta-hazard functions go on to show a clear decrease -- and, at the slowest bins, a reversal below zero -- for all three negative SOAs. The delta-quantile functions, by contrast, never decrease: at most, as for SOA -200 ms, they plateau before resuming an increase. This illustrates a key advantage of the delta-hazard plot over the classic delta-quantile plot: because the delta-hazard plot preserves the passage of absolute time, it can reveal a genuine decline and reversal of the congruency effect within a trial, a pattern that the delta-quantile plot's rank-based construction cannot represent.
+This knick occurs at approximately the same location, in time, as the peak of the corresponding delta-hazard function for SOA -200 ms (bin 350; Panel B). This makes sense, since both the delta-plot and the delta-hazard plot are derived from the same underlying RT distributions. Critically, however, only the delta-hazard functions go on to show a clear decrease -- and, at the slowest bins, a reversal below zero -- for all three negative SOAs. The delta-quantile functions, by contrast, never decrease: at most, as for SOA -200 ms, they plateau before resuming an increase. This illustrates a key advantage of the delta-hazard plot over the classic delta-quantile plot: because the delta-hazard plot preserves the passage of absolute time, it can reveal a genuine decline and reversal of the Stroop congruency effect within a trial, a pattern that the delta-quantile plot's rank-based construction cannot represent.
 
 The delta-hazard peak occurs at successively later bins as pre-exposure duration decreases: the largest peak, at bin 350 (delta-hazard ≈ .18), occurs for SOA -200 ms; a smaller peak, also at bin 350 (delta-hazard ≈ .10), occurs for SOA -100 ms; a still smaller peak, at bin 400 (delta-hazard ≈ .07), occurs for SOA -50 ms; and for SOA 0 ms, delta-hazard remains close to zero throughout, with only a modest rise around bin 450 (delta-hazard ≈ .03). At the later bins (approximately 500-600 ms), delta-hazard for negative SOAs all dip below zero, indicating a reversal in which incongruent trials briefly show a higher hazard than congruent trials among the slowest responses.
 
@@ -743,7 +649,7 @@ Note that if the delta-hazard estimate in bin 400 for SOA 0 ms had instead shown
 
 ```{r}
 #| label: fig-delta1
-#| fig-cap: Sample-based distributional plots for Experiment 1A. (A) Delta plot for RT. (B) Delta-hazard plot. Error bars represent +/- 1 SE for a difference in means (A) or proportions (B).
+#| fig-cap: Sample-based distributional plots for Experiment 1A. Delta plot for RT (left) and delta-hazard plot (right). Note that error bars in the delta plot (left) represent within-subject standard errors of the mean Stroop effect across the N = 20 participants, computed using the Cousineau–Morey normalization method (Cousineau, 2005; Morey, 2008) at each RT decile × SOA cell. Error bars in the delta-hazard plot (right) represent standard errors of the difference between two binomial hazard proportions (congruent vs. incongruent), calculated from the pooled aggregate risk-set counts at each time bin and therefore do not reflect between-participant variability. As these two error terms are not on a comparable statistical footing, their relative widths should not be directly compared across panels.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -753,112 +659,9 @@ knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
 
 ### Inferential statistics
 
-To evaluate our hypothesis about time-locking, we selected a 200-500 ms analysis window and a bin width of 50 ms, fitted a Bayesian discrete-time hazard model, and computed a series of contrasts using the model estimates from the posterior distribution, reported as median point estimates with 90% credible (i.e., quantile) intervals (CIs), per our preregistration. Following an estimation approach, we judge each estimate by its direction (sign), its strength (magnitude), its precision (credible interval width), and the proportion of the posterior distribution falling above or below zero, rather than by whether the interval happens to exclude zero. Full numeric values for both the per-SOA and SOA-difference contrasts are reported in Supplementary Tables A1.1 to A1.5.
+To evaluate our hypothesis about time-locking, we selected a bin width of 50 ms and a 150-500 ms analysis window (7 bins), fitted a Bayesian discrete-time hazard model, and computed a series of contrasts using the model estimates from the posterior distribution, reported as median point estimates with 90% credible (i.e., quantile) intervals (CIs), per our preregistration. Following an estimation approach, we judge each estimate by its direction (sign), its strength (magnitude), its precision (credible interval width), and the proportion of the posterior distribution falling above or below zero, rather than by whether the interval happens to exclude zero. Full numeric values for both the per-SOA and SOA-difference contrasts, for the overall Stroop, facilitation, and interference effects, are reported in the Supplementary Material (sections B.1 to B.6).
 
-```{r}
-#| label: compute-p-direction
-#| echo: false
-#| message: false
-
-library(brms)
-library(tidybayes)
-library(modelr)
-
-m1a <- readRDS("../exp1_stroop_soa/models/model_stroop_soa_full.rds")
-data_m1a <- as_tibble(m1a$data)
-
-epreds_grand_1a <- data_m1a %>%
-  data_grid(timebin, prime, soa) %>%
-  add_epred_draws(m1a, re_formula = NA) %>%
-  ungroup() %>%
-  dplyr::rename(word = prime) %>%
-  mutate(
-    word = factor(word, levels = c(1, 2, 3), labels = c("neutral", "congruent", "incongruent")),
-    soa  = factor(soa,  levels = c(1, 2, 3, 4), labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms"))
-  )
-
-epreds_grand_diffs_1a <- epreds_grand_1a %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "word", values_from = ".epred") %>%
-  mutate(
-    `congr-neutral`   = congruent - neutral,
-    `incongr-neutral` = incongruent - neutral,
-    `congr-incongr`   = congruent - incongruent
-  ) %>%
-  select(-c(neutral, congruent, incongruent)) %>%
-  pivot_longer(
-    cols = c(`congr-neutral`, `incongr-neutral`, `congr-incongr`),
-    names_to = "contrast", values_to = "diff"
-  ) %>%
-  mutate(
-    timebin = as.numeric(as.character(timebin)),
-    soa = as.character(soa)
-  )
-
-epreds_grand_diffs_soa_1a <- epreds_grand_diffs_1a %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs50`    = `-50 ms` - `0 ms`,
-    `50vs100`  = `-100 ms` - `-50 ms`,
-    `100vs200` = `-200 ms` - `-100 ms`
-  ) %>%
-  select(-c(`0 ms`, `-50 ms`, `-100 ms`, `-200 ms`)) %>%
-  pivot_longer(
-    cols = c(`0vs50`, `50vs100`, `100vs200`),
-    names_to = "contrast2", values_to = "diff2"
-  ) %>%
-  mutate(contrast2 = as.character(contrast2))
-
-# Posterior probability of a positive effect, per bin/SOA/contrast.
-# Note: only p_positive is kept, to avoid a "diff" column-name collision
-# with the diff column already present in the CSV-based tables.
-p_direction_first_1a <- epreds_grand_diffs_1a %>%
-  group_by(timebin, soa, contrast) %>%
-  summarise(p_positive = mean(diff > 0), .groups = "drop")
-
-p_direction_second_1a <- epreds_grand_diffs_soa_1a %>%
-  group_by(timebin, contrast, contrast2) %>%
-  summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_table_1a <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_80_90.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_first_1a, by = c("timebin", "soa", "contrast"))
-
-contrasts2_table_1a <- read_csv("../exp1_stroop_soa/figures/table_stroop_effects_soas_80_90.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_second_1a, by = c("timebin", "contrast", "contrast2"))
-
-fmt_effect_1a <- function(bin_ms, soa_label, contrast_label = "congr-incongr", tbl = contrasts_table_1a) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, soa == soa_label, contrast == contrast_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-fmt_effect2_1a <- function(bin_ms, contrast2_label, contrast_label = "congr-incongr", tbl = contrasts2_table_1a) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label, contrast == contrast_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-get_p_1a <- function(bin_ms, soa_label, contrast_label = "congr-incongr", tbl = contrasts_table_1a) {
-  tbl %>% filter(timebin_ms == bin_ms, soa == soa_label, contrast == contrast_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-get_p2_1a <- function(bin_ms, contrast2_label, contrast_label = "congr-incongr", tbl = contrasts2_table_1a) {
-  tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label, contrast == contrast_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-# delete model object
-remove(m1a)
-invisible(gc())
-```
-
-**Stroop effect (congruent minus incongruent), Panel A in @fig-model1.** At SOA 0 ms, point estimates stay small in magnitude throughout the window (|diff| ≤ .04) and are estimated imprecisely, with credible interval widths of .11-.15 from bin 350 onward. The posterior probability of a positive effect stays close to chance for most of the window, rising somewhat to `r get_p_1a(450, "0 ms")` at bin 450 (`r fmt_effect_1a(450, "0 ms")`) -- indicating a moderate lean toward a positive effect at this bin despite the interval spanning zero.
+**Stroop effect (congruent minus incongruent).** As shown in panel A in @fig-model1A, at SOA 0 ms, point estimates stay small in magnitude throughout the window (|diff| ≤ .04) and are estimated imprecisely, with credible interval widths of .11-.15 from bin 350 onward. The posterior probability of a positive effect stays close to chance for most of the window, rising somewhat to `r get_p_1a(450, "0 ms")` at bin 450 (`r fmt_effect_1a(450, "0 ms")`) -- indicating a moderate lean toward a positive effect at this bin despite the interval spanning zero.
 
 At SOA -50 ms, estimates remain small until bin 350 (`r fmt_effect_1a(350, "-50 ms")`), keep rising to a moderate magnitude at bin 400 (`r fmt_effect_1a(400, "-50 ms")`), before returning to small, uncertain estimates from bin 450 onward (p(positive) ≈ `r get_p_1a(450, "-50 ms")`-`r get_p_1a(500, "-50 ms")`).
 
@@ -866,21 +669,21 @@ At SOA -100 ms, estimates grow from bin 300 (`r fmt_effect_1a(300, "-100 ms")`) 
 
 At SOA -200 ms, estimates are small and close to chance in direction in bin 250 (p(positive) ≈ `r get_p_1a(250, "-200 ms")`), rise sharply in bin 300 (`r fmt_effect_1a(300, "-200 ms")`), reach the largest magnitude observed at any bin or SOA at bin 350 (`r fmt_effect_1a(350, "-200 ms")`), remain large at bin 400 (`r fmt_effect_1a(400, "-200 ms")`), and then drop to small magnitude with wide intervals and posterior probabilities closer to chance at bin 450 (`r fmt_effect_1a(450, "-200 ms")`) and bin 500 (`r fmt_effect_1a(500, "-200 ms")`).
 
-**Facilitation (congruent minus neutral) and interference (incongruent minus neutral) effects.** Facilitation estimates are small in magnitude and close to chance in direction throughout at SOA 0 and -50 ms. 
+**Stroop facilitation and interference effects.** Facilitation estimates (congruent minus neutral) are small in magnitude and close to chance in direction throughout at SOA 0 and -50 ms. 
 
 At SOA -100 ms, a moderate, comparatively precise positive estimate appears at bin 350 (`r fmt_effect_1a(350, "-100 ms", "congr-neutral")`), flanked by smaller, less certain estimates at bin 300 (p(positive) ≈ `r get_p_1a(300, "-100 ms", "congr-neutral")`) and bin 400 (p(positive) ≈ `r get_p_1a(400, "-100 ms", "congr-neutral")`). 
 
 At SOA -200 ms, facilitation estimates rise from near chance at bin 200 to a moderate magnitude and high posterior probability across bins 250 to 350 (`r fmt_effect_1a(250, "-200 ms", "congr-neutral")`; `r fmt_effect_1a(300, "-200 ms", "congr-neutral")`; `r fmt_effect_1a(350, "-200 ms", "congr-neutral")`), before declining and turning negative, with a wide interval, at bin 450 (`r fmt_effect_1a(450, "-200 ms", "congr-neutral")`, favoring a negative direction despite the interval spanning zero).
 
-Interference estimates remain small in magnitude and close to chance in direction at SOA 0, -50, and -100 ms throughout, with no consistent pattern across bins. At SOA -200 ms specifically, interference estimates become increasingly negative from bin 300 onward, reaching their largest magnitude at bin 400 (`r fmt_effect_1a(400, "-200 ms", "incongr-neutral")`, strongly favoring a negative direction), with similarly strong negative evidence at bin 350 (`r fmt_effect_1a(350, "-200 ms", "incongr-neutral")`) and bin 450 (`r fmt_effect_1a(450, "-200 ms", "incongr-neutral")`), before weakening in both magnitude and certainty by bin 500 (p(positive) ≈ `r get_p_1a(500, "-200 ms", "incongr-neutral")`).
+Interference estimates (incongruent minus neutral) remain small in magnitude and close to chance in direction at SOA 0, -50, and -100 ms throughout, with no consistent pattern across bins. At SOA -200 ms specifically, interference estimates become increasingly negative from bin 300 onward, reaching their largest magnitude at bin 400 (`r fmt_effect_1a(400, "-200 ms", "incongr-neutral")`, strongly favoring a negative direction), with similarly strong negative evidence at bin 350 (`r fmt_effect_1a(350, "-200 ms", "incongr-neutral")`) and bin 450 (`r fmt_effect_1a(450, "-200 ms", "incongr-neutral")`), before weakening in both magnitude and certainty by bin 500 (p(positive) ≈ `r get_p_1a(500, "-200 ms", "incongr-neutral")`).
 
 We note that the descriptive pattern in bins 200-250 for SOA -200 ms described above (Descriptive statistics, point 3) is well reflected in these model-based estimates: both the facilitation estimate (congruent minus neutral) and the interference estimate (incongruent minus neutral) at bin 250 favor a positive direction with reasonable to high certainty (p(positive) ≈ `r get_p_1a(250, "-200 ms", "congr-neutral")` and ≈ `r get_p_1a(250, "-200 ms", "incongr-neutral")`, respectively), indicating that both congruent and incongruent trials show an elevated hazard relative to neutral trials at this early bin, consistent with the pattern observed descriptively. Given that word meaning is estimated to require roughly 350-400 ms to activate a response channel (see Discussion below), this pattern is temporally plausible only for SOA -200 ms, where 450 ms have elapsed since word onset by bin 250; for SOA 0, -50, and -100 ms, only 250-350 ms have elapsed since word onset by this bin, below the estimated minimum.
 
-**SOA-difference contrasts, Panel B in @fig-model1.** Across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude and estimated with limited precision, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level intervals at the same bins, for the overall Stroop, faciliation, and interference effects. Regarding the Stroop effect, the 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). 
+**SOA-difference contrasts.** As shown in panel B in @fig-model1, across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude and estimated with limited precision, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level intervals at the same bins, for the overall Stroop, facilitation, and interference effects. Regarding the overall Stroop effect, the 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). 
 
 ```{r}
 #| label: fig-model1
-#| fig-cap: Hazard model-based contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0.
+#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -904,13 +707,13 @@ Across the three negative SOAs, the Stroop effect also appears to be short-lived
 
 We unexpectedly observed no Stroop effect in Experiment 1A for SOA 0 ms. For Experiment 1B we tested whether the Stroop effect for SOA 0 ms depends on the response deadline, preregistering the following hypothesis: Stroop effects should be present at the longer response deadlines (2000 ms and 1200 ms) and minimal or eliminated at the shortest deadline (800 ms).
 
-The preregistration proposed fitting three separate hazard models, one per deadline, each with its own analysis window and bin width, reflecting the expectation that response times would be far more spread out under longer deadlines. In practice, a single model was fit with a common, uniform 50 ms bin width and a common analysis window (250-800 ms after color onset) applied across all three deadlines. This is a deviation from the preregistered plan (@tbl-deviations): the confirmatory analysis reported here does not test the Stroop effect across the full RT range available under the longer deadlines, only within the single window shared across all three.
+The preregistration proposed fitting three separate hazard models, one per deadline, each with its own analysis window and bin width, reflecting the expectation that response times would be far more spread out under longer deadlines. In practice, a single model was fit with a common, uniform 50 ms bin width and a common analysis window (200-800 ms after color onset; 12 bins) applied across all three deadlines. This is a deviation from the preregistered plan (Supplementary Table 1).
 
-@fig-agg2 shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero to their peak within roughly 350-450 ms. The peak hazard value tends to increase with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with the hypothesis that a shorter deadline curtails the opportunity for the congruency effect to emerge.
+@fig-agg2 shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero around 250 ms after color onset to their peak within roughly 350-450 ms. The peak hazard value tends to increase with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with the hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. Delta-quantile and delta-hazard plots are shown in the Supplementary Material (section C.1).
 
 ```{r}
 #| label: fig-agg2
-#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1B, by response deadline. Same conventions as in Figure 3.
+#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1B, by response deadline. Same conventions as in Figure 2.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -918,114 +721,15 @@ The preregistration proposed fitting three separate hazard models, one per deadl
 knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
 ```
 
-```{r}
-#| label: compute-p-direction-1b
-#| echo: false
+**Stroop effect (congruent minus incongruent).** As shown in panel A in @fig-model1b, at the 2000 ms deadline, estimates reach a moderate-to-large magnitude with high posterior probability across bins 450-650, peaking at bin 500 (`r fmt_effect_1b(500, "2000 ms")`); five of twelve bins meet the preregistered 90% CrI criterion. At the 1200 ms deadline, only bin 500 meets this criterion (`r fmt_effect_1b(500, "1200 ms")`). At the 800 ms deadline, no bin meets the criterion; estimates stay close to zero with wide intervals and near-chance posterior probabilities throughout.
 
-library(brms)
-library(tidybayes)
-library(modelr)
+Facilitation and interference effects follow the same ordering: facilitation meets the preregistered criterion only once (2000 ms, bin 500), interference at two consecutive bins (2000 ms, bins 500-550), and neither reaches this criterion at any bin for the 1200 ms or 800 ms deadlines. The deadline-pair contrasts show a single credible bin for 2000 vs. 1200 ms (bin 600) and no credible bin for 1200 vs. 800 ms (panel B in @fig-model1b).
 
-m1b <- readRDS("../exp2_stroop_deadline/models/model_stroop_deadline_full.rds")
-data_m1b <- as_tibble(m1b$data)
-
-epreds_grand_1b <- data_m1b %>%
-  data_grid(timebin, prime, deadline) %>%
-  add_epred_draws(m1b, re_formula = NA) %>%
-  ungroup() %>%
-  dplyr::rename(word = prime) %>%
-  mutate(
-    word = factor(word, levels = c(1, 2, 3), labels = c("neutral", "congruent", "incongruent")),
-    deadline = factor(deadline, levels = c(1, 2, 3), labels = c("2000 ms", "1200 ms", "800 ms"))
-  )
-
-epreds_grand_diffs_1b <- epreds_grand_1b %>%
-  pivot_wider(id_cols = c(timebin, deadline, .draw), names_from = "word", values_from = ".epred") %>%
-  mutate(
-    `congr-neutral`   = congruent - neutral,
-    `incongr-neutral` = incongruent - neutral,
-    `congr-incongr`   = congruent - incongruent
-  ) %>%
-  select(-c(neutral, congruent, incongruent)) %>%
-  pivot_longer(
-    cols = c(`congr-neutral`, `incongr-neutral`, `congr-incongr`),
-    names_to = "contrast", values_to = "diff"
-  ) %>%
-  mutate(timebin = as.numeric(as.character(timebin)), deadline = as.character(deadline))
-
-epreds_grand_diffs_soa_1b <- epreds_grand_diffs_1b %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "deadline", values_from = "diff") %>%
-  mutate(
-    `2000vs1200` = `2000 ms` - `1200 ms`,
-    `1200vs800`  = `1200 ms` - `800 ms`
-  ) %>%
-  select(-c(`2000 ms`, `1200 ms`, `800 ms`)) %>%
-  pivot_longer(cols = c(`2000vs1200`, `1200vs800`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_first_1b <- epreds_grand_diffs_1b %>%
-  group_by(timebin, deadline, contrast) %>%
-  summarise(p_positive = mean(diff > 0), .groups = "drop")
-
-p_direction_second_1b <- epreds_grand_diffs_soa_1b %>%
-  group_by(timebin, contrast, contrast2) %>%
-  summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_table_1b <- read_csv("../exp2_stroop_deadline/figures/table_stroop_deadline_effects_80_90.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_first_1b, by = c("timebin", "deadline", "contrast"))
-
-contrasts2_table_1b <- read_csv("../exp2_stroop_deadline/figures/table_stroop_deadline_effects_deadlines_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_second_1b, by = c("timebin", "contrast", "contrast2"))
-
-fmt_effect_1b <- function(bin_ms, deadline_label, contrast_label = "congr-incongr", tbl = contrasts_table_1b) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, deadline == deadline_label, contrast == contrast_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-get_p_1b <- function(bin_ms, deadline_label, contrast_label = "congr-incongr", tbl = contrasts_table_1b) {
-  tbl %>% filter(timebin_ms == bin_ms, deadline == deadline_label, contrast == contrast_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-fmt_effect2_1b <- function(bin_ms, contrast2_label, contrast_label = "congr-incongr", tbl = contrasts2_table_1b) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label, contrast == contrast_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-get_p2_1b <- function(bin_ms, contrast2_label, contrast_label = "congr-incongr", tbl = contrasts2_table_1b) {
-  tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label, contrast == contrast_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-bin_counts_1b <- contrasts_table_1b %>%
-  mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(contrast, deadline) %>%
-  summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-bin_counts2_1b <- contrasts2_table_1b %>%
-  mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(contrast2) %>%
-  summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-remove(m1b)
-invisible(gc())
-```
-
-**Stroop effect (congruent minus incongruent), Panel A in @fig-model1b.** At the 2000 ms deadline, estimates reach a moderate-to-large magnitude with high posterior probability across bins 450-650, peaking at bin 500 (`r fmt_effect_1b(500, "2000 ms")`); five of twelve bins meet the preregistered 90% CrI criterion. At the 1200 ms deadline, only bin 500 meets this criterion (`r fmt_effect_1b(500, "1200 ms")`). At the 800 ms deadline, no bin meets the criterion; estimates stay close to zero with wide intervals and near-chance posterior probabilities throughout.
-
-Facilitation and interference effects follow the same ordering: facilitation meets the preregistered criterion only once (2000 ms, bin 500), interference at two consecutive bins (2000 ms, bins 500-550), and neither reaches this criterion at any bin for the 1200 ms or 800 ms deadlines (full bin-by-bin estimates in Supplementary Table XXX). The deadline-pair contrasts show a single credible bin for 2000 vs. 1200 ms (bin 600) and no credible bin for 1200 vs. 800 ms (panel B in @fig-model1b).
+More detailed reports and full numeric values for both the per-deadline and deadline-difference contrasts, for the overall Stroop, facilitation, and interference effects, are reported in the Supplementary Material (sections C.2 to C.8).
 
 ```{r}
 #| label: fig-model1b
-#| fig-cap: Model-based contrasts. (A) Stroop (overall, facilitation, interference) effects per deadline. (B) Comparing Stroop effects between deadlines. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. 
+#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per deadline. (B) Comparing Stroop effects between deadlines. Bin width is 33 ms. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1035,23 +739,24 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_80_90CI.p
 
 Per our preregistered plan, we counted the number of time bins per deadline whose 90% CrI excluded zero: for the overall Stroop effect, 5 bins at 2000 ms, 1 bin at 1200 ms, and 0 bins at 800 ms; for facilitation, 1 bin at 2000 ms and 0 at both other deadlines; for interference, 2 bins at 2000 ms and 0 at both other deadlines.
 
-Taken together, this pattern -- a larger, more precisely estimated, and more frequently credible Stroop effect at the longest deadline, a weaker effect at the intermediate deadline, and an effect that never reaches the preregistered criterion at the shortest deadline -- supports the hypothesis that Stroop effects are present at longer response deadlines and minimal or eliminated at the shortest deadline tested here. We note that this confirmatory analysis was restricted to a common 250-800 ms window across all three deadlines (see deviation noted above), so it does not test whether a Stroop effect might still emerge later in the RT distribution under the longer deadlines.
+Taken together, this pattern -- a larger, more precisely estimated, and more frequently credible Stroop effect at the longest deadline, a weaker effect at the intermediate deadline, and an effect that never reaches the preregistered criterion at the shortest deadline -- supports the hypothesis that Stroop effects are present at longer response deadlines and minimal or eliminated at the shortest deadline tested here. 
 
 ### Discussion
 
 The pattern of results across the three response deadlines supports our preregistered hypothesis: the Stroop effect was most reliably estimated at the longest deadline, weakly but non-negligibly estimated at the intermediate deadline, and essentially absent at the shortest deadline, within the common analysis window modeled here. 
-Perhaps very short deadlines decrease the brain's response thresholds -- less information needs to accumulate to reach the response threshold -- and this prevents the Stroop effect to reveal itself in the RT distribution. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry (ref showing stroop effect in pupil but no stroop effect in RT). Critically, because the Stroop effect was reliably present at the 1200 ms deadline -- unlike the 800 ms deadline, where it was absent, and unlike the impractically long 2000 ms deadline -- this finding informed the design of Experiment 1C, in which we return to manipulating word-color SOA (as in Experiment 1A) under a 1200 ms response deadline, offering enough time for the Stroop effect to emerge reliably.
-
+Perhaps very short deadlines lead to a decrease in the response thresholds -- less information needs to accumulate to reach the response threshold under time pressure -- and this prevents the Stroop effect to reveal itself in the RT distribution. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry (ref showing stroop effect in pupil but no stroop effect in RT). 
+Interestingly, after reaching their peak, the hazard functions in Experiments 1B and 1C decline, and keep hoovering around a non-zero value starting around 700 ms after color onset. A similar horizontal right hazard tail -- indicating exponentially distributed event times -- has been observed in visual search tasks (Panis, et al., XXXX), which was interpreted as a sign of task quitting, as the amount of waiting time and the experimental manipulations stop showing effects once the waiting time has reached 700 ms. 
+Critically, because the Stroop effect was reliably present at the 1200 ms deadline -- unlike the 800 ms deadline, where it was absent, and unlike the impractically long 2000 ms deadline -- this finding informed the design of Experiment 1C, in which we return to manipulating word-color SOA (as in Experiment 1A) under a 1200 ms response deadline, offering enough time for the Stroop effect to emerge reliably.
 
 ## Experiment 1C
 
-For Experiment 1C we again tested time-locking, replicating Experiment 1A's SOA manipulation with two changes informed by our earlier results: a 1200 ms response deadline (shown in Experiment 1B to reliably support a Stroop effect while avoiding excessively long trials), and a narrower, more finely sampled SOA range (0, -33, -67, -100 ms instead of 0, -50, -100, -200 ms) using 33 ms time bins, to better resolve where within the 0 to -100 ms range the onset of the Stroop effect actually shifts. We preregistered the following hypothesis: the onset of the Stroop effect will be time-locked to the onset of the task-irrelevant word, shifting one 33 ms time bin earlier for each additional 33 ms of word pre-exposure.
+For Experiment 1C we again tested time-locking, replicating Experiment 1A's SOA manipulation with two changes informed by our earlier results: a 1200 ms response deadline (shown in Experiment 1B to reliably support a Stroop effect while avoiding excessively long trials), and a narrower, more finely sampled SOA range (0, -33, -67, -100 ms instead of 0, -50, -100, -200 ms) using 33 ms time bins, to avoid the plateau in time-locking observed for SOA -200 ms in Experiment 1A. We preregistered the following hypothesis: the onset of the Stroop effect will be time-locked to the onset of the task-irrelevant word, shifting one 33 ms time bin earlier for each additional 33 ms of word pre-exposure.
 
 @fig-agg1c shows the descriptive statistics at the group level. Hazard functions rise to their peak within roughly 300-400 ms after color onset across all four SOAs, with congruent, neutral, and incongruent conditions visibly separating earlier, in absolute time, as SOA becomes more negative.
 
 ```{r}
 #| label: fig-agg1c
-#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1C, by SOA.
+#| fig-cap: Descriptive statistics (aggregated data; N=20) for the Stroop task in Experiment 1C, by SOA. Same conventions as in Figure 2.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1059,112 +764,15 @@ For Experiment 1C we again tested time-locking, replicating Experiment 1A's SOA 
 knitr::include_graphics("../exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png")
 ```
 
-```{r}
-#| label: compute-p-direction-1c
-#| echo: false
+**Stroop effect (congruent minus incongruent).** As shown in panel A in @fig-model1c, estimates for SOA -67 ms reach a moderate-to-large magnitude with high posterior probability across five consecutive bins (333-467 ms; peak at bin 433: `r fmt_effect_1c(433, "-67 ms")`), more bins than any other SOA. SOA -100 ms shows a broadly similar rise in posterior probability from bin 333 onward (e.g., bin 433: p(positive) ≈ `r get_p_1c(433, "-100 ms")`), but at smaller modeled magnitude and without any bin reaching the preregistered 90% CrI criterion. SOA -33 ms shows a comparable rise only later, from bin 433 onward (p(positive) ≈ `r get_p_1c(433, "-33 ms")`-`r get_p_1c(500, "-33 ms")`), again without reaching the criterion. SOA 0 ms shows the latest and weakest rise, reaching the criterion only at bin 500 (`r fmt_effect_1c(500, "0 ms")`).
 
-library(brms)
-library(tidybayes)
-library(modelr)
+In the fitted Bayesian model, contrary to the simple monotonic prediction, SOA -67 ms -- not -100 ms, which has the longest word pre-exposure -- shows the earliest and most robust effect. This ordering diverges from the raw, sample-based delta-hazard plot (section D.1 in Supplemental Material), where SOA -100 ms instead shows the earliest and largest peak, from bin 300 through 433, before SOA -67 ms overtakes it at bin 467. We attribute this divergence to the hierarchical model's partial pooling of noisy participant-level estimates, which can sharpen or shift which condition appears most robust relative to the raw, unpooled sample statistics, particularly with a modest sample size (N=20). We therefore treat the specific -67/-100 ordering as sensitive to the analytic approach taken, rather than as an unambiguous descriptive fact. 
 
-m1c <- readRDS("../exp5_stroop_soa2/models/model_stroop_soa2_full.rds")
-data_m1c <- as_tibble(m1c$data)
-
-epreds_grand_1c <- data_m1c %>%
-  data_grid(timebin, word, soa) %>%
-  add_epred_draws(m1c, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    word = factor(word, levels = c(1, 2, 3), labels = c("neutral", "congruent", "incongruent")),
-    soa  = factor(soa,  levels = c(1, 2, 3, 4), labels = c("0 ms", "-33 ms", "-67 ms", "-100 ms"))
-  )
-
-epreds_grand_diffs_1c <- epreds_grand_1c %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "word", values_from = ".epred") %>%
-  mutate(
-    `congr-neutral`   = congruent - neutral,
-    `incongr-neutral` = incongruent - neutral,
-    `congr-incongr`   = congruent - incongruent
-  ) %>%
-  select(-c(neutral, congruent, incongruent)) %>%
-  pivot_longer(
-    cols = c(`congr-neutral`, `incongr-neutral`, `congr-incongr`),
-    names_to = "contrast", values_to = "diff"
-  ) %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_1c <- epreds_grand_diffs_1c %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs33`   = `-33 ms` - `0 ms`,
-    `33vs67`  = `-67 ms` - `-33 ms`,
-    `67vs100` = `-100 ms` - `-67 ms`
-  ) %>%
-  select(-c(`0 ms`, `-33 ms`, `-67 ms`, `-100 ms`)) %>%
-  pivot_longer(cols = c(`0vs33`, `33vs67`, `67vs100`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_first_1c <- epreds_grand_diffs_1c %>%
-  group_by(timebin, soa, contrast) %>%
-  summarise(p_positive = mean(diff > 0), .groups = "drop")
-
-p_direction_second_1c <- epreds_grand_diffs_soa_1c %>%
-  filter(contrast == "congr-incongr") %>%
-  group_by(timebin, contrast2) %>%
-  summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_all_table_1c <- read_csv("../exp5_stroop_soa2/figures/table_stroop_soa2_effects_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction_first_1c, by = c("timebin", "soa", "contrast"))
-
-contrasts2_table_1c <- read_csv("../exp5_stroop_soa2/figures/table_stroop_soa2_effects_soas_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9, contrast == "congr-incongr") %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction_second_1c, by = c("timebin", "contrast2"))
-
-fmt_effect_1c <- function(bin_ms, soa_label, contrast_label = "congr-incongr", tbl = contrasts_all_table_1c) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, soa == soa_label, contrast == contrast_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-fmt_effect2_1c <- function(bin_ms, contrast2_label, tbl = contrasts2_table_1c) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f",
-          row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-get_p_1c <- function(bin_ms, soa_label, contrast_label = "congr-incongr", tbl = contrasts_all_table_1c) {
-  tbl %>% filter(timebin_ms == bin_ms, soa == soa_label, contrast == contrast_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-get_p2_1c <- function(bin_ms, contrast2_label, tbl = contrasts2_table_1c) {
-  tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label) %>%
-    pull(p_positive) %>% round(2)
-}
-
-bin_counts_1c <- contrasts_all_table_1c %>%
-  mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(contrast, soa) %>%
-  summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-remove(m1c)
-invisible(gc())
-```
-
-**Stroop effect (congruent minus incongruent). Panel A in @fig-model1c** Estimates for SOA -67 ms reach a moderate-to-large magnitude with high posterior probability across five consecutive bins (333-467 ms; peak at bin 433: `r fmt_effect_1c(433, "-67 ms")`), more bins than any other SOA. SOA -100 ms shows a broadly similar rise in posterior probability from bin 333 onward (e.g., bin 433: p(positive) ≈ `r get_p_1c(433, "-100 ms")`), but at smaller modeled magnitude and without any bin reaching the preregistered 90% CrI criterion. SOA -33 ms shows a comparable rise only later, from bin 433 onward (p(positive) ≈ `r get_p_1c(433, "-33 ms")`-`r get_p_1c(500, "-33 ms")`), again without reaching the criterion. SOA 0 ms shows the latest and weakest rise, reaching the criterion only at bin 500 (`r fmt_effect_1c(500, "0 ms")`).
-
-In the fitted Bayesian model, contrary to the simple monotonic prediction, SOA -67 ms -- not -100 ms, which has the longest word pre-exposure -- shows the earliest and most robust effect. This ordering diverges from the raw, sample-based delta-hazard plot (Supplementary Figure XXX), where SOA -100 ms instead shows the earliest and largest peak, from bin 300 through 433, before SOA -67 ms overtakes it at bin 467. We attribute this divergence to the hierarchical model's partial pooling of noisy participant-level estimates, which can sharpen or shift which condition appears most robust relative to the raw, unpooled sample statistics, particularly with a modest sample size (N=20). We therefore treat the specific -67/-100 ordering as sensitive to the analytic approach taken, rather than as an unambiguous descriptive fact. Full bin-by-bin estimates for the stroop facilitation and interference effects are presented in Supplementary Table XXX.
-
-None of the three SOA-pair contrasts (0vs33, 33vs67, 67vs100) reach the preregistered criterion at any bin for the overall Stroop effect, though the 33vs67 comparison leans consistently positive across bins 267-467 (e.g., bin 400: `r fmt_effect2_1c(400, "33vs67")`), indicating a moderately larger modeled Stroop effect for SOA -67 ms than for SOA -33 ms across most of this window (panel B in @fig-model1c).  Full bin-by-bin estimates for overall Stroop, facilitation and interference effects are presented in Supplementary Tables XXX, XXX, and XXX.
+None of the three SOA-pair contrasts (0vs33, 33vs67, 67vs100) reach the preregistered criterion at any bin for the overall Stroop effect, though the 33vs67 comparison leans consistently positive across bins 267-467 (e.g., bin 400: `r fmt_effect2_1c(400, "33vs67")`), indicating a moderately larger modeled Stroop effect for SOA -67 ms than for SOA -33 ms across most of this window (panel B in @fig-model1c). More detailed reports and full bin-by-bin estimates for overall Stroop, facilitation and interference effects for both contrast types are presented in sections D.2 to D.4 in the Supplementary Material.
 
 ```{r}
 #| label: fig-model1c
-#| fig-cap: Model-based contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals.
+#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1172,161 +780,30 @@ None of the three SOA-pair contrasts (0vs33, 33vs67, 67vs100) reach the preregis
 knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_80_90CI.png")
 ```
 
-Per our preregistered plan, the number of bins per SOA whose 90% CrI excluded zero was: 1 (0 ms), 0 (-33 ms), 5 (-67 ms), and 0 (-100 ms) for the overall Stroop effect; 0 for facilitation at every SOA; and 2 (0 ms), 0 (-33 ms), 1 (-67 ms), 0 (-100 ms) for interference.
+Per our preregistered plan, the number of bins per SOA whose 90% credible interval excluded zero was: 1 (0 ms), 0 (-33 ms), 5 (-67 ms), and 0 (-100 ms) for the overall Stroop effect; 0 for facilitation at every SOA; and 2 (0 ms), 0 (-33 ms), 1 (-67 ms), 0 (-100 ms) for interference.
 
-Taken together, this pattern only partially supports the preregistered hypothesis. Consistent with time-locking, SOA -67 ms and -100 ms both show an earlier rise in posterior probability of a Stroop effect than SOA -33 ms and 0 ms, and SOA 0 ms shows the weakest, latest effect of all four conditions. However, contrary to a strict monotonic prediction, the fitted model shows a more robust and earlier effect for SOA -67 ms than SOA -100 ms, which has a longer word pre-exposure and would be predicted to lead -- an ordering that itself diverges from the raw descriptive pattern, as noted above. This SOA -67/-100 divergence between modeled and raw estimates is the clearest complication to a straightforward reading of time-locking in this experiment.
+Taken together, this pattern only partially supports the preregistered hypothesis. Consistent with time-locking, SOA -67 ms and -100 ms both show an earlier rise in posterior probability of the Stroop effect than SOA -33 ms and 0 ms, and SOA 0 ms shows the weakest, latest effect of all four conditions. However, contrary to a strict monotonic prediction, the fitted model shows a more robust and earlier effect for SOA -67 ms than SOA -100 ms, which has a longer word pre-exposure and would be predicted to lead -- an ordering that itself diverges from the raw descriptive pattern, as noted above. This SOA -67/-100 divergence between modeled and raw estimates is the clearest complication to a straightforward reading of time-locking in this experiment.
 
 ### Discussion
 
-Experiment 1C's narrower, more finely sampled SOA range successfully avoided Experiment 1A's plateau between -100 ms and -200 ms, but revealed a different kind of departure from perfect time-locking: the fitted Bayesian model showed SOA -67 ms, rather than SOA -100 ms, as the earliest and most robust condition, whereas the raw sample-based delta-hazard plot showed the opposite ordering (Supplementary Figure XXXX). Given this divergence between the descriptive and model-based patterns, together with the modest sample size and the imprecision of several individual bin-level estimates, we treat the specific -67 ms/-100 ms ordering cautiously, as a finding that depends on the degree of partial pooling applied rather than as an unambiguous departure from monotonicity. Considered together with Experiment 1A, the overall body of evidence across both experiments supports time-locking as a general pattern in the manual Stroop task -- negative SOAs reliably produce earlier and more robust Stroop effects than SOA 0 ms -- while the precise, bin-by-bin ordering of onsets across specific negative SOAs remains sensitive to analytic choices and only partially consistent with a strict, proportional shift.
+Experiment 1C's narrower, more finely sampled SOA range successfully avoided Experiment 1A's plateau between -100 ms and -200 ms, but revealed a different kind of departure from perfect time-locking: the fitted Bayesian model showed SOA -67 ms, rather than SOA -100 ms, as the earliest and most robust condition, whereas the raw sample-based delta-hazard plot showed the opposite ordering (section D.1 in the Supplementary Material). Given this divergence between the descriptive and model-based patterns, together with the modest sample size and the imprecision of several individual bin-level estimates, we treat the specific -67 ms/-100 ms ordering cautiously, as a finding that depends on the degree of partial pooling applied rather than as an unambiguous departure from monotonicity. Considered together with Experiment 1A, the overall body of evidence across both experiments supports time-locking as a general pattern in the manual Stroop task -- negative SOAs reliably produce earlier and more robust Stroop effects than SOA 0 ms -- while the precise, bin-by-bin ordering of onsets across specific negative SOAs remains sensitive to analytic choices and only partially consistent with a strict, proportional shift.
 
 ## Experiment 2. Accessory spatial Stroop task.
 
-For Experiment 2 we switched from the manual color-word Stroop task (Type 4 in Kornblum, 1992) to a manual accessory-stimulus spatial Stroop task (Type 8), to achieve genuine stimulus-response dimensional overlap (Viviani et al., XXX) while retaining manual responses. On each trial, two identical target arrows (one left, one right of fixation) indicated the required response, while a task-irrelevant lateral accessory stimulus (an outline square) indicated a location that was spatially compatible or incompatible with the correct response. We manipulated the SOA between the accessory cue and the target arrows (0, 50, 100 ms, with the target first; -150, -250 ms, with the cue first) and preregistered two hypotheses. First, when the target is presented first (0, 50, 100 ms), the onset of the spatial Stroop effect (compatible minus incompatible) should be time-locked to the accessory cue, shifting later as SOA increases. Second, when the cue is presented first (-150, -250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively inhibited upon target detection (time-locked to the target, predicting minimal or no difference between -150 and -250 ms) or passively decays (time-locked to the cue itself, predicting a difference between the two, with a smaller residual effect at the longer, -250 ms, lead time).
+For Experiment 2 we switched from the manual color-word Stroop task [Type 4 in @kornblum1992dimensional] to a manual accessory-stimulus spatial Stroop task (Type 8), to achieve genuine stimulus-response dimensional overlap and avoid language-related processes [@vivianiStroopLegacyCautionary2023]. On each trial, two identical target arrows (one left, one right of fixation) indicated the required response, while a task-irrelevant lateral accessory stimulus (an outline square) indicated a location that was spatially compatible or incompatible with the correct response. We manipulated the SOA between the accessory cue and the target arrows (0, 50, 100 ms, with the target first; -150, -250 ms, with the cue first) and preregistered two hypotheses. First, when the target is presented first (0, 50, 100 ms), the onset of the spatial Stroop effect (compatible minus incompatible) should be time-locked to the accessory cue, shifting later as SOA increases. Second, when the cue is presented first (-150, -250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively inhibited upon target detection (time-locked to the target, predicting minimal or no difference between -150 and -250 ms) or passively decays (time-locked to the cue itself, predicting a difference between the two, with a smaller residual effect at the longer, -250 ms, lead time).
 
 **Note on a labeling error.** The hazard model's SOA factor was mislabeled during model fitting: the two negative SOA levels were coded as -100 ms and -200 ms rather than the preregistered -150 ms and -250 ms. The conditional accuracy (CA) model's SOA factor was labeled correctly. We relabel the hazard model's negative SOA levels as -150 ms and -250 ms throughout below, consistent with the preregistered design; the underlying data and estimates themselves are unaffected.
 
-@fig-agg2a shows the descriptive statistics at the group level. Hazard functions peak within roughly 350-400 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early and small positive spatial Stroop effect turns negative in the hazard functions for later bins, but without a clear sign of time-locking (also not in conditional accuracies). For the negative SOAs (cue first), from roughly bin 300 ms onward, incompatible trials show a modest but consistent hazard advantage over compatible trials. Conditional accuracy for incompatible trials is lower compared to compatible trials in the earliest response bins below 200 ms, but exceeds compatible-trial accuracy in bin 300.
+@fig-agg2a shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early and small positive spatial Stroop effect turns negative in the hazard functions for later bins, but without a clear sign of time-locking (also not in conditional accuracies). For the negative SOAs (cue first), from roughly bin 300 ms onward, incompatible trials show a modest but consistent hazard advantage over compatible trials. Conditional accuracy for incompatible trials is lower compared to compatible trials in the earliest response bins below 200 ms, but exceeds compatible-trial accuracy in bin 300 for both negative SOAs.
 
 ```{r}
 #| label: fig-agg2a
-#| fig-cap: Descriptive statistics (aggregated data; N=20) for the spatial Stroop task in Experiment 2, by SOA.
+#| fig-cap: Descriptive statistics (aggregated data; N=20) for the spatial Stroop task in Experiment 2, by SOA. Same conventions as in Figure 2.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
 knitr::include_graphics("../exp3_stroop_spatial/figures/stroop_spatial_aggregated_N20.png")
-```
-
-```{r}
-#| label: compute-p-direction-2
-#| echo: false
-
-library(brms)
-library(tidybayes)
-library(modelr)
-
-# Hazard model
-m2 <- readRDS("../exp3_stroop_spatial/models/model_stroop_spatial_full.rds")
-data_m2 <- as_tibble(m2$data)
-
-epreds_grand_2 <- data_m2 %>%
-  data_grid(timebin, comp, soa) %>%
-  add_epred_draws(m2, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    comp = factor(comp, levels = c(1, 2), labels = c("compatible", "incompatible")),
-    soa  = factor(soa, levels = c(1, 2, 3, 4, 5),
-                  labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms"))  # relabeled per deviation note
-  )
-
-epreds_grand_diffs_2 <- epreds_grand_2 %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "comp", values_from = ".epred") %>%
-  mutate(`compatible-incompatible` = compatible - incompatible) %>%
-  select(-c(compatible, incompatible)) %>%
-  pivot_longer(cols = c(`compatible-incompatible`), names_to = "contrast", values_to = "diff") %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_2 <- epreds_grand_diffs_2 %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs50`      = `50 ms` - `0 ms`,
-    `50vs100`    = `100 ms` - `50 ms`,
-    `-150vs-250` = `-150 ms` - `-250 ms`
-  ) %>%
-  select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
-  pivot_longer(cols = c(`0vs50`, `50vs100`, `-150vs-250`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_h_2 <- epreds_grand_diffs_2 %>%
-  group_by(timebin, soa) %>% summarise(p_positive = mean(diff > 0), .groups = "drop")
-p_direction_h2_2 <- epreds_grand_diffs_soa_2 %>%
-  group_by(timebin, contrast2) %>% summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_hazard_2 <- read_csv("../exp3_stroop_spatial/figures/table_stroop_spatial_effects_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  mutate(soa = dplyr::recode(soa, "-100 ms" = "-150 ms", "-200 ms" = "-250 ms")) %>%  # relabel
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_h_2, by = c("timebin", "soa"))
-
-contrasts_hazard2_2 <- read_csv("../exp3_stroop_spatial/figures/table_stroop_spatial_effects_soas_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  mutate(contrast2 = dplyr::recode(contrast2, "-100vs-200" = "-150vs-250")) %>%  # relabel
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_h2_2, by = c("timebin", "contrast2"))
-
-# CA model
-m2ca <- readRDS("../exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds")
-data_m2ca <- as_tibble(m2ca$data)
-
-epreds_grand_ca_2 <- data_m2ca %>%
-  data_grid(timebin, comp, soa) %>%
-  add_epred_draws(m2ca, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    comp = factor(comp, levels = c(1, 2), labels = c("compatible", "incompatible")),
-    soa  = factor(soa, levels = c(1, 2, 3, 4, 5),
-                  labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms"))
-  )
-
-epreds_grand_diffs_ca_2 <- epreds_grand_ca_2 %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "comp", values_from = ".epred") %>%
-  mutate(`compatible-incompatible` = compatible - incompatible) %>%
-  select(-c(compatible, incompatible)) %>%
-  pivot_longer(cols = c(`compatible-incompatible`), names_to = "contrast", values_to = "diff") %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_ca_2 <- epreds_grand_diffs_ca_2 %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs50`      = `50 ms` - `0 ms`,
-    `50vs100`    = `100 ms` - `50 ms`,
-    `-150vs-250` = `-150 ms` - `-250 ms`
-  ) %>%
-  select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
-  pivot_longer(cols = c(`0vs50`, `50vs100`, `-150vs-250`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_ca_2 <- epreds_grand_diffs_ca_2 %>%
-  group_by(timebin, soa) %>% summarise(p_positive = mean(diff > 0), .groups = "drop")
-p_direction_ca2_2 <- epreds_grand_diffs_soa_ca_2 %>%
-  group_by(timebin, contrast2) %>% summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_ca_2 <- read_csv("../exp3_stroop_spatial/figures/table_stroop_spatial_effects_80_90CI_ca.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_ca_2, by = c("timebin", "soa"))
-
-contrasts_ca2_2 <- read_csv("../exp3_stroop_spatial/figures/table_stroop_spatial_effects_soas_80_90CI_ca.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_ca2_2, by = c("timebin", "contrast2"))
-
-fmt_2 <- function(bin_ms, soa_label, tbl) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, soa == soa_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-fmt2_2 <- function(bin_ms, contrast2_label, tbl) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-get_p_2 <- function(bin_ms, soa_label, tbl) {
-  tbl %>% filter(timebin_ms == bin_ms, soa == soa_label) %>% pull(p_positive) %>% round(2)
-}
-
-bin_counts_h_2 <- contrasts_hazard_2 %>% mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(soa) %>% summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-bin_counts_ca_2 <- contrasts_ca_2 %>% mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(soa) %>% summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-remove(m2)
-remove(m2ca)
-invisible(gc())
 ```
 
 **Hypothesis 1 (time-locking, 0/50/100 ms).** Hazard-based compatibility estimates did not reach the preregistered 90% CrI criterion at any bin, for any of the three positive SOAs (see panel A in @fig-model2-hazard). Estimates nonetheless showed a directionally consistent, weak pattern: a large, positive estimate occurred at bin 350 for SOA 0 ms (`r fmt_2(350, "0 ms", contrasts_hazard_2)`), at bin 350 for SOA 50 ms (`r fmt_2(350, "50 ms", contrasts_hazard_2)`), and at bin 400 for SOA 100 ms (`r fmt_2(400, "100 ms", contrasts_hazard_2)`), but with posterior probabilities in the .70-.87 range rather than the near-certainty seen in the color-word Stroop experiments, and no bin anywhere near the preregistered credibility threshold.
@@ -1335,7 +812,7 @@ invisible(gc())
 
 ```{r}
 #| label: fig-model2-hazard
-#| fig-cap: Model-based contrasts for the hazard model (compatible minus incompatible). (A) Per SOA. (B) Comparing SOAs.
+#| fig-cap: Model-based contrasts for the hazard model (compatible minus incompatible). (A) Per SOA. (B) Comparing SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1345,7 +822,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.pn
 
 ```{r}
 #| label: fig-model2-ca
-#| fig-cap: Model-based contrasts for the conditional accuracy model (compatible minus incompatible). (A) Per SOA. (B) Comparing SOAs.
+#| fig-cap: Model-based contrasts for the conditional accuracy model (compatible minus incompatible). (A) Per SOA. (B) Comparing SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1377,131 +854,6 @@ For Experiment 3 we applied the same accessory-stimulus, dual-hypothesis logic a
 #| echo: false
 
 knitr::include_graphics("../exp4_simon/figures/simon_aggregated_N20.png")
-```
-
-```{r}
-#| label: compute-p-direction-3
-#| echo: false
-
-library(brms)
-library(tidybayes)
-library(modelr)
-
-# Hazard model
-m3 <- readRDS("../exp4_simon/models/model_simon_full.rds")
-data_m3 <- as_tibble(m3$data)
-
-epreds_grand_3 <- data_m3 %>%
-  data_grid(timebin, comp, soa) %>%
-  add_epred_draws(m3, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    comp = factor(comp, levels = c(1, 2), labels = c("compatible", "incompatible")),
-    soa  = factor(soa, levels = c(1, 2, 3, 4, 5),
-                  labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms"))  # relabeled per deviation note
-  )
-
-epreds_grand_diffs_3 <- epreds_grand_3 %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "comp", values_from = ".epred") %>%
-  mutate(`compatible-incompatible` = compatible - incompatible) %>%
-  select(-c(compatible, incompatible)) %>%
-  pivot_longer(cols = c(`compatible-incompatible`), names_to = "contrast", values_to = "diff") %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_3 <- epreds_grand_diffs_3 %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs50`      = `50 ms` - `0 ms`,
-    `50vs100`    = `100 ms` - `50 ms`,
-    `-150vs-250` = `-150 ms` - `-250 ms`
-  ) %>%
-  select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
-  pivot_longer(cols = c(`0vs50`, `50vs100`, `-150vs-250`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_h_3 <- epreds_grand_diffs_3 %>%
-  group_by(timebin, soa) %>% summarise(p_positive = mean(diff > 0), .groups = "drop")
-p_direction_h2_3 <- epreds_grand_diffs_soa_3 %>%
-  group_by(timebin, contrast2) %>% summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_hazard_3 <- read_csv("../exp4_simon/figures/table_simon_effects_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  mutate(soa = dplyr::recode(soa, "-100 ms" = "-150 ms", "-200 ms" = "-250 ms")) %>%  # relabel
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_h_3, by = c("timebin", "soa"))
-
-contrasts_hazard2_3 <- read_csv("../exp4_simon/figures/table_simon_effects_soas_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  mutate(contrast2 = dplyr::recode(contrast2, "-100vs-200" = "-150vs-250")) %>%  # relabel
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_h2_3, by = c("timebin", "contrast2"))
-
-# CA model
-m3ca <- readRDS("../exp4_simon/models/camodel_simon_full.rds")
-data_m3ca <- as_tibble(m3ca$data)
-
-epreds_grand_ca_3 <- data_m3ca %>%
-  data_grid(timebin, comp, soa) %>%
-  add_epred_draws(m3ca, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    comp = factor(comp, levels = c(1, 2), labels = c("compatible", "incompatible")),
-    soa  = factor(soa, levels = c(1, 2, 3, 4, 5),
-                  labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms"))
-  )
-
-epreds_grand_diffs_ca_3 <- epreds_grand_ca_3 %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "comp", values_from = ".epred") %>%
-  mutate(`compatible-incompatible` = compatible - incompatible) %>%
-  select(-c(compatible, incompatible)) %>%
-  pivot_longer(cols = c(`compatible-incompatible`), names_to = "contrast", values_to = "diff") %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_ca_3 <- epreds_grand_diffs_ca_3 %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs50`      = `50 ms` - `0 ms`,
-    `50vs100`    = `100 ms` - `50 ms`,
-    `-150vs-250` = `-150 ms` - `-250 ms`
-  ) %>%
-  select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
-  pivot_longer(cols = c(`0vs50`, `50vs100`, `-150vs-250`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_ca_3 <- epreds_grand_diffs_ca_3 %>%
-  group_by(timebin, soa) %>% summarise(p_positive = mean(diff > 0), .groups = "drop")
-p_direction_ca2_3 <- epreds_grand_diffs_soa_ca_3 %>%
-  group_by(timebin, contrast2) %>% summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_ca_3 <- read_csv("../exp4_simon/figures/table_simon_effects_80_90CI_ca.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_ca_3, by = c("timebin", "soa"))
-
-contrasts_ca2_3 <- read_csv("../exp4_simon/figures/table_simon_effects_soas_80_90CI_ca.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = timebin * 50, ci_width = upper - lower) %>%
-  left_join(p_direction_ca2_3, by = c("timebin", "contrast2"))
-
-fmt_3 <- function(bin_ms, soa_label, tbl) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, soa == soa_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-fmt2_3 <- function(bin_ms, contrast2_label, tbl) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-get_p_3 <- function(bin_ms, soa_label, tbl) {
-  tbl %>% filter(timebin_ms == bin_ms, soa == soa_label) %>% pull(p_positive) %>% round(2)
-}
-
-remove(m3)
-remove(m3ca)
-invisible(gc())
 ```
 
 **Hypothesis 1 (time-locking, 0/50/100 ms).** As shown in @fig-model3-hazard, delta-hazard stimates showed a pattern consistent with time-locking: at SOA 0 ms, a positive lean emerged from bin 300 ms onward, peaking at bin 400 ms (`r fmt_3(400, "0 ms", contrasts_hazard_3)`); at SOA 50 ms, this buildup began later, from bin 350 ms, peaking at bin 450 ms (`r fmt_3(450, "50 ms", contrasts_hazard_3)`); at SOA 100 ms, estimates remained near zero through bin 350 ms before rising sharply to the largest and most credible estimate of the three SOAs at bin 400 ms (`r fmt_3(400, "100 ms", contrasts_hazard_3)`). The onset of the buildup itself -- rather than any single credible bin in isolation -- shifted approximately 50 ms later for each 50 ms increment of SOA, consistent with the preregistered time-locking prediction, though only the SOA 100 ms estimate reached the preregistered 90% CrI criterion.
@@ -1565,80 +917,6 @@ knitr::include_graphics("../exp7_flanker/figures/flanker_aggregated_N10.png")
 knitr::include_graphics("../exp7_flanker/figures/delta_hazard_flanker_33ms.png")
 ```
 
-```{r}
-#| label: compute-p-direction-4
-#| echo: false
-
-library(brms)
-library(tidybayes)
-library(modelr)
-
-m1_4 <- readRDS("../exp7_flanker/models/model_flanker_full2.rds")
-data_m1_4 <- as_tibble(m1_4$data)
-
-epreds_grand_4 <- data_m1_4 %>%
-  data_grid(timebin, cong, soa) %>%
-  add_epred_draws(m1_4, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    cong = factor(cong, levels = c(1, 2), labels = c("congruent", "incongruent")),
-    soa  = factor(soa, levels = c(1, 2, 3, 4), labels = c("0 ms", "33 ms", "67 ms", "100 ms"))
-  )
-
-epreds_grand_diffs_4 <- epreds_grand_4 %>%
-  pivot_wider(id_cols = c(timebin, soa, .draw), names_from = "cong", values_from = ".epred") %>%
-  mutate(`congr-incongr` = congruent - incongruent) %>%
-  select(-c(congruent, incongruent)) %>%
-  pivot_longer(cols = c(`congr-incongr`), names_to = "contrast", values_to = "diff") %>%
-  mutate(timebin = as.numeric(as.character(timebin)), soa = as.character(soa))
-
-epreds_grand_diffs_soa_4 <- epreds_grand_diffs_4 %>%
-  pivot_wider(id_cols = c(timebin, contrast, .draw), names_from = "soa", values_from = "diff") %>%
-  mutate(
-    `0vs33`   = `0 ms` - `33 ms`,
-    `33vs67`  = `33 ms` - `67 ms`,
-    `67vs100` = `67 ms` - `100 ms`
-  ) %>%
-  select(-c(`0 ms`, `33 ms`, `67 ms`, `100 ms`)) %>%
-  pivot_longer(cols = c(`0vs33`, `33vs67`, `67vs100`), names_to = "contrast2", values_to = "diff2") %>%
-  mutate(contrast2 = as.character(contrast2))
-
-p_direction_4 <- epreds_grand_diffs_4 %>%
-  group_by(timebin, soa) %>% summarise(p_positive = mean(diff > 0), .groups = "drop")
-p_direction2_4 <- epreds_grand_diffs_soa_4 %>%
-  group_by(timebin, contrast2) %>% summarise(p_positive = mean(diff2 > 0), .groups = "drop")
-
-contrasts_flanker_4 <- read_csv("../exp7_flanker/figures/table_flanker_effects_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction_4, by = c("timebin", "soa"))
-
-contrasts_flanker2_4 <- read_csv("../exp7_flanker/figures/table_flanker_effects_soas_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9, contrast == "congr-incongr") %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction2_4, by = c("timebin", "contrast2"))
-
-fmt_4 <- function(bin_ms, soa_label, tbl = contrasts_flanker_4) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, soa == soa_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-fmt2_4 <- function(bin_ms, contrast2_label, tbl = contrasts_flanker2_4) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-get_p_4 <- function(bin_ms, soa_label, tbl = contrasts_flanker_4) {
-  tbl %>% filter(timebin_ms == bin_ms, soa == soa_label) %>% pull(p_positive) %>% round(2)
-}
-
-bin_counts_4 <- contrasts_flanker_4 %>% mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  group_by(soa) %>% summarise(n_credible_bins = sum(excludes_zero), .groups = "drop")
-
-remove(m1_4)
-invisible(gc())
-```
-
 **Flanker effect (congruent minus incongruent).** Estimates for SOA 0 ms rise sharply from bin 300 ms, peaking at bin 367 ms (`r fmt_4(367, "0 ms")`), with three bins (333-400 ms, plus 567 and 600 ms in the reversed direction; see below) meeting the preregistered 90% CrI criterion. SOA 33 ms shows an almost identical profile shifted approximately one bin (33 ms) later, peaking at bin 400 ms (`r fmt_4(400, "33 ms")`), with two credible bins (400-433 ms). SOA 67 ms does not reach the criterion at any bin but shows its largest, most confident estimates later still, at bins 400 ms (`r fmt_4(400, "67 ms")`) and 467 ms (`r fmt_4(467, "67 ms")`). SOA 100 ms likewise does not reach the criterion, with its largest, most confident estimate at bin 467 ms (`r fmt_4(467, "100 ms")`) -- 100 ms later than SOA 0 ms's peak, matching the SOA increment closely.
 
 ```{r}
@@ -1689,86 +967,6 @@ knitr::include_graphics("../exp6_stopsignal/figures/stopsignal_aggregated_N20.pn
 knitr::include_graphics("../exp6_stopsignal/figures/delta_plots_combined.png")
 ```
 
-```{r}
-#| label: compute-p-direction-5
-#| echo: false
-
-library(brms)
-library(tidybayes)
-library(modelr)
-
-m1_5 <- readRDS("../exp6_stopsignal/models/model_stopsignal_full.rds")
-data_m1_5 <- as_tibble(m1_5$data)
-
-epreds_grand_5 <- data_m1_5 %>%
-  data_grid(timebin, cond) %>%
-  add_epred_draws(m1_5, re_formula = NA) %>%
-  ungroup() %>%
-  mutate(
-    cond = factor(cond, levels = c(1, 2, 3, 4, 5),
-                  labels = c("no stop-signal", "100 ms", "133 ms", "167 ms", "200 ms"))
-  )
-
-epreds_grand_diffs_5 <- epreds_grand_5 %>%
-  pivot_wider(id_cols = c(timebin, .draw), names_from = "cond", values_from = ".epred") %>%
-  mutate(
-    `100` = `no stop-signal` - `100 ms`,
-    `133` = `no stop-signal` - `133 ms`,
-    `167` = `no stop-signal` - `167 ms`,
-    `200` = `no stop-signal` - `200 ms`
-  ) %>%
-  select(-c(`no stop-signal`, `100 ms`, `133 ms`, `167 ms`, `200 ms`)) %>%
-  pivot_longer(cols = c(`100`, `133`, `167`, `200`), names_to = "ssd_5", values_to = "diff_5") %>%
-  mutate(timebin = as.numeric(as.character(timebin)))
-
-epreds_grand_diffs_ssd_5 <- epreds_grand_diffs_5 %>%
-  pivot_wider(id_cols = c(timebin, .draw), names_from = "ssd_5", values_from = "diff_5") %>%
-  mutate(
-    `100vs133` = `100` - `133`,
-    `133vs167` = `133` - `167`,
-    `167vs200` = `167` - `200`
-  ) %>%
-  select(-c(`100`, `133`, `167`, `200`)) %>%
-  pivot_longer(cols = c(`100vs133`, `133vs167`, `167vs200`), names_to = "contrast2_5", values_to = "diff2_5")
-
-p_direction_5 <- epreds_grand_diffs_5 %>%
-  group_by(timebin, ssd_5) %>% summarise(p_positive = mean(diff_5 > 0), .groups = "drop")
-p_direction2_5 <- epreds_grand_diffs_ssd_5 %>%
-  group_by(timebin, contrast2_5) %>% summarise(p_positive = mean(diff2_5 > 0), .groups = "drop")
-
-contrasts_ss_5 <- read_csv("../exp6_stopsignal/figures/table_stopsignal_effects_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(ssd_5 = contrast, lower = .lower, upper = .upper, width = .width) %>%
-  mutate(ssd_5 = as.character(ssd_5)) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction_5, by = c("timebin", "ssd_5"))
-
-contrasts_ss2_5 <- read_csv("../exp6_stopsignal/figures/table_stopsignal_effects_ssds_80_90CI.csv", show_col_types = F) %>%
-  dplyr::rename(contrast2_5 = contrast2, lower = .lower, upper = .upper, width = .width) %>%
-  filter(width == .9) %>%
-  mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower) %>%
-  left_join(p_direction2_5, by = c("timebin", "contrast2_5"))
-
-fmt_5 <- function(bin_ms, ssd_label, tbl = contrasts_ss_5) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, ssd_5 == ssd_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-fmt2_5 <- function(bin_ms, contrast2_label, tbl = contrasts_ss2_5) {
-  row <- tbl %>% filter(timebin_ms == bin_ms, contrast2_5 == contrast2_label)
-  sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) \u2248 %.2f", row$diff2, row$lower, row$upper, row$ci_width, row$p_positive)
-}
-
-onset_bins_5 <- contrasts_ss_5 %>%
-  mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
-  filter(excludes_zero) %>%
-  group_by(ssd_5) %>%
-  summarise(onset_ms = min(timebin_ms), n_credible_bins = n(), .groups = "drop") %>%
-  mutate(ssd_num = as.numeric(ssd_5), apparent_ssrt = onset_ms - ssd_num)
-
-remove(m1_5)
-invisible(gc())
-```
-
 **Suppression effect.** As shown in panel A @fig-model5, suppression estimates reached the preregistered 90% CrI criterion at consecutive bins from bin 333 ms onward for SSD 100 ms (`r fmt_5(333, "100")`), from bin 367 ms for SSD 133 ms (`r fmt_5(367, "133")`), and from bin 400 ms for both SSD 167 ms (`r fmt_5(400, "167")`) and SSD 200 ms (`r fmt_5(400, "200")`). The onset bin for SSD 100, 133, and 167 ms thus advanced by exactly one 33 ms bin per SSD step, precisely as predicted; SSD 200 ms's onset bin did not advance a further step beyond SSD 167 ms's, tying with it at bin 400 ms rather than reaching bin 433 ms.
 
 ```{r}
@@ -1794,6 +992,62 @@ Experiment 5 provides a clear demonstration that global response suppression is 
 This result also allows a substantive, if approximate, comparison between global and selective suppression latencies. In Experiments 2 and 3, the direct, paired contrast between SOA -150 ms and SOA -250 ms showed no credible difference in either the hazard or the conditional accuracy model, indicating that the premature, location-triggered response tendency is suppressed in a manner time-locked to the target rather than to the accessory cue. Because suppression is anchored to the target in this way, the absolute timing of its behavioral signature -- relative to target onset -- constitutes a meaningful, generalizable latency estimate, rather than one that would vary arbitrarily across SOA. This signature appears in the conditional accuracy functions as a dip toward chance (~.5) in compatible trials (where the premature response is correct) and a corresponding rise toward chance in incompatible trials (where it is incorrect), before the deliberate, correct response takes over in both cases; descriptively, this dip begins within roughly 50-150 ms of target onset in both Experiment 2 (spatial Stroop) and Experiment 3 (Simon). This is considerably faster than the ~233-234 ms SSRT estimated here for global suppression of an entire planned action in the stop-signal task, suggesting that selective suppression of a single, already-activated response tendency may engage substantially sooner than global action-stopping. We note this comparison rests on the descriptive onset of the dip rather than a formally modeled one; a precise, model-based estimate would require directly modeling each condition's own conditional accuracy trajectory (rather than the compatible-incompatible difference reported above) and applying the same onset-detection logic used for the stop-signal task's suppression effect.
 
 # General Discussion
+
+
+  Increasing the temporal resolution of the RT data analysis method reveals the presence of several motor states visited during a conflict task trial: a conflict-free state, a conflict build-up state, and a conflict resolution state. 
+  
+  Manipulating SOA in different conflict tasks and applying EHA/SAT reveals that (a) premature, location-triggered response activation is active suppressed instead of passively decaying, and (b) conflict seems to emerge at a predictable point in time: conflict onset time (relative to relevant-dimension onset) = SOA + FSMT. 
+
+2 links to theoretical frameworks / inference from results...
+
+- consistent with temporal overlap hypothesis
+
+- validates the activation-suppression account. + fast + EHA/SAT provides a better view on when conflict peaks, how fast it resolves, and whether inhibitory control overshoots.
+
+- Why is the temporal profile of facilitation and interference effects relative to a neutral condition as observed in the Stroop task with -200 SOA (@fig-model1) broadly similar to that observed in a response priming paradigm with a prime-target SOA of -187 ms (see Figure 5 in Panis and Ramsey, 2026)? Our results suggest that (a) there is a difference in the feedforward processing time (FSMT) of both features in the Stroop task (word, color) but not in the response priming paradigm (both arrows), and (b) as a result, both task with those SOAs actually administer the same order of arrival *at the response level*: in the Stoop task, the word arrives ~150 ms after color onset (FSMT word = 350, minus FSMT color = 200) and thus ~50 ms before the task-relevant color feature arrives. In both situations, even though the pthe first arriving feature is task-irrelevant and causes the onset of the response (distribution), while the last arriving feature is task-relevant and takes over the response at an SOA-dependent (and FSMT-dependent) time point in a trial.
+
+A similar similarity between the Simon effect and cue-priming studies has been observed by @burleDynamicsFacilitationInterference2005.
+
+  These observations nicely fit the three criteria that Rapid-Chase Theory uses to explain the shape of response trajectories and hazard distributions when two temporally close signals chase each other during the feedforward sweep for control over the response: onset, take-over, and independence.
+  
+  , *as assumed by dual-route architectures of cognitive control (ref...)*. While this theory of unconscious visual perception has mainly been tested with response priming tasks using same-category features, our results show that the criteria also hold for (a) two features with dissimilar processing times or FSMTs (as long as they arrive within 100 ms from each other??), and (b) for situations where the task-relevant feature is presented first (stop-signal task, and the positive SOAs in the Simon, spatial Stroop, and flanker tasks). Reassuringly, Rapid-Chase Theory also predicts the presence of suppression effects when the negative SOA becomes too long (<-100 ms for similar FSMTs), as we observed in both negative SOA conditions in the accessory Simon and spatial Stroop tasks. 
+  Thus, in studies that manipulate SOA and study its effect on mean RT, the similar pattern obtained in Stroop tasks (Fig x in xx) and word-color priming studies (fix x in ...) suggest indeed that RT and accuracy distributions in conflict tasks are mainly shaped mainly by the control processes dealing with conflicting automatic response activation, and thus not completely determined by the specific task paradigm employed (@burleDynamicsFacilitationInterference2005).
+
+Simon = cue-priming
+Stroop = cue/response-priming -> implies Stroop is like Simon
+stimulus-stimulus overlap does not seem to play a large role (ref)
+A new taxonomy based on the FSMTs of various features (location, color, shape, meaning), their dimensional overlap with the task set, and the SOA with with they arrive at the motor level, might have more predictive value compare to that of Kornblum ().
+
+RED in black / pattern mask / color patch -> clear reversal ...  :(
+
+Future Directions
+
+- Template for choosing stimulus presentation times in future studies that manipulate SOA; testing for time-locking also provides a direct empirical measure of the time it takes a feature to traverse the feedforward sweep of initial sensory processing - its "sensor-to-motor" time.
+For example, our detected link between Rapid-Chase Theory and conflict processing states predicts that SOAs of about -250 or smallerin our Stroop task would result in this sequence: a word-activation state, a selective suppression stage, and a color-activation state, just as observed in our accessory Simon and spatial Stroop tasks.
+
+- first establish temporal profiles, then target search in absolute time for neural correlates; time-varying or jm; EEG, MEG
+For example, EEG reveals two ...
+
+- detection of conflict and its motor resoltion seem to occur unconsciously - some participants were not aware of the presence of word pre-exposure durations in the Stroop Experiments. 
+
+- Computational models -> to profit from the increased resolution provided by EHA/SAT when selecting between process models of conflict (), the model-to-data fitting procedure must use hazard and CAFs, instead of quantile-based delta plots for RT and accuracy.
+
+Limitations
+
+- not enough power for small effects in spatial Stroop, Simon, and manual Stroop tasks; future studies should increase sample size and/or the number of repeated measures in each condition...
+
+- Analytic choice for general specification of the effect of time.
+Future modeling studies could use splines to ...
+
+
+- Multiple-loci accounts were ignored. On the one hand, there is growing evidence that the overall Stroop effect is composed of task, semantic, and response conflict (refs). 
+On the other hand, there are multiple pieces of evidence that the initial sign of conflict is located at the response selection level.
+First, @martinonDistributionalAnalysesReveal2024
+Second,
+Third,
+Future studies can now employ EHA/SAT to better characterize the temporal dynamics 
+
+
 
 Across seven experiments, we used discrete-time event history analysis (EHA) to characterize the within-trial temporal dynamics of conflict processing across a range of classic paradigms: manual color-word Stroop under stimulus-onset-asynchrony manipulations (Experiments 1A and 1C) and a response-deadline manipulation (Experiment 1B), a manual flanker task (Experiment 4), an accessory-stimulus spatial Stroop task and an accessory-stimulus Simon task (Experiments 2 and 3), and a manual stop-signal task (Experiment 5). Considered together, these experiments provide convergent, though not uniformly perfect, support for time-locking: the onset of interference and facilitation effects reliably shifted with the physical separation between relevant and irrelevant information, whether that separation took the form of word-color SOA (Experiments 1A, 1C), response deadline (Experiment 1B), target-flanker SOA (Experiment 4), cue-target SOA (Experiments 2 and 3, positive SOAs), or stop-signal delay (Experiment 5). At the same time, this shift was not always perfectly proportional to physical SOA within the color-word Stroop task specifically: Experiment 1A showed a plateau between SOA -100 and -200 ms, and Experiment 1C showed a reversal between SOA -67 and -100 ms, pointing to real complexity in how relative processing speed and stimulus timing jointly determine which channel controls the response. Neither departure was observed in the flanker, accessory Simon and spatial Stroop, or stop-signal experiments, which followed the predicted onset progression more closely; given the modest sample sizes and trial counts involved, replications with larger samples and/or more repeated measures per participant are needed before treating these Stroop-specific departures as a stable, general feature of time-locking rather than as instability specific to this paradigm or these particular samples. The negative-SOA comparisons in Experiments 2 and 3, together with the stop-signal task's explicit onset estimate in Experiment 5, further allowed us to distinguish selective from global response suppression and to estimate, for the first time, an approximate absolute latency for each.
 
@@ -1944,858 +1198,13 @@ The authors declare that they have no conflict of interest.
 :::
 
 
-
+<!--
 \newpage
 
 ```{=typst}
-#show: appendix.with(prefix: "A")
+# show: appendix.with(prefix: "A")
 ```
 
-# Appendix: Supplementary Materials
-
-## Experiment 1A
-
-### Full inferential statistics for first-level contrasts
-
-Table S1 shows the numeric values of the delta-hazard estimates, 90% credible intervals, interval width, and posterior probability of a positive effect, per time bin and SOA. 
-
-```{r}
-#| label: tbl-contrasts1-exp1a-supp
-#| tbl-cap: Model-based contrasts for testing time-locking (congruent minus incongruent), 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_table_1a %>%
-    filter(contrast == "congr-incongr", timebin > 4, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the Stroop effect (congruent minus incongruent hazard)."
-)
-```
-
-
-```{r}
-#| label: tbl-contrasts1-exp1a-supp-facilitation
-#| tbl-cap: Model-based contrasts for testing time-locking (congruent minus neutral, facilitation), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts_table_1a %>%
-    filter(contrast == "congr-neutral", timebin > 4, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral hazard)."
-)
-```
-
-
-```{r}
-#| label: tbl-contrasts1-exp1a-supp-interference
-#| tbl-cap: Model-based contrasts for testing time-locking (incongruent minus neutral, interference), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts_table_1a %>%
-    filter(contrast == "incongr-neutral", timebin > 4, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral hazard)."
-)
-```
-
-### Full inferential statistics for second-level contrasts
-
-Table S2 shows the corresponding SOA-difference contrasts.
-
-```{r}
-#| label: tbl-contrasts2-exp1a-supp
-#| tbl-cap: Model-based SOA-difference contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts2_table_1a %>%
-    filter(contrast == "congr-incongr", timebin > 4, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts."
-)
-```
-
-
-```{r}
-#| label: tbl-contrasts2-exp1a-supp-facilitation
-#| tbl-cap: Model-based SOA-difference contrasts for the facilitation effect (congruent minus neutral), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts2_table_1a %>%
-    filter(contrast == "congr-neutral", timebin > 4, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts (facilitation effect)."
-)
-```
-
-```{r}
-#| label: tbl-contrasts2-exp1a-supp-interference
-#| tbl-cap: Model-based SOA-difference contrasts for the interference effect (incongruent minus neutral), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts2_table_1a %>%
-    filter(contrast == "incongr-neutral", timebin > 4, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts (interference effect)."
-)
-```
-
-
-## Experiment 1B
-
-### S1. Delta plot versus delta-hazard plot
-
-@fig-delta2 compares the classic delta plot with the delta-hazard plot for the congruent-incongruent contrast, across the three response deadlines. In the delta plot (Panel A), the Stroop effect grows with RT quantile for the 2000 ms deadline, reaching approximately 30 ms at the slowest quantiles (~470 ms); for the 1200 ms deadline the effect grows more modestly, reaching approximately 15 ms; and for the 800 ms deadline the effect remains close to zero throughout, even dipping slightly negative at the slowest quantiles. This ordering matches the preregistered hypothesis.
-
-In the delta-hazard plot (Panel B), the 2000 ms deadline shows a sustained positive congruent-incongruent difference from roughly bin 400 through bin 700, peaking around bin 500 (delta-hazard ≈ .11); the 1200 ms deadline shows a smaller, noisier positive region over a similar range (peak ≈ .05); and the 800 ms deadline shows delta-hazard values close to zero throughout the window in which data are available for all three congruency conditions (up to approximately bin 750-800, reflecting the deadline itself). Beyond each deadline's own cutoff, no responses can occur, so the flat, exactly-zero segments visible for the 800 ms deadline at later bins reflect the structural absence of data rather than a genuine null effect.
-
-```{r}
-#| label: fig-delta2
-#| fig-cap: Sample-based distributional plots for Experiment 1B. (A) Delta plot. (B) Delta-hazard plot.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plots_combined.png")
-```
-
-### S2. Full inferential statistics
-
-**Facilitation (congruent minus neutral).** At the 2000 ms deadline, estimates rise to a moderate magnitude with high posterior probability at bin 500 (`r fmt_effect_1b(500, "2000 ms", "congr-neutral")`), the only bin meeting the preregistered criterion; neighboring bins lean positive without reaching this threshold (bin 550: p(positive) ≈ `r get_p_1b(550, "2000 ms", "congr-neutral")`; bin 600: p(positive) ≈ `r get_p_1b(600, "2000 ms", "congr-neutral")`). At the 1200 ms deadline, the largest lean appears at bin 500 (p(positive) ≈ `r get_p_1b(500, "1200 ms", "congr-neutral")`) without reaching the criterion; no bin does so anywhere in this deadline. At the 800 ms deadline, estimates remain small and close to chance throughout, with the exception of imprecise late-bin bumps (e.g., bin 750: p(positive) ≈ `r get_p_1b(750, "800 ms", "congr-neutral")`) that carry very wide intervals.
-
-**Interference (incongruent minus neutral).** At the 2000 ms deadline, estimates become increasingly negative from bin 450 onward, meeting the preregistered criterion at bins 500 (`r fmt_effect_1b(500, "2000 ms", "incongr-neutral")`) and 550 (`r fmt_effect_1b(550, "2000 ms", "incongr-neutral")`), with a continued negative lean through bin 650 (p(positive) ≈ `r get_p_1b(650, "2000 ms", "incongr-neutral")`) that does not reach the criterion. At the 1200 ms deadline, the largest negative leans occur at bins 450, 550, and 650 (p(positive) ≈ `r get_p_1b(450, "1200 ms", "incongr-neutral")`, `r get_p_1b(550, "1200 ms", "incongr-neutral")`, and `r get_p_1b(650, "1200 ms", "incongr-neutral")`, respectively), none reaching the criterion. At the 800 ms deadline, estimates are small and close to chance throughout.
-
-**Deadline-pair contrasts.** The 2000 vs. 1200 ms comparison meets the preregistered criterion at bin 600 (`r fmt_effect2_1b(600, "2000vs1200")`), with neighboring bins leaning in the same direction at more moderate certainty (bin 500: p(positive) ≈ .94; bin 700: p(positive) ≈ .89). The 1200 vs. 800 ms comparison meets the criterion at no bin; posterior probabilities range widely without a consistent pattern (e.g., bin 500: p(positive) ≈ .81 favoring a larger effect at 1200 ms; bin 750: p(positive) ≈ .18 favoring the opposite).
-
-Tables for the first-level contrast values.
-
-```{r}
-#| label: tbl-contrasts1-exp1b-supp
-#| tbl-cap: Model-based contrasts per response deadline for the Stroop effect (congruent minus incongruent), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts_table_1b %>%
-    filter(contrast == "congr-incongr", timebin > 4, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the Stroop effect (congruent minus incongruent hazard)."
-)
-```
-
-```{r}
-#| label: tbl-contrasts1-exp1b-supp-facilitation
-#| tbl-cap: Model-based contrasts per response deadline for the facilitation effect (congruent minus neutral), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts_table_1b %>%
-    filter(contrast == "congr-neutral", timebin > 4, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral hazard)."
-)
-```
-
-
-```{r}
-#| label: tbl-contrasts1-exp1b-supp-interference
-#| tbl-cap: Model-based contrasts per response deadline for the interference effect (incongruent minus neutral), 90% credible intervals.
-#| echo: false
-tinytable::tt(
-  contrasts_table_1b %>%
-    filter(contrast == "incongr-neutral", timebin > 4, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral hazard)."
-)
-```
-
-
-Tables for the second-level contrast values.
-
-```{r}
-#| label: tbl-contrasts2-exp1b-supp
-#| tbl-cap: Full deadline-pair contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts2_table_1b %>%
-    filter(contrast == "congr-incongr") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the Stroop effect (congruent minus incongruent)."
-)
-```
-
-```{r}
-#| label: tbl-contrasts2-exp1b-supp-facilitation
-#| tbl-cap: Full deadline-pair contrasts for the facilitation effect (congruent minus neutral), 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts2_table_1b %>%
-    filter(contrast == "congr-neutral") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral)."
-)
-```
-
-```{r}
-#| label: tbl-contrasts2-exp1b-supp-interference
-#| tbl-cap: Full deadline-pair contrasts for the interference effect (incongruent minus neutral), 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts2_table_1b %>%
-    filter(contrast == "incongr-neutral") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral)."
-)
-```
-
-
-## Experiment 1C
-
-### S1. Delta plot versus delta-hazard plot
-
-@fig-delta1c compares the classic delta plot with the delta-hazard plot for the congruent-incongruent contrast, across the four SOAs. In the delta plot (Panel A), the Stroop effect grows with RT quantile for all four SOAs; at the fastest quantiles, SOA -100 ms shows the largest separation from zero (~13 ms at quantile ~310), followed by -67 ms (~8 ms), then -33 ms and 0 ms (both near zero), consistent with the physical head start each negative SOA provides. By the slowest quantiles (~500-545 ms), SOA 0 ms and -33 ms show the largest effects (~46 ms and ~32 ms respectively), while -67 ms and -100 ms show comparable, somewhat smaller effects (~22-26 ms) -- an ordering that inverts relative to the fastest quantiles.
-
-In the delta-hazard plot (Panel B), SOA -100 ms shows the earliest and largest raw delta-hazard values from bin 300 through 433 (peak ≈ 0.070 at bin 433), consistently exceeding SOA -67 ms's raw values across this same window (peak ≈ 0.045 at bin 433). This ordering reverses at bin 467, where SOA -67 ms's raw value (≈ 0.063) exceeds SOA -100 ms's (≈ 0.022), and both conditions become considerably noisier from bin 500 onward. SOA -33 ms and 0 ms rise later and more gradually, reaching comparable or smaller peak magnitudes by bins 467-500.
-
-This descriptive ordering (SOA -100 ms leading SOA -67 ms through most of the window) diverges from the Bayesian model-based results reported in the main text, where SOA -67 ms, not SOA -100 ms, showed the more robust and sustained effect. This divergence likely reflects the hierarchical model's partial pooling of noisy participant-level estimates, which can shift which condition appears most robust relative to the raw, unpooled sample statistics, especially given the modest sample size (N=20).
-
-```{r}
-#| label: fig-delta1c
-#| fig-cap: Sample-based distributional plots for Experiment 1C. (A) Delta plot. (B) Delta-hazard plot.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plots_combined.png")
-```
-
-### S2. Full inferential statistics
-
-**Facilitation (congruent minus neutral).** No SOA reaches the preregistered criterion at any bin. SOA -67 ms shows the largest, most consistent positive lean, from bin 300 onward (e.g., bin 400: p(positive) ≈ `r get_p_1c(400, "-67 ms", "congr-neutral")`; bin 433: p(positive) ≈ `r get_p_1c(433, "-67 ms", "congr-neutral")`). SOA -100 ms shows smaller, less consistent leans (e.g., bin 400: p(positive) ≈ `r get_p_1c(400, "-100 ms", "congr-neutral")`). SOA -33 ms and 0 ms show weak, fluctuating estimates throughout, with no sustained positive lean.
-
-**Interference (incongruent minus neutral).** SOA 0 ms shows the clearest negative-going pattern late in the window, meeting the preregistered criterion at bins 467 (`r fmt_effect_1c(467, "0 ms", "incongr-neutral")`) and 500 (`r fmt_effect_1c(500, "0 ms", "incongr-neutral")`). SOA -67 ms meets the criterion at bin 467 (`r fmt_effect_1c(467, "-67 ms", "incongr-neutral")`), with a broader negative lean from bin 367 onward (e.g., bin 400: p(positive) ≈ `r get_p_1c(400, "-67 ms", "incongr-neutral")`). SOA -100 ms shows a similar but less certain negative lean from bin 333 onward (e.g., bin 433: p(positive) ≈ `r get_p_1c(433, "-100 ms", "incongr-neutral")`), without reaching the criterion. SOA -33 ms shows the weakest, most fluctuating pattern of the four.
-
-**SOA-pair contrasts.** The 0vs33 comparison stays close to chance throughout, with a modest positive lean around bins 300-433 (e.g., bin 400: `r fmt_effect2_1c(400, "0vs33")`) that does not reach the criterion. The 33vs67 comparison leans consistently positive from bin 267 through bin 467 (peak at bin 400: `r fmt_effect2_1c(400, "33vs67")`), reversing sharply at bin 500 (`r fmt_effect2_1c(500, "33vs67")`). The 67vs100 comparison shows the mirror-image pattern: consistently negative from bin 267 through bin 467 (e.g., bin 467: `r fmt_effect2_1c(467, "67vs100")`), reversing positive at bin 500 (`r fmt_effect2_1c(500, "67vs100")`). None of the three comparisons meet the preregistered criterion at any bin.
-
-```{r}
-#| label: tbl-contrasts1-exp1c-supp
-#| tbl-cap: Full model-based contrasts (congruent minus incongruent, congruent minus neutral, incongruent minus neutral) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_all_table_1c %>%
-    filter(timebin > 6, timebin < 16) %>%
-    select(contrast, soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast, levels = c("congr-incongr", "congr-neutral", "incongr-neutral")),
-                    factor(soa, levels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-```{r}
-#| label: tbl-contrasts2-exp1c-supp
-#| tbl-cap: Full SOA-pair contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts2_table_1c %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-
-## Experiment 2
-
-### S1. Delta plot versus delta-hazard plot
-
-@fig-delta2a compares the classic delta plot with the delta-hazard plot for the compatible-incompatible contrast, across all five SOAs. In the delta plot (Panel A), the positive SOAs (0, 50, 100 ms) show a positive, gradually increasing spatial Stroop effect across RT quantiles (reaching roughly 5-10 ms by the slowest quantiles), while the negative SOAs (-150, -250 ms) show a *negative* effect across nearly the whole quantile range (reaching roughly -7 ms by the slowest quantiles for SOA -150 ms), consistent with a reversed, incompatible-faster pattern at these SOAs. In the delta-hazard plot (Panel B), all five SOAs remain close to zero through roughly bin 250, with more pronounced, noisier fluctuations from bin 300 onward; SOA -150 ms and -250 ms show the largest positive delta-hazard peaks late in the window (around bin 550), consistent with the negative delta-quantile pattern reversing at long RTs.
-
-```{r}
-#| label: fig-delta2a
-#| fig-cap: Sample-based distributional plots for Experiment 2. (A) Delta plot. (B) Delta-hazard plot.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plots_combined.png")
-```
-
-### S2. Descriptive per-SOA profiles (Hypothesis 2 context)
-
-Although the rigorous test of Hypothesis 2 is the direct paired contrast reported in the main text (Supplementary Table S4), the separately-estimated per-SOA profiles are reported here descriptively, since they motivated closer inspection of the direct contrast. In the CA model, SOA -250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA -150 ms reached this criterion at only one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`) and additionally showed a later, credible negative-going estimate (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`) that SOA -250 ms did not show. In the hazard model, neither negative SOA reached the preregistered criterion at any bin, though SOA -150 ms showed a comparatively larger negative-going trend around bins 400-500 ms (e.g., bin 500: `r fmt_2(500, "-150 ms", contrasts_hazard_2)`) than SOA -250 ms at the same bins (bin 500: `r fmt_2(500, "-250 ms", contrasts_hazard_2)`). We emphasize that these separately-estimated profiles are not themselves a formal test of a difference between the two SOAs; the direct paired contrast (main text, and Table S4 below) is the appropriate test, and shows no credible difference.
-
-### S3. Full per-SOA inferential statistics
-
-**Hazard model, per-SOA estimates.** No bin met the preregistered criterion at any SOA. At SOA 0 ms, estimates were near-chance through bin 300, rising to a moderate positive lean at bins 350-400 (bin 350: `r fmt_2(350, "0 ms", contrasts_hazard_2)`; bin 400: `r fmt_2(400, "0 ms", contrasts_hazard_2)`), before reversing negative at bins 450-500 (bin 500: `r fmt_2(500, "0 ms", contrasts_hazard_2)`). At SOA 50 ms, a similar rise-then-reversal pattern occurred slightly earlier (peak at bin 350: `r fmt_2(350, "50 ms", contrasts_hazard_2)`; reversal at bin 550: `r fmt_2(550, "50 ms", contrasts_hazard_2)`). At SOA 100 ms, the peak occurred later still (bin 400: `r fmt_2(400, "100 ms", contrasts_hazard_2)`). At SOA -150 ms, estimates were mixed in direction, with a negative-leaning dip around bins 400-500 (bin 500: `r fmt_2(500, "-150 ms", contrasts_hazard_2)`) and a positive lean at bin 550 (`r fmt_2(550, "-150 ms", contrasts_hazard_2)`). At SOA -250 ms, estimates stayed closer to chance throughout, with the largest lean at bin 550 (`r fmt_2(550, "-250 ms", contrasts_hazard_2)`).
-
-**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 200 (`r fmt_2(200, "0 ms", contrasts_ca_2)`); the earliest bins (50-150 ms) were imprecise due to sparse early responses. At SOA 50 ms, no bin reached the criterion, though the pattern was broadly similar in shape to SOA 0 ms. At SOA 100 ms, no bin reached the criterion at any point. At SOA -150 ms and SOA -250 ms, see S2 above.
-
-### S4. Full second-level (SOA-pair) contrasts
-
-For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. For the CA model, the 0vs50 and 50vs100 comparisons each reached the criterion at one bin (bin 250 ms for both: `r fmt2_2(250, "0vs50", contrasts_ca2_2)`; `r fmt2_2(400, "50vs100", contrasts_ca2_2)`); the -150vs-250 comparison, the direct test of Hypothesis 2, did not reach the criterion at any bin (see main text).
-
-```{r}
-#| label: tbl-hazard-exp2-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_hazard_2 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
-  digits = 2,
-  caption = "Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.",
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
-```
-
-
-
-```{r}
-#| label: tbl-ca-exp2-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ca_2 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
-  digits = 2,
-  caption = "Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.",
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
-```
-
-
-```{r}
-#| label: tbl-hazard2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_hazard2_2 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
-  digits = 2,
-  caption = "Full model-based SOA-pair hazard contrasts, 90% credible intervals.",
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
-```
-
-```{r}
-#| label: tbl-ca2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ca2_2 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
-  digits = 2,
-  caption = "Full model-based SOA-pair conditional accuracy contrasts, 90% credible intervals.",
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-   tinytable::theme_latex(multipage = TRUE, rowhead = 1)
-```
-
-## Experiment 3
-
-### S1. Delta plot versus delta-hazard plot
-
-@fig-delta3 compares the classic delta plot with the delta-hazard plot for the compatible-incompatible contrast, across all five SOAs. In the delta plot (Panels A-B), the positive SOAs (0, 50, 100 ms) show a positive, gradually increasing Simon effect across RT quantiles (reaching roughly 7-14 ms by the slowest quantiles for SOA 0 ms and 50 ms, and a smaller ~7 ms for SOA 100 ms), with SOA 0 ms consistently showing the largest effect across most of the quantile range. The negative SOAs show a declining effect across quantiles for SOA -150 ms (from ~6 ms to below zero) and a comparatively stable, positive effect for SOA -250 ms (~3-8 ms) that increases again at the slowest quantiles. In the delta-hazard plot (Panels C-D), SOA 0 ms shows the earliest and largest rise, peaking sharply around bin 400 ms (delta-hazard ≈ .07), consistent with the model-based estimates above; SOA 50 ms and 100 ms show smaller, later, and noisier peaks. The two negative SOAs remain close to zero through much of the window, with SOA -150 ms showing a peak around bin 550-600 ms and SOA -250 ms showing a peak around bin 400 ms.
-
-```{r}
-#| label: fig-delta3
-#| fig-cap: Sample-based distributional plots for Experiment 3. (A-B) Delta plot. (C-D) Delta-hazard plot.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp4_simon/figures/delta_plots_combined.png")
-```
-
-### S2. Full per-SOA inferential statistics
-
-**Hazard model, per-SOA estimates.** At SOA 0 ms, estimates rise from near zero through bin 250 ms to a peak at bin 400 ms (`r fmt_3(400, "0 ms", contrasts_hazard_3)`), before reversing to a credible negative estimate at bin 500 ms (`r fmt_3(500, "0 ms", contrasts_hazard_3)`). At SOA 50 ms, the pattern is similar but shifted later and smaller in magnitude, peaking at bin 450 ms (`r fmt_3(450, "50 ms", contrasts_hazard_3)`). At SOA 100 ms, estimates remain near zero through bin 350 ms before rising sharply to their peak, and only credible value, at bin 400 ms (`r fmt_3(400, "100 ms", contrasts_hazard_3)`). At SOA -150 ms and SOA -250 ms, no bin reached the preregistered criterion; estimates fluctuated around zero throughout, with the largest leans at the latest bins in both conditions.
-
-**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 300 ms. At SOA 50 ms and SOA 100 ms, one credible positive estimate occurred at bin 400 ms in each. At SOA -150 ms, credible positive estimates occurred at bins 100-250 ms and again at bin 400 ms, indicating a sustained early effect. At SOA -250 ms, credible positive estimates occurred at bins 50-200 ms, an earlier and more front-loaded pattern than SOA -150 ms's.
-
-### S3. Full second-level (SOA-pair) contrasts
-
-For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. For the CA model, the -150vs-250 comparison -- the direct test of Hypothesis 2 -- reached the criterion at one bin (200 ms: `r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`); given the otherwise uniform absence of a credible difference across both models (23 of 24 bins), we treat this single bin as consistent with sampling variability rather than a systematic difference (see main text).
-
-```{r}
-#| label: tbl-hazard-exp3-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_hazard_3 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-```{r}
-#| label: tbl-ca-exp3-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ca_3 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-```{r}
-#| label: tbl-hazard2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_hazard2_3 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-```{r}
-#| label: tbl-ca2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ca2_3 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-## Experiment 4
-
-### S1/S2. Full inferential statistics tables
-
-```{r}
-#| label: tbl-flanker-exp4-supp
-#| tbl-cap: Full model-based flanker contrasts (congruent minus incongruent) per SOA and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_flanker_4 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "33 ms", "67 ms", "100 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-```{r}
-#| label: tbl-flanker2-exp4-supp
-#| tbl-cap: Full model-based SOA-pair flanker contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_flanker2_4 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-## Experiment 5
-
-### S1. Full inferential statistics
-
-**Per-SSD estimates.** At SSD 100 ms, estimates rise from near zero through bin 300 ms to a peak at bin 433 ms (`r fmt_5(433, "100")`), remaining large and credible through the rest of the window, then declining somewhat by bin 600 ms (`r fmt_5(600, "100")`). At SSD 133 ms, the profile is delayed by approximately one bin, peaking at bin 500 ms (`r fmt_5(500, "133")`). At SSD 167 ms, the peak occurs at bin 500 ms as well (`r fmt_5(500, "167")`), with a comparable overall magnitude to SSD 133 ms. At SSD 200 ms, the peak occurs at bin 500 ms (`r fmt_5(500, "200")`), reaching a similar maximum magnitude to the other three SSDs despite its later onset.
-
-**SSD-pair contrasts.** Full estimates for the 100vs133, 133vs167, and 167vs200 comparisons are given in Table S2 below; all three reach the preregistered criterion at multiple consecutive bins in the window corresponding to the progressive delay in suppression onset described in the main text.
-
-```{r}
-#| label: tbl-ss-exp5-supp
-#| tbl-cap: Full model-based suppression-effect estimates (no stop-signal minus stop-signal hazard) per SSD and time bin, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ss_5 %>%
-    select(ssd_5, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(ssd_5, levels = c("100", "133", "167", "200")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
-)
-```
-
-```{r}
-#| label: tbl-ss2-exp5-supp
-#| tbl-cap: Full model-based SSD-pair suppression contrasts, 90% credible intervals.
-#| echo: false
-
-tinytable::tt(
-  contrasts_ss2_5 %>%
-    select(contrast2_5, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2_5, levels = c("100vs133", "133vs167", "167vs200")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
-```
-
-## Means
-
-### Experiment 1A
-
-@fig-s1 shows the means for Experiment 1A.
-
-```{r}
-#| label: fig-s1
-#| fig-cap: Means for Experiment 1A.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp1_stroop_soa/figures/means_stroop_soa.png")
-```
-
-### Experiment 1B
-
-@fig-s2 shows the means for Experiment 1B.
-
-```{r}
-#| label: fig-s2
-#| fig-cap: Means for Experiment 1B.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp2_stroop_deadline/figures/means_stroop_deadline.png")
-```
-
-
-### Experiment 1C
-
-@fig-s3 shows the means for Experiment 1C.
-
-```{r}
-#| label: fig-s3
-#| fig-cap: Means for Experiment 1C.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp5_stroop_soa2/figures/means_stroop_soa2.png")
-```
-
-
-### Experiment 2
-
-@fig-s4 shows the means for Experiment 2.
-
-```{r}
-#| label: fig-s4
-#| fig-cap: Means for Experiment 2.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp3_stroop_spatial/figures/means_stroop_spatial.png")
-```
-
-
-### Experiment 3
-
-@fig-s5 shows the means for Experiment 3.
-
-```{r}
-#| label: fig-s5
-#| fig-cap: Means for Experiment 3.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp4_simon/figures/means_simon.png")
-```
-
-
-### Experiment 4
-
-@fig-s6 shows the means for Experiment 4.
-
-```{r}
-#| label: fig-s6
-#| fig-cap: Means for Experiment 4.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp7_flanker/figures/means_flanker.png")
-```
-
-
-### Experiment 5
-
-@fig-s7 shows the means for Experiment 5.
-
-```{r}
-#| label: fig-s7
-#| fig-cap: Means for Experiment 5.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp6_stopsignal/figures/means_stopsignaltask.png")
-```
-
-
-## Delta-plots per subject
-
-### Experiment 1A
-
-@fig-s8 shows the delta-plots for each subject in Experiment 1A.
-
-```{r}
-#| label: fig-s8
-#| fig-cap: Subject-specific delta plots for Experiment 1A.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp1_stroop_soa/figures/delta_plot_stroop_per_subject.png")
-```
-
-### Experiment 1B
-
-@fig-s9 shows the delta-plots for each subject in Experiment 1B.
-
-```{r}
-#| label: fig-s9
-#| fig-cap: Subject-specific delta plots for Experiment 1B.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp2_stroop_deadline/figures/delta_plot_stroop_deadline_per_subject.png")
-```
-
-
-### Experiment 1C
-
-@fig-s10 shows the delta-plots for each subject in Experiment 1C.
-
-```{r}
-#| label: fig-s10
-#| fig-cap: Subject-specific delta plots for Experiment 1C.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp5_stroop_soa2/figures/delta_plot_stroop_soa2_per_subject.png")
-```
-
-
-### Experiment 2
-
-@fig-s11 shows the delta-plots for each subject in Experiment 2.
-
-```{r}
-#| label: fig-s11
-#| fig-cap: Subject-specific delta plots for Experiment 2.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp3_stroop_spatial/figures/delta_plot_spatial_stroop_per_subject.png")
-```
-
-
-### Experiment 3
-
-@fig-s12 shows the delta-plots for each subject in Experiment 3.
-
-```{r}
-#| label: fig-s12
-#| fig-cap: Subject-specific delta plots for Experiment 3.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp4_simon/figures/delta_plot_simon_per_subject.png")
-```
-
-
-### Experiment 4
-
-@fig-s13 shows the delta-plots for each subject in Experiment 4.
-
-```{r}
-#| label: fig-s13
-#| fig-cap: Subject-specific delta plots for Experiment 4.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp7_flanker/figures/delta_plot_flanker_per_subject.png")
-```
-
-
-### Experiment 5
-
-@fig-s14 shows the delta-plots for each subject in Experiment 5.
-
-```{r}
-#| label: fig-s14
-#| fig-cap: Subject-specific delta plots for Experiment 5.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp6_stopsignal/figures/delta_plot_stopsignal_per_subject.png")
-```
-
-
-
-## Delta-hazard plots per subject
-
-### Experiment 1A
-
-@fig-s15 shows the delta-hazard plots for each subject in Experiment 1A.
-
-```{r}
-#| label: fig-s15
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1A.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_stroop_50ms_subj.png")
-```
-
-### Experiment 1B
-
-@fig-s16 shows the delta-hazard plots for each subject in Experiment 1B.
-
-```{r}
-#| label: fig-s16
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1B.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_subj.png")
-```
-
-
-### Experiment 1C
-
-@fig-s17 shows the delta-hazard plots for each subject in Experiment 1C.
-
-```{r}
-#| label: fig-s17
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1C.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_subj.png")
-```
-
-
-### Experiment 2
-
-@fig-s18 shows the delta-hazard plots for each subject in Experiment 2.
-
-```{r}
-#| label: fig-s18
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 2.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp3_stroop_spatial/figures/delta_hazard_stroop_spatial_50ms_subj.png")
-```
-
-
-### Experiment 3
-
-@fig-s19 shows the delta-hazard plots for each subject in Experiment 3.
-
-```{r}
-#| label: fig-s19
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 3.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp4_simon/figures/delta_hazard_simon_50ms_subj.png")
-```
-
-
-### Experiment 4
-
-@fig-s20 shows the delta-hazard plots for each subject in Experiment 4.
-
-```{r}
-#| label: fig-s20
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 4.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp7_flanker/figures/delta_hazard_flanker_33ms_subj.png")
-```
-
-
-### Experiment 5
-
-@fig-s21 shows the delta-hazard plots for each subject in Experiment 5.
-
-```{r}
-#| label: fig-s21
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 5.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp6_stopsignal/figures/delta_hazard_stopsignal_33ms_subj.png")
-```
-
-
+-->
 
 
