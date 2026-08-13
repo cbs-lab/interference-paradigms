@@ -3,9 +3,11 @@
 .RData
 .Ruserdata
 .DS_Store
+
 testEuler/
 test_flanr/
 Euler_manual/
+
 exp1_stroop_soa/wrangle_exp1_files/
 exp1_stroop_soa/models/
 exp2_stroop_deadline/models/
@@ -25,6 +27,8 @@ exp7_flanker/figures/*subject*.png
 manuscript/createpptpresentation*
 manuscript/createpptpresentation*
 
+manuscript/*Chase_conflict.docx
+
 models_stroop_soa/
 
 
@@ -41,6 +45,9 @@ Overview_findings.pdf
 Overview_findings.pptx
 
 manuscript/MyLibZotero.bib
+manuscript/interference.bib
+
+manuscript/notes/*.docx
 
 
 
