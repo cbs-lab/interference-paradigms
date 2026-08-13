@@ -330,7 +330,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                                                  labels=c("compatible","incompatible")),
                          soa = factor(rep(1:n_iv1, each=2*n_iv2),
                                       levels=c(1:5),
-                                      labels=c("0 ms", "50 ms", "100 ms","-100 ms","-200 ms")))
+                                      labels=c("0 ms", "50 ms", "100 ms","-150 ms","-250 ms")))
   
   # Remove the first "first_bin_shown - 1" bins from the plots.
   df <- df %>% filter(period >= first_bin_shown)
@@ -347,6 +347,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,       # Create correctly named factor (here: soa)
            compatibility = condition2) %>%  # Create correctly named factor (here: congruency)
     ggplot(aes(x=period, color=compatibility, group=compatibility)) + # Apply correctly named factor
+    geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
     geom_point(aes(y=hazard), 
                size=1) + 
@@ -365,7 +366,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "h(t)", 
          color = "Compatibility") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90)) +
     facet_wrap(~soa,nrow=1,ncol=5) # Apply correctly named factor  
   
@@ -374,6 +375,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,      # Create correctly named factor
            compatibility = condition2) %>% # Create correctly named factor
     ggplot(aes(x=period, color=compatibility, group=compatibility)) + # Apply correctly named factor
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
     geom_point(aes(y=survival), 
                size=1) +
@@ -397,7 +399,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "S(t)",
          color = "Compatibility") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90)) +
     facet_wrap(~soa,nrow=1,ncol=5) # Apply correctly named factor
   
@@ -406,6 +408,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,       # Create correctly named factor
            compatibility = condition2) %>%  # Create correctly named factor
     ggplot(aes(x=period, color=compatibility, group=compatibility)) + # Apply correctly named factor
+    geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
     geom_point(aes(y=ca), 
                size=1) +
@@ -424,7 +427,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "ca(t)",
          color = "Compatibility") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90)) +
     facet_wrap(~soa,nrow=1,ncol=5) # Apply correctly named factor
   
@@ -447,23 +450,23 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     labs(x = "time bin (upper bound in ms)", 
          y = "P(t)",
          color = "Compatibility") +
-    theme(panel.grid = element_blank(),
+    theme(panel.grid.minor = element_blank(),
           axis.text.x = element_text(angle=90)) +
     facet_wrap(~soa,nrow=1,ncol=5) # Apply correctly named factor
   
   # create title
-  if(aggregated_data){
-    title = str_c("Descriptive stats for aggregated data (N = ", Nsubj,")")
-  } else {
-    title = str_c("Descriptive stats for subject ", subj)
-  }
+  #if(aggregated_data){
+  #  title = str_c("Descriptive stats for aggregated data (N = ", Nsubj,")")
+  #} else {
+  #  title = str_c("Descriptive stats for subject ", subj)
+  #}
   
   # patchwork the plots
   p1_theme <- p1 + theme(legend.position = "none")
   p2_theme <- p2 + theme(legend.position = "none")
   
   (p1_theme / p2_theme / p3) + 
-    plot_annotation(title = title) +
+    #plot_annotation(title = title) +
     plot_layout(guides = "collect", 
                 axes = "collect_x") & theme(legend.position = "bottom")
 }
