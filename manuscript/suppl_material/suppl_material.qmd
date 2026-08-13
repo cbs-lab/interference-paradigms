@@ -400,7 +400,7 @@ tinytable::tt(
 
 ## E.1. Delta plot versus delta-hazard plot
 
-@fig-delta2a compares the classic delta plot with the delta-hazard plot for the compatible-incompatible contrast, across all five SOAs. In the delta plot (Panel A), the positive SOAs (0, 50, 100 ms) show a positive, gradually increasing spatial Stroop effect across RT quantiles (reaching roughly 5-10 ms by the slowest quantiles), while the negative SOAs (-150, -250 ms) show a *negative* effect across nearly the whole quantile range (reaching roughly -7 ms by the slowest quantiles for SOA -150 ms), consistent with a reversed, incompatible-faster pattern at these SOAs. In the delta-hazard plot (Panel B), all five SOAs remain close to zero through roughly bin 250, with more pronounced, noisier fluctuations from bin 300 onward; SOA -150 ms and -250 ms show the largest positive delta-hazard peaks late in the window (around bin 550), consistent with the negative delta-quantile pattern reversing at long RTs.
+@fig-delta2a compares the classic delta plot with the delta-hazard plot for the compatible-incompatible contrast, across all five SOAs. In the delta plot (Panel A), the positive SOAs (0, 50, 100 ms) show a positive, gradually increasing spatial Stroop effect across RT quantiles (reaching roughly 5-10 ms by the slowest quantiles), while the negative SOAs (-150, -250 ms) show a *negative* effect across nearly the whole quantile range (reaching roughly -7 ms by the slowest quantiles for SOA -150 ms), consistent with a reversed, incompatible-faster pattern at these SOAs. In the delta-hazard plot (Panel B), all five SOAs remain close to zero through roughly bin 250, with more pronounced, noisier fluctuations from bin 300 onward; SOA -150 ms and -250 ms show the largest positive delta-hazard peaks late in the window (around bin 550), consistent with the negative delta-quantile pattern reversing at long RTs...-> still needs checking...
 
 ```{r}
 #| label: fig-delta2a
@@ -412,19 +412,9 @@ tinytable::tt(
 knitr::include_graphics("../../exp3_stroop_spatial/figures/delta_plots_combined.png")
 ```
 
-## E.2. Descriptive per-SOA profiles (Hypothesis 2 context)
-
-Although the rigorous test of Hypothesis 2 is the direct paired contrast reported in the main text (Supplementary Table S4), the separately-estimated per-SOA profiles are reported here descriptively, since they motivated closer inspection of the direct contrast. In the CA model, SOA -250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA -150 ms reached this criterion at only one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`) and additionally showed a later, credible negative-going estimate (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`) that SOA -250 ms did not show. In the hazard model, neither negative SOA reached the preregistered criterion at any bin, though SOA -150 ms showed a comparatively larger negative-going trend around bins 400-500 ms (e.g., bin 500: `r fmt_2(500, "-150 ms", contrasts_hazard_2)`) than SOA -250 ms at the same bins (bin 500: `r fmt_2(500, "-250 ms", contrasts_hazard_2)`). We emphasize that these separately-estimated profiles are not themselves a formal test of a difference between the two SOAs; the direct paired contrast (main text, and Table S4 below) is the appropriate test, and shows no credible difference.
-
-## E.3. Full per-SOA inferential statistics
+## E.2. Full per-SOA inferential statistics
 
 **Hazard model, per-SOA estimates.** No bin met the preregistered criterion at any SOA. At SOA 0 ms, estimates were near-chance through bin 300, rising to a moderate positive lean at bins 350-400 (bin 350: `r fmt_2(350, "0 ms", contrasts_hazard_2)`; bin 400: `r fmt_2(400, "0 ms", contrasts_hazard_2)`), before reversing negative at bins 450-500 (bin 500: `r fmt_2(500, "0 ms", contrasts_hazard_2)`). At SOA 50 ms, a similar rise-then-reversal pattern occurred slightly earlier (peak at bin 350: `r fmt_2(350, "50 ms", contrasts_hazard_2)`; reversal at bin 550: `r fmt_2(550, "50 ms", contrasts_hazard_2)`). At SOA 100 ms, the peak occurred later still (bin 400: `r fmt_2(400, "100 ms", contrasts_hazard_2)`). At SOA -150 ms, estimates were mixed in direction, with a negative-leaning dip around bins 400-500 (bin 500: `r fmt_2(500, "-150 ms", contrasts_hazard_2)`) and a positive lean at bin 550 (`r fmt_2(550, "-150 ms", contrasts_hazard_2)`). At SOA -250 ms, estimates stayed closer to chance throughout, with the largest lean at bin 550 (`r fmt_2(550, "-250 ms", contrasts_hazard_2)`).
-
-**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 200 (`r fmt_2(200, "0 ms", contrasts_ca_2)`); the earliest bins (50-150 ms) were imprecise due to sparse early responses. At SOA 50 ms, no bin reached the criterion, though the pattern was broadly similar in shape to SOA 0 ms. At SOA 100 ms, no bin reached the criterion at any point. At SOA -150 ms and SOA -250 ms, see S2 above.
-
-## E.4. Full second-level (SOA-pair) contrasts
-
-For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. For the CA model, the 0vs50 and 50vs100 comparisons each reached the criterion at one bin (bin 250 ms for both: `r fmt2_2(250, "0vs50", contrasts_ca2_2)`; `r fmt2_2(400, "50vs100", contrasts_ca2_2)`); the -150vs-250 comparison, the direct test of Hypothesis 2, did not reach the criterion at any bin (see main text).
 
 ```{r}
 #| label: tbl-hazard-exp2-supp
@@ -442,7 +432,7 @@ tinytable::tt(
   tinytable::theme_latex(multipage = TRUE, rowhead = 1)
 ```
 
-
+**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 200 (`r fmt_2(200, "0 ms", contrasts_ca_2)`); the earliest bins (50-150 ms) were imprecise due to sparse early responses. At SOA 50 ms, no bin reached the criterion, though the pattern was broadly similar in shape to SOA 0 ms. At SOA 100 ms, no bin reached the criterion at any point. At SOA -150 ms and SOA -250 ms, see S2 above.
 
 ```{r}
 #| label: tbl-ca-exp2-supp
@@ -460,6 +450,9 @@ tinytable::tt(
   tinytable::theme_latex(multipage = TRUE, rowhead = 1)
 ```
 
+## E.3. Full second-level (SOA-pair) contrasts
+
+For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. 
 
 ```{r}
 #| label: tbl-hazard2-exp2-supp
@@ -476,6 +469,8 @@ tinytable::tt(
 ) %>%
   tinytable::theme_latex(multipage = TRUE, rowhead = 1)
 ```
+
+For the CA model, the 0vs50 and 50vs100 comparisons each reached the criterion at one bin (bin 250 ms for both: `r fmt2_2(250, "0vs50", contrasts_ca2_2)`; `r fmt2_2(400, "50vs100", contrasts_ca2_2)`); the -150vs-250 comparison, the direct test of Hypothesis 2, did not reach the criterion at any bin.
 
 ```{r}
 #| label: tbl-ca2-exp2-supp
@@ -513,12 +508,6 @@ knitr::include_graphics("../../exp4_simon/figures/delta_plots_combined.png")
 
 **Hazard model, per-SOA estimates.** At SOA 0 ms, estimates rise from near zero through bin 250 ms to a peak at bin 400 ms (`r fmt_3(400, "0 ms", contrasts_hazard_3)`), before reversing to a credible negative estimate at bin 500 ms (`r fmt_3(500, "0 ms", contrasts_hazard_3)`). At SOA 50 ms, the pattern is similar but shifted later and smaller in magnitude, peaking at bin 450 ms (`r fmt_3(450, "50 ms", contrasts_hazard_3)`). At SOA 100 ms, estimates remain near zero through bin 350 ms before rising sharply to their peak, and only credible value, at bin 400 ms (`r fmt_3(400, "100 ms", contrasts_hazard_3)`). At SOA -150 ms and SOA -250 ms, no bin reached the preregistered criterion; estimates fluctuated around zero throughout, with the largest leans at the latest bins in both conditions.
 
-**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 300 ms. At SOA 50 ms and SOA 100 ms, one credible positive estimate occurred at bin 400 ms in each. At SOA -150 ms, credible positive estimates occurred at bins 100-250 ms and again at bin 400 ms, indicating a sustained early effect. At SOA -250 ms, credible positive estimates occurred at bins 50-200 ms, an earlier and more front-loaded pattern than SOA -150 ms's.
-
-## F.3. Full second-level (SOA-pair) contrasts
-
-For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. For the CA model, the -150vs-250 comparison -- the direct test of Hypothesis 2 -- reached the criterion at one bin (200 ms: `r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`); given the otherwise uniform absence of a credible difference across both models (23 of 24 bins), we treat this single bin as consistent with sampling variability rather than a systematic difference (see main text).
-
 ```{r}
 #| label: tbl-hazard-exp3-supp
 #| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
@@ -532,6 +521,9 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 )
 ```
+
+
+**CA model, per-SOA estimates.** At SOA 0 ms, a credible positive estimate occurred at bin 300 ms. At SOA 50 ms and SOA 100 ms, one credible positive estimate occurred at bin 400 ms in each. At SOA -150 ms, credible positive estimates occurred at bins 100-250 ms and again at bin 400 ms, indicating a sustained early effect. At SOA -250 ms, credible positive estimates occurred at bins 50-200 ms, an earlier and more front-loaded pattern than SOA -150 ms's.
 
 ```{r}
 #| label: tbl-ca-exp3-supp
@@ -547,6 +539,13 @@ tinytable::tt(
 )
 ```
 
+
+## F.3. Full second-level (SOA-pair) contrasts
+
+For the hazard model, none of the three comparisons (0vs50, 50vs100, -150vs-250) reached the preregistered criterion at any bin. 
+
+
+
 ```{r}
 #| label: tbl-hazard2-exp3-supp
 #| tbl-cap: Full model-based SOA-pair hazard contrasts, 90% credible intervals.
@@ -560,6 +559,9 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 )
 ```
+
+For the CA model, the -150vs-250 comparison -- the direct test of Hypothesis 2 -- reached the criterion at one bin (200 ms: `r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`); given the otherwise uniform absence of a credible difference across both models (23 of 24 bins), we treat this single bin as consistent with sampling variability rather than a systematic difference (see main text).
+
 
 ```{r}
 #| label: tbl-ca2-exp3-supp
@@ -611,13 +613,9 @@ tinytable::tt(
 
 # Section H. Experiment 5
 
-## H.1. Full inferential statistics
+## H.1. Suppression effect per SSD: Inferential statistics for first-level contrasts
 
 **Per-SSD estimates.** At SSD 100 ms, estimates rise from near zero through bin 300 ms to a peak at bin 433 ms (`r fmt_5(433, "100")`), remaining large and credible through the rest of the window, then declining somewhat by bin 600 ms (`r fmt_5(600, "100")`). At SSD 133 ms, the profile is delayed by approximately one bin, peaking at bin 500 ms (`r fmt_5(500, "133")`). At SSD 167 ms, the peak occurs at bin 500 ms as well (`r fmt_5(500, "167")`), with a comparable overall magnitude to SSD 133 ms. At SSD 200 ms, the peak occurs at bin 500 ms (`r fmt_5(500, "200")`), reaching a similar maximum magnitude to the other three SSDs despite its later onset.
-
-**SSD-pair contrasts.** Full estimates for the 100vs133, 133vs167, and 167vs200 comparisons are given in Table S2 below; all three reach the preregistered criterion at multiple consecutive bins in the window corresponding to the progressive delay in suppression onset described in the main text.
-
-## H.2. Suppression effect per SSD
 
 ```{r}
 #| label: tbl-ss-exp5-supp
@@ -632,6 +630,10 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
 )
 ```
+
+## H.2. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
+
+**SSD-pair contrasts.** Full estimates for the 100vs133, 133vs167, and 167vs200 comparisons are given in Table S2 below; all three reach the preregistered criterion at multiple consecutive bins in the window corresponding to the progressive delay in suppression onset described in the main text.
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
