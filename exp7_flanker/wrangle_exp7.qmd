@@ -1865,8 +1865,7 @@ Save delta-hazard per subject plot.
 #| label: save-plot-delta-hazard-subj
 #| eval: false
 #ggsave("exp5_stroop_soa2/figures/delta_hazard_stroop_33ms_subj.png",
-  width = 14, height = 10, dpi = 400
-)
+#  width = 14, height = 10, dpi = 400)
 ```
 
 
@@ -2289,9 +2288,9 @@ deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
-  dplyr::summarise(
-    quantile = scales::percent(seq(.1, .9, by = .1)),
-    rt = quantile(rt, seq(.1, .9, by = .1))
+  dplyr::reframe(
+    rt = quantile(rt, seq(.1, .9, by = .1)),
+    quantile = scales::percent(seq(.1, .9, by = .1))
   )
 
 summary(data_trimmed$rt)
@@ -2474,14 +2473,78 @@ delta_plot_subj
 ggsave("exp7_flanker/figures/delta_plot_flanker_per_subject.png", width = 14, height = 10, dpi = 400)
 ```
 
-Combine delta and delta-hazard plots in 1 Figure.
+## Combine delta and delta-hazard plots in 1 Figure.
 
-```{r fig-paper, eval=F}
-# combine 2 plots
-(delta_plot | delta_hazard_plot) +
-  plot_annotation(tag_levels = "A") +
-  theme(legend.position = "bottom")
+```{r}
+#| label: combine-delta-data
+combined_delta_df <- bind_rows(
+  delta %>%
+    transmute(
+      measure = "Delta plot (Flanker effect, ms)",
+      x = quantile_avg,
+      y = quantile_diff,
+      se = se.x,
+      soa
+    ),
+  delta_hazard_functions %>%
+    transmute(
+      measure = "Delta-hazard plot (\u0394 hazard)",
+      x = round(bin * 100 / 3), # convert bin index to ms (~33.33 ms bins)
+      y = delta_h,
+      se = se,
+      soa
+    )
+) %>%
+  mutate(measure = factor(measure, levels = c(
+    "Delta plot (Flanker effect, ms)",
+    "Delta-hazard plot (\u0394 hazard)"
+  )))
 ```
+
+```{r}
+#| label: combine-delta-plot
+delta_plots_combined <- combined_delta_df %>%
+  ggplot(aes(x = x, y = y, color = soa, group = soa)) +
+  geom_hline(yintercept = 0, linetype = 3) +
+  geom_errorbar(
+    aes(ymin = y - se, ymax = y + se, color = soa),
+    width = 5, linewidth = 0.5, show.legend = FALSE
+  ) +
+  geom_line(aes(linetype = soa), linewidth = 1) +
+  geom_point(aes(shape = soa, fill = soa), color = "black", size = 3) +
+  scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
+    labels = c("0 ms", "33 ms", "67 ms", "100 ms")
+  ) +
+  scale_fill_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2]),
+    labels = c("0 ms", "33 ms", "67 ms", "100 ms")
+  ) +
+  scale_shape_manual(
+    values = c(21, 22, 23, 24),
+    labels = c("0 ms", "33 ms", "67 ms", "100 ms")
+  ) +
+  scale_linetype_manual(
+    values = c("solid", "dashed", "twodash", "dotdash"),
+    labels = c("0 ms", "33 ms", "67 ms", "100 ms")
+  ) +
+  scale_x_continuous(breaks = round(seq(0, 600, by = 100 / 3))) +
+  labs(x = "time (ms)", y = NULL, color = "SOA", fill = "SOA", shape = "SOA", linetype = "SOA") +
+  facet_wrap(~measure, scales = "free", nrow = 1) +
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(angle = 90),
+    legend.position = "bottom",
+    panel.border = element_rect(colour = "grey20", fill = NA, linewidth = 0.5)
+  ) +
+  guides(
+    color = guide_legend(override.aes = list(size = 3)),
+    linetype = guide_legend(override.aes = list(linewidth = 0.75))
+  )
+
+delta_plots_combined
+```
+
 
 ```{r save-fig-paper, eval=F}
 ggsave("exp7_flanker/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
