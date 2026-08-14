@@ -83,18 +83,34 @@ extract_median <- function(df){
   above_pct50 <- df %>% 
     group_by(condition) %>%
     filter(survival >= .5) %>% 
-    slice(n()) # take last row
+    slice(n()) %>% # take last row
+    select(condition, period_above = period, survival_above = survival)
+  
   below_pct50 <- df %>% 
     group_by(condition) %>%
     filter(survival < .5) %>% 
-    slice(1) # take first row
-  # pull period above
-  period_above <- pull(above_pct50, period)
-  # pull survivor function values
-  survival_above <- pull(above_pct50, survival)
-  survival_below <- pull(below_pct50, survival)
-  # estimate median by interpolation
-  median_period <- period_above+((survival_above-.5)/(survival_above-survival_below))*((period_above+1)-period_above)
+    slice(1) %>% # take first row
+    select(condition, survival_below = survival)
+  
+  # Explicit join on condition (rather than relying on same-length,
+  # position-matched vectors) -- this matters whenever some conditions'
+  # survivor functions never actually drop below .5 within the observed
+  # window (e.g., strong suppression at short SSDs), since those
+  # conditions simply won't appear in below_pct50 at all. Without the
+  # join, R silently recycles the shorter vector, misaligning conditions
+  # and producing medians computed from the wrong condition's data.
+  medians <- above_pct50 %>%
+    left_join(below_pct50, by = "condition") %>%
+    mutate(
+      median_period = ifelse(
+        is.na(survival_below),
+        NA_real_, # no crossing observed for this condition within the window
+        period_above + ((survival_above - .5) / (survival_above - survival_below))
+      )
+    ) %>%
+    arrange(condition) # preserve factor level order for downstream indexing
+  
+  pull(medians, median_period)
 }
 
 # function plot_eha plots the hazard, survivor, and ca(t) functions, 
