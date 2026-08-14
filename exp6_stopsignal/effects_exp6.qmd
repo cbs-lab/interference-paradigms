@@ -812,7 +812,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   # Significance rug: horizontal segment at top of each panel
   geom_segment(
@@ -880,7 +880,7 @@ p14 <- ggplot(epreds_grand_diffs_ssd, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   geom_segment(
   data = epreds_grand_diffs_ssd_summary %>% filter(.width == .9) %>%
@@ -889,7 +889,7 @@ p14 <- ggplot(epreds_grand_diffs_ssd, aes(
     aes(
       x = as.numeric(timebin) - 0.9,
       xend = as.numeric(timebin) + 0,
-      y = 0.1, yend = 0.1,
+      y = 0.2, yend = 0.2,
       color = contrast2
     ),
     linewidth = 1.5,
@@ -909,7 +909,7 @@ p14 <- ggplot(epreds_grand_diffs_ssd, aes(
   #   inherit.aes = FALSE
   #   ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.1, 0.1)) +
+  scale_y_continuous(limits = c(-0.1, 0.2)) +
   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
   scale_fill_manual(values = my_colors) +
   scale_color_manual(values = my_colors) +

@@ -807,7 +807,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   # Significance rug: horizontal segment at top of each panel
   geom_segment(
@@ -874,7 +874,7 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   geom_segment(
   data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>%
@@ -1710,7 +1710,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   # Significance rug: horizontal segment at top of each panel
   geom_segment(
@@ -1777,7 +1777,7 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   geom_segment(
   data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>%

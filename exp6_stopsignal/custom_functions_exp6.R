@@ -131,76 +131,64 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   df <- df %>% filter(period >= first_bin_shown)
   
   # plot the hazard functions
-  p1 <- df %>% ggplot(aes(x=period, color=condition, group=condition)) +
+  p1 <- df %>%
+    mutate(panel_label = "Hazard functions") %>%
+    ggplot(aes(x=period, color=condition, group=condition)) +
     geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
-    geom_point(aes(y=hazard), 
-               size=1) + 
-    geom_linerange(aes(ymin=hazard-se_haz, ymax=hazard+se_haz), 
-                   show.legend = F) +
+    geom_point(aes(y=hazard), size=1) + 
+    geom_linerange(aes(ymin=hazard-se_haz, ymax=hazard+se_haz), show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,haz_yaxis)) +
-    labs(x = "bin endpoints (ms)", 
-         y = "h(t)",
-         color = "Condition") +
+    labs(x = "bin endpoints (ms)", y = "h(t)", color = "Condition") +
     theme(panel.grid.minor = element_blank(),
-          axis.text.x = element_text(angle=90))
+          axis.text.x = element_text(angle=90)) +
+    facet_wrap(~panel_label)
   
   # plot the survivor functions
-  p2 <-df %>%
+  p2 <- df %>%
+    mutate(panel_label = "Survivor functions") %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
-    geom_point(aes(y=survival), 
-               size=1) +
-    geom_linerange(aes(ymin=survival-se_surv, ymax=survival+se_surv), 
-                   show.legend = F) +
-    
-    # add vertical lines at the median RTs in the plot of the survivor functions using geom_path(). 
-    # Make sure you apply the same levels and labels for the factor condition as in Tutorial 1a. 
-    geom_path(aes(x=period, 
-                  y=survival, 
-                  color=factor(condition, 
-                               levels = c(1,2,3,4,5),
-                               labels = c("100 ms SSD","133 ms SSD","167 ms SSD", "200 ms SSD",
-                                          "no stop-signal"))),
-              data = data_medians, 
-              linetype = 3, 
-              show.legend = F) +
+    geom_point(aes(y=survival), size=1) +
+    geom_linerange(aes(ymin=survival-se_surv, ymax=survival+se_surv), show.legend = F) +
+    geom_path(aes(x=period, y=survival, 
+                  color=factor(condition, levels = c(1,2,3,4,5),
+                               labels = c("100 ms SSD","133 ms SSD","167 ms SSD",
+                                          "200 ms SSD","no stop-signal"))),
+              data = data_medians %>% mutate(panel_label = "Survivor functions"), 
+              linetype = 3, show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,1)) +
-    labs(x = "bin endpoints (ms)", 
-         y = "S(t)",
-         color = "Condition") +
+    labs(x = "bin endpoints (ms)", y = "S(t)", color = "Condition") +
     theme(panel.grid.minor = element_blank(),
-          axis.text.x = element_text(angle=90))
+          axis.text.x = element_text(angle=90)) +
+    facet_wrap(~panel_label)
   
   # plot the conditional accuracy functions
-  p3 <-df %>%
+  p3 <- df %>%
+    mutate(panel_label = "Conditional accuracy functions") %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
-    geom_point(aes(y=ca), 
-               size=1) +
-    geom_linerange(aes(ymin=ca-se_ca, ymax=ca+se_ca), 
-                   show.legend = F) +
+    geom_point(aes(y=ca), size=1) +
+    geom_linerange(aes(ymin=ca-se_ca, ymax=ca+se_ca), show.legend = F) +
     scale_color_brewer(palette = "Dark2") +
     scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
                        labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
                        limits = c(first_bin_shown,cutoff/binsize)) +
-    
     scale_y_continuous(limits = c(0,1)) +
-    labs(x = "bin endpoints (ms)", 
-         y = "ca(t)",
-         color = "Condition") +
+    labs(x = "bin endpoints (ms)", y = "ca(t)", color = "Condition") +
     theme(panel.grid.minor = element_blank(),
-          axis.text.x = element_text(angle=90))
+          axis.text.x = element_text(angle=90)) +
+    facet_wrap(~panel_label)
   
   # plot the probability mass functions
   p4 <-df %>%
@@ -232,8 +220,8 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   p1_theme <- p1 + theme(legend.position = "none")
   p2_theme <- p2 + theme(legend.position = "none")
    
-  p1_theme + p2_theme + p3 + 
-    plot_annotation(title = title) +
+  (p1_theme + p2_theme + p3) + 
+    #plot_annotation(title = title) +
     plot_layout(guides = "collect") & theme(legend.position = "bottom")
   
 }
