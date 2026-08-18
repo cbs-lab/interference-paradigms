@@ -23,9 +23,8 @@ affiliations:
     name: ETH Zurich
     department: Department of Health Sciences and Technology
 abstract: |
-  When a stimulus feature relevant to a task is accompanied by an irrelevant one, responses slow or speed depending on whether the two agree. Two accounts disagree about what determines this timing: the relative speed-of-processing hypothesis holds that whichever feature finishes processing first controls the response by default; rapid-chase theory holds that whichever feature physically arrives first controls an initial stretch of the response. Because these accounts have mostly been tested with stimuli of similar processing speed, whether speed or order actually governs which feature leads has remained unclear.
-  Using discrete-time hazard-function analysis across Stroop, Simon, spatial Stroop, flanker, and stop-signal tasks, we show these two factors combine into a single race, jointly determined by each dimension's speed and their stimulus onset asynchrony (SOA). In Stroop, the faster color dimension initially controls the response even when the word appears first, unless its head start is large enough to overcome slower processing. In flanker and accessory Simon, an early stretch of responses is uncontaminated by the irrelevant dimension until its own delay has elapsed; spatial Stroop shows this only weakly. In Simon and spatial Stroop, when the irrelevant cue precedes the target, converging evidence points to active suppression of the resulting premature response, rather than passive decay. The same logic applied to a stop-signal task yields a directly estimated, near-constant stop-signal response time (~233-234 ms), one of the first such estimates derived from a hazard effect's own onset rather than race-model fitting.
-  Together, these results unify the relative speed-of-processing hypothesis and rapid-chase theory into a single, activation-suppression model, and offer a template for choosing stimulus timings in future work.
+  Everyday behavior often requires selecting a response to one stimulus feature while ignoring another, irrelevant one, as studied in classic conflict tasks like the Stroop, Simon, and flanker paradigms. A central open question concerns the order in which relevant and irrelevant information reach the response-selection stage of processing, and whether this order is fixed by each feature's own processing speed or by when it appears on screen. A related, long-standing debate concerns what happens when irrelevant information reaches this stage first: does the resulting premature response tendency get actively suppressed, or does it simply decay on its own? Standard analyses based on mean reaction time or quantile-based delta plots collapse the fine temporal structure of a trial, obscuring exactly when interference emerges, peaks, and resolves. Here we show, using discrete-time hazard-function analysis of five conflict tasks with systematically varied timing between relevant and irrelevant information, that the onset of interference in a trial can be predicted from each feature's own processing time combined with the timing offset between them, and that this onset shifts in step with that offset. Across tasks, premature responses triggered by early-arriving irrelevant information are resolved within roughly 100 ms, and multiple converging patterns -— including genuine errors and a later reversal into reversed congruency effects —- point to active, target-triggered suppression rather than passive decay. Applying the same approach to a stop-signal task produced a directly estimated, near-constant response-inhibition latency (~233 ms), without relying on race-model fitting. These results show that preserving fine-grained timing in behavioral data, rather than averaging it away, can resolve long-standing questions about when and how conflict is detected and controlled.
+
 keywords: [conflict, interference, event history analysis, relative speed of processing, active response suppression]
 bibliography: references.bib
 csl: apa.csl
@@ -549,8 +548,8 @@ Taken together, this pattern -- a larger, more precisely estimated, and more fre
 ### Discussion
 
 The pattern of results across the three response deadlines supports our preregistered hypothesis: the Stroop effect was most reliably estimated at the longest deadline, weakly but non-negligibly estimated at the intermediate deadline, and essentially absent at the shortest deadline, within the common analysis window modeled here. 
-Perhaps very short deadlines lead to a decrease in the response thresholds -- less information needs to accumulate to reach the response threshold under time pressure -- and this prevents the Stroop effect to reveal itself in the RT distribution. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry (ref showing stroop effect in pupil but no stroop effect in RT). 
-Interestingly, after reaching their peak, the hazard functions in Experiments 1B and 1C decline, and keep hoovering around a non-zero value starting around 700 ms after color onset. A similar horizontal right hazard tail -- indicating exponentially distributed event times -- has been observed in visual search tasks (Panis, et al., XXXX), which was interpreted as a sign of task quitting, as the amount of waiting time and the experimental manipulations stop showing effects once the waiting time has reached 700 ms. 
+Perhaps very short deadlines lead to a decrease in the response thresholds -- less information needs to accumulate to reach the response threshold under time pressure -- and this prevents the Stroop effect to reveal itself in the RT distribution. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry [@hershmanRestingStroopTask2024]. 
+Interestingly, after reaching their peak, the hazard functions in Experiments 1B and 1C decline, and keep hoovering around a non-zero value starting around 700 ms after color onset. A similar horizontal right hazard tail -- indicating exponentially distributed event times -- has been observed in visual search tasks [@panisStudyingDynamicsVisual2020], which was interpreted as a sign of task quitting, as the amount of waiting time and the experimental manipulations stop showing effects once the waiting time has reached 700 ms. 
 Critically, because the Stroop effect was reliably present at the 1200 ms deadline -- unlike the 800 ms deadline, where it was absent, and unlike the impractically long 2000 ms deadline -- this finding informed the design of Experiment 1C, in which we return to manipulating word-color SOA (as in Experiment 1A) under a 1200 ms response deadline, offering enough time for the Stroop effect to emerge reliably.
 
 ## Experiment 1C
@@ -808,7 +807,7 @@ Todo:
 - clean project (backup word files..) + check file
 - Suppl: split large tables, update figures, check text and numbers, add guiding text
 
-Improving the temporal resolution of the RT data analysis method reveals the presence of several motor states visited during a conflict task trial: a conflict-free state, a conflict build-up state time-locked to irrelevant feature onset, and a conflict resolution state, as shown by the delta-hazard plots in each classic conflict task (Stroop, Simon, flanker). To develop a temporal science of behavior, future studies should study whether this pattern of state transitions - the temporal profile of an effect as revealed by delta-hazard plots - is replicable across studies [@gernigonHowComplexityPsychological2024].
+Improving the temporal resolution of the RT data analysis method reveals the presence of several motor states visited during a conflict task trial: a conflict-free state, a conflict build-up state time-locked to irrelevant feature presentation, and a conflict resolution state, as shown by the delta-hazard plots in each classic conflict task (Stroop, Simon, flanker). To develop a temporal science of behavior, future studies should study whether this pattern of state transitions - the temporal profile of an effect as revealed by delta-hazard plots - is replicable across studies [@gernigonHowComplexityPsychological2024].
 
 Manipulating SOA in different conflict tasks and applying EHA/SAT reveals that (a) premature, location-triggered response activation is actively suppressed instead of passively decaying, and (b) conflict emerges at a predictable point in time: conflict onset time (relative to relevant-dimension onset) = SOA + SMT. While the evidence for time-locking of conflict onset to irrelevant-dimension onset was rather weak in the spatial Stroop task, it was substantially more convincing for the Stroop task (SMT for word meaning = ~375 ms; FSMT for color = ~225 ms) and the Simon task (SMT for location = ~275 ms), and strong for the flanker task (SMT for arrow direction = ~290 ms). In the stop-signal task, the estimated SSRT was ~233 ms.
 
@@ -816,50 +815,35 @@ Our findings confirm several existing accounts and generalize their scope. First
 caused by every experimental manipulation that markedly
 increases the temporal distance between the coding of the
 relevant stimulus information and that of the irrelevant
-stimulus location [@hommelRelationshipStimulusProcessing1993]. The delta-hazard functions show indeed that increasing (positive) SOAs decreases the duration and peak value of the Simon effect (Supplementary Figure XX) and the flanker effect (@fig-delta4). The same happens when increasing the SOAs from -200 to 0 in the Stroop task, presumably because this increases the temporal distance between the arrival times of word meaning and color at the response level, or between verbal codes automatically activated by words and mediating controlled responding to color (ref).
+stimulus location [@hommelRelationshipStimulusProcessing1993]. The delta-hazard functions show indeed that increasing (positive) SOAs decreases the duration and peak value of the Simon effect (Supplementary Figure 4) and the flanker effect (@fig-delta4). The same happens when increasing the SOAs from -200 to 0 in the Stroop task, presumably because this increases the temporal distance between the arrival times of word meaning and color at the response level, or between verbal codes automatically activated by words and mediating controlled responding to color [@beardenManualResponsesAre2021].
 
-Second, the activation-suppression account [@ridderinkhofMicroMacroadjustmentsTask2002] assumes 
+Second, the activation-suppression account [@ridderinkhofMicroMacroadjustmentsTask2002] assumes (a) an underlying dual-route processing model that involves two distinct pathways [@dejongConditionalUnconditionalAutomaticity1994; @eimerSRCompatibilityResponse1995; @kornblumDimensionalOverlapCognitive1990]: an attention-controlled pathway of task-relevant stimulus-response translation paralleled by a direct reflex-like route, (b) that the two routes converge at the
+level of response activation and selection processes, and (c) the presence of an active response inhibition mechanism, serving to selectively reduce the response activation caused by the irrelevant stimulus feature via the direct route, and which takes time and shows up as a change in slope in the delta plot for RT [@burleDynamicsFacilitationInterference2005]. Our results suggest that this activation-suppression framework applies to all conflict tasks, including Stroop and flanker tasks [@burleDistributionalReactionTime2014], and that inhibitory control is fast, developing approximately 100 ms after the emergence of the conflict effect and often reversing its sign from positive to negative (overshoot). Our comparisons between the classic delta-quantile plot and the delta-hazard plot show that the latter offers a considerably clearer visualization of both the peak magnitude of the conflict effect (or onset of the declining part), the slope of the declining part, and the presence and size of a later reversal. The approximately 100 ms delay we observe between conflict onset and its peak fits independent estimates of functionally equivalent error-cancellation processes [@foersterErrorCancellation2022; @vargaErrorCancellationEarly2025].
 
-(a) an underlying dual-route processing model that involves two distinct pathways (e.g., de Jong et al, 1994; Eimer et al., 1995; Kornblum et al., 1990; Ridderinkhof et al., 1995): an attention-controlled pathway of stimulus-response translation paralleled by a direct reflex-like route, 
+Recent computational modeling work investigated the effect of SOA manipulations on the shape of delta plots [@mackenzieRoleTemporalOrder2022; @heuerStaggeredOnsetsProcessing2023]. While these models assume that the SOA (controlling the external temporal offset between the features) exerts its effect in combination with suppression of the irrelevant input, our delta-hazard plots  reveal that the time-locking pattern of conflict onset to irrelevant-dimension presentation can be temporally dissociated from the later suppression effects.
+Consistent with the philosophy of these models, however, is our finding that the RT and accuracy distributions are shaped by the *internal temporal offset* between the arrival times of both features at the response activation/selection level, and by which feature arrives first.
+When the task-relevant feature arrives first (Stroop SOAs 0, -50, -100 ms; positive SOAs flanker, Simon), it will trigger responses as soon as the controlled route has finished, and all these responses are (mainly) correct; then, at some later point in time the task-irrelevant feature starts exerting its effect of the ongoing response selection process - given that an overt response has not occurred yet; then, at an even later point in time - after more waiting time -, inhibitory motor control processes start exerting selective response suppression effects - given that an overt response has not occurred yet.
+When the task-irrelevant feature arrives first (long negative SOAs in Simon and spatial Stroop; SOA -200 ms in Stroop), it will trigger responses once its SMT has passed, and responses in the congruent condition are (mainly) correct, while those in the incongruent condition are (mainly) wrong; then, fast selective suppression effects kick in triggered by the detection of target onset; however, if no response occurs, waiting time increases, and target signals will arrive in a primed + suppressed response state context, as reflected by the hazard and conditional accuracy advantage for incongruent trials in late bins.
 
-(b) that the two routes converge at the
-level of response activation and selection processes, and 
+These distributional observations suggest an extended scope for the Rapid-Chase Theory [@schmidtResponseControlPrimes2021; @schmidtVisualProcessingRapidChase2011]. According to this theory on unconscious visuomotor behavior, successively presented primes and targets elicit feedforward sweeps that traverse the visuomotor system in strict sequence, without any temporal overlap. The prime signal reaches motor areas first, initiating a response and continuing to drive the response on its own until the target signal takes over response control. 
+The feedforward properties of such a system would show in the time course of the motor response as follows (rapid-chase criteria, @schmidtPrimesTargetsRapid2006):
+(1) prime rather than target signals should determine the onset and initial direction of the response (initiation criterion);
+(2) target signals should be able to influence the response before it is completed (takeover criterion);
+(3) movement kinematics should initially depend on prime characteristics only and be independent of all target characteristics (independence criterion).
+Our results show that these criteria also apply for two-stimulus paradigms where the SMTs are very different (Stroop task), and where the relevant feature arrives first at the response selection level (postive SOAs in flanker, Simon). The direct consequence of this link with Rapid-Chase Theory is that we can now locate the direct, reflex-like route posited by previous models, in the neural feedforward sweep of information processing after irrelevant feature onset. Due to its speed, activating responses after about 150 ms in some situations, this feedforward sweep occurs with minimal intra- and inter-areal feedback processing. This explains why we can actually observe time-locking with bins of 33 ms: the direct route's processing time is more stable across trials than expected by @ridderinkhofMicroMacroadjustmentsTask2002. The later conflict resolution state - characterised by a declining delta-hazard function - then might reflect a relatively fast, motor feedback loop incorporating the task set (DLPFC), which activates when conflict is detected (e.g., ACC) and drives selective response suppression (localized in the basal ganglia's indirect route; REF). Conscious processing states are likely to emerge even later (>500 ms; REF). Similarly, other higher-level pieces of information that rely on slower feedback loops and become available at different points in time -- emotions, memories, reasoning -- might thus be incorporated in the ongoing decision process at later points in time - given that the response has not yet occurred. 
 
-(c) the presence of an active response inhibition mechanism, serving to selectively reduce the response activation caused by the irrelevant stimulus feature, and which takes time and shows up as a change in slope in the delta plot for RT [@burleDynamicsFacilitationInterference2005; Burle en Ridderinkhof ].
+Our study suffered from a number of limitations. First, there was not enough power to detect the small effects in spatial Stroop, Simon, and manual Stroop tasks; future studies should increase sample size and/or the number of repeated measures in each condition. Second, our analytic choice for a general specification of the effect of time might limit our power; future EHA modeling studies could use splines to model the shape of the hazard functions.
+Third, multiple-loci accounts of the Stroop effect were ignored, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. However, there are multiple pieces of evidence that the initial sign of conflict can be located at the response activation/selection level.
+First, @sellersModelingTemporalDynamics2026 modeled conditional accuracy functions directly in terms of such a response activation process. Second, rapid-chase theory itself was originally developed specifically to account for priming effects on the response activation/selection level. Third, semantic conflict has a comparably later onset than motor conflict, as shown using quantile-based delta plots for RT by @martinonDistributionalAnalysesReveal2024. 
 
-Our results suggest that this activation-suppression framework applies to all conflict tasks, including Stroop (Burle, Spieser,...; burle delta plot), and that inhibitory control is fast, developing approximately 100 ms after the emergence of the conflict effect and often reversing its sign from positive to negative (overshoot). Our comparisons between the classic delta-quantile plot and the delta-hazard plot show that the latter offers a considerably clearer visualization of both the peak magnitude of the conflict effect (or onset of the declining part), the slope of the declining part, and the presence and size of a later reversal. The approximately 100 ms delay we observe between conflict onset and its peak fits independent estimates of functionally equivalent error-cancellation processes [Foerster et al,   ;  ref?].
+Our results suggest a number of directions for future studies. First, they can serve as a template for choosing stimulus presentation times in future studies that manipulate SOA, and for predicting the (qualitative) shape of the RT and accuracy distributions, when studying how response activation via multiple direct routes is kept in check by inhibitory control (Panis, 2022; from feedforward to inhibitory control). Second, once behavioral profile of an effect is established - e.g., semantic or task conflict in Stroop task -, then it can guide a targeted search in absolute time for the neural correlates of the effect. For example, EHA/SAT allows incorporating time-varying predictors (e.g., single-trial EEG signals), or hazard functions and neural time-series data can be jointly modeled [@wangJointModelingLongitudinal2025]. Third, to profit from the increased resolution provided by EHA/SAT when selecting between process models of conflict [@mackenzieRoleTemporalOrder2022; @heuerStaggeredOnsetsProcessing2023; ], the model-to-data fitting procedure in future modeling work can use hazard and CAFs, instead of quantile-based delta plots for RT and accuracy. 
 
-Recent computational modeling work investigated the effect of SOA manipulations on the shape of delta plots (refs). While these models assume that the SOA (controlling the external temporal offset between the features) exerts its effect in combination with suppression of the irrelevant input, our delta-hazard plots  reveal that the time-locking pattern of conflict onset to irrelevant-dimension presentation can be temporally dissociated from the later suppression effects.
-Consistent with the philosophy of these models, however, is our finding that the RT and accuracy distributions are shaped by the internal temporal offset between the arrival times of both features at the response activation/selection level, and by which feature arrives first.
-When the task-relevant feature arrives first (Stroop SOAs 0, -50, -100 ms; positive SOAs flanker, Simon), the fastest responses are triggered once its SMT has passed, and all these responses are correct; then, at some later point in time the task-irrelevant feature starts exerting its effect of the ongoing response selection process - given that an overt response has not occurred yet; then, at an even later point in time - after more waiting time -, inhibitory motor control processes start exerting selective response suppression effects - given that an overt response has not occurred yet.
-When the task-irrelevant feature arrives first (long negative SOAs in Simon and spatial Stroop; SOA -200 ms in Stroop), the fastest responses are triggerend once its SMT has passed, and responses in the congruent condition are (mainly) correct, while those in the incongruent condition are (mainly) wrong; then, fast selective suppression effects kick in triggered by the detection of target onset, and before target signals arrive at the response selection level. However, if no response occurs, waiting time increases, and target signals will arrive in a primed + suppressed response state context, as reflected by the hazard and conditional accuracy advantage for incongruent trials in late bins.
-
-Note that it is important to distinguish various functions of stimuli.
-
-imperative
-
-signal?
-
-
-
-2 functions of target stimulus!!
-..
-
-
-These distributional observations suggest an extended scope for the Rapid-Chase Theory (refs). According to this theory on unconscious visuomotor behavior, ...
-
-Our results show that these criteria also apply for situations where the SMT are different, and where the relevant feature arrives first at the response selection level. The direct consequence of this link with Rapid-Chase Theory is that we can now locate the direct, reflex-like route posited by previous models, in the neural feedforward sweep of information processing after irrelevant feature onset. Due to its speed, activating responses after about 150 ms in some situations, this feedforward sweep occurs with minimal intra- and inter-areal feedback processing.
-
-This explains why we can actually observe time-locking with bins of 33 ms: the direct route's processing time is more stable across trials than expected by Ridderinkhof.
-
-The later conflict resolution state - characterised by a declining delta-hazard function - then might reflect a relatively fast, motor feedback loop incorporating the task set (DLPFC), which activates when conflict is detected (e.g., ACC) and drives selective response suppression (localized in the basal ganglia's indirect route; ref). Conscious processing states are likely to emerge even later (>500 ms). Similarly, other higher-level pieces of information that require slower feedback loops and become available at different points in time -- emotions, memories, reasoning -- might thus be incorporated in the ongoing decision process at later points in time - given that the response has not yet occurred. 
+In conclusion, both increasing the number of repeated measurements and using the statistical tool developed for time-to-event data are necessary to reveal the motor states visited during a trial in our experimental paradigms. These temporal profiles can constrain future computational process model development and selection, and guide the search for neural correlates. A new taxonomy of 2-signal tasks (priming, cueing, masking, task-switching) might rely on three starting points: (a) FSMT can differ between features; (b) not their physical presentation times but their order of arrival at the response level determines the shape of RT and accuracy distributions, and (c) the dimensional overlap between the task-irrelevant feature and the task set is the reason that task-irrelevant features trigger reflex-like reponse activation [@kayTasksTheirRole2023].
 
 
 
 
-
-
-
+<!--
 
 
 
@@ -870,9 +854,6 @@ EEG studies identified a second stage in conflict paradigms: 300-500, 700-900
 
 
 
-Third, the staggered-onset account is an explanation for why conflict tasks (Simon, flanker, Stroop) produce different delta plot shapes — one that locates the cause not in some special "suppression" mechanism, but simply in the relative timing of when the relevant and irrelevant stimulus dimensions start being processed (Wühr, MacKenzie0).
-
-
 Third, signaling functions of a stimulus: REF!!
 
 Suppression effects have their own FSMTs!!!
@@ -881,21 +862,9 @@ Fourth, the location and range of the RT distribution goverened by the task-rele
 
 Fifth, dimensional overlap between irrelevant and task set
 
-Sixth, adherence to (extended) rapid-chase criteria -> identifies the direct, automatic route with the unconscious feedforward sweep of task-irrelevant (but task set related) stimulus information.
-
-
-
-In the taxonomy of Kornblum, the manual Stroop task is Type 4 due to dimensional overlap or similarity between the features (color and word meaning), the classic, horizontal Simon task is Type 3 due to dimensional overlap between the task-irrelevant feature (location) and the location of the correct response, and the flanker and spatial Stroop tasks are Type 8 (overlap between features, task-irrelevant feature and response, and task-relevant feature and response). 
 
   
  A similar similarity between the Simon effect and cue-priming studies has been observed by .
-  
-  Second, ...
-Perhaps each conflict task
-
- our and related findings instead suggest that any theory or model of conflict processes should be based on at least four considerations:
-(a) each feature's FSMT, taking into account relative speed-of-processing differences between both features (refs);
-(b) the actual SOA between both stimulus features;
 
 Points (a) and (b) together determine the order of arrival at the response level, and this order will determine the onset of conflict and the shape of the RT and accuracy distributions, as 
 
@@ -956,15 +925,12 @@ Thus, it is not the physical SOA that determines on its own when and how strong 
 
 When the task-irrelevant feature arrives first - and the task-relevant one does not arrive within 100 ms - then the onset of the response distribution/trajectory is determined by the FSMT of the task-irrelevant feature, selective response suppression is triggered by the onset of the relevant feature within 150 ms and starts shaping the evolving RT distribution, and finally the target signal arrives in an activation-suppression context and together with lingering or still active suppression signals shapes the rest of the distribution/trajectory (e.g., late incompatible advantage).
 
-If task-relevant feature arrives first at the response level (Stroop with SOA < -150 ms, flanker and Simon with positive SOA), then the onset of the response distribution is determined by its FSMT and the task-irrelevant feature starts modulating the response activity balance once it arrives *takes over?* (figs .. and ..). 
 
 When the features arrive together the strongest conflict effects are expected. And when the task-irrelevant feature arrives after the response to the task-relevant feature is over, no conflict is detected.
 
 Our results thus suggest a strong link between an unconscious chase between sequential signals and the onset of congruency/compatibility effects in conflict tasks.
 
 
-
-- Why is the temporal profile of facilitation and interference effects relative to a neutral condition as observed in the Stroop task with -200 SOA (@fig-model1a) broadly similar to that observed in a response priming paradigm with a prime-target SOA of -187 ms (see Figure 5 in Panis and Ramsey, 2026)? Our results suggest that (a) there is a difference in the feedforward processing time (FSMT) of both features in the Stroop task (word, color) but not in the response priming paradigm (both arrows), and (b) as a result, both task with those SOAs actually administer the same order of arrival *at the response level*: in the Stoop task, the word arrives ~150 ms after color onset (FSMT word = 350, minus FSMT color = 200) and thus ~50 ms before the task-relevant color feature arrives. In both situations, even though the the first arriving feature is task-irrelevant and causes the onset of the response (distribution), while the last arriving feature is task-relevant and takes over the response at an SOA-dependent (and FSMT-dependent) time point in a trial.
 
 
 
@@ -990,23 +956,6 @@ RED in black / pattern mask / color patch -> clear reversal ...  :(
 
 
 
-Our study suffered from a number of limitations. First, there was not enough power to detect the small effects in spatial Stroop, Simon, and manual Stroop tasks; future studies should increase sample size and/or the number of repeated measures in each condition.
-Second, our analytic choice for a general specification of the effect of time might limit our power; future RT modeling studies could use splines to ...
-Third, multiple-loci accounts of the Stroop effect were ignored [refs], according to which the overall Stroop effect is composed of task, semantic, and response conflict (refs). 
-However, there are multiple pieces of evidence that the initial sign of conflict is located at the response selection level.
-First, @martinonDistributionalAnalysesReveal2024
-Several independent lines of evidence converge on the existence of a fast, feedforward motor component to conflict effects. First, [REF -- preprint modeling conditional accuracy functions via a motor-preparation account] models conditional accuracy functions directly in terms of such a process. Second, rapid-chase theory itself was originally developed specifically to account for response-priming effects, which are understood to reflect this same fast, feedforward route. Third, multi-loci theories of conflict propose that other components -- for instance, semantic or task-level conflict -- have a comparably later onset, as shown using quantile-based delta plots for RT by [REF] and, in our own data, using delta-hazard plots (Supplementary Figure X). 
-
-
-Our results suggest a number of directions for future studies. First, they can serve as a template for choosing stimulus presentation times in future studies that manipulate SOA, and for predicting the (qualitative) shape of the RT and accuracy distributions. Second, once behavioral profile of an effect is established, then it can guide a targeted search in absolute time for the neural correlates of the effect. For example, EHA/SAT allows incorporating time-varying predictors (e.g., single-trial EEG signals), or hazard functions and neural time-series data can be jointly modeled (ref JMBayes). Third, to profit from the increased resolution provided by EHA/SAT when selecting between process models of conflict (REFS), the model-to-data fitting procedure in future modeling work can use hazard and CAFs, instead of quantile-based delta plots for RT and accuracy. 
-
-Next to better research practises to increase research reliability, we also need to use the right statistical tool for analysing time-to-event data.
-
-
-
-
-
-In conclusion, both increasing the number of repeated measurements and using the statistical tool developed for time-to-event data are necessary to reveal the motor states visited during a trial in our experimental paradigms. These temporal profiles can constrain future computational process model development and selection, and guide the search for neural correlates. A new taxonomy of 2-signal tasks (priming, cueing, masking, task-switching) might rely on three starting points: (a) FSMT can differ between features; (b) not their physical presentation times but their order of arrival at the response level determines the shape of RT and accuracy distributions, and (c) the dimensional overlap between the task-irrelevant feature and the task set is the reason that some task-irrelevant features trigger "automatic" reponse activation.
 
 
 given the modest sample sizes and trial counts involved, replications with larger samples and/or more repeated measures per participant are needed before treating these Stroop-specific departures as a stable, general feature of time-locking rather than as instability specific to this paradigm or these particular samples. 
