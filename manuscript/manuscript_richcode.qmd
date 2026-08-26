@@ -893,29 +893,62 @@ In the current work, we show how estimating the temporal sequence of cognitive s
 P2. Issue 1
 We first comment on the two central theoretical issues that our work focussed on.
 The first issue surrounds the conditions for *when* conflict emerges. 
-We show that conflict is time-locked to irrelevant feature onset, and thus emerges at a predictable time in the RT data (flanker, accessory Simon, Stroop): with relevant feature onset as time point zero....
+We show that the emergence of conflict is time-locked to irrelevant feature onset in all tasks (flanker, Stroop, accessory Simon) except the spatial Stroop (future studies should replicate our first attempt with more power). Conflict thus appears after a fixed processing delay regardless of how long the relevant feature has already been processed, and regardless of whether features overlap in space or time.
+This finding supports domain-general mechanisms of parallel visual processing and response competition operating at the level of response selection, as postulated in dual-route models [@kornblumDimensionalOverlapCognitive1990;  @dejongConditionalUnconditionalAutomaticity1994]. Of course, we do not reject the additional involvement of other sources of conflict (e.g., task conflict in all tasks, or semantic conflict in the Stroop task). 
+Our findings simply show that the abrupt onset of a task-irrelevant feature can quickly result in *temporally predictable response activation*, which interferes in incongruent/incompatible trials and facilitates responding in congruent/compatible trials.
+
+<!--
 [[Sven - we must return here to the literature cited in the introduction and explain how our results move the debate forward. 
 We need the top and tail of the paper to match thematically.
 Avoid complex language, acronyms, footnotes, and lots of detail. 
 We need to contextualise the results in prior literature and explain the value added.
-Adn we need this to be easily and clearly linked to the paragraphs in the introduction on this first issue.]]
+Adn we need this to be easily and clearly linked to the paragraphs in the introduction on this first issue.]]-->
 
 P3. Issue 2.
 The second central issue surrounds how premature response activation due to task-irrelevant spatial information is processed: is it actively suppressed, or does it decay passively [@hommelSpontaneousDecayResponsecode1994; @ridderinkhofMicroMacroadjustmentsTask2002]? 
-We show that when spatial cue signals arrive first (i.e., large negative SOAs in the Simon and spatial Stroop tasks), premature response activation is actively and selectively inhibited. 
+We show that when spatial cue signals arrive first (i.e., large negative SOAs in the Simon and spatial Stroop tasks), our evidence suggests that premature response activation is actively and selectively inhibited, as also indicated by the predicted transition from a positive compatibility effect to a negative one (Panis & Schmidt, 2016). In the other conditions (flanker, Stroop, positive SOAs in the Simon and spatial Stroop), we see that the conflict effect starts to decline after reaching its peak in the delta-hazard functions, and very often even reverses sign. While delta plots typically show no sign of decline in Stroop and flanker tasks, and signs of decline in Simon tasks are typically interpreted as suppression or inhibitory effects, our findings thus strongly suggest  
+the presence of a *domain-general mechanism of inhibitory control* [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016], such as the basal ganglia [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996; @dingBasalGangliasContributions2013].
+
+Computational modeling can now be guided - and constrained - by the shape of the hazard and conditional accuracy functions, instead of delta plots for RT and accuracy. 
+Their shapes seem determined by (a) the *internal temporal offset* of both features, that is, the time interval between their arrival times at the response selection level, and (b) their *order of arrival*. When the relevant signals arrive first, the earliest responses are equally correct in (in)congruent trials, and congruency effects in hazard emerge time-locked to irrelevant feature onset, peak, and then disappear or reverse sign.
+When the irrelevant signals arrive first with an internal offset > ~ 100 ms, the earliest responses are correct in congruent but incorrect in incongruent trials, and suppressive effects appear within ~100 ms after relevant feature onset, and before the arrival of relevant signals. However, when the relevant signals arrive within 100 ms, then the suppressive effects will overlap in time with the controlled signals of the relevant feature (ref schmidt). 
+
+
+
+
+<!--The interplay between various type of conflict detection, and their attentional and or 
+
+
 When target signals arrive first (e.g., positive SOAs for flanker and accessory Simon; Stroop SOAs -50, and -100), the delta-hazard functions clearly decline after their peak, and even reverse in some conditions. 
 [[So what?? WHat does this mean for the debate? How do we move it forward? Why is it important?]]
+
+
+
+
 
 P4. Implications for building theory and comp models?
 Implications for building theories and computational models of cognitive conrol?
 
 Implications for the neurobiological bases of cognitive control?
+
+Such findings would inform theoretical and computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.
+
+ )
+
+
+
 [[Sven - the neurobiology paragraph felt a little bit of a stretch, given the intro and the type of evidence we have i.e., behavioural evidence only.
 It just felt super speculative. e.g., it could be the basal ganglia, but we have no evidence.
 Instead, I would focus on interpreting the two main issues/themes that we setup in the introduction.
+
 These are big issues with a long history, so let's clearly address what we rule in and out and how it impacts theorising and comp model development.
-If we want to mention in one or two sentences (max) in the comp model section, that the basal ganglia may be involved and supply some REFs, then that's fine. It links into wider implications etc.
+
+If we want to mention in one or two senten
+ces (max) in the comp model section, that the basal ganglia may be involved and supply some REFs, then that's fine. It links into wider implications etc.
 But an entire paragraph about the basal ganglia when we never mention it in the intro, just seems out of place.]]
+
+-->
+
 
 P5. Limitations.
 The current work has a number of limitations. First, there was not enough power to detect the small effects in spatial Stroop, Simon, and manual Stroop tasks; future studies should increase sample size and/or the number of repeated measures in each condition. To do so, we suggest using the power-contours approach [@bakerPowerContoursOptimising2021], simulation-based approaches [@panisEventHistoryAnalysisPsychological2026], and/or small-N designs [@smithSmallBeautifulDefense2018]. Second, our analytic choice for a general specification of the effect of time might limit our power; future EHA modeling studies could use splines to model the shape of the hazard functions. Third, only one time scale was included in the models; conflict effects are known to also depend on previous-trial congruency. Fourth, only one possible control condition was used in the Stroop task, and none in the others.
