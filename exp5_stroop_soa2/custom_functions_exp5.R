@@ -345,7 +345,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     soa = factor(c(1,2,3,4), 
                  levels = c(1:4),
                  labels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")),
-    xmax = c(183.5, 183.5, 183.5, 183.5) / binsize   # <- your per-panel xmax values (ms), converted to bins
+    xmax = c(216.5, 216.5, 216.5, 216.5) / binsize   # <- your per-panel xmax values (ms), converted to bins
   )
   
   # create dataframe with x-intercepts per soa for plotting vertical lines

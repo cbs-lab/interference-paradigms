@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-In this manual Stroop experiment, we manipulate the SOA between word onset and color onset, next to the word-color congruency.
+In this manual Stroop experiment (Experiment 1A), we manipulated the SOA between word onset and color onset, next to the word-color congruency.
 
 # 0. Setup
 
