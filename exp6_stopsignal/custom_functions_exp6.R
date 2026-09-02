@@ -145,11 +145,16 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   
   # Remove the first "first_bin_shown - 1" bins from the plots.
   df <- df %>% filter(period >= first_bin_shown)
+
   
   # plot the hazard functions
   p1 <- df %>%
     mutate(panel_label = "Hazard functions") %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_rect(data = data.frame(xmin = -Inf, xmax = 216.5/binsize, ymin = -Inf, ymax = Inf),
+              aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
     geom_point(aes(y=hazard), size=1) + 
@@ -168,6 +173,10 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   p2 <- df %>%
     mutate(panel_label = "Survivor functions") %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_rect(data = data.frame(xmin = -Inf, xmax = 216.5/binsize, ymin = -Inf, ymax = Inf),
+              aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
     geom_point(aes(y=survival), size=1) +
@@ -192,6 +201,10 @@ plot_eha <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F,Nsu
   p3 <- df %>%
     mutate(panel_label = "Conditional accuracy functions") %>%
     ggplot(aes(x=period, color=condition, group=condition)) +
+    geom_rect(data = data.frame(xmin = -Inf, xmax = 216.5/binsize, ymin = -Inf, ymax = Inf),
+              aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
     geom_point(aes(y=ca), size=1) +

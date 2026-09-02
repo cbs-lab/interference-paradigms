@@ -834,7 +834,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   scale_color_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   guides(color = "none") +  # suppress duplicate legend
   theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
+  labs(x = "time bin (upper bound in ms)", y = "predicted hazard difference") +
   facet_grid(rows = vars(contrast), cols = vars(soa))
 
 p13
@@ -904,7 +904,7 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
   scale_color_manual(values = my_colors) +
   guides(color = "none") +
   theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
+  labs(x = "time bin (upper bound in ms)", y = "predicted hazard difference") +
   facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
 p14
@@ -922,7 +922,7 @@ ggsave("exp7_flanker/figures/model_delta_hazard_flanker_soas_exp7_80_90CI.png", 
 # combine 2 plots
 #p11_theme <- p11 + theme(legend.position = "none")
 
-(p13 | p14) +
+(p13 / p14) +
   plot_annotation(tag_levels = "A") +
   theme(legend.position = "bottom")
 ```

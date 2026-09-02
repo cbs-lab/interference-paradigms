@@ -340,18 +340,23 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   # Remove the first "first_bin_shown - 1" bins from the plots.
   df <- df %>% filter(period >= first_bin_shown)
   
-  # create dataframe with x-intercepts per soa for plotting vertical lines
-  anno <- data.frame(soa = factor(c(1,2,3,4), 
-                                  levels=c(1:4),
-                                  labels=c("0 ms", "33 ms", "67 ms","100 ms")),
-                     xint = c(14,12,10,6),
-                     xint2 = 12) 
+  # create frame for grey mask
+  mask_df <- data.frame(
+    soa = factor(c(1,2,3,4), 
+                 levels = c(1:4),
+                 labels = c("0 ms", "33 ms", "67 ms","100 ms")),
+    xmax = c(183.5, 183.5, 183.5, 183.5) / binsize   # <- your per-panel xmax values (ms), converted to bins
+  )
   
   # plot the hazard functions
   p1 <-df %>% 
     mutate(soa = condition1,       # Create correctly named factor (here: soa)
            congruency = condition2) %>%  # Create correctly named factor (here: congruency)
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_rect(data = mask_df,
+              aes(xmin = -Inf, xmax = xmax, ymin = -Inf, ymax = Inf),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0, linetype=3) +
     geom_line(aes(y=hazard)) +
     geom_point(aes(y=hazard), 
@@ -380,6 +385,10 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,      # Create correctly named factor
            congruency = condition2) %>% # Create correctly named factor
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_rect(data = mask_df,
+              aes(xmin = -Inf, xmax = xmax, ymin = -Inf, ymax = Inf),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=survival)) +
     geom_point(aes(y=survival), 
@@ -413,6 +422,10 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
     mutate(soa = condition1,       # Create correctly named factor
            congruency = condition2) %>%  # Create correctly named factor
     ggplot(aes(x=period, color=congruency, group=congruency)) + # Apply correctly named factor
+    geom_rect(data = mask_df,
+              aes(xmin = -Inf, xmax = xmax, ymin = -Inf, ymax = Inf),
+              fill = "grey50", alpha = 0.2,
+              inherit.aes = FALSE) +
     geom_hline(yintercept=0.5, linetype=3) +
     geom_line(aes(y=ca)) +
     geom_point(aes(y=ca), 
