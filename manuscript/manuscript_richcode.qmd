@@ -467,7 +467,7 @@ For Experiment 1A we replicated Dyer (1971) and preregistered the following hypo
 
 ```{r}
 #| label: fig-agg1
-#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The estimated hazard (top), survival (middle), and conditional accuracy (bottom) probabilities are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion.
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The estimated hazard (top), survival (middle), and conditional accuracy (bottom) probabilities are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion. Grey shaded areas indicate spurious outliers.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -538,14 +538,13 @@ Full numeric values for both the per-SOA and SOA-difference contrasts, for the o
 
 ```{r}
 #| label: fig-model1a
-#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0.
+#| fig-cap: Model-based hazard contrasts in Experiment 1A. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0. 
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
 knitr::include_graphics("../exp1_stroop_soa/figures/model_results_80_90CI.png")
 ```
-
 
 ### Discussion
 
@@ -577,7 +576,7 @@ Facilitation and interference effects follow the same ordering: facilitation mee
 
 ```{r}
 #| label: fig-model1b
-#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per deadline. (B) Comparing Stroop effects between deadlines. Same conventions as in Figure 4.
+#| fig-cap: Model-based hazard contrasts in Experiment 1B. (A) Stroop (overall, facilitation, interference) effects per deadline. (B) Comparing Stroop effects between deadlines. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -613,7 +612,7 @@ None of the three SOA-pair contrasts (0vs33, 33vs67, 67vs100) reach the preregis
 
 ```{r}
 #| label: fig-model1c
-#| fig-cap: Model-based hazard contrasts. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Same conventions as in Figure 4.
+#| fig-cap: Model-based hazard contrasts in Experiment 1C. (A) Stroop (overall, facilitation, interference) effects per SOA. (B) Comparing Stroop effects between SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -629,26 +628,20 @@ Considered together with Experiment 1A, the overall body of evidence across both
 
 ## Experiment 2
 
-For Experiment 2 we switched from the manual color-word Stroop task (Type 4 in @kornblum1992dimensional) to a manual spatial Stroop task (Type 8), to achieve genuine stimulus-response dimensional overlap and avoid language-related processes [@vivianiStroopLegacyCautionary2023]. Furthermore, to trace the time-course of response activation and its suppression, we follow the design of *Burle et al 2005* and use an irrelevant lateralized visual cue and bilateral targets to separate the irrelevant dimension from the imperative stimulus conveying the relevant dimension. On each trial, two identical target arrows (one left, one right of fixation) indicated the required response, while a task-irrelevant lateral accessory cue (an outline square) indicated a location that was spatially compatible or incompatible with the correct response. 
+For Experiment 2 we switched from the manual color-word Stroop task (Type 4 in @kornblum1992dimensional) to a manual spatial Stroop task (Type 8), to achieve genuine stimulus-response dimensional overlap and avoid language-related processes [@vivianiStroopLegacyCautionary2023]. Furthermore, to trace the time-course of response activation and its evolution, we follow the design of *Burle et al 2005* and use an irrelevant lateralized visual cue and bilateral targets to separate the irrelevant dimension from the imperative stimulus conveying the relevant dimension. On each trial, two identical target arrows (one left, one right of fixation) indicated the required response, while a task-irrelevant lateral accessory cue (an outline square) indicated a location that was spatially compatible or incompatible with the correct response. 
 
-We manipulated the SOA and preregistered two hypotheses. First, when the target is presented first (0, 50, 100 ms), the onset of the spatial Stroop effect (compatible minus incompatible) should be time-locked to the accessory cue, shifting later as SOA increases. Second, when the cue is presented first (-150, -250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively inhibited upon target detection (time-locked to the target, predicting minimal or no difference between -150 and -250 ms) or passively decays (time-locked to the cue itself, predicting a difference between the two, with a smaller residual effect at the longer, -250 ms, lead time).
+We manipulated the SOA and preregistered two hypotheses. First, when the target is presented first or simultaneous with the cue (SOAs 0, 50, 100 ms), the onset of the spatial Stroop effect (compatible minus incompatible) should be time-locked to the accessory cue, shifting later as SOA increases. Second, when the cue is presented first (-150, -250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively inhibited upon target detection (time-locked to the target, predicting minimal or no difference between -150 and -250 ms) or passively decays (time-locked to the cue itself, predicting a difference between the two, with a smaller residual effect at the longer, -250 ms, lead time).
 
 **Note on a labeling error.** The hazard model's SOA factor was mislabeled during model fitting: the two negative SOA levels were coded as -100 ms and -200 ms rather than the preregistered -150 ms and -250 ms. The conditional accuracy (CA) model's SOA factor was labeled correctly. We relabel the hazard model's negative SOA levels as -150 ms and -250 ms throughout below, consistent with the preregistered design; the underlying data and estimates themselves are unaffected.
 
-@fig-agg2a shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early and small spatial Stroop effect -- or positive compatibility effect (PCE) turns negative in the hazard functions for later bins, but without a clear sign of time-locking (also not in conditional accuracies). 
+@fig-agg2a shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early and small spatial Stroop effect -- or positive compatibility effect (PCE) -- turns into a negative compatibility effect (NCE) for later bins, but without a clear sign of time-locking. The delta-hazard plots -- in contrast to the delta-quantile plots -- show how spatial Stroop effects emerge suddenly, peak, and then decline and reverse (Supplementary Figure 3 in Supplementary Material section E.1).
 
-
-For the negative SOAs (cue first), from roughly bin 300 ms onward, incompatible trials show a modest but consistent hazard advantage over compatible trials. 
-
-transition from a PCE to a NCE 
-
-Conditional accuracy for incompatible trials is lower compared to compatible trials in the earliest response bins below 200 ms, but exceeds compatible-trial accuracy in bin 300 for both negative SOAs. 
-
-Note that the estimated median RT - percentile 50 of S(t) - is lower for the negative compared to positive SOAs. This is due to a somewhat higher hazard in early bins for negative SOAs, reflecting response activation from cue location information.
+For the negative SOAs (cue first), from roughly bin 300 onward, an NCE appears in hazard: incompatible trials show a modest but consistent advantage over compatible trials.
+Note that the estimated median RT - percentile 50 of S(t) - is lower for the negative compared to positive SOAs. This is due to a somewhat higher hazard in early bins for negative SOAs, reflecting cue-triggered response activation. The conditional accuracy functions show a clear transition from a PCE to a NCE: conditional accuracy for responses emitted before 200 ms is lower in incompatible trials compared to compatible trials, but higher for incompatible trials compared to compatible trials in bin 300.
 
 ```{r}
 #| label: fig-agg2a
-#| fig-cap: Descriptive statistics for the spatial Stroop task in Experiment 2, by SOA (aggregated data; N=20). Same conventions as in Figure 2.
+#| fig-cap: Descriptive statistics for the spatial Stroop task in Experiment 2, by compatibility and SOA (aggregated data; N=20). Same conventions as in Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -656,15 +649,19 @@ Note that the estimated median RT - percentile 50 of S(t) - is lower for the neg
 knitr::include_graphics("../exp3_stroop_spatial/figures/stroop_spatial_aggregated_N20.png")
 ```
 
-**Hypothesis 1 (time-locking, 0/50/100 ms).** Hazard-based compatibility estimates did not reach the preregistered 90% CI criterion at any bin, for any of the three positive SOAs (see panel A in @fig-model2-hazard). Estimates nonetheless showed a directionally consistent, weak pattern: a large, positive estimate occurred at bin 350 for SOA 0 ms (`r fmt_2(350, "0 ms", contrasts_hazard_2)`), at bin 350 for SOA 50 ms (`r fmt_2(350, "50 ms", contrasts_hazard_2)`), and at bin 400 for SOA 100 ms (`r fmt_2(400, "100 ms", contrasts_hazard_2)`), but with posterior probabilities in the .70-.87 range rather than the near-certainty seen in the color-word Stroop experiments, and no bin anywhere near the preregistered credibility threshold.
+### Hypothesis 1 (time-locking, 0/50/100 ms) 
 
-**Hypothesis 2 (active inhibition vs. passive decay, -150 vs. -250 ms).** The direct, paired contrast between the two negative SOAs did not reach the preregistered 90% CrI criterion at any bin, for either the hazard model (@fig-model2-hazard) or the CA model (@fig-model2-ca). In the CA model, the largest departure from chance occurred at bin 100 ms (`r fmt2_2(100, "-150vs-250", contrasts_ca2_2)`), a lean favoring a larger effect at SOA -250 ms than -150 ms that fell short of the credibility threshold; all other bins in both models showed small, near-chance-level differences (posterior probabilities mostly .12-.73). Notably, this one lean runs opposite to what passive decay from the cue's own onset would predict -- decay would predict a *smaller* effect at the longer lead time (-250 ms), not a larger one -- so it does not provide even weak support for passive decay.
+Hazard-based compatibility estimates did not reach the preregistered 90% CI criterion at any bin, for any of the three positive SOAs (see panel A in @fig-model2-hazard). Estimates nonetheless showed a directionally consistent, weak pattern: a large, positive estimate occurred at bin 350 for SOA 0 ms (`r fmt_2(350, "0 ms", contrasts_hazard_2)`), at bin 350 for SOA 50 ms (`r fmt_2(350, "50 ms", contrasts_hazard_2)`), and at bin 400 for SOA 100 ms (`r fmt_2(400, "100 ms", contrasts_hazard_2)`), but with posterior probabilities in the .70-.87 range rather than the near-certainty seen in the color-word Stroop experiments, and no bin anywhere near the preregistered credibility threshold.
 
-In the CA model, SOA -250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA -150 ms reached this criterion at only one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`) and additionally showed a later, credible negative-going estimate (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`) that SOA -250 ms did not show. In the hazard model, neither negative SOA reached the preregistered criterion at any bin, though SOA -150 ms showed a comparatively larger negative-going trend around bins 400-500 ms (e.g., bin 500: `r fmt_2(500, "-150 ms", contrasts_hazard_2)`) than SOA -250 ms at the same bins (bin 500: `r fmt_2(500, "-250 ms", contrasts_hazard_2)`). Reports on both delta plots and full inferential statistics are available in sections E.1 to E.3 in the Supplementary Material.
+### Hypothesis 2 (active inhibition vs. passive decay, -150 vs. -250 ms)
+
+The direct, paired contrast between the two negative SOAs did not reach the preregistered 90% criterion at any bin, for either the hazard model (panel B in @fig-model2-hazard) or the CA model (panel B in @fig-model2-ca). In the CA model, the largest departure from chance occurred at bin 100 ms (`r fmt2_2(100, "-150vs-250", contrasts_ca2_2)`), a lean favoring a larger effect at SOA -250 ms than -150 ms that fell short of the credibility threshold; all other bins in both models showed small, near-chance-level differences (posterior probabilities mostly .12-.73). Notably, this one lean runs opposite to what passive decay from the cue's own onset would predict -- decay would predict a *smaller* effect at the longer lead time (-250 ms) -- so it does not provide even weak support for passive decay.
+
+The model-based estimates do corroborate the transition from the PCE to NCE observed in conditional accuracy (panel A in in @fig-model2-ca). First, SOA -250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA -150 ms reached this criterion at one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`). Second, SOA -150 ms showed a later, credible negative-going estimate (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`) that was present as a trend for SOA -250 ms. Reports on full inferential statistics are available in sections E.2 to E.3 in the Supplementary Material.
 
 ```{r}
 #| label: fig-model2-hazard
-#| fig-cap: Model-based hazard contrasts. (A) Spatial Stroop effects (compatible minus incompatible) per SOA. (B) Comparing spatial Stroop effects across SOAs. Same conventions as in Figure 4.
+#| fig-cap: Model-based hazard contrasts in Experiment 2. (A) Spatial Stroop effects (compatible minus incompatible) per SOA. (B) Comparing spatial Stroop effects across SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -674,7 +671,7 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.pn
 
 ```{r}
 #| label: fig-model2-ca
-#| fig-cap: Model-based conditional accuracy contrasts. (A) Spatial Stroop effects (compatible minus incompatible) per SOA. (B) Comparing spatial Stroop effects across SOAs. Same conventions as in Figure 4.
+#| fig-cap: Model-based conditional accuracy contrasts in Experiment 2. (A) Spatial Stroop effects (compatible minus incompatible) per SOA. (B) Comparing spatial Stroop effects across SOAs. Same conventions as in Figure 4.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -682,23 +679,11 @@ knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI.pn
 knitr::include_graphics("../exp3_stroop_spatial/figures/model_results_80_90CI_ca.png")
 ```
 
-Two further pieces of evidence, beyond the null second-level contrast in conditional accuracy itself, favor active inhibition over passive decay. First, the early conditional-accuracy dip on compatible trials at the negative SOAs reflects genuine errors, not merely slowed correct responses. A passively decaying activation trace would be expected to affect response timing (how quickly a response is emitted) but gives no reason for an already-correct response tendency to be overridden by an incorrect one; producing actual errors on compatible trials requires an active process that suppresses the currently favored response regardless of its correctness -- consistent with active inhibition [@panisWhatShapingRT2016; @panisHowCanWe2020]. Second, suppressing the location-activated response channel is often coupled with a relative disinhibition of the other channel [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996]. On compatible trials, the suppressed channel is the correct one; on incompatible trials, the disinhibited channel is the correct one. Thus, this disinhibition of the correct response in incompatible trials likely produces the reversed, incompatible-favoring hazard and accuracy advantage in the later bins noted above. A purely passive decay account, in which the cue's activation simply fades without any coupled boost to the alternative channel, offers no comparable explanation for why incompatible trials should ever show an advantage over compatible trials at any point in the conditional accuracy distribution.
+Two further pieces of evidence, beyond the null second-level contrast in conditional accuracy itself, favor active inhibition over passive decay. First, the early conditional-accuracy dip on compatible trials around bin 200 for the negative SOAs reflects genuine errors, not merely slowed correct responses. Producing actual errors on compatible trials requires an active process that suppresses the currently active response regardless of its correctness [@panisWhatShapingRT2016; @panisHowCanWe2020]. Second, suppressing the prematurely activated response channel is often coupled with a disinhibition (i.e., facilitation) of the other channel [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996]. On compatible trials, the suppressed channel is the correct one; on incompatible trials, the disinhibited channel is the correct one. Thus, if waiting time increases beyond 200 ms, target signals are arriving in an unbalanced motor context: the disinhibition on the correct response in incompatible trials likely produces the reversed, incompatible-favoring hazard and accuracy advantage in the later bins. A purely passive decay account, in which the cue's activation simply fades without any coupled boost to the alternative channel, offers no comparable explanation for why incompatible trials should ever show an advantage over compatible trials at any point in the conditional accuracy distribution.
 
-Taken together: Hypothesis 1 receives weak, directionally consistent but not statistically robust support -- the estimated onset of the compatibility effect shifted later, in the expected direction, with increasing positive SOA, but no estimate reached the preregistered credibility threshold. Hypothesis 2, based on the direct paired contrast between the two negative SOAs, supports active, target-triggered inhibition over passive, cue-locked decay: differences between SOA -150 ms and SOA -250 ms were uniformly small and non-credible, and the one bin approaching a notable difference ran opposite to what passive decay predicts. This conclusion is further supported by the presence of genuine errors on compatible trials at the negative SOAs, and by the reversed, incompatible-favoring hazard and accuracy advantage observed in later response bins.
+### Discussion
 
-transition from a PCE to a NCE 
-
-#### Discussion
-
-transition from a PCE to a NCE 
-
-The switch to a spatial Stroop task did not, on its own, produce the strong, sharply time-locked conflict effects observed for the color-word Stroop paradigm in Experiments 1A-1C; estimates for the positive-SOA time-locking test (Hypothesis 1) were directionally consistent but weak throughout, likely reflecting the smaller overall magnitude of this task's conflict effect relative to the earlier color-word manipulations. The more informative result concerned Hypothesis 2: the direct, paired contrast between SOA -150 ms and SOA -250 ms showed no credible difference in either the hazard or the conditional accuracy model, and the one bin showing any appreciable lean ran counter to the direction passive decay would predict. This favors an account in which the automatic, location-triggered response tendency is actively suppressed upon detection of the target, time-locked to the target's own onset, rather than passively decaying at a rate set by the accessory cue's onset (Panis & Schmidt, 2016). Because the target signals which response to select via the instructed S-R mapping (discriminative function) and when to respond (imperative function), any response activation present when detecting target *onset* - perhaps via a very fast subcortical route - must be premature, and needs to be suppressed in order to allow a correct response to the upcoming signals carrying target identity information; Thus, the target itself, next to the fixation cross, also has a kind of warning function (Niemi & Näätänen, 1981; Los et al, 2014). This is a substantive result distinguishing two accounts of premature response-activation resolution.
-
-
-Los SA, Kruijne W, Meeter M. Outlines of a multiple trace theory of temporal preparation. Front Psychol. 2014 Sep 19;5:1058. doi: 10.3389/fpsyg.2014.01058
-
-Niemi, P., & Näätänen, R. (1981). Foreperiod and simple reaction time. Psychological Bulletin, 89(1), 133–162. https://doi.org/10.1037/0033-2909.89.1.133
-
+Hypothesis 1 receives weak, directionally consistent but not statistically robust support -- the estimated onset of the compatibility effect shifted later, in the expected direction, with increasing positive SOA, but no estimate reached the preregistered credibility threshold. Our test of Hypothesis 2 supports active, selective (target-triggered) response inhibition over passive, cue-locked decay: differences between SOA -150 ms and SOA -250 ms were uniformly small and non-credible, and the one bin approaching a notable difference ran opposite to what passive decay predicts. This conclusion is further supported by the presence of genuine errors on compatible trials for both negative SOAs, and by the PCE to NCE transition in conditional accuracy [@panisWhatShapingRT2016].
 
 ## Experiment 3. Accessory Simon task.
 
@@ -708,12 +693,13 @@ transition from a PCE to a NCE
 
 **Note on a labeling error.** As in Experiment 2, the hazard model's SOA factor was mislabeled during fitting: the two negative SOA levels were coded as -100 ms and -200 ms rather than the preregistered -150 ms and -250 ms. The CA model's SOA factor was labeled correctly. We relabel the hazard model's negative SOA levels as -150 ms and -250 ms throughout below; the underlying data and estimates are unaffected.
 
-@fig-agg3 shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. Clear visual signs of time-locking are present in both the hazard and conditional accuracy functions when comparing the positive SOAs. For SOA 0 ms, the Simon effect emerges in bin 300 (bins 250-300 for conditional accuracy); for SOA 50 ms it emerges in bin 350 (bins 300-350 for conditional accuracy); for SOA 100 ms it emerges in bin 400 (bins 400-450 for conditional accuracy). As in Experiment 2, the Simon effect in hazard turns from being positive to negative. 
-For negative SOAs, there is a late, temporary hazard advantage for incompatible trials. Also, the median RTs for negative SOAs are again somewhat smaller than for positive RTs, caused by the higher hazard estimates in bins 50 to 300, reflecting cue-triggered response activation. For conditional accuracy, again, initial responses emitted before 250 ms after target onset show an advantage for compatible trials, while responses in bin 350 and 400 show a small advantage for incompatible trials, mirroring the reversal seen in Experiment 2. Note that in bin 50 for an SOA of -250 ms, conditional accuracy is 1 and 0 for congruent and incongruent trials, respectively, showing that only the cue's location is generating the first response channel activation. The delta-hazard plot is printed in section F.1 of the Supplemental Material, and indicate a sample-based SMT estimate of 250-300 ms for location information in the accessory Simon task.
+@fig-agg3 shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. Clear visual signs of time-locking are present in both the hazard and conditional accuracy functions when comparing the positive SOAs. For SOA 0 ms, the Simon effect emerges in bin 300 (bins 250-300 for conditional accuracy); for SOA 50 ms it emerges in bin 350 (bins 300-350 for conditional accuracy); for SOA 100 ms it emerges in bin 400 (bins 400-450 for conditional accuracy). As in Experiment 2, the compatibility effect in hazard turns from being positive to negative (PCE to NCE state transition). The delta-hazard plots -- in contrast to the delta-quantile plots -- show how Simon effects emerge suddenly, peak, and then decline and reverse (Supplementary Figure 4 in Supplementary Material section F.1).
+
+For negative SOAs, there is a late, temporary hazard advantage for incompatible trials. Also, the median RTs for negative SOAs are again somewhat smaller than for positive RTs, caused by the higher hazard estimates in bins 50 to 300, reflecting cue-triggered response activation. Note that the conditional accuracy functions now start at 1 and 0 for congruent and incongruent trials, respectively, strongly suggesting that only the cue's location is generating the first response channel activation. Then selective suppression effects kick in, and finally target signals arrive, pushing conditional accuracy to 1. Again, initial responses emitted before 250 ms after target onset show a PCE, while responses in bin 350 and 400 show a small NCE, mirroring the state transition seen in Experiment 2. 
 
 ```{r}
 #| label: fig-agg3
-#| fig-cap: Descriptive statistics for the Simon task in Experiment 3, by SOA (aggregated data; N=20). Same conventions as in Figure 2.
+#| fig-cap: Descriptive statistics for the Simon task in Experiment 3, by SOA (aggregated data; N=20). Same conventions as in Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -721,9 +707,13 @@ For negative SOAs, there is a late, temporary hazard advantage for incompatible 
 knitr::include_graphics("../exp4_simon/figures/simon_aggregated_N20.png")
 ```
 
-**Hypothesis 1 (time-locking, 0/50/100 ms).** As shown in panel A of @fig-model3-hazard, delta-hazard stimates showed a pattern consistent with time-locking: at SOA 0 ms, a positive lean emerged from bin 300 ms onward, peaking at bin 400 ms (`r fmt_3(400, "0 ms", contrasts_hazard_3)`); at SOA 50 ms, this buildup began later, from bin 350 ms, peaking at bin 450 ms (`r fmt_3(450, "50 ms", contrasts_hazard_3)`); at SOA 100 ms, estimates remained near zero through bin 350 ms before rising sharply to the largest and most credible estimate of the three SOAs at bin 400 ms (`r fmt_3(400, "100 ms", contrasts_hazard_3)`). The onset of the buildup itself -- rather than any single credible bin in isolation -- shifted approximately 50 ms later for each 50 ms increment of SOA, consistent with the preregistered time-locking prediction, though only the SOA 100 ms estimate reached the preregistered 90% CrI criterion. Thus, also model-based estimates point to a SMT estimate of 250-300 ms for location information in the accessory Simon task.
+### Hypothesis 1 (time-locking, 0/50/100 ms) 
 
-**Hypothesis 2 (active inhibition vs. passive decay, -150 vs. -250 ms).** As shown in panel B of @fig-model3-hazard, the direct, paired contrast between the two negative SOAs did not reach the preregistered criterion at any bin in the hazard model. For conditional accuracy (@fig-model3-ca), one bin (200 ms) reached the criterion (`r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`); all remaining 11 bins in the CA model, and all 12 bins in the hazard model, showed small, non-credible differences (posterior probabilities mostly .11-.72). Given this overwhelming pattern of non-credible differences across both models, we treat the single CA bin as consistent with sampling variability around a true null difference, rather than as evidence of a systematic difference between the two negative SOAs. All estimates are available in sections F.2 and F.3 in the Supplementary Material.
+As shown in panel A of @fig-model3-hazard, delta-hazard stimates showed a pattern consistent with time-locking: at SOA 0 ms, a positive lean emerged from bin 300 ms onward, peaking at bin 400 ms (`r fmt_3(400, "0 ms", contrasts_hazard_3)`); at SOA 50 ms, this buildup began later, from bin 350 ms, peaking at bin 450 ms (`r fmt_3(450, "50 ms", contrasts_hazard_3)`); at SOA 100 ms, estimates remained near zero through bin 350 ms before rising sharply to the largest and most credible estimate of the three SOAs at bin 400 ms (`r fmt_3(400, "100 ms", contrasts_hazard_3)`). The onset of the buildup itself -- rather than any single credible bin in isolation -- shifted approximately 50 ms later for each 50 ms increment of SOA, consistent with the preregistered time-locking prediction, though only the SOA 100 ms estimate reached the preregistered 90% CrI criterion. Thus, also model-based estimates point to a SMT estimate of 250-300 ms for location information in the accessory Simon task.
+
+### Hypothesis 2 (active inhibition vs. passive decay, -150 vs. -250 ms) 
+
+As shown in panel B of @fig-model3-hazard, the direct, paired contrast between the two negative SOAs did not reach the preregistered criterion at any bin in the hazard model. For conditional accuracy (@fig-model3-ca), one bin (200 ms) reached the criterion (`r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`); all remaining 11 bins in the CA model, and all 12 bins in the hazard model, showed small, non-credible differences (posterior probabilities mostly .11-.72). Given this overwhelming pattern of non-credible differences across both models, we treat the single CA bin as consistent with sampling variability around a true null difference, rather than as evidence of a systematic difference between the two negative SOAs. All estimates are available in sections F.2 and F.3 in the Supplementary Material.
 
 ```{r}
 #| label: fig-model3-hazard
@@ -745,18 +735,20 @@ knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI.png")
 knitr::include_graphics("../exp4_simon/figures/model_results_80_90CI_ca.png")
 ```
 
-As in Experiment 2, two further pieces of evidence beyond the null second-level contrast favor active inhibition over passive decay. The early conditional-accuracy dip on compatible trials at the negative SOAs reflects genuine errors, which a passively decaying activation trace does not straightforwardly predict. In addition, the same reciprocal inhibition-disinhibition dynamic described for Experiment 2 predicts, and here again produces, a reversal between fast and slow responses: an early compatible-trial dip and incompatible-trial rise from floor (before roughly bin 300 ms), followed by a reversed, incompatible-favoring hazard and accuracy advantage in later bins. This same pattern in a second accessory-cue paradigm strengthens the case for a general, inhibition/disinhibition account of premature response resolution rather than one specific to the spatial Stroop task [@minkBASALGANGLIAFOCUSED1996; @panisWhatShapingRT2016].
-
-Taken together: Hypothesis 1 receives clearer support in Experiment 3 than in Experiment 2, with the onset of the compatibility effect in hazard shifting later in a manner closely tracking the SOA manipulation, though formal credibility was reached only for SOA 100 ms. Hypothesis 2 again supports active, target-triggered inhibition over passive, cue-locked decay of the premature response tendency. As in Experiment 2, this conclusion is further supported by the presence of genuine errors on compatible trials at the negative SOAs, and by a reversed, incompatible-favoring hazard and accuracy advantage observed in later response bins -- both pointing to an active, reciprocal inhibition-disinhibition process rather than passive decay, now replicated in a second accessory-cue paradigm.
-
-transition from a PCE to a NCE 
+As in Experiment 2, two further pieces of evidence beyond the null second-level contrast favor active inhibition over passive decay. The early conditional-accuracy dip on compatible trials at the negative SOAs reflects genuine errors, which a passively decaying activation trace does not straightforwardly predict. In addition, the same reciprocal inhibition-disinhibition dynamic described for Experiment 2 predicts, and here again produces, a reversal between fast and slow responses: an early compatible-trial dip and incompatible-trial rise from floor (before roughly bin 300 ms), followed by a reversed, incompatible-favoring hazard and accuracy advantage in later bins. 
 
 #### Discussion
 
 Experiment 3 replicates and extends the pattern from Experiment 2 using a manual Simon task with the same accessory-cue logic. The time-locking test (Hypothesis 1) showed a clearer, more orderly pattern here than in Experiment 2: the onset of the buildup toward a compatibility effect shifted later by approximately one 50 ms step for each 50 ms increment of positive SOA, consistent with the accessory cue's influence being time-locked to its own onset rather than to the target. Also, after reaching their peak the delta-hazard functions declined to zero and below, showing a reversal in sign of the compatibility effect.
 
-The negative-SOA comparison (Hypothesis 2) again showed no credible, systematic difference between SOA -150 ms and SOA -250 ms across either the hazard or the conditional accuracy model, supporting active inhibition of the location-triggered response tendency, time-locked to target detection, over passive decay from the accessory cue's own onset -- the same conclusion reached in Experiment 2, now replicated in a second accessory-cue paradigm with a different response mapping (color identification rather than arrow-direction identification).
+The negative-SOA comparison (Hypothesis 2) again showed no credible, systematic difference between SOA -150 ms and SOA -250 ms across either the hazard or the conditional accuracy model, supporting active suppression of the cue-triggered response activation, time-locked to target onset, over passive decay from the accessory cue's own onset -- the same conclusion reached in Experiment 2, now replicated in a second accessory-cue paradigm with a different response mapping (color identification rather than arrow-direction identification). This is a substantive result distinguishing two accounts of premature response-activation resolution.
 
+Interestingly, because the target signals which response to select via the instructed S-R mapping (discriminative function) and when to respond (imperative function), any response activation present when detecting target *onset* must be premature, and needs to be suppressed in order to allow a correct response informed by the upcoming signals carrying target identity information. Thus, the target itself, next to the fixation cross, also has a kind of warning function (Niemi & Näätänen, 1981; Los et al, 2014). @panisWhatShapingRT2016 decoupled this warning function from the discriminative/imperative function by presenting a mask between the prime and target. 
+
+
+Los SA, Kruijne W, Meeter M. Outlines of a multiple trace theory of temporal preparation. Front Psychol. 2014 Sep 19;5:1058. doi: 10.3389/fpsyg.2014.01058
+
+Niemi, P., & Näätänen, R. (1981). Foreperiod and simple reaction time. Psychological Bulletin, 89(1), 133–162. https://doi.org/10.1037/0033-2909.89.1.133
 
 ## Experiment 4. Flanker task.
 
@@ -800,7 +792,7 @@ knitr::include_graphics("../exp7_flanker/figures/model_results_80_90CI.png")
 
 The SOA-difference contrasts corroborate this pattern: the 0vs33 comparison reaches the preregistered criterion at bin 367 ms (`r fmt2_4(367, "0vs33")`), confirming that SOA 0 ms's effect is credibly larger than SOA 33 ms's specifically at the bin where SOA 0 ms peaks but SOA 33 ms has not yet caught up. The 33vs67 and 67vs100 comparisons do not reach the criterion at any bin, though both show their largest, most confident positive estimates in the same 367-433 ms range (33vs67, bin 433 ms: `r fmt2_4(433, "33vs67")`; 67vs100, bin 400 ms: `r fmt2_4(400, "67vs100")`), consistent with the same progressive delay. Full bin-by-bin estimates for both the per-SOA and SOA-pair contrasts are reported in sections G.1 and G.2 in the Supplementary Material.
 
-Beyond their respective peaks, estimates for SOA 0 ms and SOA 33 ms both decline and turn credibly negative at the slowest bins (SOA 0 ms, bin 567 ms: `r fmt_4(567, "0 ms")`; bin 600 ms: `r fmt_4(600, "0 ms")`), indicating that the flanker effect reverses sign later in the trial, consistent with the reversal pattern observed in the color-word Stroop and Simon experiments.
+Beyond their respective peaks, estimates for SOA 0 ms and SOA 33 ms both decline and turn credibly negative at the slowest bins (SOA 0 ms, bin 567 ms: `r fmt_4(567, "0 ms")`; bin 600 ms: `r fmt_4(600, "0 ms")`), indicating that the flanker effect reverses sign later in the trial, consistent with the reversal pattern observed in the color-word Stroop, spatial Stroop, and Simon experiments.
 
 Taken together, this pattern provides clear, model-based support for the preregistered time-locking hypothesis: the onset and peak of the flanker effect shift systematically later as target-flanker SOA increases, by an amount closely tracking the 33 ms SOA steps, though only the two shortest SOAs (0 and 33 ms) produced estimates precise enough to reach the preregistered credibility criterion in this N=10 sample.
 
@@ -808,17 +800,7 @@ Taken together, this pattern provides clear, model-based support for the preregi
 
 Experiment 4 provides the clearest evidence for time-locking observed across this series of conflict tasks: the peak of the flanker effect shifted from bin 367 ms (SOA 0 ms) to bin 400 ms (SOA 33 ms) to its largest, non-credible-but-clearly-shifted estimates around bins 400-467 ms (SOA 67 ms) and 467 ms (SOA 100 ms) -- a progression closely matching the predicted one-bin-per-SOA-step shift, despite the smaller participant sample size (N=10) than the other experiments in this series. As in the color-word Stroop and Simon experiments, the effect also reversed sign at the slowest bins for the two SOAs precise enough to detect it, *consistent with a later-engaging suppression process that resolves the conflict after its initial peak.* The flanker task results provides the most direct and well-resolved test yet of time-locking itself, aided by the increased per-participant trial count from the two-session design.
 
-Activation-suppression or zooming in OR increase focus on target (ref Davelaar !!  )?
-
--> 
-
-Task set: - dimensional overlap with task set / 
-
-Stroop: verbal code
-
-Simon: spatial code
-
-Flanker: shape code
+While we do not deny the presence of top-down attentional modulations [Davelaar, geng], the model of [Wiecki] suggests that response conflict detection triggers a PAUSE-THEN-SELECT response implemented by the basal ganglia: a fast but temporary increase in the global threshold -- which causes the initial conflict build-up state -- followed by a sustained disinhibition (i.e., facilitation) of the correct response -- which causes the subsequent resolution state (decline and reversal of the PCE) with a trial.
 
 ## Experiment 5. Stop-signal task.
 
