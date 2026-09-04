@@ -10,6 +10,8 @@ editor_options:
 This file visualises and tabulates parameters from models generated
 from the models_exp3.qmd script.
 
+**Note on a labeling error.** The hazard model's SOA factor was mislabeled during model fitting: the two negative SOA levels were coded as -100 ms and -200 ms rather than the preregistered -150 ms and -250 ms. The conditional accuracy (CA) model's SOA factor was labeled correctly. We relabel the hazard model's negative SOA levels as -150 ms and -250 ms throughout below, consistent with the preregistered design; the underlying data and estimates themselves are unaffected.
+
 # 0. Setup
 
 ```{r}
