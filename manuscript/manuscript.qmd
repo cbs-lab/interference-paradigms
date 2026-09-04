@@ -169,51 +169,6 @@ If early conflict effects are time-locked to irrelevant information onset across
 In contrast, if time-locking varies across tasks, this would suggest that task-specific factors -- such as whether dimensions are integral or separable, or whether conflict is spatial or semantic -- modulate the temporal dynamics of conflict. Similarly, signs of active suppression might appear only for negative SOAs in both accessory tasks, or for all SOAs in all tasks studied.
 Such findings would inform theoretical and computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.
 
-
-<!--
-Big questions:
-- at what level(s) (perceptual, semantic, response) of information processing does conflict occur (refs)?
-- Are there multiple conflict resolution mechanisms?
-- what is the underlying neural architecture? Eg botnivick ACC detects conflict, and frontal areas reactively react to modulate activity in lower-level areas (Ref)
-+ Dual-route models (refs)
-
-**Version 1** Goal-directed behavior requires the active maintenance of a task set and cognitive control processes such as the detection and resolution of possible conflict, including suppression of premature or habitual responses (Kornblum, 1991; Ridderinkhof, 2002; Proctor, Miles, & Baroni, 2011). 
-
-While early theories did not make precise temporal predictions about when conflict emerges, peaks, and resolves, more recent computational models do (Hübner, Steinhauser, & Lehle, 2010; Janczyk, MacKenzie, Ulrich, & Koob, 2026; Lee & Sewell, 2024; Miller & Schwarz, 2021; Mittelstädt et al., 2022; Ulrich, Schröter, Leuthold, & Birngruber, 2015; White, Ratcliff, & Starns, 2011).  
-
-error-cancellation processes operate within 100 ms (Varga et al., 2025) 
-
-plotting conditional accuracy functions (CAFs) — accuracy as a function of RT (Heitz, 2014).
-
-
-
-Note that there are several sources of *indirect* evidence for the importance of the relative speed of processing of stimulus dimensions. 
-
-
-
-
-Second, the temporal overlap hypothesis states that 
-"a decrease in the Simon effect is caused by every experimental manipulation that markedly increases the temporal distance between the coding of the relevant stimulus information and that of the irrelevant stimulus location" [@hommelRelationshipStimulusProcessing1993]. Third, the early, negative-polarity, central-parietal deflection in the ERP difference waves indexing Stroop effects is time-locked to (or shifts with) SOA [].
-
-The generalizability of time-locking across conflict tasks, if observed, would have important theoretical implications. If conflict effects across multiple paradigms all show time-locking to the onset of irrelevant information, this would suggest a common underlying mechanism of parallel processing and response competition. Alternatively, different tasks might show different temporal signatures, suggesting that seemingly similar "conflict effects" arise from distinct processing bottlenecks or architectural constraints (ref on conflict-specifiicity).
-
-Furthermore, hazard functions of manual response occurrence are known to be shaped by response inhibition processes [@panisWhatShapingRT2016]. The basal ganglia -- a subcortical collection of nuclei including the striatum and subthalamic nucleus -- are involved in overt response selection and emission [ref Frank, etc.], through value-based gating of responses, inhibition of specific responses (direct and indirect pathway) and regulation of a global response threshold (hyperdirect pathway). Especially in incongruent conditions with negative SOAs (irrelevant first), when the initial gated response must be replaced with a response based on the slower arriving relevant information, do we expect to see large modulations of the shape of the hazard functions, with an early positive conflict effect possibly reversing its sign for later responses (@fig-framework). 
-
-Another unresolved issue in the literature is whether premature response activation is passively decaying [@hommelSpontaneousDecayResponsecode1994] or actively inhibited or suppressed [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005]. In both our accessory tasks (Simon, spatial Stroop), we included two negative (cue-target) SOAs to distinguish between these hypotheses. Passive decay implies an effect time-locked to the initial cue; active inhibition implies an effect time-locked to the subsequent target which signals that any cue-triggered response activation is premature [@panisWhatShapingRT2016]. 
-
-We report five experiments examining conflict tasks that vary in the nature of relevant and irrelevant information (@tbl-methods). Experiment 1 uses the manual Stroop task, where word meaning (irrelevant) and ink color (relevant) are integrated features of the same object. Experiment 2 employs the accessory spatial Stroop task, where two identical arrows (both pointing left or both pointing right) appear to the left and right of fixation, and participants respond to arrow direction while a location cue in the form of an outline white square (irrelevant) appears around one of the arrows. 
-Experiment 3 employs the accessory Simon task, where two identical color patches appear to the left and right of fixation, and participants respond to the color identity while a location cue (irrelevant) provides spatially compatible or incompatible information. Experiment 4 uses the Eriksen flanker task, where a central arrow pointing left or right is surrounded by four flanking arrows (positioned above, below, to the left, and right of the central arrow) that point either in the same (congruent) or opposite direction (incongruent) as the target. Experiment 5 applies the approach to the stop-signal task, where a stop signal (irrelevant to the primary go task but relevant to inhibitory control) appears at varying delays after the go stimulus.
-
-
-
-Across all experiments, participants performed speeded two-choice manual response tasks while we manipulated the SOA between relevant and irrelevant information. We analyzed RT distributions using discrete-time event history analysis, computing discrete-time hazard functions that represent the probability of responding within each time bin conditional on not having responded earlier [@panisEventHistoryAnalysis2025]. By subtracting hazard functions between conditions (e.g., congruent minus incongruent), we obtain delta-hazard plots that reveal precisely when conflict effects emerge and how they evolve and dissolve or reverse over time within a trial.
-
-Our approach offers several methodological advantages. First, delta-hazard plots preserve the entire temporal structure of conflict effects rather than collapsing them into single mean values, or a set of quantiles when constructing classic delta-plots [@proctorReactionTimeDistribution2011; De Jong...]. Second, SOA manipulations allow us to dissociate when different sources of information become available, providing a critical test of time-locking predictions once arrival or activation times are taken into account. For example, is the SOA is -100 ms (i.e., irrelevant first), but the task-relevant information takes 200 ms to activate a response and the task-irrelevant information 400 ms, then interference is expected to appear around 300 ms after task-relevant information onset. Third, examining multiple conflict paradigms allows us to assess whether a common temporal signature exists across tasks or whether different tasks recruit different processing mechanisms. 
-
-The results bear directly on longstanding theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. If early *response conflict* effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel processing and response competition operating at the level of response selection. If time-locking varies across tasks, this would suggest that task-specific factors —- such as whether dimensions are integral or separable, whether conflict is spatial or semantic, or whether irrelevant information is continuous or discrete —- modulate the temporal dynamics of conflict. Such findings would inform computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.-->
-
-
-
 # Methods
 
 We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study [@simmons2012]. 
@@ -261,7 +216,6 @@ resources <- tibble(
 
 resources %>%
   tinytable::tt()
-
 ```
 
 ## Experimental overview
@@ -877,14 +831,6 @@ The current work has a number of limitations. First, there was not enough power 
 
 The current work opens up a number of directions for future research. First, they can serve as a template for choosing stimulus presentation times in studies that manipulate SOA. Second, once the behavioral profile of an effect is established, then it can guide a targeted search in absolute time for its neural correlates [@wangJointModelingLongitudinal2025]. Third, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. Finally, more research on task sets and their "dimensional overlap" with irrelevant features is needed to explain why irrelevant features activate responses at all [@kayTasksTheirRole2023; @kieselControlInterferenceTask2010; @murStimulusEffectsDwarf2025; @besnerStroopEffectMyth1997].
 
-
-Todo...
-- readme file according to guidelines (1 hour)
-- clean project (backup word files..) + check files (2 hours)
-
-- Suppl: split large tables (30 min), update figures (!), check text and numbers, add guiding text.. (1 hour)
-
-
 # Disclosures
 
 ## Data and code availability
@@ -905,15 +851,4 @@ The authors declare that they have no conflict of interest.
 
 :::{#refs}
 :::
-
-
-<!--
-\newpage
-
-```{=typst}
-# show: appendix.with(prefix: "A")
-```
-
--->
-
 
