@@ -57,7 +57,7 @@ interference_paradigms/
 ├── exp3_stroop_spatial                 # folder for Experiment 2
 ├── exp4_simon                          # folder for Experiment 3
 ├── exp5_stroop_soa2                    # folder for Experiment 1C
-├── exp6_stopsignal                      # folder for Experiment 5
+├── exp6_stopsignal                     # folder for Experiment 5
 ├── exp7_flanker                        # folder for Experiment 4
 ├── manuscript                          # folder for manuscript
 │   ├── manuscript.qmd                  # quarto file for rendering to manuscript pdf file
@@ -73,6 +73,12 @@ interference_paradigms/
 │   │   ├── trial_structure_figure.png  # Figure 1
 ├── renv/                               # renv infrastructure
 ├── renv.lock                           # Package version lockfile 
+├── LICENSE                             #  
+├── README.md                           # 
+├── .gitignore                          #  
+├── _quarto.yml                         # 
+├── .Rprofile                           # 
+├── .Rhistory                           # 
 └── docs                                # documents created for building manuscript pdf
 ```
 

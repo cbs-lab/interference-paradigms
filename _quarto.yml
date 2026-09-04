@@ -1,7 +1,7 @@
 project:
-  title: "Time-Locking of Interference Effects Across Conflict Tasks? Testing the Relative-Speed-of-Processing and Response Inhibition Hypotheses using Delta-Hazard Plots"
+  title: "Estimating sequential temporal states of cognitive control"
   render:
-    - manuscript/manuscript_richcode.qmd
+    - manuscript/manuscript.qmd
     - manuscript/suppl_material/suppl_material.qmd
   output-dir: docs
 
