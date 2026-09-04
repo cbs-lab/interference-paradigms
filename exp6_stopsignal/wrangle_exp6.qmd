@@ -1109,9 +1109,10 @@ combined_delta_df <- bind_rows(
       ssd
     ),
   delta_hazard_functions %>%
+    filter(bin >= 1, bin <= 18) %>%   # <-- drop bin 19 (and bin 0, if present)
     transmute(
       measure = "Delta-hazard plot (\u0394 hazard)",
-      x = round(bin * 100 / 3), # convert bin index to ms (~33.33 ms bins)
+      x = round(bin * 100 / 3),
       y = delta_h,
       se = se,
       ssd
