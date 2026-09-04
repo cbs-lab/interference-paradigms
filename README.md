@@ -1,7 +1,156 @@
 # Interference_paradigms
 
-The timing of the onset of interference in Stroop, (accessory) Simon, (accessory) spatial Stroop, and flanker tasks is studied
-by manipulating the stimulus-onset-asynchrony (SOA) between relevant and irrelevant information onset.
+**Authors:** Sven Panis and Richard Ramsey
+
+## Overview
+
+This project contains the data processing and analysis workflow for our study on the temporal dynamics of  
+conflict effects studied in Stroop, (accessory) Simon, (accessory) spatial Stroop, and 
+flanker tasks. We manipulated the stimulus-onset-asynchrony (SOA) between relevant and irrelevant 
+information onset, and used EHA/SAT to analyse the RT/accuracy data.
+
+## Workflow components
+
+- [renv](https://rstudio.github.io/renv/articles/renv.html) for R package version management
+- [git](https://git-scm.com/) / [GitHub](https://github.com/) for version control and sharing
+- [Tidyverse](https://www.tidyverse.org/) for data wrangling and visualisation
+- [brms](https://paul-buerkner.github.io/brms/) for Bayesian multilevel modelling
+- [Quarto](https://quarto.org/) for reproducible scripts
+
+## Getting started
+
+1. Clone or download the repository to your local machine.
+2. Open `Interference_paradigms.Rproj` — renv will automatically bootstrap itself.
+3. Run `renv::restore()` to install all packages at the recorded versions.
+4. Run the `.qmd` scripts in order (see [Analysis pipeline](#analysis-pipeline) below).
+
+
+## Data availability
+
+Raw data are available via this GitHub repo; fitted model objects via the
+OSF. They can be downloaded and placed
+in the `models/` directory before running `effects_expX.qmd`.
+
+## Repository structure
+
+```
+interference_paradigms/
+├── Interference_paradigms.Rproj
+├── renv/                               # renv infrastructure
+├── renv.lock                           # Package version lockfile 
+├── exp1_stroop_soa                     # folder for Experiment 1A
+│   ├── wrangle_exp1.qmd                # Data wrangling and cleaning pipeline
+│   ├── models_exp1.qmd                 # Bayesian multilevel model fitting (brms)
+│   ├── effects_exp1.qmd                # Posterior inference and visualisation
+│   ├── data/                           # Raw data files
+│   ├── figures/                        # Figures created
+│   ├── models/                         # Model files
+├── exp2_stroop_deadline                # folder for Experiment 1B
+├── exp3_stroop_spatial                 # folder for Experiment 2
+├── exp4_simon                          # folder for Experiment 3
+├── exp5_stroop_soa2                    # folder for Experiment 1C
+├── ex6_stopsignal                      # folder for Experiment 5
+├── exp7_flanker                        # folder for Experiment 4
+├── manuscript                          # folder for manuscript
+│   ├── manuscript.qmd                  # quarto manuscript
+│   ├── references.bib                  # bibtex entries
+│   ├── apa.csl                         # 
+│   ├── text_helpers_all.R              # functions to extract info
+│   ├── suppl_material/                 # folder for supplementary materials
+│   │   ├── suppl_material.qmd          # quarto suppl. materials
+│   │   ├── suppl_material.bib          # bibtex entries
+│   │   ├── apa.csl                     # 
+│   ├── figures/                        # Figures created
+│   │   ├── create_design_figure.qmd    # code to create Figure 1
+│   │   ├── trial_structure_figure.png  # Figure 1
+└── docs
+```
+
+## Analysis pipeline
+
+For Experiment X, run scripts in this order:
+
+1. **`wrangle_expX.qmd`** — Loads raw data from `data/raw/`, resolves
+   data quality issues, applies exclusions, and produces some plots.
+   Uses the custom_functions_expX.R file containing functions to facilitate data wrangling.
+ 
+2. **`models_expX.qmd`** — Fits Bayesian multilevel models using
+   brms. Fitted model objects are saved to `models/` as `.rds` files. 
+   Models can also be downloaded from the OSF.
+
+3. **`effects_expX.qmd`** — Loads the model and derives posterior
+   estimates, condition contrasts, and visualisations. Output figures are saved
+   to `figures/`.
+
+## Data files
+
+| File | Contents |
+|------|---------|
+| `data/all_trials.csv` | Primary analysis dataset: trial-level binary accuracy across all participants and timepoints, produced by `wrangle.qmd` |
+| `data/EP_final_data.csv` | Ipek's-provided summary data; used as a sense-check reference during wrangling only, not used in modelling |
+| `data/raw/` | Original raw data files per timepoint (do not edit) |
+| `data/scoring/` | Item scoring keys and derived scores |
+| `data/item_checks/` | Logs of data quality checks and flagged items |
+
+## Models
+
+All models are Bayesian multilevel logistic regression fitted in brms
+(Bernoulli or binomial likelihood). Fixed effects in all models include:
+`condition × concept × test_type × test_time`, with pre-test reproduction
+score (`pre_repro_mc_z`) as a covariate. Models are compared via LOO-CV.
+
+| File | Description |
+|------|-------------|
+| `b1.rds` | Minimal model: trial-level Bernoulli, participant random intercepts only. brms equivalent of the Ipek's's lme4 model; used for validation |
+| `b2.rds` | Maximal model: adds item random effects and varying slopes for `test_time × condition` (items) and `concept × test_type × test_time` (participants) |
+| `b2b.rds` | As `b2`, with Force Concept Inventory score (`fci_score_pre_z`) added as an additional covariate |
+| `b_fit_agg.rds` | Aggregated binomial version of the minimal model fitted to cell-level summary data; mirrors the Ipek's's data structure for direct comparison |
+
+## Figures
+
+| File | Contents |
+|------|---------|
+| `concept1_rain.png` | Raincloud plot of scores for Concept 1 |
+| `concept2_rain.png` | Raincloud plot of scores for Concept 2 |
+| `item_difficulty.png` | Item difficulty plot across timepoints |
+| `ppreds_all.png` | Posterior predictive distributions across conditions |
+| `ppreds_contrasts.png` | Posterior contrasts between conditions |
+
+## Dependencies
+
+This project uses [`renv`](https://rstudio.github.io/renv/) for package management.
+To restore the package library:
+
+```r
+# Install renv if needed
+install.packages("renv")
+
+# Restore the project library
+renv::restore()
+```
+
+Key packages include `brms`, `cmdstanr`, `tidybayes`, `tidyverse`, and `ggdist`.
+See `renv.lock` for the full package manifest.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Basic components of the workflow
 
