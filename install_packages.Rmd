@@ -55,13 +55,6 @@ install.packages("osfr")
 ```
 
 
-Next, packages for simulation (Figures 1, 2, and 3)
-
-```{r}
-#install.packages(c("faux","ggpmisc","truncnorm"))
-```
-
-
 Next, packages for model building in brms used mainly in models.Rmd and effects.Rmd
 files.
 

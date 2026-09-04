@@ -4,9 +4,6 @@
 .Ruserdata
 .DS_Store
 
-testEuler/
-test_flanr/
-Euler_manual/
 
 exp1_stroop_soa/wrangle_exp1_files/
 exp1_stroop_soa/models/
@@ -16,6 +13,7 @@ exp4_simon/models/
 exp5_stroop_soa2/models/
 exp6_stopsignal/models/
 exp7_flanker/models/
+
 exp1_stroop_soa/figures/*subject*.png
 exp2_stroop_deadline/figures/*subject*.png
 exp3_stroop_spatial/figures/*subject*.png
@@ -24,13 +22,8 @@ exp5_stroop_soa2/figures/*subject*.png
 exp6_stopsignal/figures/*subject*.png
 exp7_flanker/figures/*subject*.png
 
-manuscript/createpptpresentation*
-manuscript/createpptpresentation*
-
-manuscript/*Chase_conflict.docx
 
 models_stroop_soa/
-
 
 exp1_stroop_soa/figures/tab*.csv
 exp2_stroop_deadline/figures/tab*.csv
@@ -40,16 +33,6 @@ exp5_stroop_soa2/figures/tab*.csv
 exp6_stopsignal/figures/tab*.csv
 exp7_flanker/figures/tab*.csv
 
-
-Overview_findings.pdf
-Overview_findings.pptx
-
-manuscript/MyLibZotero.bib
-manuscript/interference.bib
-
 manuscript/notes/*.docx
-
-
-
 
 /.quarto/
