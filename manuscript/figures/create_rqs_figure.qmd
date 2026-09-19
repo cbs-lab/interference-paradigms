@@ -1,0 +1,353 @@
+---
+title: "create_rqs_figure"
+author: "Sven Panis"
+format: html
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+This file create Figure 2 of the ms.
+
+# Load the libraries that we will be using
+
+## load 
+
+```{r load-pkg}
+pkg <- c("tidyverse", "RColorBrewer", "patchwork", "cowplot")
+
+lapply(pkg, library, character.only = TRUE)
+```
+
+## plot settings
+
+theme settings for ggplot
+
+```{r plot-settings}
+theme_set(
+  theme_bw() +
+    theme(
+      text = element_text(size = 20, face = "bold"),
+      title = element_text(size = 20, face = "bold"),
+      legend.position = "right"
+    )
+)
+
+# colors
+my_colors <- c("#E41A1C", "#4DAF4A", "#377EB8")  # red, green, blue 
+
+## Set the amount of dodge in figures
+pd <- position_dodge(0.7)
+pd2 <- position_dodge(1)
+```
+
+# Section 1: Create 2 plots for time-locking 
+
+First, time-locking to Irrelevant feature onset.
+
+```{r}
+library(tidyverse)
+
+# assume 10 x 50 ms bins
+deltahaz_0   <- c(0,0,0,0,.1,.2, .3,.4,.3, .2)
+deltahaz_50  <- c(0,0,0,0, 0,.1, .2,.3,.2,.1)
+deltahaz_100 <- c(0,0,0,0, 0, 0, .1,.2,.1,0)
+
+deltahaz_0   <- c(0,0,0,0,.1,.2, .3,.4,.3, .2)
+deltahaz_50  <- c(0,0,0,0, 0,.1, .2,.3,.4,.3)
+deltahaz_100 <- c(0,0,0,0, 0, 0, .1,.2,.3,.4)
+
+deltahaz_0   <- c(0,0,0,0,.2,.4, .6,.8,.6, .4)
+deltahaz_50  <- c(0,0,0,0, 0,.2, .4,.6,.3,0)
+deltahaz_100 <- c(0,0,0,0, 0, 0, .2,.4,.1,-.2)
+
+data_rq1 <- tibble(
+  bin      = rep(1:10, 3),
+  deltahaz = c(deltahaz_0, deltahaz_50, deltahaz_100),
+  soa      = rep(c("0 (-100) ms", "50 (-50) ms", "100 (0) ms"), each = 10)
+) %>%
+  mutate(soa = factor(soa, levels = c("0 (-100) ms", "50 (-50) ms", "100 (0) ms")))
+
+# per-group cutoff: first bin where deltahaz becomes non-zero
+cutoffs <- data_rq1 %>%
+  group_by(soa) %>%
+  summarise(split_bin = bin[which(deltahaz != 0)[1]])
+
+data_rq1 <- data_rq1 %>%
+  left_join(cutoffs, by = "soa")
+
+df_solid  <- data_rq1 %>% filter(bin <= split_bin)
+df_dashed <- data_rq1 %>% filter(bin >= split_bin)  # >= to bridge the gap per group
+
+p1 <- ggplot(data_rq1, aes(x = bin, y = deltahaz, group = soa, color = soa)) +
+  geom_hline(yintercept=0,linetype=2,color="black") +
+  geom_line(data = df_solid,  aes(linetype = "solid"),  linewidth = 1) +
+  geom_line(data = df_dashed, aes(linetype = "dashed"), linewidth = 1) +
+  
+  geom_point(data = df_solid, size=2) +
+  geom_point(data = df_dashed, size=2) +
+  
+  scale_linetype_identity() +
+  scale_color_manual(values = my_colors) +
+  scale_x_continuous(
+    breaks = 1:10,
+    limits = c(1, 10),
+    labels = c(1:10) * 50
+  ) +
+  scale_y_continuous(limits = c(-0.2, 1),
+                     breaks = c(-.2,0,.2,.4,.6,.8,1)) +
+  xlab("time bin (upper bound in ms)") +
+  ylab("delta-hazard") +
+  ggtitle("Irrelevant feature onset") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90),
+    panel.grid.minor = element_blank(),
+    legend.key.size = unit(1.3, "cm")
+  )
+
+p1
+ 
+```
+
+
+
+Second, time-locking to Relevant feature onset.
+
+```{r}
+library(tidyverse)
+
+# assume 10 x 50 ms bins
+deltahaz_0   <- c(0,0,0,0,.1,.2, .3,.4,.35, .2)
+deltahaz_0   <- c(0,0,0,0,.2,.4, .6,.8,.6, .4)
+
+deltahaz_50  <- deltahaz_0
+deltahaz_100 <- deltahaz_0
+
+data_rq1b <- tibble(
+  bin      = rep(1:10, 3),
+  deltahaz = c(deltahaz_0, deltahaz_50, deltahaz_100),
+  soa      = rep(c("0 (-100) ms", "50 (-50) ms", "100 (0) ms"), each = 10)
+) %>%
+  mutate(soa = factor(soa, levels = c("0 (-100) ms", "50 (-50) ms", "100 (0) ms")))
+
+# per-group cutoff: first bin where deltahaz becomes non-zero
+cutoffs <- data_rq1b %>%
+  group_by(soa) %>%
+  summarise(split_bin = bin[which(deltahaz != 0)[1]])
+
+data_rq1b <- data_rq1b %>%
+  left_join(cutoffs, by = "soa")
+
+data_rq1b <- data_rq1b %>%
+  mutate(bin_offset = bin + case_when(
+    soa == "0 (-100) ms"   ~ -0.1,
+    soa == "50 (-50) ms"  ~  0,
+    soa == "100 (0) ms" ~  0.1
+  ))
+
+df_solid  <- data_rq1b %>% filter(bin <= split_bin)
+df_dashed <- data_rq1b %>% filter(bin >= split_bin)
+
+p2 <- ggplot(data_rq1b, aes(x = bin_offset, y = deltahaz, group = soa, color = soa)) +
+    geom_hline(yintercept=0,linetype=2,color="black") +
+  geom_line(data = df_solid,  aes(linetype = "solid"),  linewidth = 1) +
+  geom_line(data = df_dashed, aes(linetype = "dashed"), linewidth = 1) +
+  geom_point(data = df_solid, size = 2) +
+  geom_point(data = df_dashed, size = 2) +
+  scale_linetype_identity() +
+  scale_color_manual(values = my_colors) +
+  scale_x_continuous(
+    breaks = 1:10,
+    limits = c(0.5, 10.5),
+    labels = c(1:10) * 50
+  ) +
+  scale_y_continuous(limits = c(-0.2, 1),
+                     breaks = c(-.2,0,.2,.4,.6,.8,1)) +
+  xlab("time bin (upper bound in ms)") +
+  ylab("delta-hazard") +
+  ggtitle("Relevant feature onset") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90),
+    panel.grid.minor = element_blank(),
+    legend.key.size = unit(1.3, "cm")
+  )
+
+p2
+```
+
+Combine.
+
+```{r}
+p12 <- (p1 + p2) +
+  plot_layout(
+    guides = "collect",
+    axes = "collect"
+  ) +
+  plot_annotation(
+  title    = "RQ1: The conflict effect is time-locked to:",
+  subtitle = "(Solid = predicted, dashed = unknown)",
+  #caption  = "Note: relevant-feature panel shows complete overlap across SOAs",
+  tag_levels = "A"  # labels panels as A, B for figure captions
+)
+p12
+```
+
+
+
+# Section 2: Create 2 plots for decay/active
+
+First, passive decay.
+
+```{r}
+library(tidyverse)
+
+# assume 10 x 50 ms bins
+deltaca_min150   <- c(1,1,1,0.5,0,0, 0,0,0,0)
+deltaca_min250   <- c(1,0.5,0,0, 0,0,0,0,0,0)
+
+
+data_rq2 <- tibble(
+  bin      = rep(1:10, 2),
+  deltaca = c(deltaca_min150, deltaca_min250),
+  soa      = rep(c("-150 ms", "-250 ms"), each = 10)
+) %>%
+  mutate(soa = factor(soa, levels = c("-150 ms", "-250 ms")))
+
+p3 <- ggplot(data_rq2, aes(x = bin, y = deltaca, group = soa, color = soa)) +
+    geom_hline(yintercept=0,linetype=2,color="black") +
+  geom_line(linetype = "solid",  linewidth = 1) +
+
+  geom_point(size=2) +
+  
+ scale_color_manual(values = my_colors) +
+  scale_x_continuous(
+    breaks = 1:10,
+    limits = c(1, 10),
+    labels = c(1:10) * 50
+  ) +
+  scale_y_continuous(limits = c(-.5, 1),
+                     breaks = c(-0.5,0,0.5,1)) +
+  xlab("time bin (upper bound in ms)") +
+  ylab("delta-ca") +
+  ggtitle("Passively decaying") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90),
+    panel.grid.minor = element_blank(),
+    legend.key.size = unit(1.3, "cm")
+  )
+
+p3
+ 
+```
+
+
+
+Second, active suppression.
+
+```{r}
+library(tidyverse)
+
+# assume 10 x 50 ms bins
+deltaca_min150   <- c(1,1,1,0.5,0,-.1, -.1,0,0,0)
+deltaca_min250   <- deltaca_min150
+
+data_rq2b <- tibble(
+  bin      = rep(1:10, 2),
+  deltaca = c(deltaca_min150, deltaca_min250),
+  soa      = rep(c("-150 ms", "-250 ms"), each = 10)
+) 
+
+data_rq2b <- data_rq2b %>%
+  mutate(bin_offset = bin + case_when(
+    soa == "-150 ms"  ~ -0.1,
+    soa == "-250 ms"  ~  0
+  ))
+
+p4 <- ggplot(data_rq2b, aes(x = bin_offset, y = deltaca, group = soa, color = soa)) +
+    geom_hline(yintercept=0,linetype=2,color="black") +
+  geom_line(linetype = "solid",  linewidth = 1) +
+  geom_point(size = 2) +
+  scale_color_manual(values = my_colors) +
+  scale_x_continuous(
+    breaks = 1:10,
+    limits = c(0.5, 10.5),
+    labels = c(1:10) * 50
+  ) +
+  scale_y_continuous(limits = c(-.5, 1),
+                     breaks = c(-0.5,0,.5,1)) +
+  xlab("time bin (upper bound in ms)") +
+  ylab("delta-ca") +
+  ggtitle("Actively suppressed") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90),
+    panel.grid.minor = element_blank(),
+    legend.key.size = unit(1.3, "cm")
+  )
+
+p4
+```
+
+Combine.
+
+```{r}
+p34 <- (p3 + p4) +
+  plot_layout(
+    guides = "collect",
+    axes = "collect"
+  ) +
+  plot_annotation(
+  title    = "RQ2: Premature response activation is:",
+  #subtitle = "(Solid = predicted, dashed = unknown)",
+  #caption  = "Note: relevant-feature panel shows complete overlap across SOAs",
+  tag_levels = "A"  # labels panels as A, B for figure captions
+)
+p34
+```
+
+
+
+
+# Section 3: combine all
+
+
+```{r}
+#p13_left <- (p13.4 / p13.5) +
+#  plot_layout(guides = "collect", axes = "collect")
+
+#p13_right <- (p13.1 / p13.2) +
+#  plot_layout(guides = "collect", axes = "collect")
+
+# Combine the two columns side by side
+#p_final <- (p12 / p34) +
+##  plot_annotation(tag_levels = list(c("A", "B", "C", "D"))) &
+#  theme(plot.tag = element_text(size = 22))
+
+#p_final
+
+library(patchwork)
+
+p_final <- (wrap_elements(full = p12) / wrap_elements(full = p34)) &
+  #plot_annotation(tag_levels = list(c("A", "B", "C", "D"))) &
+  theme(plot.tag = element_text(size = 22))
+
+p_final
+```
+
+```{r}
+#ggsave("manuscript/figures/Fig2.jpeg",
+#  width = 10, height = 10, dpi = 800
+#)
+
+ggsave(
+  filename = "manuscript/figures/predicted_patterns.png",
+  plot     = p_final,
+  width    = 10, height = 10, dpi = 300, bg = "white"
+)
+```
+

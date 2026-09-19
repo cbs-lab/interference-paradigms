@@ -36,3 +36,6 @@ exp7_flanker/figures/tab*.csv
 manuscript/notes/*.docx
 
 /.quarto/
+
+exp4_simon/Prereg_Simon/
+exp3_stroop_spatial/Preregistration_spatialStroopDuo/
