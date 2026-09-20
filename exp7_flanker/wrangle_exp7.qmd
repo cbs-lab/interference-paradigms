@@ -306,7 +306,7 @@ Inspect plot per subject.
 ```{r}
 #| label: plot-data
 # Participant 1
-pluck(results_eha, 8, 1)
+pluck(results_eha, 7, 1)
 # Participant 10
 pluck(results_eha, 8, 10)
 ```
@@ -321,6 +321,403 @@ map2(paste0("exp7_flanker/figures/flanker_33msbins_subject", results_eha$pid, ".
   width = 14, height = 10, dpi = 400
 )
 ```
+
+### phase plots...
+
+```{r}
+df_all <- results_eha %>%
+  select(pid, lifetable_ca) %>%
+  unnest(lifetable_ca) %>%
+  arrange(pid, condition1, condition2, period) %>%
+  group_by(pid, condition1, condition2) %>%
+  mutate(
+    xend = lead(hazard),
+    yend = lead(ca)
+  ) %>%
+  ungroup() %>%
+  filter(!is.na(xend))  # drop last point of each group (no next segment)
+
+ggplot(df_all, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  linetype = condition2,
+  group = interaction(pid, condition1, condition2)
+)) +
+  geom_segment(linewidth = 0.8, alpha = 0.8) +
+  geom_point(size = 1.2) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_grid(pid ~ condition1) +
+  labs(
+    x = "hazard",
+    y = "conditional accuracy",
+    linetype = "congruency"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(size = 8),
+    legend.position = "bottom"
+  )
+```
+
+```{r}
+df_sub <- pluck(results_eha, 7, 1) %>%   # one participant's lifetable_ca
+  arrange(condition1, condition2, period) %>%
+  group_by(condition1, condition2) %>%
+  mutate(
+    xend = lead(hazard),
+    yend = lead(ca)
+  ) %>%
+  ungroup() %>%
+  filter(!is.na(xend))
+
+ggplot(df_sub, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  linetype = condition2,
+  group = interaction(condition1, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_wrap(~condition1) +
+  labs(
+    x = "hazard",
+    y = "conditional accuracy",
+    linetype = "congruency",
+    title = "Hazard–CA phase plot, participant 7"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+4 random subjects, soa 0:
+
+```{r}
+set.seed(123)  # for reproducibility; drop or change seed if you want different subjects each run
+
+random_pids <- results_eha %>%
+  distinct(pid) %>%
+  slice_sample(n = 4) %>%
+  pull(pid)
+
+df_4sub <- results_eha %>%
+  filter(pid %in% random_pids) %>%
+  select(pid, lifetable_ca) %>%
+  unnest(lifetable_ca) %>%
+  filter(condition1 == "0 ms") %>%
+  arrange(pid, condition2, period) %>%
+  group_by(pid, condition2) %>%
+  mutate(
+    xend = lead(hazard),
+    yend = lead(ca)
+  ) %>%
+  ungroup() %>%
+  filter(!is.na(xend))
+
+ggplot(df_4sub, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  linetype = condition2,
+  group = interaction(pid, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_wrap(~pid, labeller = label_both) +
+  labs(
+    x = "hazard",
+    y = "conditional accuracy",
+    linetype = "congruency",
+    title = "Hazard–CA phase plot, SOA = 0 ms, 4 random subjects"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+ggplot(df_4sub, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = interaction(pid, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_grid(pid ~ condition2, labeller = label_both) +
+  labs(
+    x = "hazard",
+    y = "conditional accuracy",
+    title = "Hazard–CA phase plot, SOA = 0 ms, 4 random subjects"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+```
+
+
+```{r}
+df_avg <- results_eha %>%
+  dplyr::select(pid, lifetable_ca) %>%
+  tidyr::unnest(lifetable_ca) %>%
+  dplyr::filter(period > 4) %>%
+  dplyr::group_by(condition1, condition2, period) %>%
+  dplyr::summarise(
+    hazard = mean(hazard, na.rm = TRUE),
+    ca     = mean(ca, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(condition1, condition2, period) %>%
+  dplyr::group_by(condition1, condition2) %>%
+  dplyr::mutate(
+    xend = dplyr::lead(hazard),
+    yend = dplyr::lead(ca)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::filter(!is.na(xend))
+
+ggplot(df_avg, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = interaction(condition1, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_grid(condition1 ~ condition2, labeller = label_both) +
+  labs(
+    x = "mean hazard",
+    y = "mean conditional accuracy",
+    title = "Group-average hazard–CA phase plot, by SOA and congruency (bins 5+)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+df_avg <- results_eha %>%
+  dplyr::select(pid, lifetable_ca) %>%
+  tidyr::unnest(lifetable_ca) %>%
+  dplyr::filter(period > 4) %>%
+  dplyr::mutate(time_ms = period * 33) %>%   # 1. bin -> ms
+  dplyr::group_by(condition1, condition2, period, time_ms) %>%
+  dplyr::summarise(
+    hazard = mean(hazard, na.rm = TRUE),
+    ca     = mean(ca, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(condition1, condition2, period) %>%
+  dplyr::group_by(condition1, condition2) %>%
+  dplyr::mutate(
+    xend = dplyr::lead(hazard),
+    yend = dplyr::lead(ca)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::filter(!is.na(xend))
+
+ggplot(df_avg, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = interaction(condition1, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +  # 1. ms labels
+  geom_hline(yintercept = 0.5, color = "red", linetype = "dotted", linewidth = 0.8) +  # 2. red dotted line
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_grid(condition1 ~ condition2, labeller = label_both) +
+  coord_flip() +  # 3. rotate panels 90 degrees
+  labs(
+    x = "mean hazard",
+    y = "mean conditional accuracy",
+    title = "Group-average hazard–CA phase plot, by SOA and congruency (bins 5+)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+difference...
+
+```{r}
+df_avg <- results_eha %>%
+  dplyr::select(pid, lifetable_ca) %>%
+  tidyr::unnest(lifetable_ca) %>%
+  dplyr::filter(period > 4) %>%
+  dplyr::mutate(time_ms = period * 33) %>%   # 1. bin -> ms
+  dplyr::group_by(condition1, condition2, period, time_ms) %>%
+  dplyr::summarise(
+    hazard = mean(hazard, na.rm = TRUE),
+    ca     = mean(ca, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(condition1, condition2, period) %>%
+  dplyr::group_by(condition1, condition2) %>%
+  dplyr::mutate(
+    xend = dplyr::lead(hazard),
+    yend = dplyr::lead(ca)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::filter(!is.na(xend))
+
+ggplot(df_avg, aes(
+  x = hazard, y = ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = interaction(condition1, condition2)
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +  # 1. ms labels
+  geom_hline(yintercept = 0.5, color = "red", linetype = "dotted", linewidth = 0.8) +  # 2. red dotted line
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_grid(condition1 ~ condition2, labeller = label_both) +
+  coord_flip() +  # 3. rotate panels 90 degrees
+  labs(
+    x = "mean hazard",
+    y = "mean conditional accuracy",
+    title = "Group-average hazard–CA phase plot, by SOA and congruency (bins 5+)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+df_diff_nonzero <- df_diff %>%
+  dplyr::filter(condition1 != "0 ms")
+
+ggplot(df_diff_nonzero, aes(
+  x = diff_hazard, y = diff_ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = condition1
+)) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  geom_vline(xintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_wrap(~condition1, labeller = label_both, scales = "free") +
+  labs(
+    x = "hazard difference (congruent − incongruent)",
+    y = "CA difference (congruent − incongruent)",
+    title = "Trajectory of congruent − incongruent hazard/CA difference, non-zero SOAs"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+
+```{r}
+# Compute per-SOA symmetric limits (max absolute value on each axis)
+range_df <- df_diff %>%
+  dplyr::group_by(condition1) %>%
+  dplyr::summarise(
+    max_x = max(abs(diff_hazard), abs(xend), na.rm = TRUE),
+    max_y = max(abs(diff_ca), abs(yend), na.rm = TRUE)
+  )
+
+# Build invisible anchor points: (+max_x, +max_y) and (-max_x, -max_y) per panel
+anchor_df <- range_df %>%
+  dplyr::mutate(x_pos = max_x, x_neg = -max_x, y_pos = max_y, y_neg = -max_y) %>%
+  tidyr::pivot_longer(cols = c(x_pos, x_neg), values_to = "x", names_to = NULL) %>%
+  tidyr::pivot_longer(cols = c(y_pos, y_neg), values_to = "y", names_to = NULL)
+
+ggplot(df_diff, aes(
+  x = diff_hazard, y = diff_ca,
+  xend = xend, yend = yend,
+  color = period,
+  group = condition1
+)) +
+  geom_blank(data = anchor_df, aes(x = x, y = y), inherit.aes = FALSE) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  geom_vline(xintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  scale_color_viridis_c(name = "bin (period)") +
+  facet_wrap(~condition1, labeller = label_both, scales = "free") +
+  labs(
+    x = "hazard difference (congruent − incongruent)",
+    y = "CA difference (congruent − incongruent)",
+    title = "Trajectory of congruent − incongruent hazard/CA difference, by SOA"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+df_check <- results_eha %>%
+  dplyr::select(pid, lifetable_ca) %>%
+  tidyr::unnest(lifetable_ca) %>%
+  dplyr::filter(period > 4) %>%
+  dplyr::mutate(time_ms = round(period * 33.333)) %>%   # <- fixed multiplier
+  dplyr::group_by(condition1, condition2, period, time_ms) %>%
+  dplyr::summarise(
+    hazard = mean(hazard, na.rm = TRUE),
+    ca     = mean(ca, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_wider(
+    names_from = condition2,
+    values_from = c(hazard, ca)
+  )
+
+df_diff <- df_check %>%
+  dplyr::mutate(
+    diff_hazard = hazard_congruent - hazard_incongruent,
+    diff_ca     = ca_congruent - ca_incongruent
+  ) %>%
+  dplyr::arrange(condition1, period) %>%
+  dplyr::group_by(condition1) %>%
+  dplyr::mutate(
+    xend = dplyr::lead(diff_hazard),
+    yend = dplyr::lead(diff_ca)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::filter(!is.na(xend))
+
+# Recompute anchors on the corrected df_diff
+range_df <- df_diff %>%
+  dplyr::group_by(condition1) %>%
+  dplyr::summarise(
+    max_x = max(abs(diff_hazard), abs(xend), na.rm = TRUE),
+    max_y = max(abs(diff_ca), abs(yend), na.rm = TRUE)
+  )
+
+anchor_df <- range_df %>%
+  dplyr::mutate(x_pos = max_x, x_neg = -max_x, y_pos = max_y, y_neg = -max_y) %>%
+  tidyr::pivot_longer(cols = c(x_pos, x_neg), values_to = "x", names_to = NULL) %>%
+  tidyr::pivot_longer(cols = c(y_pos, y_neg), values_to = "y", names_to = NULL)
+
+ggplot(df_diff, aes(
+  x = diff_hazard, y = diff_ca,
+  xend = xend, yend = yend,
+  color = time_ms,          # <- legend now shows ms
+  group = condition1
+)) +
+  geom_blank(data = anchor_df, aes(x = x, y = y), inherit.aes = FALSE) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  geom_vline(xintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  scale_color_viridis_c(name = "time (ms)") +
+  facet_wrap(~condition1, labeller = label_both, scales = "free") +
+  labs(
+    x = "hazard difference (congruent − incongruent)",
+    y = "CA difference (congruent − incongruent)",
+    title = "Trajectory of congruent − incongruent hazard/CA difference, by SOA"
+  ) +
+  theme_minimal()
+```
+
+
 
 ### Life tables for aggregated data
 
@@ -373,6 +770,68 @@ map2(paste0("exp7_flanker/figures/flanker_aggregated_N10.png"),
 )
 ```
 
+Show phase plot OK !!
+
+```{r}
+df_diff <- df_check %>%
+  dplyr::mutate(
+    diff_hazard = hazard_congruent - hazard_incongruent,
+    diff_ca     = ca_congruent - ca_incongruent
+  ) %>%
+  dplyr::arrange(condition1, period) %>%
+  dplyr::group_by(condition1) %>%
+  dplyr::mutate(
+    xend = dplyr::lead(diff_hazard),
+    yend = dplyr::lead(diff_ca)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::filter(!is.na(xend))
+
+range_df <- df_diff %>%
+  dplyr::group_by(condition1) %>%
+  dplyr::summarise(
+    max_x = max(abs(diff_hazard), abs(xend), na.rm = TRUE),
+    max_y = max(abs(diff_ca), abs(yend), na.rm = TRUE)
+  )
+
+anchor_df <- range_df %>%
+  dplyr::mutate(x_pos = max_x, x_neg = -max_x, y_pos = max_y, y_neg = -max_y) %>%
+  tidyr::pivot_longer(cols = c(x_pos, x_neg), values_to = "x", names_to = NULL) %>%
+  tidyr::pivot_longer(cols = c(y_pos, y_neg), values_to = "y", names_to = NULL)
+
+phaseplot <- ggplot(df_diff, aes(
+  x = diff_hazard, y = diff_ca,
+  xend = xend, yend = yend,
+  color = time_ms,
+  group = condition1
+)) +
+  geom_blank(data = anchor_df, aes(x = x, y = y), inherit.aes = FALSE) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  geom_vline(xintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  scale_color_viridis_c(name = "time (ms)") +
+  facet_wrap(~condition1, labeller = label_both, scales = "free") +
+  labs(
+    x = "hazard difference (congruent − incongruent)",
+    y = "CA difference (congruent − incongruent)",
+    title = "Trajectory of congruent − incongruent hazard/CA difference, by SOA (pooled)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+
+phaseplot
+```
+
+```{r}
+ggsave(
+  filename = "exp7_flanker/figures/phaseplot.png",
+  plot = phaseplot,
+  width = 14, height = 10, dpi = 400
+)
+```
 
 ### Delta-hazard functions (Flanker effect)
 
@@ -2480,7 +2939,7 @@ ggsave("exp7_flanker/figures/delta_plot_flanker_per_subject.png", width = 14, he
 combined_delta_df <- bind_rows(
   delta %>%
     transmute(
-      measure = "Delta plot (Flanker effect, ms)",
+      measure = "Delta-quantile plot (ms)",
       x = quantile_avg,
       y = quantile_diff,
       se = se.x,
@@ -2496,7 +2955,7 @@ combined_delta_df <- bind_rows(
     )
 ) %>%
   mutate(measure = factor(measure, levels = c(
-    "Delta plot (Flanker effect, ms)",
+    "Delta-quantile plot (ms)",
     "Delta-hazard plot (\u0394 hazard)"
   )))
 ```
@@ -2528,7 +2987,10 @@ delta_plots_combined <- combined_delta_df %>%
     values = c("solid", "dashed", "twodash", "dotdash"),
     labels = c("0 ms", "33 ms", "67 ms", "100 ms")
   ) +
-  scale_x_continuous(breaks = round(seq(0, 600, by = 100 / 3))) +
+  scale_x_continuous(
+    breaks = round(seq(0, 600, by = 100 / 3)),
+    limits = c(0, 600)
+  ) +
   labs(x = "time (ms)", y = NULL, color = "SOA", fill = "SOA", shape = "SOA", linetype = "SOA") +
   facet_wrap(~measure, scales = "free", nrow = 1) +
   theme(

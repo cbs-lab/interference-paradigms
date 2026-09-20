@@ -476,6 +476,7 @@ Show table.
 kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
 ```
 
+
 Plot.
 
 ```{r epred-grand-diff-plot}
@@ -536,26 +537,26 @@ p_direction_second <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
 
-table <- epreds_grand_diffs_soa %>%
+table2 <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second, by = c("timebin", "contrast2"))
 
-head(table)
+head(table2)
 ```
 
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp7_flanker/figures/table_flanker_effects_soas_80_90CI.csv")
+write_csv(table2, file = "exp7_flanker/figures/table_flanker_effects_soas_80_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
+kable(table2, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
 ```
 
 Plot.
@@ -584,6 +585,80 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 
 p11
 ```
+
+Select rows from table and table2.
+
+```{r}
+# ---- 1. Define your example requests here ----
+# For `table`: specify soa + timebin_ms (contrast is fixed at "congr-incongr")
+# For `table2`: specify contrast2 + timebin_ms (contrast is fixed too, check your table2 levels)
+# Leave the irrelevant column NA for each row.
+
+examples <- tibble::tribble(
+  ~source,   ~soa,     ~contrast2, ~timebin_ms,
+  # effect is present
+  "table",   "0 ms",  NA,         300,
+  "table",   "33 ms", NA,         333,
+  "table",   "67 ms", NA,         367,
+  "table",   "67 ms", NA,         400,
+  "table",   "100 ms", NA,         400,
+  "table",   "100 ms", NA,         433,
+  "table",   "100 ms", NA,         467,
+  # effect is larger for lower SOA
+  "table2",   NA, "0vs33",        300,
+  "table2",  NA,  "33vs67",   333,
+  "table2",  NA,  "33vs67",   367,
+  "table2",  NA,  "67vs100",   367,
+  "table2",  NA,  "67vs100",   400,
+  # effect is zero
+  "table",   "0 ms",  NA,         267,
+  "table",   "33 ms", NA,         300,
+  "table",   "33 ms", NA,         267,
+  "table",   "67 ms", NA,         333,
+  "table",   "67 ms", NA,         300,
+  "table",   "67 ms", NA,         267,
+  "table",   "100 ms", NA,        367,
+  "table",   "100 ms", NA,        333,
+  "table",   "100 ms", NA,        300,
+  "table",   "100 ms", NA,        267
+)
+
+# ---- 2. Convert requested ms back to the bin index used in your tables ----
+# (matches how you generated ms labels: round(timebin * 33.333))
+examples <- examples %>%
+  dplyr::mutate(timebin = round(timebin_ms / 33.333))
+
+# ---- 3. Extraction function ----
+extract_row <- function(source, soa, contrast2, timebin, timebin_ms) {
+  if (source == "table") {
+    table %>%
+      dplyr::filter(soa == !!soa, timebin == !!timebin) %>%
+      dplyr::mutate(source = "table", requested_ms = timebin_ms, .before = 1)
+  } else if (source == "table2") {
+    table2 %>%
+      dplyr::filter(contrast2 == !!contrast2, timebin == !!timebin) %>%
+      dplyr::mutate(source = "table2", requested_ms = timebin_ms, .before = 1)
+  } else {
+    stop("source must be 'table' or 'table2'")
+  }
+}
+
+# ---- 4. Run across all requested examples and combine ----
+examples_extracted <- purrr::pmap_dfr(
+  examples %>% dplyr::select(source, soa, contrast2, timebin, timebin_ms),
+  extract_row
+)
+
+examples_extracted %>%
+  dplyr::filter(.width == .9) %>%
+  dplyr::mutate(timebin_ms = round(as.numeric(as.character(timebin)) * 33.333)) %>%
+  dplyr::select(-timebin, -requested_ms, -source, -contrast, -.width) %>%
+  dplyr::relocate(timebin_ms, .before = 1) %>%
+  dplyr::relocate(contrast2, .after = diff) %>%
+  dplyr::relocate(diff2, .after = contrast2) %>%
+  print(n = 22)
+  
+``` 
 
 
 
@@ -786,6 +861,15 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 
 ## First-level contrasts
 
+```{r}
+my_colors_soa <- c(
+  "0 ms"   = "#D95F02FF",
+  "33 ms"  = "#7570B3FF",
+  "67 ms"  = "#1B9E77FF",
+  "100 ms" = "#999999"
+)
+```
+
 
 ```{r}
 epreds_grand_diffs_summary <- epreds_grand_diffs %>%
@@ -793,6 +877,55 @@ epreds_grand_diffs_summary <- epreds_grand_diffs %>%
   median_qi(diff, .width = c(.8,.9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
 ```
+
+new fig:
+
+```{r}
+p13 <- ggplot(epreds_grand_diffs, aes(
+  x = timebin, y = diff,
+  fill = soa,
+  color = soa
+)) +
+  stat_lineribbon(
+    alpha = 0.2,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff, color = soa),
+    size = 2,
+    inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_summary %>%
+      filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(seg_y = 0.4 - (as.numeric(soa) - 1) * 0.03),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = seg_y, yend = seg_y,
+      color = soa
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-0.3, 0.45)) +
+  scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
+  scale_fill_manual(values = my_colors_soa) +
+  scale_color_manual(values = my_colors_soa) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "flanker effect in hazard")
+
+p13
+
+```
+
+
+
+old fig...
 
 ```{r}
 p13 <- ggplot(epreds_grand_diffs, aes(
@@ -830,19 +963,22 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   geom_hline(yintercept = 0, color = "red", lty = 3) +
   scale_y_continuous(limits = c(-0.35, 0.35)) +
   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
-  scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
-  scale_color_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
+  scale_fill_manual(values = c("#7570B3FF","#1B9E77FF", "#999999")) +
+  scale_color_manual(values = c("#7570B3FF","#1B9E77FF", "#999999")) +
   guides(color = "none") +  # suppress duplicate legend
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "predicted hazard difference") +
   facet_grid(rows = vars(contrast), cols = vars(soa))
+
+
+
 
 p13
 ```
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp7_flanker/figures/model_delta_hazard_exp7_80_90CI.png", width = 12, height = 8, dpi = 400)
+#ggsave("exp7_flanker/figures/model_delta_hazard_exp7_80_90CI.png", #width = 12, height = 8, dpi = 400)
 ```
 
 
@@ -857,19 +993,25 @@ epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
 
 ```{r}
 my_colors <- c(
-  "0vs33" = "#D95F02FF",
-  "33vs67" = "#7570B3FF",
+  "0vs33" = "#7570B3FF",
+  "33vs67" = "#1B9E77FF",
   "67vs100" = "#999999"
 )
 
 p14 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
-  fill = contrast2
+  fill = contrast2, color = contrast2
 )) +
   stat_lineribbon(
     alpha = 0.4,
     point_interval = "median_qi",
     .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_soa_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff2, color = contrast2),
+    size = 2,
+    inherit.aes = FALSE
   ) +
   geom_segment(
   data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>% 
@@ -884,19 +1026,6 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
     linewidth = 1.5,
     inherit.aes = FALSE
     ) +
-  #    geom_segment(
-  # data = epreds_grand_diffs_soa_summary %>% filter(.width == .8) %>% 
-  #   filter(significant) %>%
-  #   mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
-  #   aes(
-  #     x = as.numeric(timebin) - 0.9,
-  #     xend = as.numeric(timebin) + 0,
-  #     y = -0.3, yend = -0.3,
-  #     color = contrast2
-  #   ),
-  #   linewidth = 1.5,
-  #   inherit.aes = FALSE
-  #   ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
   scale_y_continuous(limits = c(-0.3, 0.3)) +
   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
@@ -904,16 +1033,51 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
   scale_color_manual(values = my_colors) +
   guides(color = "none") +
   theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "predicted hazard difference") +
+  labs(x = "time bin (upper bound in ms)", y = "flanker effect difference") +
   facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
 p14
+
+# 
+# p14 <- ggplot(epreds_grand_diffs_soa, aes(
+#   x = timebin, y = diff2,
+#   fill = contrast2
+# )) +
+#   stat_lineribbon(
+#     alpha = 0.4,
+#     point_interval = "median_qi",
+#     .width = c(.9)
+#   ) +
+#   geom_segment(
+#   data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>% 
+#     filter(significant) %>%
+#     mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
+#     aes(
+#       x = as.numeric(timebin) - 0.9,
+#       xend = as.numeric(timebin) + 0,
+#       y = 0.3, yend = 0.3,
+#       color = contrast2
+#     ),
+#     linewidth = 1.5,
+#     inherit.aes = FALSE
+#     ) +
+#   geom_hline(yintercept = 0, color = "red", lty = 3) +
+#   scale_y_continuous(limits = c(-0.3, 0.3)) +
+#   scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
+#   scale_fill_manual(values = my_colors) +
+#   scale_color_manual(values = my_colors) +
+#   guides(color = "none") +
+#   theme(axis.text.x = element_text(angle = 90)) +
+#   labs(x = "time bin (upper bound in ms)", y = "flanker effect difference") +
+#   facet_grid(rows = vars(contrast), cols = vars(contrast2))
+
+#p14
 ```
 
 
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp7_flanker/figures/model_delta_hazard_flanker_soas_exp7_80_90CI.png", width = 12, height = 8, dpi = 400)
+#ggsave("exp7_flanker/figures/model_delta_hazard_flanker_soas_exp7_80_#90CI.png", width = 12, height = 8, dpi = 400)
 ```
 
 ## Create 1 Figure with model-based plots
@@ -928,7 +1092,7 @@ ggsave("exp7_flanker/figures/model_delta_hazard_flanker_soas_exp7_80_90CI.png", 
 ```
 
 ```{r save-fig-revision, eval=F}
-ggsave("exp7_flanker/figures/model_results_80_90CI.png", width = 20, height = 14, dpi = 400)
+ggsave("exp7_flanker/figures/model_results_80_90CI_4panels.png", width = 20, height = 14, dpi = 400)
 ```
 
 

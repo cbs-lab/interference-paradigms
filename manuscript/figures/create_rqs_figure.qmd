@@ -121,10 +121,18 @@ library(tidyverse)
 
 # assume 10 x 50 ms bins
 deltahaz_0   <- c(0,0,0,0,.1,.2, .3,.4,.35, .2)
-deltahaz_0   <- c(0,0,0,0,.2,.4, .6,.8,.6, .4)
 
-deltahaz_50  <- deltahaz_0
-deltahaz_100 <- deltahaz_0
+deltahaz_0   <- c(0,0,0,0,.2,.4, .6,.8,.6, .4)
+deltahaz_50  <- c(0,0,0,0,.2,.4, .6,.8,.4, 0)
+deltahaz_100 <- c(0,0,0,0,.2,.4, .6,.8,.3, -.2)
+
+
+deltahaz_0   <- c(0,0,0,0,.2,.4, .6,.5,.4, .3)
+deltahaz_50  <- c(0,0,0,0,.2,.4, .6,.4,.2, 0)
+deltahaz_100 <- c(0,0,0,0,.2,.4, .6,.334,0.0667, -.2)
+
+
+
 
 data_rq1b <- tibble(
   bin      = rep(1:10, 3),
