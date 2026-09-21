@@ -1174,7 +1174,7 @@ delta_hazard_functions <- delta_hazard_functions %>%
 combined_delta_df <- bind_rows(
   delta %>%
     transmute(
-      measure = "Delta plot (Stroop effect, ms)",
+      measure = "Delta-quantile plot (ms)",
       x = quantile_avg,
       y = quantile_diff,
       se = se.x,
@@ -1190,7 +1190,7 @@ combined_delta_df <- bind_rows(
     )
 ) %>%
   mutate(measure = factor(measure, levels = c(
-    "Delta plot (Stroop effect, ms)",
+    "Delta-quantile plot (ms)",
     "Delta-hazard plot (\u0394 hazard)"
   )))
 ```
@@ -1223,15 +1223,12 @@ delta_plots_combined <- combined_delta_df %>%
     values = c("solid", "dashed", "twodash", "dotdash"),
     labels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")
   ) +
-  scale_x_continuous(breaks = scales::breaks_width(50)) +
+  scale_x_continuous(
+    breaks = scales::breaks_width(50),
+    limits = c(50, 600)
+  ) +
   labs(x = "time (ms)", y = NULL, color = "SOA", fill = "SOA", shape = "SOA", linetype = "SOA") +
   facet_wrap(~measure, scales = "free", nrow = 1) +
-  # Match plot_eha_2IV exactly: no fig_theme font overrides here, so the
-  # figure inherits the same global theme_set() fonts (size 22, bold).
-# Match plot_eha_2IV's look: thin grey border box around each panel.
-  # Relying on the inherited theme_bw() default panel.border didn't
-  # actually render here (no border showed at all), so it's set
-  # explicitly instead.
   theme(
     panel.grid.minor = element_blank(),
     axis.text.x = element_text(angle = 90),
@@ -1244,6 +1241,9 @@ delta_plots_combined <- combined_delta_df %>%
   )
 
 delta_plots_combined
+
+
+
 ```
 
 

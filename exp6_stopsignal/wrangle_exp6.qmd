@@ -1151,7 +1151,10 @@ delta_plots_combined <- combined_delta_df %>%
     values = c("solid", "dashed", "twodash", "dotdash"),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms")
   ) +
-  scale_x_continuous(breaks = round(seq(0, 600, by = 100 / 3))) +
+  scale_x_continuous(
+    breaks = round(seq(0, 600, by = 100 / 3)),
+    limits = c(0, 600)
+  ) +
   labs(x = "time (ms)", y = NULL, color = "SSD", fill = "SSD", shape = "SSD", linetype = "SSD") +
   facet_wrap(~measure, scales = "free", nrow = 1) +
   theme(
