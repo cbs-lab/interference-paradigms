@@ -60,6 +60,7 @@ format:
 #        icon: archive
   preprint-typst:
     output-file: manuscript.pdf
+    keep-typ: true
     fontsize: 11pt
     mainfont: Libertinus Serif
     section-numbering: "1."
@@ -86,15 +87,25 @@ source("text_helpers_all.R")
 
 ```
 
+```{=typst}
+#show figure.caption: set text(size: 10pt)
+```
+
+```{=typst}
+#show figure.caption.where(kind: "quarto-float-tbl"): it => text(size: 10pt)[
+  #it.supplement #context it.counter.display(it.numbering)#it.separator#it.body
+]
+```
+
 \newpage
 
 # Introduction
 
 Goal-directed behaviour requires several abilities captured by the construct of cognitive control. For example, in everyday life, one must be able to remain focussed on a current goal (e.g., drive to the supermarket), whilst avoiding distractions that conflict with that goal, such as driving to the cinema, meeting up with friends, or hanging out on social media. Our ability to remain task-focussed is a central feature of daily living, which varies across people, as well as within people at different moments in their life, such as when tired or overloaded. For this reason, attempts to understand the mental processes that support cognitive control have become a cornerstone of psychological and brain science research [@kornblumDimensionalOverlapCognitive1990; @ridderinkhofMicroMacroadjustmentsTask2002; @proctorReactionTimeDistribution2011; @badreCognitiveControl2025]. Here, in the current work, we move this research field forward by studying cognitive control processes at a finer-grained temporal resolution than is typical, in order to estimate the temporal sequence of cognitive states that support conflict detection and resolution. By doing so, we show how using a "temporal states" approach to studying cognition can be beneficial for theory and computational model development in psychology and brain science research.
 
-The mental processes underlying conflict detection and resolution are typically studied using laboratory tasks, such as the Stroop, Simon, and flanker task, in which one stimulus feature is made task-relevant and another is task-irrelevant [@stroopStudiesInterferenceSerial1935; @simonReactionsSourceStimulation1969; @eriksenEffectsNoiseLetters1974]. For example, in the classic Stroop task, the ink color of a letter string is task-relevant (green or red), while the meaning of the word it spells (e.g., GREEN or RED) is task-irrelevant [@macleodHalfCenturyResearch1991]. Responding to the task-relevant feature is typically slower, on average, when features "mismatch" than "match." This conflict effect[^1] in response times shows that the task-irrelevant feature cannot be completely ignored, thus demonstrating that these tasks elicit a conflict signal that needs resolving in order to remain on task. 
+The mental processes underlying conflict detection and resolution are typically studied using laboratory tasks, such as the Stroop, Simon, and flanker task, in which one stimulus feature is made task-relevant and another is task-irrelevant [@stroopStudiesInterferenceSerial1935; @simonReactionsSourceStimulation1969; @eriksenEffectsNoiseLetters1974]. For example, in the classic Stroop task, the ink color of a letter string is task-relevant (green or red), while the meaning of the word it spells (e.g., GREEN or RED) is task-irrelevant [@macleodHalfCenturyResearch1991]. Responding to the task-relevant feature is typically slower, on average, when features "mismatch" than "match". This conflict effect[^1] in response times shows that the task-irrelevant feature cannot be completely ignored, thus demonstrating that these tasks elicit a conflict signal that needs resolving in order to remain on task. 
 
-[^1]: Conflict effects are also referred to as congruency and compatibility effects, depending on the task and the dimensional overlap among stimuli and/or between stimuli and responses [@kornblumDimensionalOverlapCognitive1990]. Following convention, we use the term *congruency* for the Stroop and flanker tasks and *compatibility* for the spatial Stroop and Simon tasks, and use the terms *conflict effect* and *congruency/compatibility effect* interchangeably.
+[^1]: Conflict effects are also often referred to as congruency or compatibility effects, depending on the task and the dimensional overlap among stimuli and/or between stimuli and responses [@kornblumDimensionalOverlapCognitive1990]. Because our results transcend this distinction, here we use the general term *conflict effect* to indicate the difference (in some statistic) between the matching (congruent, compatible) and nonmatching (incongruent, incompatible) condition.
 
 Typical data analysis of such laboratory tasks involves averaging response times over many trials into a mean average per condition.
 This can be meaningful if one assumes that cognitive processes are largely indifferent to when responses occur in time, such as on faster or slower trials.
@@ -104,23 +115,31 @@ Consequently, several authors have recently called for methods with better tempo
 
 Techniques with higher temporal resolution can provide greater insight into the temporal stages of cognitive control processes, and inform theoretical and computational model development. 
 And while early theories of cognitive control did not make precise temporal predictions about when conflict emerges, peaks, and resolves, more recent computational models have started to do so [@hubnerDualstageTwophaseModel2010; @janczykTenYearsDiffusion2026; @leeRevisedDiffusionModel2024; @millerDeltaPlotsConflict2021; @mittelstadtTimecourseDistractorbasedActivation2022; @ulrichAutomaticControlledStimulus2015; @whiteDiffusionModelsFlanker2011]. 
-In the current work, therefore, and following @panisEventHistoryAnalysisPsychological2026, rather than collapsing response time and accuracy data into a single mean RT or a handful of RT quantiles, we track the probability and correctness of responding within a trial, as a function of small, stepwise increases in waiting time. 
-In contrast to orthodox methods (means, quantile plots, delta plots), we can reveal the sequence of distinct cognitive states within a trial [@panisHowCanWe2020; @panisStudyingDynamicsVisual2020; @panisWhenDoesInhibition2022]. 
-We use this general approach to probe two central theoretical issues in debates surrounding the structure and temporal sequence of cognitive control states. 
+In the current work, therefore, and following @panisEventHistoryAnalysisPsychological2026, rather than collapsing response time and accuracy data into a single mean RT or a handful of irregular RT quantiles, we track the probability and correctness of responding within a trial, as a function of small, stepwise increases in waiting time.
+In contrast to orthodox methods (means, quantile plots, delta plots), we can reveal the sequence of distinct cognitive states within a trial [@panisHowCanWe2020; @panisStudyingDynamicsVisual2020; @panisWhenDoesInhibition2022]. We use this general approach to probe two central theoretical issues in debates surrounding the structure and temporal sequence of cognitive control states. 
 Importantly, these issues focus on understanding when and how conflicting signals are processed as a trial unfolds. 
 
-The first issue surrounds the conditions for when conflict emerges. 
-Is the onset of the conflict effect time-locked to the appearance of the task-relevant or task-irrelevant signal? 
+The first issue surrounds the conditions for when conflict emerges (@fig-intro-predictions, top): Is the onset of the conflict effect in response times time-locked to the appearance of the task-relevant or task-irrelevant signal? 
 This matters because the answer diagnoses the architecture that generates conflict in the first place. 
 If the irrelevant feature reaches the response system via a fast, direct route that operates independently of the relevant feature's processing state, then conflict should emerge time-locked to the appearance of the irrelevant feature, consistent with parallel processing and dual-route accounts [@kornblumDimensionalOverlapCognitive1990; @neumannDirectParameterSpecification1990; @dejongConditionalUnconditionalAutomaticity1994]. 
 
-Alternatively, the irrelevant feature's influence may be gated by a relevant-feature processing stage, for example, because attentional engagement with the relevant feature incidentally admits the irrelevant one [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992], or because attention to the relevant feature spills over to the irrelevant one [@laviePerceptualLoadNecessary1995]. Given that attentional selection of a relevant target feature is estimated to occur around 200–300 ms post-target [@luckElectrophysiologicalCorrelatesFeature1994; @eimerEPSMidCareerAward2015], we made sure that irrelevant-feature information is already available well before this stage starts, positioning it to be admitted, or spill over, once it does. Under this attentional gating account, the conflict signal should track the onset of the relevant feature rather than the onset of the irrelevant feature.
+```{r}
+#| label: fig-intro-predictions
+#| fig-cap: Research questions and distributional predictions. The relevant information appears at time point 0 (vertical striped line). The irrelevant information appears with a certain SOA relative to relevant feature onset (vertical colored lines). Positive SOAs indicate relevant-first, and negative SOAs indicate irrelevant-first. Time on the x-axis is partitioned in bins with a width of 50 ms. Predictions are highlighted by the grey squares. (Top) When the onset of the conflict effect in RT is time-locked to irrelevant feature onset, then the conflict effect in delta-hazard (hazard matching minus hazard nonmatching) functions should emerge at a fixed delay after irrelevant feature appearance, regardless of SOA. When time-locked to relevant feature onset, it should emerge in the same bin for each SOA. We remain agnostic about what happens afterwards (dotted lines - the conflict effect might reach a peak and then decrease a bit, towards zero, or reverse below 0). (Bottom) When the irrelevant feature is presented before the target, it will activate the compatible response channel and sometimes trigger overt responses (~250 ms after its onset) before target responses appear. Because these overt responses are correct in matching trials, and incorrect in nonmatching trials, we expect a strong positive conflict effect (PCE) in delta-ca (conditional accuracy matching minus conditional accuracy nonmatching) functions in the first few bins after relevant feature appearance. When premature response activation is passively decaying, the decline in the delta-ca functions should be time-locked to irrelevant feature appearance and we expect to see a larger PCE for SOA -150 ms compared to SOA -250 ms in early bins. When actively suppressed, the PCE should remain present until top-down suppression kicks in (triggered by - and thus time-locked to - the detection of target onset), and we expect no effect of SOA and a smaller negative conflict effect (NCE) in later bins (Panis & Schmidt, 2016). 
+#| fig-height: 2
+#| fig-width: 3
+#| echo: false
+#| out-width: "80%"
 
-We will address this issue by manipulating the temporal offset between signals and assessing whether the onset of the conflict effect is time-locked to the appearance of the irrelevant or the relevant feature (@fig-intro). 
+knitr::include_graphics("figures/predicted_patterns.png")
+```
+
+
+Alternatively, the irrelevant feature's influence may be gated by a relevant-feature processing stage, for example, because attentional engagement with the relevant feature incidentally admits the irrelevant one [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992], or because attention to the relevant feature spills over to the irrelevant one [@laviePerceptualLoadNecessary1995]. Given that attentional selection of a relevant target feature is estimated to occur around 200–300 ms post-target [@luckElectrophysiologicalCorrelatesFeature1994; @eimerEPSMidCareerAward2015], we made sure that irrelevant-feature information is already available well before this stage starts, positioning it to be admitted, or spill over, once it does. Under this attentional gating account, the conflict signal should track the onset of the relevant feature. We will address this issue by manipulating the temporal offset between relevant and irrelevant signals (@fig-intro-design) and assessing whether the emergence of the conflict effect in response times is time-locked to the appearance of the irrelevant or the relevant feature. 
 
 ```{r}
-#| label: fig-intro
-#| fig-cap: Trial design in each conflict paradigm to test for time-locking. In the Stroop task, the task-irrelevant word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the task-irrelevant white spatial cue can appear before, during, or after the target display. In the flanker task, the task-irrelevant flankers can appear together or after the central target. In the stop-signal task, the stop-signal appears after the go-stimulus with some SOA or stop-signal delay (SSD); in contrast to the other tasks where participants only have to focus on one feature, here we expect the onset of response suppression effects to be time-locked to stop-signal onset. SOA = stimulus onset asynchrony, the time interval (or external temporal offset) between the appearance of each feature on the screen.
+#| label: fig-intro-design
+#| fig-cap: Trial design in each conflict paradigm to test our research questions. In the Stroop task, the task-irrelevant word is pre-exposed in a neutral color for different durations. In the accessory Simon and spatial Stroop tasks, the task-irrelevant white spatial cue can appear before, during, or after the target display. In the flanker task, the task-irrelevant flankers can appear together or after the central target. In the stop-signal task, the stop-signal appears after the go-stimulus with some SOA or stop-signal delay (SSD); in contrast to the other tasks where participants only have to focus on one feature, here we expect the onset of response suppression effects to be time-locked to stop-signal onset. SOA = stimulus onset asynchrony, the time interval (or external temporal offset) between the appearance of each feature on the screen.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -128,12 +147,18 @@ We will address this issue by manipulating the temporal offset between signals a
 knitr::include_graphics("figures/trial_structure_figure.png")
 ```
 
-The second long-running issue surrounds how premature response activation due to task-irrelevant location information is processed: is it actively suppressed, or does it decay passively [@hommelSpontaneousDecayResponsecode1994; @burleDynamicsFacilitationInterference2005; @luInfluenceIrrelevantLocation1995; @ridderinkhofMicroMacroadjustmentsTask2002]? This matters because the two accounts imply fundamentally different roles for cognitive control in resolving conflict. If irrelevant response activation is actively suppressed, resolving conflict requires a dedicated inhibitory mechanism that intervenes once the irrelevant information has been identified as competing with the task goal — implying an executive, effortful component to conflict resolution, that might need some time to kick in [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016]. If instead irrelevant response activation simply decays passively over time, no such active intervention is needed: conflict resolves as a byproduct of the irrelevant response's own limited persistence, and interference should depend only on how much time has elapsed since the irrelevant cue appeared [@hommelSpontaneousDecayResponsecode1994; @luInfluenceIrrelevantLocation1995]. 
+The second long-running issue surrounds how premature response activation due to task-irrelevant location information is processed (@fig-intro-predictions, bottom): is it actively suppressed, or does it decay passively [@hommelSpontaneousDecayResponsecode1994; @burleDynamicsFacilitationInterference2005; @luInfluenceIrrelevantLocation1995; @ridderinkhofMicroMacroadjustmentsTask2002]? This matters because the two accounts imply fundamentally different roles for cognitive control in resolving conflict. If irrelevant response activation is actively suppressed, resolving conflict requires a dedicated inhibitory mechanism that intervenes once the irrelevant information has been identified as competing with the task goal — implying an executive, effortful component to conflict resolution, that might need some time to kick in [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016]. If instead irrelevant response activation simply decays passively over time, no such active intervention is needed: conflict resolves as a byproduct of the irrelevant response's own limited persistence, and interference should depend only on how much time has elapsed since the irrelevant cue appeared [@hommelSpontaneousDecayResponsecode1994; @luInfluenceIrrelevantLocation1995]. 
 
 Distinguishing between these accounts of how premature response activation is processed speaks to whether models of conflict processing need to posit response suppression as a distinct mechanistic ingredient at all, or whether regulation of interference instead relies solely on attentional enhancement and suppression of target and distractor features, respectively. 
 By manipulating how long task-irrelevant spatial cues appear before the relevant signals and estimating conditional accuracy functions at a fine-grained temporal resolution, we can distinguish between these two accounts. 
-For instance, active suppression predicts time-locking of the early "dip" in the congruent conditional accuracy function to target appearance [@panisWhenDoesInhibition2022; @panisHowCanWe2020]. 
-In contrast, passive decay predicts time-locking to the task-irrelevant cue instead. Therefore, the earlier the presentation of the task-irrelevant cue, the more decay in selective response activation should have occurred. 
+For instance, passive decay predicts time-locking to the task-irrelevant cue, and thus an effect of SOA on the shape of the delta-ca function (see @fig-intro-predictions, bottom left). In other words, the earlier the presentation of the task-irrelevant cue, the more decay in selective response activation should have occurred. In contrast, active suppression predicts no effect of SOA and a reversal of the early (positive) conflict effect into a negative conflict effect [@panisWhenDoesInhibition2022; @panisHowCanWe2020]. 
+
+We investigate these research questions across a range of different cognitive control tasks, in order to test the generality of our findings across different task features (@tbl-intro). 
+By doing so, the results bear directly on theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. 
+If early conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel visual processing and response competition operating at the level of response selection. 
+In contrast, if time-locking varies across tasks, this would suggest that task-specific factors -- such as whether dimensions are integral or separable, or whether conflict is spatial or semantic -- modulate the temporal dynamics of conflict. Similarly, signs of active suppression such as reversals in the sign of the conflict effect (from positive to negative) might appear only for negative SOAs in both accessory tasks, or for all SOAs in all tasks studied.
+Such findings would inform theoretical and computational models of cognitive control by constraining assumptions about processing architecture, the time course of information flow from perception to action, and the modulatory effect of reactive inhibitory control mechanisms.
+ 
   
 ```{r}
 #| label: tbl-intro
@@ -142,32 +167,36 @@ In contrast, passive decay predicts time-locking to the task-irrelevant cue inst
 
 methods_table <- data.frame(
   Exp = c("1A", "1B", "1C", "2", "3", "4", "5"),
-  Name       = c("Stroop_soa1", "Stroop_deadline", "Stroop_soa2", "Spatial Stroop (A)", "Simon (A)", "Flanker", "Stop-signal"),
+  Name       = c("Stroop-soa1", "Stroop-deadline", "Stroop-soa2", "Spatial Stroop (A)", "Simon (A)", "Flanker", "Stop-signal"),
   N     = c(20, 20, 20, 20, 20, 10, 20),
-  SOAs       = c("0 / -50 / -100 / -200",   # plain string, no paste needed
-                 "0",                          # empty cell
-                 "0 / -33 / -67 / -100",
-                 "0 / 50 / 100 / -150 / -250",
-                 "0 / 50 / 100 / -150 / -250",
-                 "0 / 33 / 67 / 100",
-                 "100 / 133 / 167 / 200"),
+  RM = c(200,200,200,300,300,600,300),
+ RQs = c("1","x","1","1&2","1&2", "1","x"),
+  SOAs       = c("0/-50/-100/-200",
+                 "0",
+                 "0/-33/-67/-100",
+                 "0/50/100/-150/-250",
+                 "0/50/100/-150/-250",
+                 "0/33/67/100",
+                 "100/133/167/200"),
   Deadline = c("600", "2000/1200/800", "1200", "600", "600", "600", "600"),
   Relevant = c("color", "color", "color", "arrow direction", "color", "arrow direction", "arrow direction"),
   Irrelevant = c("word", "word", "word", "location", "location", "arrow direction", "stop-signal")
 )
 
+
+methods_table$SOAs <- gsub("/", "/\u200b", methods_table$SOAs)
+methods_table$Deadline <- gsub("/", "/\u200b", methods_table$Deadline)
+
 tinytable::tt(
-  head(methods_table, 7),
-  digits = 2,
-  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Experiment 1B is a follow-up on 1A. Experiment 1C is a replication of 1A using a different response deadline and different SOA values. Time-locking is studied in all Experiments except 1B. Active suppression versus passive decay is studied in Experiments 2 and 3. (A): We used an accessory-stimulus version for this task, as shown in Figure 1."
-)
+  methods_table,
+width = c(0.05, 0.20, 0.04, 0.05, 0.05, 0.16, 0.13, 0.16, 0.16),
+# digits = 2,
+  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Experiment 1B is a follow-up on 1A. Experiment 1C is a replication of 1A using a different response deadline and different SOA values. The first research question about time-locking of the conflict effect is studied in all Experiments except 1B and 5. Experiment 5 was added to test for time-locking of the suppression effect. The second research question about active suppression versus passive decay is studied in Experiments 2 and 3. (A): We used an accessory-stimulus version for this task, as shown in Figure 2."
+) |> tinytable::style_tt(align = "llcccllll",fontsize = 0.85) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-We investigate these research questions across a range of different cognitive control tasks (@tbl-intro), in order to test the generality of our findings across different task features. 
-By doing so, the results bear directly on theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. 
-If early conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel visual processing and response competition operating at the level of response selection. 
-In contrast, if time-locking varies across tasks, this would suggest that task-specific factors -- such as whether dimensions are integral or separable, or whether conflict is spatial or semantic -- modulate the temporal dynamics of conflict. Similarly, signs of active suppression might appear only for negative SOAs in both accessory tasks, or for all SOAs in all tasks studied.
-Such findings would inform theoretical and computational models of cognitive control by constraining assumptions about processing architecture and the time course of information flow from perception to action.
+
 
 # Methods
 
@@ -222,8 +251,8 @@ resources %>%
 
 Here, we briefly outline a roadmap for how we selected tasks and experimental details.
 We decided to start with the most well-known conflict task - the Stroop task (Experiment 1A). 
-However, in Experiment 1A, using a response deadline of 600ms, we did not find a reliable Stroop effect for an SOA of 0 ms.
-We suspected that a 600ms response deadline was too short to show the classic Stroop effects, and we tested this assumption empirically in a subsequent experiment by fixing SOA at 0 ms and manipulating the response deadline (Experiment 1B). 
+However, in Experiment 1A, using a response deadline of 600 ms, we did not find a reliable Stroop effect for an SOA of 0 ms.
+We suspected that a 600 ms response deadline was too short to show the classic Stroop effect, and we tested this assumption empirically in a subsequent experiment by fixing SOA at 0 ms and manipulating the response deadline (Experiment 1B). 
 As expected, Experiment 1B showed the expected Stroop effects at longer response deadlines. 
 Informed by those results, we revisited time-locking of the Stroop effect using different SOAs and a longer response deadline (Experiment 1C). 
 

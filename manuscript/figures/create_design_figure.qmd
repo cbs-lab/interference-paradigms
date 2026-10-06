@@ -248,7 +248,7 @@ p_stopsignal <- make_panel(stopsignal_stimuli, "Stop-signal")
 
 final_figure <- (p_stroop | p_spatial_stroop | p_simon | p_flanker | p_stopsignal) +
   plot_annotation(
-    title = "Trial structure across paradigms",
+  #  title = "Trial structure across paradigms",
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 15))
   )
 
@@ -256,6 +256,82 @@ ggsave(
   filename = "manuscript/figures/trial_structure_figure.png",
   plot     = final_figure,
   width    = 20, height = 4.6, dpi = 300, bg = "white"
+)
+```
+
+Save each panel...
+
+```{r}
+library(purrr)
+
+panels <- list(
+  stroop         = p_stroop,
+  spatial_stroop = p_spatial_stroop,
+  simon          = p_simon,
+  flanker        = p_flanker,
+  stopsignal     = p_stopsignal
+)
+
+walk2(panels, names(panels), ~ ggsave(
+  filename = paste0("manuscript/figures/panel_", .y, ".png"),
+  plot     = .x,
+  width    = 4.6, height = 4.6, dpi = 300, bg = "white"
+))
+```
+
+2 extra panels...
+
+```{r}
+# -----------------------------------------------------------------
+# 10. Panel 6: Spatial Stroop (reversed order)
+#     F1: fixation dot + white square outline (cue)
+#     F2: fixation dot + two left-pointing arrows (both sides)
+# -----------------------------------------------------------------
+
+spatial_stroop_rev_stimuli <- list(
+  draw_dot(c1[1], c1[2]),
+  draw_square(c1[1] - offset, c1[2], colour = "white", fill = NA, side = sq_side_cue),
+
+  draw_dot(c2[1], c2[2]),
+  draw_chevron(c2[1] - offset, c2[2], direction = "left"),
+  draw_chevron(c2[1] + offset, c2[2], direction = "left")
+)
+
+p_spatial_stroop_rev <- make_panel(spatial_stroop_rev_stimuli, "Accessory Spatial Stroop (cue first)",
+                                    fill1 = "grey80", fill2 = "grey80")
+
+p_spatial_stroop_rev
+```
+
+```{r}
+# -----------------------------------------------------------------
+# 11. Panel 7: Simon (reversed order)
+#     F1: fixation dot + red square to the left AND right
+#     F2: fixation dot + white square outline (cue)
+# -----------------------------------------------------------------
+
+simon_rev_stimuli <- list(
+  draw_dot(c1[1], c1[2]),
+  draw_square(c1[1] - offset, c1[2], colour = "red", fill = "red", side = sq_side),
+  draw_square(c1[1] + offset, c1[2], colour = "red", fill = "red", side = sq_side),
+
+  draw_dot(c2[1], c2[2]),
+  draw_square(c2[1] - offset, c2[2], colour = "white", fill = NA, side = sq_side_cue)
+)
+
+p_simon_rev <- make_panel(simon_rev_stimuli, "Accessory Simon (cue second)",
+                           fill1 = "grey80", fill2 = "grey80")
+
+p_simon_rev
+```
+
+```{r}
+ggsave("manuscript/figures/panel_spatial_stroop_rev.png",
+  plot = p_spatial_stroop_rev, width = 4.6, height = 4.6, dpi = 300, bg = "white"
+)
+
+ggsave("manuscript/figures/panel_simon_rev.png",
+  plot = p_simon_rev, width = 4.6, height = 4.6, dpi = 300, bg = "white"
 )
 ```
 

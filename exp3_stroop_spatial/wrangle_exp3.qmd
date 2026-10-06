@@ -795,7 +795,7 @@ deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, compatibility, soa) %>%
-  dplyr::summarise(
+  dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
     rt = quantile(rt, seq(.1, .9, by = .1))
   )
@@ -848,19 +848,19 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24,25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms","-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms","-250 ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "dashed", "twodash", "dotdash","solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_y_continuous(limits = c(-15, 15)) +
   xlim(250, 500) +
@@ -1015,19 +1015,19 @@ for (cs in 1:10) {
     c <- "incompatible"
   }
   if (cs == 7) {
-    s <- "-100 ms"
+    s <- "-150 ms"
     c <- "compatible"
   }
   if (cs == 8) {
-    s <- "-100 ms"
+    s <- "-150 ms"
     c <- "incompatible"
   }
   if (cs == 9) {
-    s <- "-200 ms"
+    s <- "-250 ms"
     c <- "compatible"
   }
   if (cs == 10) {
-    s <- "-200 ms"
+    s <- "-250 ms"
     c <- "incompatible"
   }
 
@@ -1055,18 +1055,18 @@ delta_hazard_functions <- hazard_functions %>%
     `0` = V1 - V3, # congruent - incongruent
     `50` = V5 - V7,
     `100` = V9 - V11,
-    `-100` = V13 - V15,
-    `-200` = V17 - V19,
+    `-150` = V13 - V15,
+    `-250` = V17 - V19,
     bin = c(1:12),
     se0 = sqrt(((V1 * (1 - V1)) / V2) + ((V3 * (1 - V3)) / V4)),
     se50 = sqrt(((V5 * (1 - V5)) / V6) + ((V7 * (1 - V7)) / V8)),
     se100 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
-    sem100 = sqrt(((V13 * (1 - V13)) / V14) + ((V15 * (1 - V15)) / V16)),
-    sem200 = sqrt(((V17 * (1 - V17)) / V18) + ((V19 * (1 - V19)) / V20))
+    sem150 = sqrt(((V13 * (1 - V13)) / V14) + ((V15 * (1 - V15)) / V16)),
+    sem250 = sqrt(((V17 * (1 - V17)) / V18) + ((V19 * (1 - V19)) / V20))
   ) %>%
-  select(bin, se0:sem200, `0`:`-200`) %>%
+  select(bin, se0:sem250, `0`:`-250`) %>%
   pivot_longer(
-    cols = `0`:`-200`,
+    cols = `0`:`-250`,
     names_to = "soa",
     values_to = "delta_h"
   ) %>%
@@ -1074,13 +1074,13 @@ delta_hazard_functions <- hazard_functions %>%
     se = ifelse(soa == "0", se0,
       ifelse(soa == "50", se50,
         ifelse(soa == "100", se100, 
-          ifelse(soa == "-100", sem100, sem200)
+          ifelse(soa == "-150", sem150, sem250)
         )
       )
     ),
     soa = factor(soa,
-      levels = c("0", "50", "100", "-100","-200"),
-      labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+      levels = c("0", "50", "100", "-150","-250"),
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
   ) %>%
   select(bin, soa, delta_h, se)
@@ -1112,19 +1112,19 @@ delta_hazard_plot <- delta_hazard_functions %>%
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24, 25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "dashed", "twodash", "dotdash","solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
   scale_y_continuous(limits = c(-0.12, 0.12), breaks = c(-0.12, 0, .12)) +
@@ -1181,6 +1181,91 @@ Combine delta and delta-hazard plots in 1 Figure.
 ggsave("exp3_stroop_spatial/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
+Create 1 Figure for positive SOAs according to format paper.
+
+
+
+```{r}
+#| label: combine-delta-data-pos
+combined_delta_df_pos <- bind_rows(
+  delta %>%
+    filter(soa %in% c("0 ms", "50 ms", "100 ms")) %>%
+    transmute(
+      measure = "Delta-quantile plot (ms)",
+      x = quantile_avg,
+      y = quantile_diff,
+      se = se.x,
+      soa
+    ),
+  delta_hazard_functions %>%
+    filter(soa %in% c("0 ms", "50 ms", "100 ms")) %>%
+    transmute(
+      measure = "Delta-hazard plot (\u0394 hazard)",
+      x = bin * 50,  # bin width = 50 ms in this experiment
+      y = delta_h,
+      se = se,
+      soa
+    )
+) %>%
+  mutate(
+    soa = factor(soa, levels = c("0 ms", "50 ms", "100 ms")),
+    measure = factor(measure, levels = c(
+      "Delta-quantile plot (ms)",
+      "Delta-hazard plot (\u0394 hazard)"
+    ))
+  )
+```
+
+
+```{r}
+#| label: combine-delta-plot-pos
+delta_plots_combined_pos <- combined_delta_df_pos %>%
+  ggplot(aes(x = x, y = y, color = soa, group = soa)) +
+  geom_hline(yintercept = 0, linetype = 3) +
+  geom_errorbar(
+    aes(ymin = y - se, ymax = y + se, color = soa),
+    width = 5, linewidth = 0.5, show.legend = FALSE
+  ) +
+  geom_line(aes(linetype = soa), linewidth = 1) +
+  geom_point(aes(shape = soa, fill = soa), color = "black", size = 3) +
+  scale_color_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]),
+    labels = c("0 ms", "50 ms", "100 ms")
+  ) +
+  scale_fill_manual(
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]),
+    labels = c("0 ms", "50 ms", "100 ms")
+  ) +
+  scale_shape_manual(
+    values = c(21, 22, 23),
+    labels = c("0 ms", "50 ms", "100 ms")
+  ) +
+  scale_linetype_manual(
+    values = c("solid", "dashed", "twodash"),
+    labels = c("0 ms", "50 ms", "100 ms")
+  ) +
+  scale_x_continuous(breaks = seq(50, 600, 50), limits = c(50, 600)) +
+  labs(x = "time (ms)", y = NULL, color = "SOA", fill = "SOA", shape = "SOA", linetype = "SOA") +
+  facet_wrap(~measure, scales = "free", nrow = 1) +
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(angle = 90),
+    legend.position = "bottom",
+    panel.border = element_rect(colour = "grey20", fill = NA, linewidth = 0.5)
+  ) +
+  guides(
+    color = guide_legend(override.aes = list(size = 3)),
+    linetype = guide_legend(override.aes = list(linewidth = 0.75))
+  )
+
+delta_plots_combined_pos
+```
+
+```{r}
+#| label: save-plot-combined-pos
+#| eval: false
+ggsave("exp3_stroop_spatial/figures/delta_plots_combined_pos.png", width = 14, height = 8, dpi = 400)
+```
 
 
 # 9. Delta-hazard functions per subject

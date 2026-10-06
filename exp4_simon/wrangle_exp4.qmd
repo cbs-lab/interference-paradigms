@@ -1426,6 +1426,9 @@ ggsave("exp4_simon/figures/delta_plots_combined_pos.png", width = 14, height = 8
 ```
 
 
+
+
+
 # 9. Delta-hazard functions per subject
 
 ## Collect hazard functions per subject

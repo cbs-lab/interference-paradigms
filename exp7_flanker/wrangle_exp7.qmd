@@ -695,7 +695,7 @@ anchor_df <- range_df %>%
   tidyr::pivot_longer(cols = c(x_pos, x_neg), values_to = "x", names_to = NULL) %>%
   tidyr::pivot_longer(cols = c(y_pos, y_neg), values_to = "y", names_to = NULL)
 
-ggplot(df_diff, aes(
+phaseplot <- ggplot(df_diff, aes(
   x = diff_hazard, y = diff_ca,
   xend = xend, yend = yend,
   color = time_ms,          # <- legend now shows ms
@@ -715,8 +715,47 @@ ggplot(df_diff, aes(
     title = "Trajectory of congruent − incongruent hazard/CA difference, by SOA"
   ) +
   theme_minimal()
+
+phaseplot
 ```
 
+```{r}
+phaseplot <- ggplot(df_diff, aes(
+  x = diff_hazard, y = diff_ca,
+  xend = xend, yend = yend,
+  color = time_ms,
+  group = condition1
+)) +
+  geom_blank(data = anchor_df, aes(x = x, y = y), inherit.aes = FALSE) +
+  geom_segment(linewidth = 1) +
+  geom_point(size = 1.5) +
+  geom_text(aes(label = time_ms), size = 2.5, vjust = -0.8, show.legend = FALSE) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  geom_vline(xintercept = 0, color = "red", linetype = "dotted", linewidth = 0.8) +
+  scale_color_viridis_c(name = "time (ms)") +
+  facet_wrap(~condition1, scales = "free") +
+  labs(
+    x = "hazard difference (congruent − incongruent)",
+    y = "CA difference (congruent − incongruent)",
+    title = "Trajectory of congruent − incongruent hazard/CA difference, by SOA"
+  ) +
+  theme_minimal() +
+  theme(
+    strip.text = element_text(size = 14, face = "bold")
+  )
+
+phaseplot
+```
+
+
+
+```{r}
+#| label: save-phase-plot
+#| eval: false
+ggsave("exp7_flanker/figures/phase_plot.png",
+  width = 14, height = 10, dpi = 400
+)
+```
 
 
 ### Life tables for aggregated data
@@ -2745,7 +2784,7 @@ ggsave("exp7_flanker/figures/means_flanker.png", width = 14, height = 10, dpi = 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+#  filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
   dplyr::reframe(
     rt = quantile(rt, seq(.1, .9, by = .1)),

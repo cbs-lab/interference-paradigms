@@ -1444,26 +1444,26 @@ p_direction_second_ca <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
 
-table <- epreds_grand_diffs_soa %>%
+table2 <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second_ca, by = c("timebin", "contrast2"))
 
-head(table)
+head(table2)
 ```
 
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp4_simon/figures/table_simon_effects_soas_80_90CI_ca.csv")
+write_csv(table2, file = "exp4_simon/figures/table_simon_effects_soas_80_90CI_ca.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
+kable(table2, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
 ```
 
 Plot.
@@ -1492,6 +1492,66 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 
 p11
 ```
+
+Extract specific bins..
+
+Select rows from table and table2.
+
+```{r}
+# ---- 1. Define your example requests here ----
+# For `table`: specify soa + timebin_ms (contrast is fixed at "congr-incongr")
+# For `table2`: specify contrast2 + timebin_ms (contrast is fixed too, check your table2 levels)
+# Leave the irrelevant column NA for each row.
+
+examples <- tibble::tribble(
+  ~source,   ~soa,     ~contrast2, ~timebin_ms,
+  # effect is present
+  "table",   "-150 ms",  NA,         6, # 300
+  "table",   "-150 ms",  NA,         7,
+  "table",   "-150 ms",  NA,         8,
+  "table",   "-250 ms",  NA,         6,
+  "table",   "-250 ms",  NA,         7,
+  "table",   "-250 ms",  NA,         8,
+  # effect is larger for lower SOA
+  "table2",   NA, "-150vs-250",        7
+  )
+
+# ---- 2. Convert requested ms back to the bin index used in your tables ----
+# (matches how you generated ms labels: round(timebin * 33.333))
+examples <- examples %>%
+  dplyr::mutate(timebin = round(timebin_ms * 50.0))
+
+# ---- 3. Extraction function ----
+extract_row <- function(source, soa, contrast2, timebin, timebin_ms) {
+  if (source == "table") {
+    table %>%
+      dplyr::filter(soa == !!soa, timebin == !!timebin) %>%
+      dplyr::mutate(source = "table", requested_ms = timebin_ms, .before = 1)
+  } else if (source == "table2") {
+    table2 %>%
+      dplyr::filter(contrast2 == !!contrast2, timebin == !!timebin) %>%
+      dplyr::mutate(source = "table2", requested_ms = timebin_ms, .before = 1)
+  } else {
+    stop("source must be 'table' or 'table2'")
+  }
+}
+
+# ---- 4. Run across all requested examples and combine ----
+examples_extracted <- purrr::pmap_dfr(
+  examples %>% dplyr::select(source, soa, contrast2, timebin, timebin_ms),
+  extract_row
+)
+
+examples_extracted %>%
+  dplyr::filter(.width == .9) %>%
+  dplyr::mutate(timebin_ms = round(as.numeric(as.character(timebin)) * 33.333)) %>%
+  dplyr::select(-timebin, -requested_ms, -source, -contrast, -.width) %>%
+  dplyr::relocate(timebin_ms, .before = 1) %>%
+  dplyr::relocate(contrast2, .after = diff) %>%
+  dplyr::relocate(diff2, .after = contrast2) %>%
+  print(n = 22)
+  
+``` 
 
 
 
@@ -1841,4 +1901,94 @@ ggsave("exp4_simon/figures/model_delta_simon_ca_soa_exp4_80_90CI_ca.png", width 
 ggsave("exp4_simon/figures/model_results_80_90CI_ca.png", width = 20, height = 14, dpi = 400)
 ```
 
+Create 1 plot for the negative SOAs -150 and -250 ms
+
+```{r}
+#| label: neg-soa-first-level-plot
+p_neg_top <- ggplot(
+  epreds_grand_diffs %>% filter(soa %in% c("-150 ms", "-250 ms")),
+  aes(x = timebin, y = diff, fill = contrast)
+) +
+  stat_lineribbon(
+    alpha = 0.4,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_summary %>%
+      filter(soa %in% c("-150 ms", "-250 ms")) %>%
+      filter(.width == .9) %>%
+      filter(significant),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0.,
+      y = 0.99, yend = 0.99,
+      color = contrast
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-.25, 1)) +
+  scale_x_discrete(labels = c(1:12) * 50, breaks = 1:12) +
+  scale_fill_manual(values = c("#7570B3FF")) +
+  scale_color_manual(values = c("#7570B3FF")) +
+  guides(color = "none", fill = "none") +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "Simon effect in ca") +
+  facet_wrap(~soa, nrow = 1)
+
+p_neg_top
+```
+
+```{r}
+#| label: neg-soa-second-level-plot
+p_neg_bottom <- ggplot(
+  epreds_grand_diffs_soa %>% filter(contrast2 == "-150vs-250"),
+  aes(x = timebin, y = diff2, fill = contrast2)
+) +
+  stat_lineribbon(
+    alpha = 0.4,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_soa_summary %>%
+      filter(contrast2 == "-150vs-250") %>%
+      filter(.width == .9) %>%
+      filter(significant),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = 0.99, yend = 0.99,
+      color = contrast2
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-1, 1)) +
+  scale_x_discrete(labels = c(1:12) * 50, breaks = 1:12) +
+  scale_fill_manual(values = c("#999999")) +
+  scale_color_manual(values = c("#999999")) +
+  guides(color = "none", fill = "none") +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "difference in Simon effect") +
+  facet_wrap(~contrast2, nrow = 1)
+
+p_neg_bottom
+```
+
+```{r}
+#| label: combine-neg-soa-plots
+p_neg_combined <- (p_neg_top + p_neg_bottom) +
+  plot_annotation(tag_levels = "A") +
+  theme(legend.position = "bottom")
+
+p_neg_combined
+```
+
+```{r}
+ggsave("exp4_simon/figures/model_results_negative_soas_80_90CI_ca.png", width = 16, height = 6, dpi = 400)
+```
 
