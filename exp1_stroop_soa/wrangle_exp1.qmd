@@ -1172,14 +1172,6 @@ delta_hazard_functions <- delta_hazard_functions %>%
 ```{r}
 #| label: combine-delta-data
 combined_delta_df <- bind_rows(
-  delta %>%
-    transmute(
-      measure = "Delta-quantile plot (ms)",
-      x = quantile_avg,
-      y = quantile_diff,
-      se = se.x,
-      soa
-    ),
   delta_hazard_functions %>%
     transmute(
       measure = "Delta-hazard plot (\u0394 hazard)",
@@ -1187,11 +1179,19 @@ combined_delta_df <- bind_rows(
       y = delta_h,
       se = se,
       soa
+    ),
+  delta %>%
+    transmute(
+      measure = "Delta-quantile plot (ms)",
+      x = quantile_avg,
+      y = quantile_diff,
+      se = se.x,
+      soa
     )
 ) %>%
   mutate(measure = factor(measure, levels = c(
-    "Delta-quantile plot (ms)",
-    "Delta-hazard plot (\u0394 hazard)"
+     "Delta-hazard plot (\u0394 hazard)",
+     "Delta-quantile plot (ms)"
   )))
 ```
 
