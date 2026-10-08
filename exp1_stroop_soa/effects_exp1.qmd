@@ -1493,7 +1493,7 @@ p13 <- ggplot(epreds_grand_diffs_ci, aes(
     data = epreds_grand_diffs_ci_summary %>%
       filter(.width == .9) %>%
       filter(significant) %>%
-      mutate(seg_y = 0.38 - (as.numeric(soa) - 1) * 0.03),  # one row per SOA
+      mutate(seg_y = 0.26  +(as.numeric(soa) - 1) * 0.03),  # one row per SOA
     aes(
       x = as.numeric(timebin) - 0.9,
       xend = as.numeric(timebin) + 0,
@@ -1504,7 +1504,7 @@ p13 <- ggplot(epreds_grand_diffs_ci, aes(
     inherit.aes = FALSE
   ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.3, 0.4)) +
+  scale_y_continuous(limits = c(-0.16, 0.4)) +
   scale_x_discrete(labels = c(4:10) * 50, breaks = 4:10) +
   scale_fill_manual(values = my_colors_soa) +
   scale_color_manual(values = my_colors_soa) +
@@ -1515,7 +1515,7 @@ p13
 ```
 
 ```{r save-contrast-segment, eval=F}
-ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1_90CI.png", width = 12, height = 6, dpi = 400)
+ggsave("exp1_stroop_soa/figures/model_delta_hazard_exp1_90CI.png", width = 12, height = 12, dpi = 400)
 ```
 
 ## Second-level contrasts
