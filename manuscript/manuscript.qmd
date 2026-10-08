@@ -284,9 +284,11 @@ There is a profound difference in the shapes of the delta-quantile and delta-haz
 
 #### Inferential statistics
 
-For inferential statistics, data were analyzed using Bayesian generalized mixed effects regression models with the *brms* package [@burknerbrms]. We fitted discrete-time hazard models to the RT data, and in Experiments 2 and 3 also conditional accuracy models to the timed accuracy data. Because we do not want to make assumptions about how the hazard of response occurrence (or conditional accuacy) changes over time, we fitted a regression model to the data that specifies an intercept for each combination of time bin, conflict condition, and SOA, and each intercept was allowed to vary across participants. 
+For inferential statistics, data were analyzed using Bayesian generalized mixed effects regression models with the *brms* package [@burknerbrms]. We fitted discrete-time hazard models to the RT data, and in Experiments 2 and 3 also conditional accuracy models to the timed accuracy data. Because we do not want to make assumptions about how the hazard of response occurrence (or conditional accuacy) changes over time, we fitted a regression model to the data that specifies an intercept for each combination of time bin, conflict condition, and SOA, and each intercept was allowed to vary across participants.
 
-For each Experiment, a first set of contrasts was defined to estimate the conflict effect in hazard (or conditional accuracy) at the group level, per SOA and time bin (congruent/compatible minus incongruent/incompatible). A second set of contrasts was defined to estimate the difference in conflict effect strength between pairs of (consecutive) SOA conditions, per time bin. Following an estimation approach, we judge each contrast estimate by its direction (sign), its strength (magnitude), its precision (credible interval width), and the proportion of the posterior distribution falling above or below zero, rather than only by whether the interval happens to exclude zero. All contrast effects are reported as median point estimates, and their effect sizes with 90% credible intervals.
+Rather than testing whether effects are significantly different from zero, our goal was to estimate the direction, magnitude, and precision of each population-level contrast per time bin, using hierarchical models that account for the nesting of trials within participants and stabilize noisy bin-specific estimates through partial pooling.
+
+For each Experiment, a first set of contrasts was defined to estimate the conflict effect in hazard (or conditional accuracy) at the group level, per SOA and time bin (congruent/compatible minus incongruent/incompatible). A second set of contrasts was defined to estimate the difference in conflict effect strength between pairs of (consecutive) SOA conditions, per time bin. Specifically, we judge each contrast estimate by its direction (sign), its strength (magnitude), its precision (credible interval width), and the proportion of the posterior distribution falling above or below zero, rather than only by whether the interval happens to exclude zero. As preregistered, all contrast effects are reported as median point estimates, and their effect sizes with 90% credible intervals.
 
 ### Sample size determination
 
@@ -421,7 +423,7 @@ In the first practise block, 40 go-trials were presented to practise the primary
 # Results
 
 For Experiment 1A we first visualize the descriptive distributions (hazard and conditional accuracy functions) to orient the reader and identify spurious outliers. Next, we visually test our first research question (RQ1) on time-locking by visualizing the sample-based delta-hazard functions for each SOA (see @fig-intro-predictions, top); we also visualize the currently popular delta-quantile functions to illustrate what information the latter is generally hiding. Finally, we report the inferential results in relation to RQ1. For all subsequent experiments, due to space constraints, we only report the key results for each RQ that is tested in the main text (see @tbl-intro).
-For completeness and transparency, however, more results are reported in the Supplementary Material, and all results are reproducible. The Results for each Experiment ends with a short discussion section. In the General Discussion, we comment on the answers to our main research questions (RQ1 and RQ2).
+For completeness and transparency, however, more results are reported in the Supplementary Material, and all results are reproducible. Each Experiment's Results section ends with a short discussion section. In the General Discussion, we comment on our main research questions (RQ1 and RQ2).
 Note that we refer to a bin by its upper bound.
 
 ## Experiment 1A
@@ -460,9 +462,9 @@ knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_aggregated_N20_no
 
 To visually test RQ1, the left panel in @fig-delta1 shows the delta-hazard function for each SOA, which respects the actual elapsed clock time from color onset. In general, the Stroop effect remains close to zero until it suddenly emerges for negative SOAs, peaks within about 100 ms, and then declines and even reverses (turns negative) when the word is pre-exposed. Crucially, if the delta-hazard estimate in bin 400 for SOA 0 ms would have shown a somewhat larger positive value, this would have constituted a descriptive pattern consistent with our preregistered hypothesis of perfect time-locking of the conflict effect to irrelevant feature appearance, with the Stroop effect emerging in bin 400 for SOA 0 ms, bin 350 for SOA -50 ms, and bin 300 for SOA -100 ms -- a one-bin (50 ms) shift for each 50 ms increment of word pre-exposure. 
 
-Our findings reveal two other patterns on which we were agnostic. First, the delta-hazard peak also seems to be time-locked to irrelevant feature onset when the external offset is 100 ms or less: it occurs at successively later bins as pre-exposure duration decreases. The largest peak, at bin 350 (delta-hazard ≈ .18), occurs for SOA -200 ms; a smaller peak, also at bin 350 (delta-hazard ≈ .10), occurs for SOA -100 ms; a still smaller peak, at bin 400 (delta-hazard ≈ .07), occurs for SOA -50 ms; and for SOA 0 ms, delta-hazard remains close to zero throughout, with only a modest rise around bin 450 (delta-hazard ≈ .03). Second, between approximately 500 and 600 ms, delta-hazard dips below zero for the negative SOAs, indicating a reversal in which incongruent trials briefly show a higher hazard than congruent trials among the slowest responses (i.e., for waiting times above 500 ms). Note that a similar reversal is visible in the conditional accuracy functions in @fig-agg1.
+Our findings reveal two other patterns on which we were agnostic. First, the delta-hazard peak also seems to be time-locked to irrelevant feature onset when the external offset is 100 ms or less: it occurs at successively later bins as pre-exposure duration decreases. The largest peak, at bin 350 (delta-hazard ≈ .18), occurs for SOA -200 ms; a smaller peak, also at bin 350 (delta-hazard ≈ .10), occurs for SOA -100 ms; a still smaller peak, at bin 400 (delta-hazard ≈ .07), occurs for SOA -50 ms; and for SOA 0 ms, delta-hazard remains close to zero throughout, with only a modest rise around bin 450 (delta-hazard ≈ .03). Second, between approximately 500 and 600 ms, delta-hazard dips below zero for the negative SOAs, indicating a reversal in which incongruent trials show a higher hazard than congruent trials among the slowest responses (i.e., for waiting times above 500 ms). Note that a similar late reversal is visible in the conditional accuracy functions in @fig-agg1.
 
-The currently popular delta(-quantile) plot is presented in panel B and displays a fundamentally different pattern. According to this approach, the Stroop effect remains close to zero across the whole quantile range for SOA 0 ms, while for the negative SOAs, the Stroop effect increases steadily and roughly monotonically with RT quantile. In the Methods section we explain how quantiles are based on a cumulative measure, while hazard estimates reveal the time-bin-specific information about response occurrence.
+Panel B displays the delta(-quantile) plot which is the currently favoured approach to study the time course of conflict effects. The delta-quantile plot displays a fundamentally different pattern for the negative SOAs: the Stroop effect increases steadily and roughly monotonically with RT quantile, with larger starting values for longer pre-exposures of the word. In the Methods section we explain how the irregularly-spaced quantiles are based on a cumulative measure, while the regularly-spaced hazard estimates reveal bin-specific information about response occurrence.
 
 ```{r}
 #| label: fig-delta1
@@ -479,11 +481,68 @@ knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
 To estimate the conflict effect per SOA and time bin at the population level, while accounting for the nesting of trials within participants, we selected a bin width of 50 ms and a 150–500 ms analysis window (7 bins), and fitted a Bayesian hierarchical discrete-time hazard model.
 
 #### RQ1: time-locking of Stroop effect
+@fig-model1a shows that the model-based Stroop effects increase with increasing word pre-exposure times, in bins 300, 350, and 400.
+
+
 
 <!--Right now, I would say, these effects are reasonably precisely estimated, but many of them overlap with zero and we would conclude no clear difference between conditions.
 Then, if the direction of such small differences is in the predicted direction of a pre-registered hypothesis, one could say something about the possibility of small effects, which would need further investigation in the future.-->
 
-As shown in panel A in @fig-model1a, at SOA 0 ms, point estimates stay small in magnitude throughout the window (|diff| ≤ .04), with credible interval widths of .11-.15 from bin 350 onward. The posterior probability of a positive effect stays close to chance for most of the window, rising somewhat to `r get_p_1a(450, "0 ms")` at bin 450 (`r fmt_effect_1a(450, "0 ms")`) -- indicating a moderate lean toward a positive effect at this bin despite the interval spanning zero.
+```{r}
+#| label: fig-model1a
+#| fig-cap: Model-based hazard contrasts in Experiment 1A, estimating the Stroop effect per SOA and time bin. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0. 
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../exp1_stroop_soa/figures/model_delta_hazard_exp1_90CI.png")
+```
+
+To evaluate RQ1 using inferential statistics, @tbl-contrasts lists three sets of critical contrasts (ignoring SOA -200 ms). First, is the Stroop effect present in the critical bins (400, 350, and 300 for SOAs 0, -50, and -100 ms, respectively)? Contrast 1 shows that ...
+
+
+```{r}
+#| label: tbl-examples1a
+#| tbl-cap: Selected model-based estimates of the Stroop congruency effect (congruent minus incongruent) in Experiment 1A.
+#| echo: false
+
+examples_1a <- readr::read_csv("../exp1_stroop_soa/tables/examples_exp1a.csv",
+                               show_col_types = FALSE)
+
+examples_1a_tbl <- examples_1a %>%
+  dplyr::mutate(
+    Estimate      = sprintf("%.3f", estimate),
+    `90% CrI`     = sprintf("[%.3f, %.3f]", lower, upper),
+    `p(positive)` = sprintf("%.2f", p_positive)
+  ) %>%
+  dplyr::select(
+    Pattern = pattern, Comparison = comparison, `Bin (ms)` = timebin_ms,
+    Estimate, `90% CrI`, `p(positive)`
+  )
+
+tinytable::tt(
+  examples_1a_tbl,
+  notes = "Note. Estimates are posterior medians of the difference in predicted hazard for the average participant, with 90% credible intervals. Bins are labelled by their upper bound. Comparisons such as 0vs50 refer to the difference in Stroop effect between SOA 0 ms and SOA -50 ms."
+) |>
+  tinytable::style_tt(fontsize = 0.85) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.8)
+```
+
+
+
+
+Second, between consecutive SOAs, is the Stroop effect larger for the longer exposure duration in the critical bin?
+
+Third, is the Stroop effect absent in the bins preceding the critial bins?
+
+
+
+
+contrasts estimating the Stroop effect in the bins identified as relavant 
+
+, at SOA 0 ms, point estimates for the Stroop effect stay small in magnitude throughout the window (|diff| ≤ .04), with credible interval widths of .11-.15 from bin 350 onward. 
+
+The posterior probability of a positive effect stays close to chance for most of the window, rising somewhat to `r get_p_1a(450, "0 ms")` at bin 450 (`r fmt_effect_1a(450, "0 ms")`) -- indicating a moderate lean toward a positive effect at this bin despite the interval spanning zero.
 
 At SOA -50 ms, estimates remain small until bin 350 (`r fmt_effect_1a(350, "-50 ms")`), keep rising to a moderate magnitude at bin 400 (`r fmt_effect_1a(400, "-50 ms")`), before returning to small, uncertain estimates from bin 450 onward (p(positive) ≈ `r get_p_1a(450, "-50 ms")`-`r get_p_1a(500, "-50 ms")`).
 
@@ -504,16 +563,6 @@ We note that the descriptive pattern in bins 200-250 for SOA -200 ms described a
 As shown in panel B in @fig-model1a, across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level intervals at the same bins, for the overall Stroop, facilitation, and interference effects. Regarding the overall Stroop effect, the 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). 
 
 Full numeric values for both the per-SOA and SOA-difference contrasts, for the overall Stroop, facilitation, and interference effects, are reported in the Supplementary Material (sections B.1 to B.6).
-
-```{r}
-#| label: fig-model1a
-#| fig-cap: Model-based hazard contrasts in Experiment 1A. (A) Stroop (congruency, facilitation, interference) effects per SOA and time bin. (B) Comparing Stroop effects between SOAs per time bin. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0. 
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../exp1_stroop_soa/figures/model_results_80_90CI.png")
-```
 
 ### Discussion
 
