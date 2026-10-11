@@ -1170,6 +1170,11 @@ delta_hazard_functions <- delta_hazard_functions %>%
 ```
 
 ```{r}
+saveRDS(delta_hazard_functions, "exp1_stroop_soa/data/delta_hazard_empirical_exp1.rds")
+```
+
+
+```{r}
 #| label: combine-delta-data
 combined_delta_df <- bind_rows(
   delta_hazard_functions %>%

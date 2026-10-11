@@ -29,8 +29,8 @@ theme settings for ggplot
 theme_set(
   theme_bw() +
     theme(
-      text = element_text(size = 21, face = "bold"),
-      title = element_text(size = 21, face = "bold"),
+      text = element_text(size = 24, face = "bold"),
+      title = element_text(size = 24, face = "bold"),
       legend.position = "bottom"
     )
 )
@@ -213,7 +213,7 @@ p12 <- (p1 + p2) +
     axes = "collect"
   ) +
   plot_annotation(
-  title    = "RQ1: The conflict effect is time-locked to",
+  title    = "RQ1: Is the conflict effect time-locked to ...?",
  # subtitle = "(Solid = predicted, dashed = unknown)",
   #caption  = "Note: relevant-feature panel shows complete overlap across SOAs",
   tag_levels = "A"  # labels panels as A, B for figure captions
@@ -337,7 +337,7 @@ p34 <- (p3 + p4) +
     axes = "collect"
   ) +
   plot_annotation(
-  title    = "RQ2: Premature response activation is",
+  title    = "RQ2: Is premature response activation ...?",
   #subtitle = "(Solid = predicted, dashed = unknown)",
   #caption  = "Note: relevant-feature panel shows complete overlap across SOAs",
   tag_levels = "A"  # labels panels as A, B for figure captions
@@ -352,18 +352,6 @@ p34
 
 
 ```{r}
-#p13_left <- (p13.4 / p13.5) +
-#  plot_layout(guides = "collect", axes = "collect")
-
-#p13_right <- (p13.1 / p13.2) +
-#  plot_layout(guides = "collect", axes = "collect")
-
-# Combine the two columns side by side
-#p_final <- (p12 / p34) +
-##  plot_annotation(tag_levels = list(c("A", "B", "C", "D"))) &
-#  theme(plot.tag = element_text(size = 22))
-
-#p_final
 
 library(patchwork)
 

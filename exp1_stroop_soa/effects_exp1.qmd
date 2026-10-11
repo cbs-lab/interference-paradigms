@@ -1592,6 +1592,180 @@ ggsave("exp1_stroop_soa/figures/model_delta_hazard_soa_exp1_80_90CI.png", width 
 ggsave("exp1_stroop_soa/figures/model_results_90CI_4panels.png", width = 14, height = 10, dpi = 400)
 ```
 
+## Combine sample- and model-based delta-hazard plots
+
+```{r}
+# ---- data ----
+soa_levels <- c("0 ms", "-50 ms", "-100 ms", "-200 ms")
+
+emp <- readRDS("exp1_stroop_soa/data/delta_hazard_empirical_exp1.rds") %>%
+  mutate(
+    time_ms = bin * 50,
+    soa = factor(soa, levels = soa_levels)
+  ) %>%
+  filter(time_ms >= 200) %>%
+  filter(time_ms <= 500)
+
+mod <- epreds_grand_diffs_ci_summary %>%
+  filter(.width == .9) %>%
+  mutate(
+    time_ms = as.numeric(as.character(timebin)) * 50,
+    soa = factor(soa, levels = soa_levels)
+  )
+
+# shared axis settings, so both panels are directly comparable
+x_scale <- scale_x_continuous(breaks = seq(200, 500, 50), limits = c(175, 510))
+y_scale <- scale_y_continuous(limits = c(-0.13, 0.35))
+
+# one shape per SOA (solid shapes, no outline)
+my_shapes_soa <- c(
+  "0 ms"    = 16,  # circle
+  "-50 ms"  = 15,  # square
+  "-100 ms" = 17,  # triangle
+  "-200 ms" = 18   # diamond
+)
+
+# ---- left: sample-based delta-hazard ----
+p_left <- ggplot(emp, aes(x = time_ms, y = delta_h,
+                          color = soa, shape = soa, group = soa)) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_errorbar(aes(ymin = delta_h - se, ymax = delta_h + se),
+                width = 8, linewidth = 0.5, show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  scale_color_manual(values = my_colors_soa) +
+  scale_shape_manual(values = my_shapes_soa) +
+  x_scale + y_scale +
+  labs(x = "time bin (upper bound in ms)", y = "Stroop effect in hazard",
+       title = "Sample-based", color = "SOA", shape = "SOA") +
+  theme(axis.text.x = element_text(angle = 90))
+
+# grey area: adjust these values (x in ms, y in delta-hazard units)
+rect_xmin <- 240
+rect_xmax <- 410
+rect_ymin <- -0.04
+rect_ymax <- 0.055
+
+# ---- left: sample-based delta-hazard ----
+p_left <- ggplot(emp, aes(x = time_ms, y = delta_h,
+                          color = soa, shape = soa, group = soa)) +
+  annotate("rect",
+           xmin = rect_xmin, xmax = rect_xmax,
+           ymin = rect_ymin, ymax = rect_ymax,
+           fill = "grey85", alpha = 0.5) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_errorbar(aes(ymin = delta_h - se, ymax = delta_h + se),
+                width = 8, linewidth = 0.5, show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  scale_color_manual(values = my_colors_soa) +
+  scale_shape_manual(values = my_shapes_soa) +
+  x_scale + y_scale +
+  labs(x = "time bin (upper bound in ms)", y = "Stroop effect in hazard",
+       title = "Sample-based", color = "SOA", shape = "SOA") +
+  theme(axis.text.x = element_text(angle = 90))
+
+# ---- right: model-based delta-hazard ----
+p_right <- ggplot(mod, aes(x = time_ms, y = diff,
+                           color = soa, fill = soa, shape = soa)) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
+              show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  geom_segment(
+    data = mod %>%
+      filter(significant) %>%
+      mutate(seg_y = 0.26 + (as.numeric(soa) - 1) * 0.03),
+    aes(x = time_ms - 45, xend = time_ms, y = seg_y, yend = seg_y, color = soa),
+    linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
+  ) +
+  scale_color_manual(values = my_colors_soa) +
+  scale_fill_manual(values = my_colors_soa) +
+  scale_shape_manual(values = my_shapes_soa) +
+  guides(fill = "none") +
+  x_scale + y_scale +
+  labs(x = "time bin (upper bound in ms)", y = "Stroop effect in hazard",
+       title = "Model-based", color = "SOA", shape = "SOA") +
+  theme(axis.text.x = element_text(angle = 90))
+
+# ---- combine ----
+p_emp_mod <- (p_left | p_right) +
+  plot_layout(guides = "collect", axes = "collect") +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom")
+
+p_emp_mod
+```
+
+```{r}
+ggsave("exp1_stroop_soa/figures/delta_hazard_empirical_vs_model_exp1.png",
+       plot = p_emp_mod, width = 16, height = 7, dpi = 400)
+```
+
+
+old..
+
+```{r}
+# empirical delta-hazard (congruent minus incongruent), from the wrangle script
+emp <- readRDS("exp1_stroop_soa/data/delta_hazard_empirical_exp1.rds") %>%
+  mutate(
+    time_ms = bin * 50,
+    soa = factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms"))
+  ) %>%
+  filter(time_ms >= 200)
+
+# model-based delta-hazard (posterior median and 90% CrI)
+mod <- epreds_grand_diffs_ci_summary %>%
+  filter(.width == .9) %>%
+  mutate(
+    time_ms = as.numeric(as.character(timebin)) * 50,
+    soa = factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms"))
+  )
+
+p_emp_mod <- ggplot() +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  # model: 90% credible interval and posterior median
+  geom_ribbon(
+    data = mod,
+    aes(x = time_ms, ymin = .lower, ymax = .upper, fill = soa),
+    alpha = 0.25
+  ) +
+  geom_line(data = mod, aes(x = time_ms, y = diff, color = soa), linewidth = 1) +
+  # bars for bins where the 90% CrI excludes zero
+  geom_segment(
+    data = mod %>% filter(significant),
+    aes(x = time_ms - 45, xend = time_ms, y = 0.25, yend = 0.25, color = soa),
+    linewidth = 1.5
+  ) +
+  # empirical: sample-based delta-hazard +/- 1 SE
+  geom_errorbar(
+    data = emp,
+    aes(x = time_ms, ymin = delta_h - se, ymax = delta_h + se, color = soa),
+    width = 8, linewidth = 0.5
+  ) +
+  geom_point(
+    data = emp,
+    aes(x = time_ms, y = delta_h, fill = soa),
+    shape = 21, color = "black", size = 2.5
+  ) +
+  scale_color_manual(values = my_colors_soa) +
+  scale_fill_manual(values = my_colors_soa) +
+  scale_x_continuous(breaks = seq(200, 600, 50)) +
+  scale_y_continuous(limits = c(-0.25, 0.27)) +
+  labs(
+    x = "time bin (upper bound in ms)",
+    y = "Stroop effect in hazard",
+    color = "SOA", fill = "SOA"
+  ) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  facet_wrap(~soa, nrow = 1)
+
+p_emp_mod
+```
+
+
+
 
 
 old plots with fac and interference...

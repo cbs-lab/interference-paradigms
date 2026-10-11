@@ -158,8 +158,8 @@ methods_table <- data.frame(
   Exp = c("1A", "1B", "1C", "2", "3", "4", "5"),
   Name       = c("Stroop-soa1", "Stroop-deadline", "Stroop-soa2", "Spatial Stroop (A)", "Simon (A)", "Flanker", "Stop-signal"),
   N     = c(20, 20, 20, 20, 20, 10, 20),
-  RM = c(200,200,200,300,300,600,300),
-  RQs = c("1","3","1","1&2","1&2", "1","4"),
+  RM = c("200","208","200","216","216","480","1200/200"),
+  RQs = c("1","-","1","1&2","1&2", "1","1+"),
   SOAs       = c("0/-50/-100/-200",
                  "0",
                  "0/-33/-67/-100",
@@ -177,9 +177,9 @@ methods_table$Deadline <- gsub("/", "/\u200b", methods_table$Deadline)
 
 tinytable::tt(
   methods_table,
-width = c(0.05, 0.20, 0.04, 0.05, 0.05, 0.16, 0.13, 0.16, 0.16),
+width = c(0.05, 0.19, 0.04, 0.06, 0.05, 0.16, 0.13, 0.16, 0.16),
 # digits = 2,
-  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Research question (RQ) 1 about time-locking of the conflict effect is studied in all Experiments except 1B and 5. Experiment 1B is a follow-up on 1A and tests response deadline effects (RQ3). Experiment 1C is a replication of 1A using a different response deadline and different SOA values.  Experiment 5 was added to test for time-locking of the suppression effect (RQ4). Note that arrow direction and stop-signal onset are the relevant and irrelevant feature, respectively, for the primary task: respond to arrow direction; For the secondary task in the stop-signal task - suppress any response when detecting the stop-signal -, the stop-signal is relevant and the arrow direction irrelevant. RQ2 about active suppression versus passive decay is studied directly in Experiments 2 and 3. N: number of participants. RM: number of repeated measures per condition. RQs: research questions tested in each Experiment (see also Figure 1). A: We used an accessory-stimulus version for this task (see Figure 2)."
+  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Our first research question (RQ 1) about time-locking of the conflict effect is studied in all Experiments except 1B and 5. Experiment 1B is a follow-up on 1A and tests response deadline effects. Experiment 1C is a replication of 1A using a different response deadline and different SOA values.  Experiment 5 was added to test for time-locking of the suppression effect (RQ 1b). Note that arrow direction and stop-signal onset are the relevant and irrelevant feature, respectively, for the primary task: respond to arrow direction; For the secondary task in the stop-signal task - suppress any response when detecting the stop-signal -, the stop-signal is relevant and the arrow direction irrelevant. 1200 repeated measures were collected for target-only trials, and 200 for each target-stopsignal SOA. RQ2 about active suppression versus passive decay is studied directly in Experiments 2 and 3. N: number of participants. RM: number of repeated measures per condition. RQs: research questions tested in each Experiment (see also Figure 1). A: We used an accessory-stimulus version for this task (see Figure 2)."
 ) |> tinytable::style_tt(align = "llcccllll",fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
@@ -422,19 +422,19 @@ In the first practise block, 40 go-trials were presented to practise the primary
 
 # Results
 
-For Experiment 1A we first visualize the descriptive distributions (hazard and conditional accuracy functions) to orient the reader and identify spurious outliers. Next, we visually test our first research question (RQ1) on time-locking by visualizing the sample-based delta-hazard functions for each SOA (see @fig-intro-predictions, top); we also visualize the currently popular delta-quantile functions to illustrate what information the latter is generally hiding. Finally, we report the inferential results in relation to RQ1. For all subsequent experiments, due to space constraints, we only report the key results for each RQ that is tested in the main text (see @tbl-intro).
-For completeness and transparency, however, more results are reported in the Supplementary Material, and all results are reproducible. Each Experiment's Results section ends with a short discussion section. In the General Discussion, we comment on our main research questions (RQ1 and RQ2).
+For each Experiment we first visualize the descriptive distributions (hazard and conditional accuracy functions) to orient the reader and identify spurious and/or critical outliers. Next, we test the research question(s) addressed by each Experiment (see @tbl-intro).
+For completeness and transparency, however, more results are reported in the Supplementary Material, and all results are reproducible. Each Experiment's Results section ends with a short discussion section. We close with a General Discussion related to our two main research questions (see @fig-intro-predictions).
 Note that we refer to a bin by its upper bound.
 
 ## Experiment 1A
 
-For Experiment 1A we replicated Dyer (1971) and preregistered the following hypothesis: the onset of Stroop effects in RT and accuracy distributions will be time-locked to the onset of the task-irrelevant word. Note that the (negative) results for time-locking of Stroop facilitation and interference effects are reported in section B of the Supplementary Material.
+<!--For Experiment 1A we replicated Dyer (1971) and preregistered the following hypothesis: the onset of Stroop effects in RT and accuracy distributions will be time-locked to the onset of the task-irrelevant word.-->
 
 <!--In other words, we expect the first time bin showing interference and facilitation effects (compared to the neutral condition) to shift earlier in time with increasing pre-exposure time of the word.-->
 
 ### Descriptive statistics
 
-@fig-agg1 shows the descriptive statistics at the group level: sample-based discrete-time hazard and conditional accuracy functions (see 2.3.4 for definitions) for each combination of word-color Congruency and SOA. The first 600 ms after color onset (time point zero) are divided into 12 time bins with a width of 50 ms. Estimates have to be interpreted on a bin-by-bin basis. For example, for neutral trials with an SOA of -100 ms, h(400) = .51 and ca(400) = .97. In other words, once the waiting time has increased until 350 ms (the lower bound of bin 400), then the hazard probability of response occurrence sometime in the next 50 ms equals .51, and when an overt response does occur between 350 and 400 ms, then it is estimated to be correct in 97 percent of the cases. Visual inspection of @fig-agg1 reveals the following three patterns (more in section B of the Supplemental Material).
+@fig-agg1 shows the descriptive statistics at the group level: sample-based discrete-time hazard and conditional accuracy functions (see 2.3.4 for definitions) for each combination of word-color Congruency and SOA. The first 600 ms after color onset (time point zero) are divided into 12 time bins with a width of 50 ms. Estimates have to be interpreted on a bin-by-bin basis, from left to right. For example, in neutral trials with an SOA of -100 ms, and for the bin with an upper bound of 400 ms, h(400) = .51 and ca(400) = .97. In other words, once the waiting time has increased until 350 ms (that bin's lower bound), then the hazard probability of response occurrence sometime in the next 50 ms equals 51 percent, and when an overt response does occur between 350 and 400 ms, then it is estimated to be correct in 97 percent of the cases. Visual inspection of @fig-agg1 reveals the following three patterns (more in section B of the Supplemental Material).
 
 <!--The survivor function is shown alongside the hazard function for three reasons. First, it provides context for interpreting the hazard function: h(t) is experienced by S(t-1) percent of the trials. Second, the percentile S(t)~.50~ gives the estimated median RT (see dotted vertical lines). Third, it visualizes the horizontal differences between conditions that are captured by the classic delta plot for RT (see below).-->
 
@@ -450,7 +450,7 @@ knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_aggregated_N20_no
 
 1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, -50, and -100 ms, and in bin 200 for SOA -200 ms. We added the grey shaded areas to indicate *spurious* outliers [@rainaReproducibilityNormalDistributions2026], that is bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
 
-2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although rather small here, Experiment 1B confirms the presence of the Stroop effect in bin 400 for SOA 0 ms with longer response deadlines.
+2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although rather small here, Experiment 1B confirms the presence of the Stroop effect in bin 400 for SOA 0 ms with longer response deadlines. The shift in the onset of the Stroop effect plateaues between SOA -100 ms and SOA -200 ms. Note that the possibility of observing this plateauing effect was preregistered. 
 
 3. For SOA -200 ms specifically, the hazard of response occurrence in bins 200 and 250 is higher in congruent and incongruent conditions compared to the neutral condition; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
 
@@ -458,71 +458,75 @@ knitr::include_graphics("../exp1_stroop_soa/figures/stroop_soa_aggregated_N20_no
 
 5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA -50 ms, which intensifies for the -100 and -200 ms SOAs. This is likely due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].-->
 
-### Delta-hazard and delta-quantile plots
+### Research question 1: Time-locking of the Stroop effect
 
-To visually test RQ1, the left panel in @fig-delta1 shows the delta-hazard function for each SOA, which respects the actual elapsed clock time from color onset. In general, the Stroop effect remains close to zero until it suddenly emerges for negative SOAs, peaks within about 100 ms, and then declines and even reverses (turns negative) when the word is pre-exposed. Crucially, if the delta-hazard estimate in bin 400 for SOA 0 ms would have shown a somewhat larger positive value, this would have constituted a descriptive pattern consistent with our preregistered hypothesis of perfect time-locking of the conflict effect to irrelevant feature appearance, with the Stroop effect emerging in bin 400 for SOA 0 ms, bin 350 for SOA -50 ms, and bin 300 for SOA -100 ms -- a one-bin (50 ms) shift for each 50 ms increment of word pre-exposure. 
+#### Sample-based delta-hazard plot
 
-Our findings reveal two other patterns on which we were agnostic. First, the delta-hazard peak also seems to be time-locked to irrelevant feature onset when the external offset is 100 ms or less: it occurs at successively later bins as pre-exposure duration decreases. The largest peak, at bin 350 (delta-hazard ≈ .18), occurs for SOA -200 ms; a smaller peak, also at bin 350 (delta-hazard ≈ .10), occurs for SOA -100 ms; a still smaller peak, at bin 400 (delta-hazard ≈ .07), occurs for SOA -50 ms; and for SOA 0 ms, delta-hazard remains close to zero throughout, with only a modest rise around bin 450 (delta-hazard ≈ .03). Second, between approximately 500 and 600 ms, delta-hazard dips below zero for the negative SOAs, indicating a reversal in which incongruent trials show a higher hazard than congruent trials among the slowest responses (i.e., for waiting times above 500 ms). Note that a similar late reversal is visible in the conditional accuracy functions in @fig-agg1.
+The sample-based delta-hazard functions for each SOA are plotted in the left panel in @fig-delta1. The Stroop effect in hazard increases monotonically with increasing word pre-exposure times, in bins 300, 350, and 400. When we ignore SOA -200 ms, and if the delta-hazard estimate in bin 400 for SOA 0 ms would have shown a somewhat larger positive value, this would have constituted a descriptive pattern consistent with time-locking of the conflict effect to *irrelevant* feature appearance (see grey rectangle and Figure 1A), as the Stroop effect emerges in bin 400 for SOA 0 ms, bin 350 for SOA -50 ms, and bin 300 for SOA -100 ms -- a one-bin (50 ms) shift for each 50 ms increment of word pre-exposure. Overall, for the negative SOAs, the Stroop effect remains close to zero until it suddenly emerges, peaks within about 100 ms, and then declines and disappears around 450/500 ms after color onset.
 
-Panel B displays the delta(-quantile) plot which is the currently favoured approach to study the time course of conflict effects. The delta-quantile plot displays a fundamentally different pattern for the negative SOAs: the Stroop effect increases steadily and roughly monotonically with RT quantile, with larger starting values for longer pre-exposures of the word. In the Methods section we explain how the irregularly-spaced quantiles are based on a cumulative measure, while the regularly-spaced hazard estimates reveal bin-specific information about response occurrence.
+<!--Our findings reveal two other patterns on which we were agnostic. First, the delta-hazard peak also seems to be time-locked to irrelevant feature onset when the external offset is 100 ms or less: it occurs at successively later bins as pre-exposure duration decreases. The largest peak, at bin 350 (delta-hazard ≈ .18), occurs for SOA -200 ms; a smaller peak, also at bin 350 (delta-hazard ≈ .10), occurs for SOA -100 ms; a still smaller peak, at bin 400 (delta-hazard ≈ .07), occurs for SOA -50 ms; and for SOA 0 ms, delta-hazard remains close to zero throughout, with only a modest rise around bin 450 (delta-hazard ≈ .03). Second, between approximately 500 and 600 ms, delta-hazard dips below zero for the negative SOAs, indicating a reversal in which incongruent trials show a higher hazard than congruent trials among the slowest responses (i.e., for waiting times above 500 ms). Note that a similar late reversal is visible in the conditional accuracy functions in @fig-agg1.
+
+Panel B displays the delta(-quantile) plot which is the currently favoured approach to study the time course of conflict effects. The delta-quantile plot displays a fundamentally different pattern for the negative SOAs: the Stroop effect increases steadily and roughly monotonically with RT quantile, with larger starting values for longer pre-exposures of the word. In the Methods section we explain how the irregularly-spaced quantiles are based on a cumulative measure, while the regularly-spaced hazard estimates reveal bin-specific information about response occurrence.-->
 
 ```{r}
 #| label: fig-delta1
-#| fig-cap: Sample-based distributional plots for Experiment 1A, by SOA. Delta-hazard plot (left) and delta-quantile plot for RT (right). Note that the relative widths of the error terms should not be directly compared across panels (see Methods).
+#| fig-cap: Delta-hazard plots for the Stroop effect (matching minus nonmatching). (A) Sample-based estimates, with error bars representing .... (B) Model-based estimates, with ribbons representing 90% quantile (credible) intervals.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../exp1_stroop_soa/figures/delta_plots_combined.png")
+knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_empirical_vs_model_exp1.png")
 ```
 
-### Inferential statistics
+#### Inferential statistics
 
-To estimate the conflict effect per SOA and time bin at the population level, while accounting for the nesting of trials within participants, we selected a bin width of 50 ms and a 150–500 ms analysis window (7 bins), and fitted a Bayesian hierarchical discrete-time hazard model.
-
-#### RQ1: time-locking of Stroop effect
-@fig-model1a shows that the model-based Stroop effects increase with increasing word pre-exposure times, in bins 300, 350, and 400.
-
-
+To estimate the conflict effect per SOA and time bin at the population level, while accounting for the nesting of trials within participants, we fitted a Bayesian hierarchical discrete-time hazard model. Panel B in @fig-delta1 shows the model-based estimates for each SOA and time bin.  @tbl-contrasts1a lists three sets of contrasts that together test whether the Stroop effect is time-locked to irrelevant feature appearance (ignoring SOA -200 ms), and correspond to three questions about the pattern of Stroop effect sizes across specific SOA-bin combinations.
 
 <!--Right now, I would say, these effects are reasonably precisely estimated, but many of them overlap with zero and we would conclude no clear difference between conditions.
 Then, if the direction of such small differences is in the predicted direction of a pre-registered hypothesis, one could say something about the possibility of small effects, which would need further investigation in the future.-->
 
-```{r}
-#| label: fig-model1a
-#| fig-cap: Model-based hazard contrasts in Experiment 1A, estimating the Stroop effect per SOA and time bin. Each estimate is a median point estimate, and the shaded areas represent 90% credible intervals. Horizontal bars indicate time bins where the 90% CI did not include 0. 
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
+First, for each SOA, is the Stroop effect present in the predicted effect-onset bin (bin 400, 350, and 300 for SOAs 0, -50, and -100 ms, respectively)? 
+Contrast 1 shows that the Stroop effect size's point estimate is indeed positive in bin 300 for SOA -100 ms, and that the true effect ranges between 0.001 and 0.06 with 90% posterior probability (given the model, priors, and data).
+The second contrast shows that the interval estimate of the Stroop effect includes zero in bin 350 for SOA -50ms, so this contrast (and all the following ones) does not meet the preregistered criterion; the posterior nonetheless favors a positive direction (p(positive) = `r get_p_1a(350, "-50 ms")`).
+In bin 400 for SOA 0 ms, the Stroop effect seems absent (`r fmt_effect_1a(400, "0 ms")`) but it is present one bin later (`r fmt_effect_1a(450, "0 ms")`).
 
-knitr::include_graphics("../exp1_stroop_soa/figures/model_delta_hazard_exp1_90CI.png")
-```
+Second, between consecutive SOAs, is the Stroop effect larger for the longer compared to shorter exposure duration in the former's effect-onset bin?
+Contrast 5 shows that the Stroop effect tends to be larger for SOA -100 compared to SOA -50 ms in bin 300 (`r fmt_effect2_1a(300, "50vs100")`), and contrast 6 shows the same for SOA -50 compared to SOA 0 ms in bin 350 (`r fmt_effect2_1a(350, "0vs50")`).
 
-To evaluate RQ1 using inferential statistics, @tbl-contrasts lists three sets of critical contrasts (ignoring SOA -200 ms). First, is the Stroop effect present in the critical bins (400, 350, and 300 for SOAs 0, -50, and -100 ms, respectively)? Contrast 1 shows that ...
-
+Third, for each SOA, is the Stroop effect absent in the bins preceding the effect-onset bin? Contrasts 7 to 11 show that the point estimates for the Stroop effect in these bins are indeed very small (|diff| ≤ .01), and that the posterior probability of a positive effect is close to chance for most bins, except for contrast 9 (`r fmt_effect_1a(250, "-50 ms")`) and 12 (`r fmt_effect_1a(250, "0 ms")`).
 
 ```{r}
-#| label: tbl-examples1a
+#| label: tbl-contrasts1a
 #| tbl-cap: Selected model-based estimates of the Stroop congruency effect (congruent minus incongruent) in Experiment 1A.
 #| echo: false
+#| warning: false
 
 examples_1a <- readr::read_csv("../exp1_stroop_soa/tables/examples_exp1a.csv",
                                show_col_types = FALSE)
 
 examples_1a_tbl <- examples_1a %>%
   dplyr::mutate(
+    `No.`              = dplyr::row_number(),
+    is_contrast      = grepl("vs", comparison),
+    SOA              = dplyr::if_else(is_contrast, "\u00a0", comparison),
+    `SOA comparison` = vapply(strsplit(comparison, "vs"), function(x) {
+      if (length(x) != 2) return("\u00a0")
+      x <- as.numeric(x)
+      paste(ifelse(x == 0, "0", paste0("−", x)), collapse = " vs. ")
+    }, character(1)),
     Estimate      = sprintf("%.3f", estimate),
     `90% CrI`     = sprintf("[%.3f, %.3f]", lower, upper),
     `p(positive)` = sprintf("%.2f", p_positive)
   ) %>%
   dplyr::select(
-    Pattern = pattern, Comparison = comparison, `Bin (ms)` = timebin_ms,
+    `No.`, Prediction = pattern, SOA, `SOA comparison`, `Bin (ms)` = timebin_ms,
     Estimate, `90% CrI`, `p(positive)`
   )
 
+
 tinytable::tt(
   examples_1a_tbl,
-  notes = "Note. Estimates are posterior medians of the difference in predicted hazard for the average participant, with 90% credible intervals. Bins are labelled by their upper bound. Comparisons such as 0vs50 refer to the difference in Stroop effect between SOA 0 ms and SOA -50 ms."
+  notes = "Note. Estimates are posterior medians of the difference in predicted hazard for the average participant, with 90% credible intervals. Bins are labelled by their upper bound. SOA comparisons such as 0 vs -50 refer to the difference in Stroop effect between SOA 0 ms and SOA -50 ms."
 ) |>
   tinytable::style_tt(fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
@@ -530,20 +534,7 @@ tinytable::tt(
 
 
 
-
-Second, between consecutive SOAs, is the Stroop effect larger for the longer exposure duration in the critical bin?
-
-Third, is the Stroop effect absent in the bins preceding the critial bins?
-
-
-
-
-contrasts estimating the Stroop effect in the bins identified as relavant 
-
-, at SOA 0 ms, point estimates for the Stroop effect stay small in magnitude throughout the window (|diff| ≤ .04), with credible interval widths of .11-.15 from bin 350 onward. 
-
-The posterior probability of a positive effect stays close to chance for most of the window, rising somewhat to `r get_p_1a(450, "0 ms")` at bin 450 (`r fmt_effect_1a(450, "0 ms")`) -- indicating a moderate lean toward a positive effect at this bin despite the interval spanning zero.
-
+<!--
 At SOA -50 ms, estimates remain small until bin 350 (`r fmt_effect_1a(350, "-50 ms")`), keep rising to a moderate magnitude at bin 400 (`r fmt_effect_1a(400, "-50 ms")`), before returning to small, uncertain estimates from bin 450 onward (p(positive) ≈ `r get_p_1a(450, "-50 ms")`-`r get_p_1a(500, "-50 ms")`).
 
 At SOA -100 ms, estimates grow from bin 300 (`r fmt_effect_1a(300, "-100 ms")`) to a peak at bin 350 (`r fmt_effect_1a(350, "-100 ms")`), remain large and positive through bin 400 (`r fmt_effect_1a(400, "-100 ms")`) and bin 450 (`r fmt_effect_1a(450, "-100 ms")`), before widening and weakening at bin 500 (`r fmt_effect_1a(500, "-100 ms")`, still favoring a positive effect despite the interval spanning zero.
@@ -558,27 +549,28 @@ Interference estimates (incongruent minus neutral) remain small in magnitude and
 
 We note that the descriptive pattern in bins 200-250 for SOA -200 ms described above (Descriptive statistics, point 3) is well reflected in these model-based estimates: both the facilitation estimate (congruent minus neutral) and the interference estimate (incongruent minus neutral) at bin 250 favor a positive direction with reasonable to high certainty (p(positive) ≈ `r get_p_1a(250, "-200 ms", "congr-neutral")` and ≈ `r get_p_1a(250, "-200 ms", "incongr-neutral")`, respectively), indicating that both congruent and incongruent trials tend to show an elevated hazard relative to neutral trials at this early bin.
 
-#### SOA-difference contrasts 
 
-As shown in panel B in @fig-model1a, across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level intervals at the same bins, for the overall Stroop, facilitation, and interference effects. Regarding the overall Stroop effect, the 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). 
+As shown in panel B in @fig-model1a, across the three preregistered SOA-difference comparisons, point estimates are for the most part small to moderate in magnitude, with interval widths roughly 1.5 to 2 times wider than the corresponding first-level intervals at the same bins, for the overall Stroop, facilitation, and interference effects. Regarding the overall Stroop effect, the 0 vs. 50 ms comparison shows its largest, positive estimates at bins 350 (`r fmt_effect2_1a(350, "0vs50")`) and 400 (`r fmt_effect2_1a(400, "0vs50")`). The 50 vs. 100 ms comparison shows comparable positive estimates at bin 350 (`r fmt_effect2_1a(350, "50vs100")`) and bin 450 (`r fmt_effect2_1a(450, "50vs100")`). The 100 vs. 200 ms comparison shows its largest and most precise positive estimate at bin 350 (`r fmt_effect2_1a(350, "100vs200")`), indicating a moderately larger Stroop effect for SOA -200 ms than for SOA -100 ms specifically at this bin; a comparatively strong positive lean is also present at bin 300 for this comparison (p(positive) ≈ `r get_p2_1a(300, "100vs200")`), while bin 450 instead leans toward the opposite direction (p(positive) ≈ `r get_p2_1a(450, "100vs200")`, favoring a larger Stroop effect for SOA -100 ms than -200 ms at this particular bin). -->
 
-Full numeric values for both the per-SOA and SOA-difference contrasts, for the overall Stroop, facilitation, and interference effects, are reported in the Supplementary Material (sections B.1 to B.6).
+Full numeric values for both the per-SOA and SOA-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the Supplementary Material (sections B.1 to B.6).
 
 ### Discussion
 
-While the descriptive delta-hazard plots are consistent with our preregistered hypothesis -- the Stroop congruency effect is time-locked to word onset -- for temporal offsets of 100 ms or lower, the pattern of model-based estimates provides partial rather than perfect support for time-locking. On the one hand, Stroop effect estimates first reach a moderate-to-large magnitude and posterior probability of a positive direction above .8, at successively earlier bins as pre-exposure duration increases from 0 to 100 ms: in bin 450 for SOA 0 ms (p(positive) = `r get_p_1a(450, "0 ms")`), in bin 350 for SOA -50 ms (p(positive) = `r get_p_1a(350, "-50 ms")`), and in bin 300 for SOA -100 ms (p(positive) = `r get_p_1a(300, "-100 ms")`). On the other hand, the 90% quantile intervals of the SOA-difference contrasts effects typically overlap with zero, so no clear generalizable conclusions about time-locking across SOAs can be drawn. Because the small-magnitude estimates at SOA 0 ms were close to chance, we lack a well-estimated baseline onset against which to judge whether the shift at other SOAs is proportionate to the manipulated pre-exposure duration. In Experiment 1B, we therefore first check whether Stroop effects at SOA 0 ms can be detected with response deadlines longer than 600 ms.
+Although the quantile intervals of the Stroop effects often contained zero, and thus failed to reach our preregistered criterion of 90%, the set of results in @tbl-contrasts1a provides initial evidence favoring time-locking to irrelevant feature appearance over time-locking to relevant feature appearance (see Figure 1), at least for pre-exposure durations of 100 ms or less.
 
-The shift in the onset of the Stroop effect plateaued between SOA -100 ms and SOA -200 ms (the possibility of observing this plateauing effect was preregistered). When the SOA was -200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials. This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~ 100 ms. 
+When the SOA was -200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials. This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~ 100 ms. 
 
-We cannot overstate the novel insight provided by the shapes of the delta-hazard functions. Previous studies interpreted the universally observed positive sloped delta-quantile plots in the Stroop task as the gradual increase of the congruency effect. For example, @mackenzieRoleTemporalOrder2022 explicitly manipulated the temporal order of relevant and irrelevant information in a manual Stroop task (alongside flanker and Arrow-Simon tasks), because staggering the irrelevant dimension to arrive first reliably produces negative-going slopes in flanker and Arrow-Simon. Flanker and Arrow-Simon showed the expected decreasing slopes when the irrelevant dimension led, but the Stroop task did not (cfr. panel A in @fig-delta1). Thus, panel B in @fig-delta1 is a distributional plot of the manual Stroop effect that clearly displays a negative going slope after a peak, that, furthermore, reverses into a negative Stroop congruency effect for the negative SOAs. This finding suggests that, just as in flanker and Arrow-Simon tasks, response suppression effects are at work in the manual Stroop task (see General Discussion).
+Because the estimates for SOA 0 ms did not reach our preregistered criterion, we lack a well-estimated baseline onset against which to judge whether the shift at other SOAs is proportionate to the manipulated pre-exposure duration. In Experiment 1B, we therefore first check whether stronger Stroop effects at SOA 0 ms can be observed with response deadlines longer than 600 ms.
 
 ## Experiment 1B
 
-We unexpectedly observed no Stroop effect in Experiment 1A for SOA 0 ms. For Experiment 1B we tested whether the Stroop effect for SOA 0 ms depends on the response deadline, preregistering the following hypothesis: Stroop effects should be present at the longer response deadlines (2000 ms and 1200 ms) and minimal or eliminated at the shortest deadline (800 ms). Instead of fitting three separate hazard models, one per deadline, a single model was fit with a common 50 ms bin width and a common analysis window applied across all three deadlines; This is a deviation from the preregistered plan (Supplementary Table 1).
+For Experiment 1B we tested whether the Stroop effect for SOA 0 ms depends on the response deadline, preregistering the following hypothesis: Stroop effects should be present at the longer response deadlines (2000 ms and 1200 ms) and minimal or eliminated at the shortest deadline (800 ms). Instead of fitting three separate hazard models, one per deadline, a single model was fit with a common 50 ms bin width and a common analysis window applied across all three deadlines; This is a deviation from the preregistered plan (Supplementary Table 1).
 
 ### Descriptive statistics
 
-@fig-agg2 shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero around 250 ms after color onset to their peak within roughly 400-500 ms. The peak hazard value increases with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with the hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. Delta-quantile and delta-hazard plots are shown in Supplementary Figure 1 (secion C.1 in Supplementary Material).
+@fig-agg2 shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero around 250 ms after color onset to their peak within roughly 400-500 ms. The peak hazard value increases with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with the hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. 
+
+Delta-quantile and delta-hazard plots are shown in Supplementary Figure 1 (secion C.1 in Supplementary Material).
 
 ```{r}
 #| label: fig-agg2
@@ -589,6 +581,7 @@ We unexpectedly observed no Stroop effect in Experiment 1A for SOA 0 ms. For Exp
 
 knitr::include_graphics("../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png")
 ```
+
 
 ### Inferential statistics
 
@@ -608,7 +601,7 @@ knitr::include_graphics("../exp2_stroop_deadline/figures/model_results_80_90CI.p
 
 ### Discussion
 
-The pattern of results supports our preregistered hypothesis: the Stroop effect was most reliably estimated at the longest deadline, weakly but non-negligibly estimated at the intermediate deadline, and essentially absent at the shortest deadline. Perhaps very short deadlines lead to a decrease in the response thresholds -- less information needs to accumulate to trigger an overt response -- and most of the fast color-triggered responses thus occur before the irrelevant word signal has had time to influence responding. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry [@hershmanRestingStroopTask2024]. Critically, because the Stroop congruency effect was reliably present at the 1200 ms deadline -- unlike the 800 ms deadline, where it was absent, and unlike the impractically long 2000 ms deadline -- this finding informed the design of Experiment 1C, in which we return to manipulating word-color SOA (as in Experiment 1A).
+The pattern of results supports our preregistered hypothesis: the Stroop effect was most reliably estimated at the longest deadline, weakly but non-negligibly estimated at the intermediate deadline, and essentially absent at the shortest deadline. Perhaps very short deadlines lead to a decrease in the response thresholds -- less information needs to accumulate to trigger an overt response -- and most of the fast color-triggered responses thus occur before the irrelevant word signal has had enough time to influence overt responding. Future studies can check whether a Stroop effect can still be measured under short deadlines using other means, such as pupillometry [@hershmanRestingStroopTask2024]. Critically, because the Stroop congruency effect was reliably present at the 1200 ms deadline -- unlike the 800 ms deadline, where it was absent, and unlike the impractically long 2000 ms deadline -- this finding informed the design of Experiment 1C, in which we return to manipulating word-color SOA (as in Experiment 1A).
 
 ## Experiment 1C
 
@@ -616,7 +609,7 @@ For Experiment 1C we again tested time-locking, replicating Experiment 1A's SOA 
 
 ### Descriptive statistics
 
-@fig-agg1c shows the descriptive statistics at the group level. Hazard functions rise to their peak within roughly 400-500 ms after color onset across all four SOAs, with congruent and incongruent conditions visibly separating earlier, in absolute time, as SOA becomes more negative. Delta-quantile and delta-hazard plots are shown in Supplementary Figure 2 (section D.1). Just as in Experiment 1A, the delta-quantile functions increase while the delta-hazard functions peak and decline, even below zero.
+@fig-agg1c shows the descriptive statistics at the group level. Hazard functions rise to their peak within roughly 400-500 ms after color onset across all four SOAs, with congruent and incongruent conditions visibly separating earlier, in absolute time, as SOA becomes more negative. 
 
 ```{r}
 #| label: fig-agg1c
@@ -628,7 +621,14 @@ For Experiment 1C we again tested time-locking, replicating Experiment 1A's SOA 
 knitr::include_graphics("../exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20.png")
 ```
 
-### Inferential statistics
+
+### Research question 1: Time-locking of the Stroop effect
+
+#### Sample-based delta-hazard plot
+
+Delta-quantile and delta-hazard plots are shown in Supplementary Figure 2 (section D.1). Just as in Experiment 1A, the delta-quantile functions increase while the delta-hazard functions peak and decline, even below zero.
+
+#### Inferential statistics
 
 As shown in panel A in @fig-model1c, Stroop congruency effect (congruent minus incongruent) estimates for SOA -67 ms reach a moderate-to-large magnitude with high posterior probability across five consecutive bins (333-467 ms; peak at bin 433: `r fmt_effect_1c(433, "-67 ms")`), more bins than any other SOA. SOA -100 ms shows a broadly similar rise in posterior probability from bin 333 onward (e.g., bin 433: p(positive) ≈ `r get_p_1c(433, "-100 ms")`), but at smaller modeled magnitude and without any bin reaching the preregistered 90% quantile interval criterion. SOA -33 ms shows a comparable rise only later, from bin 433 onward (p(positive) ≈ `r get_p_1c(433, "-33 ms")`-`r get_p_1c(500, "-33 ms")`), again without reaching the criterion. SOA 0 ms shows the latest and weakest rise, reaching the criterion only at bin 500 (`r fmt_effect_1c(500, "0 ms")`).
 
@@ -651,6 +651,13 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/model_results_80_90CI.png")
 Our results only partially supports the preregistered hypothesis. Consistent with time-locking, SOA -67 ms and -100 ms both show an earlier rise in posterior probability of the Stroop effect than SOA -33 ms and 0 ms, and SOA 0 ms shows the weakest, latest effect of all four conditions. However, contrary to a strict monotonic prediction, the fitted model shows a more robust and earlier effect for SOA -67 ms than SOA -100 ms, which has a longer word pre-exposure and would be predicted to lead -- an ordering that itself diverges from the raw descriptive pattern in the delta-hazard plots (section D.1 in the Supplementary Material). Given this divergence between the descriptive and model-based patterns, together with the modest sample size, we treat the specific -67 ms/-100 ms ordering cautiously, as a finding that depends on the degree of partial pooling applied rather than as an unambiguous departure from time-locking. 
 
 Considered together with Experiment 1A, the overall body of evidence across both experiments supports time-locking of the Stroop congruency effect to irrelevant feature appearance as a general pattern in the manual Stroop task -- negative SOAs reliably produce earlier and more robust Stroop effects than SOA 0 ms -- while the precise, bin-by-bin ordering of onsets across specific negative SOAs remains sensitive to analytic choices and only partially consistent with a strict, proportional shift. Because the Stroop facilitation and interference effects were rather small, we do not use a neutral condition in the next Experiments. We therefore limit our focus on the conflict or congruency/compatibility effect across the whole series of Experiments.
+
+
+We cannot overstate the novel insight provided by the shapes of the delta-hazard functions. Previous studies interpreted the universally observed positive sloped delta-quantile plots in the Stroop task as the gradual increase of the congruency effect. For example, @mackenzieRoleTemporalOrder2022 explicitly manipulated the temporal order of relevant and irrelevant information in a manual Stroop task (alongside flanker and Arrow-Simon tasks), because staggering the irrelevant dimension to arrive first reliably produces negative-going slopes in flanker and Arrow-Simon. Flanker and Arrow-Simon showed the expected decreasing slopes when the irrelevant dimension led, but the Stroop task did not (cfr. panel A in @fig-delta1). Thus, panel B in @fig-delta1 is a distributional plot of the manual Stroop effect that clearly displays a negative going slope after a peak, that, furthermore, reverses into a negative Stroop congruency effect for the negative SOAs. This finding suggests that, just as in flanker and Arrow-Simon tasks, response suppression effects are at work in the manual Stroop task (see General Discussion).
+
+
+
+
 
 ## Experiment 2
 
