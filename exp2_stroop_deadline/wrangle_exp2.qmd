@@ -476,7 +476,7 @@ Save plot for aggregated data.
 ```{r}
 #| label: save-agg-plot
 #| eval: false
-map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 10, dpi = 400)
+map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 8, dpi = 400)
 ```
 
 # 6. Means 
@@ -814,7 +814,7 @@ deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, deadline) %>%
-  dplyr::summarise(
+  dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
     rt = quantile(rt, seq(.1, .9, by = .1))
   )

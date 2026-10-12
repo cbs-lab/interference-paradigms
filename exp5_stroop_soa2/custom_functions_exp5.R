@@ -492,6 +492,7 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   
   (p1_theme / p2_theme / p3) + 
   #  plot_annotation(title = title) +
-    plot_layout(guides = "collect", 
-                axes = "collect_x") & theme(legend.position = "bottom")
+  plot_layout(guides = "collect", 
+                axes = "collect_x") & 
+    theme(legend.position = "bottom")
 }

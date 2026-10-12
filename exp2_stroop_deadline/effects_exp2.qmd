@@ -794,6 +794,165 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 
 # 5. Claude code to plot lines for significance
 
+## Keep only the congruent-minus-incongruent contrast
+
+```{r}
+keep <- "congr-incongr"
+
+epreds_grand_diffs_ci     <- epreds_grand_diffs %>% filter(contrast == keep)
+epreds_grand_diffs_soa_ci <- epreds_grand_diffs_soa %>% filter(contrast == keep)
+```
+
+## First-level contrasts
+
+```{r}
+deadline_levels <- if (is.factor(epreds_grand_diffs_ci$deadline)) {
+  levels(epreds_grand_diffs_ci$deadline)
+} else {
+  unique(as.character(epreds_grand_diffs_ci$deadline))
+}
+
+my_colors_deadline <- setNames(
+  c("#D95F02FF", "#7570B3FF", "#1B9E77FF", "#999999")[seq_along(deadline_levels)],
+  deadline_levels
+)
+```
+
+```{r}
+epreds_grand_diffs_ci_summary <- epreds_grand_diffs_ci %>%
+  group_by(timebin, deadline, contrast) %>%
+  median_qi(diff, .width = c(0.8, 0.9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
+```
+
+```{r}
+p13 <- ggplot(epreds_grand_diffs_ci, aes(
+  x = timebin, y = diff,
+  fill = deadline, color = deadline
+)) +
+  stat_lineribbon(
+    alpha = 0.2,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_ci_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff, color = deadline),
+    size = 2,
+    inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_ci_summary %>%
+      filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(seg_y = 0.26 + (as.numeric(factor(deadline, levels = deadline_levels)) - 1) * 0.03),  # one row per deadline
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = seg_y, yend = seg_y,
+      color = deadline
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-0.2, 0.4)) +
+  scale_x_discrete(labels = c(5:16) * 50, breaks = 5:16) +
+  scale_fill_manual(values = my_colors_deadline) +
+  scale_color_manual(values = my_colors_deadline) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "Stroop effect in hazard")
+
+p13
+```
+
+```{r save-contrast-segment, eval=F}
+ggsave("exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png", width = 12, height = 6, dpi = 400)
+```
+
+## Second-level contrasts
+
+```{r}
+epreds_grand_diffs_soa_ci_summary <- epreds_grand_diffs_soa_ci %>%
+  group_by(timebin, contrast, contrast2) %>%
+  median_qi(diff2, .width = c(0.8, 0.9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0)
+```
+
+```{r}
+contrast2_levels <- if (is.factor(epreds_grand_diffs_soa_ci$contrast2)) {
+  levels(epreds_grand_diffs_soa_ci$contrast2)
+} else {
+  unique(as.character(epreds_grand_diffs_soa_ci$contrast2))
+}
+
+my_colors <- setNames(
+  c("#D95F02FF", "#7570B3FF", "#999999")[seq_along(contrast2_levels)],
+  contrast2_levels
+)
+
+p14 <- ggplot(epreds_grand_diffs_soa_ci, aes(
+  x = timebin, y = diff2,
+  fill = contrast2, color = contrast2
+)) +
+  stat_lineribbon(
+    alpha = 0.4,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_soa_ci_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff2, color = contrast2),
+    size = 2,
+    inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_soa_ci_summary %>%
+      filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(contrast2 = factor(contrast2, levels = contrast2_levels)),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = 0.27, yend = 0.27,
+      color = contrast2
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-0.3, 0.3)) +
+  scale_x_discrete(labels = c(5:16) * 50, breaks = 5:16) +
+  scale_fill_manual(values = my_colors) +
+  scale_color_manual(values = my_colors) +
+  guides(color = "none") +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "Stroop effect difference") +
+  facet_grid(cols = vars(contrast2))
+
+p14
+```
+
+```{r save-contrast-segment-soa, eval=F}
+ggsave("exp2_stroop_deadline/figures/model_delta_hazard_deadlines_exp2_80_90CI.png", width = 12, height = 6, dpi = 400)
+```
+
+## Create 1 Figure with model-based plots
+
+```{r fig-revision, eval=F}
+(p13 / p14) +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom")
+```
+
+```{r save-fig-revision, eval=F}
+ggsave("exp2_stroop_deadline/figures/model_results_90CI_4panels.png", width = 14, height = 10, dpi = 400)
+```
+
+
+
+# 5. Claude code to plot lines for significance
+
 ## First-level contrasts
 
 

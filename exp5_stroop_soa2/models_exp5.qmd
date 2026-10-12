@@ -85,7 +85,7 @@ ptb_data <- ptb_raw %>%
 # Create index-coded soa variable
          soa = ifelse(condition1=="0 ms",1, 
                       ifelse(condition1=="-33 ms",2,
-                      ifelse(condition1=="-100 ms",3,4))),
+                      ifelse(condition1=="-100 ms",3,4))), # !! ERROR made; fixed in effects_exp5.qmd !!
          soa = factor(soa, levels = c(1,2,3,4)),
          pid = factor(pid, levels = c(1:20))) %>%
   select(pid,trial,event,word,soa,timebin)
