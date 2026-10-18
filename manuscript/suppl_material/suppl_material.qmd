@@ -106,6 +106,22 @@ deviations %>%
   tinytable::style_tt(fontsize = 0.75)
 ```
 
+
+# Section B. Delta-hazard versus delta-quantile plots.
+
+For each conflict task in which we manipulated SOA, 
+
+```{r}
+#| label: fig-supp1
+#| fig-cap: Sample-based delta-hazard and delta-quantile plots for each conflict task in which we manipulated the SOA between relevant and irrelevant feature appearance. (Left) Delta-hazard plot. (Right) Delta-quantile plot.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics("../../manuscript/suppl_material/figures/delta_plots_all_experiments.png")
+```
+
+
 # Section B. Experiment 1A
 
 ## B.1. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
