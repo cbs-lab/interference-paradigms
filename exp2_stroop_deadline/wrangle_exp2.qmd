@@ -476,7 +476,7 @@ Save plot for aggregated data.
 ```{r}
 #| label: save-agg-plot
 #| eval: false
-map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 15, height = 8, dpi = 400)
+map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20.png"), results_eha_agg$plot, ggsave, width = 14, height = 10, dpi = 400)
 ```
 
 # 6. Means 

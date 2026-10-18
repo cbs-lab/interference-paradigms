@@ -144,7 +144,7 @@ base_frames <- function(fill1 = "white", fill2 = "white") {
 }
 
 panel_theme <- theme_void() +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 12),
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 18),
         plot.margin = margin(8, 8, 8, 8))
 
 make_panel <- function(stimuli, title, fill1 = "white", fill2 = "white") {
@@ -207,7 +207,7 @@ simon_stimuli <- list(
   draw_square(c2[1] + offset, c2[2], colour = "red", fill = "red", side = sq_side)
 )
 
-p_simon <- make_panel(simon_stimuli, "Accssory Simon", fill1 = "grey80", fill2 = "grey80")
+p_simon <- make_panel(simon_stimuli, "Accessory Simon", fill1 = "grey80", fill2 = "grey80")
 
 # -----------------------------------------------------------------
 # 7. Panel 4: Flanker

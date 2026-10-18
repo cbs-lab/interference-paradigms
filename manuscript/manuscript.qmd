@@ -113,9 +113,7 @@ In the current work, therefore, and following @panisEventHistoryAnalysisPsycholo
 In contrast to orthodox methods (means, quantile plots, delta plots), we can reveal the sequence of distinct cognitive states within a trial [@panisHowCanWe2020; @panisStudyingDynamicsVisual2020; @panisWhenDoesInhibition2022]. We use this general approach to probe two central theoretical issues in debates surrounding the structure and temporal sequence of cognitive control states. 
 Importantly, these issues focus on understanding *when* and *how* conflicting signals are processed as a trial unfolds. 
 
-The first issue surrounds the conditions that determine when conflict emerges (@fig-intro-predictions, top): Is the onset of the conflict effect in response times time-locked to the appearance of the task-relevant or task-irrelevant signal? 
-This matters because the answer diagnoses the architecture that generates conflict in the first place. 
-If the irrelevant feature is processed up to the motor level where it activates a response channel via a fast, direct route that operates independently of the relevant feature's processing state, then the conflict effect should emerge time-locked to the appearance of the irrelevant feature, consistent with parallel processing and dual-route accounts [@kornblumDimensionalOverlapCognitive1990; @neumannDirectParameterSpecification1990; @dejongConditionalUnconditionalAutomaticity1994]. 
+
 
 ```{r}
 #| label: fig-intro-predictions
@@ -123,10 +121,14 @@ If the irrelevant feature is processed up to the motor level where it activates 
 #| fig-height: 2
 #| fig-width: 3
 #| echo: false
-#| out-width: "76%"
+#| out-width: "90%"
 
 knitr::include_graphics("figures/predicted_patterns.png")
 ```
+
+The first issue surrounds the conditions that determine when conflict emerges (@fig-intro-predictions, top): Is the onset of the conflict effect in response times time-locked to the appearance of the task-relevant or task-irrelevant signal? 
+This matters because the answer diagnoses the architecture that generates conflict in the first place. 
+If the irrelevant feature is processed up to the motor level where it activates a response channel via a fast, direct route that operates independently of the relevant feature's processing state, then the conflict effect should emerge time-locked to the appearance of the irrelevant feature, consistent with parallel processing and dual-route accounts [@kornblumDimensionalOverlapCognitive1990; @neumannDirectParameterSpecification1990; @dejongConditionalUnconditionalAutomaticity1994]. 
 
 Alternatively, the irrelevant feature's influence may be conditional on attentional selection of the relevant feature, for example, because attentional engagement with the relevant feature incidentally admits the irrelevant one [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992], or because attention to the relevant feature spills over to the irrelevant one [@laviePerceptualLoadNecessary1995]. Under this attentional gating account, the conflict signal should emerge time-locked to relevant feature appearance. We will address this issue by manipulating the temporal offset or stimulus-onset-asynchrony (SOA) between relevant and irrelevant features (@fig-intro-design) and assessing whether the emergence of the conflict effect in response times is time-locked to the appearance of the irrelevant or the relevant feature. 
 
