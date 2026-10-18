@@ -94,10 +94,10 @@ deviations <- tibble(
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the ceiling effect in the sample-based conditional accuracy functions observed for SOA -50 ms around bin 400 will prevent to show any time-locking",
+    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the ceiling effect in the sample-based conditional accuracy functions observed for SOA -50 ms around bin 400 would prevent any time-locking from being visible",
     "Practical simplification; a single common model was judged sufficient to test the core hypothesis (presence/absence of a Stroop effect per deadline) without requiring deadline-specific windows",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stoop effects in conditional accuracy are very small",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stoop effects in conditional accuracy are very small"
+    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
+    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small"
   )
 )
 
@@ -121,7 +121,7 @@ For each conflict task in which we manipulated SOA, Supplementary @fig-supp1 sho
 
 ```{r}
 #| label: fig-supp1
-#| fig-cap: Sample-based delta-hazard and delta-quantile plots for each conflict task in which we manipulated the SOA between relevant and irrelevant feature appearance. (Left) Delta-hazard plot. (Right) Delta-quantile plot.
+#| fig-cap: Sample-based delta-hazard and delta-quantile plots for each conflict task in which we manipulated the SOA between relevant and irrelevant feature appearance. (Left) Delta-hazard plot. (Right) Delta-quantile plot. Rows A–E are the five experiments, and Experiments 2 and 3 show only the positive SOAs.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -151,103 +151,111 @@ Supplementary @tbl-contrasts1-exp1a-supp shows the numeric values of the delta-h
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
+       select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),   # + 0 turns -0 into 0
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
+) |>
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.2. Stroop facilitation effect per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-facilitation
-#| tbl-cap: Model-based contrasts for the Stroop facilitation effect (congruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based contrasts for the Stroop facilitation effect (congruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral hazard)."
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.3. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-interference
-#| tbl-cap: Model-based contrasts for the Stroop interference effect (incongruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based contrasts for the Stroop interference effect (incongruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral hazard)."
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.4. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp
-#| tbl-cap: Model-based SOA-difference contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
+#| tbl-cap: Model-based SOA-difference contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 13) %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts."
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.5. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-facilitation
-#| tbl-cap: Model-based SOA-difference contrasts for the Stroop facilitation effect (congruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based SOA-difference contrasts for the Stroop facilitation effect (congruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts (facilitation effect)."
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.6. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-interference
-#| tbl-cap: Model-based SOA-difference contrasts for the Stroop interference effect (incongruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based SOA-difference contrasts for the Stroop interference effect (incongruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the SOA-difference contrasts (interference effect)."
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal") |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal")
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -259,99 +267,117 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp
-#| tbl-cap: Model-based contrasts per response deadline for the Stroop effect (congruent minus incongruent), 90% credible intervals.
+#| tbl-cap: Model-based contrasts per response deadline for the Stroop effect (congruent minus incongruent).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 17) %>%
     select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
+    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the Stroop effect (congruent minus incongruent hazard)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.3. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
+## D.2. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-facilitation
-#| tbl-cap: Model-based contrasts per response deadline for the facilitation effect (congruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based contrasts per response deadline for the facilitation effect (congruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 17) %>%
     select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
+    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral hazard)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.4. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
+## D.3. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-interference
-#| tbl-cap: Model-based contrasts per response deadline for the interference effect (incongruent minus neutral), 90% credible intervals.
+#| tbl-cap: Model-based contrasts per response deadline for the interference effect (incongruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 17) %>%
     select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms),
+    dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral hazard)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.5. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
+## D.4. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp
-#| tbl-cap: Full deadline-pair contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
+#| tbl-cap: Full deadline-pair contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-incongr") %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the Stroop effect (congruent minus incongruent)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.6. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
+## D.5. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-facilitation
-#| tbl-cap: Full deadline-pair contrasts for the facilitation effect (congruent minus neutral), 90% credible intervals.
+#| tbl-cap: Full deadline-pair contrasts for the facilitation effect (congruent minus neutral).
 #| echo: false
 
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-neutral") %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the facilitation effect (congruent minus neutral)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.7. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
+## D.6. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-interference
-#| tbl-cap: Full deadline-pair contrasts for the interference effect (incongruent minus neutral), 90% credible intervals.
+#| tbl-cap: Full deadline-pair contrasts for the interference effect (incongruent minus neutral).
 #| echo: false
 
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "incongr-neutral") %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive), for the interference effect (incongruent minus neutral)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -364,34 +390,45 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
-#| tbl-cap: Full model-based contrasts (congruent minus incongruent, congruent minus neutral, incongruent minus neutral) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based contrasts (congruent minus incongruent, congruent minus neutral, incongruent minus neutral) per SOA and time bin.
 #| echo: false
+
+
 
 tinytable::tt(
   contrasts_all_table_1c %>%
     filter(timebin > 6, timebin < 16) %>%
     select(contrast, soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast, levels = c("congr-incongr", "congr-neutral", "incongr-neutral")),
-                    factor(soa, levels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")), timebin_ms),
+                    factor(soa, levels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0))
+  %>%
+       mutate(contrast = dplyr::recode(contrast, "congr-incongr" = "C−I",
+                                   "congr-neutral" = "C−N", "incongr-neutral" = "I−N")),
   digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). C−I = congruent minus incongruent; C−N = congruent minus neutral; I−N = incongruent minus neutral."
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## E.2. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
-#| tbl-cap: Full SOA-pair contrasts for the Stroop effect (congruent minus incongruent), 90% credible intervals.
+#| tbl-cap: Full SOA-pair contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
   contrasts2_table_1c %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -399,38 +436,42 @@ tinytable::tt(
 
 ## F.1. Full per-SOA inferential statistics
 
-**Hazard model, per-SOA estimates.** 
+For the hazard model. 
 
 ```{r}
 #| label: tbl-hazard-exp2-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_hazard_2 %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-**CA model, per-SOA estimates.** 
+For the CA model. 
 
 ```{r}
 #| label: tbl-ca-exp2-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_ca_2 %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## F.2. Full second-level (SOA-pair) contrasts
@@ -439,75 +480,84 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SOA-pair hazard contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_hazard2_2 %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-  tinytable::theme_latex(multipage = TRUE, rowhead = 1)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_ca2_2 %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-) %>%
-   tinytable::theme_latex(multipage = TRUE, rowhead = 1)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section G. Experiment 3
 
 ## G.1. Full per-SOA inferential statistics
 
-**Hazard model, per-SOA estimates.** 
+For the hazard model.
 
 ```{r}
 #| label: tbl-hazard-exp3-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_hazard_3 %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-
-**CA model, per-SOA estimates.** 
+For the CA model.
 
 ```{r}
 #| label: tbl-ca-exp3-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_ca_3 %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
-## G.3. Full second-level (SOA-pair) contrasts
+## G.2. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
 
@@ -515,16 +565,20 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SOA-pair hazard contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_hazard2_3 %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
+  
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model.
@@ -532,16 +586,19 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_ca2_3 %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section H. Experiment 4
@@ -550,32 +607,38 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-flanker-exp4-supp
-#| tbl-cap: Full model-based flanker contrasts (congruent minus incongruent) per SOA and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based flanker contrasts (congruent minus incongruent) per SOA and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_flanker_4 %>%
     select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(soa, levels = c("0 ms", "33 ms", "67 ms", "100 ms")), timebin_ms),
+    dplyr::arrange(factor(soa, levels = c("0 ms", "33 ms", "67 ms", "100 ms")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## H.2. Comparing flanker effects across SOAs
 
 ```{r}
 #| label: tbl-flanker2-exp4-supp
-#| tbl-cap: Full model-based SOA-pair flanker contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SOA-pair flanker contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_flanker2_4 %>%
     select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms),
+    dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section I. Experiment 5
@@ -584,32 +647,38 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-ss-exp5-supp
-#| tbl-cap: Full model-based suppression-effect estimates (no stop-signal minus stop-signal hazard) per SSD and time bin, 90% credible intervals.
+#| tbl-cap: Full model-based suppression-effect estimates (no stop-signal minus stop-signal hazard) per SSD and time bin.
 #| echo: false
 
 tinytable::tt(
   contrasts_ss_5 %>%
     select(ssd_5, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(ssd_5, levels = c("100", "133", "167", "200")), timebin_ms),
+    dplyr::arrange(factor(ssd_5, levels = c("100", "133", "167", "200")), timebin_ms) %>%
+     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
-)
+) |> 
+  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## I.2. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
-#| tbl-cap: Full model-based SSD-pair suppression contrasts, 90% credible intervals.
+#| tbl-cap: Full model-based SSD-pair suppression contrasts.
 #| echo: false
 
 tinytable::tt(
   contrasts_ss2_5 %>%
     select(contrast2_5, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2_5, levels = c("100vs133", "133vs167", "167vs200")), timebin_ms),
+    dplyr::arrange(factor(contrast2_5, levels = c("100vs133", "133vs167", "167vs200")), timebin_ms) %>%
+     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
   digits = 2,
   notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
-)
+) |> 
+  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -854,7 +923,7 @@ knitr::include_graphics("../../exp1_stroop_soa/figures/delta_hazard_stroop_50ms_
 #| fig-width: 7
 #| echo: false
 
-knitr::include_graphics("../../exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms_subj.png")
+
 ```
 
 
