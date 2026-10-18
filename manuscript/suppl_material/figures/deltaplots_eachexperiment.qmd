@@ -64,5 +64,4 @@ ggsave("manuscript/suppl_material/figures/delta_plots_all_experiments.png", plot
        width = 14, height = 24, dpi = 400)
 ```
 
-```
 
