@@ -766,7 +766,7 @@ ggsave("exp4_simon/figures/means_simon.png", width = 14, height = 10, dpi = 400)
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+ # filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, compatibility, soa) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
@@ -908,7 +908,7 @@ delta_plot_neg <- ggplot(data = delta %>% filter(soa == "-250 ms" | soa == "-150
     labels = c("-100 ms", "-200 ms")
   ) +
   scale_y_continuous(limits = c(-20, 20)) +
-  xlim(250, 480) +
+  xlim(200, 480) +
   labs(
     x = "RT Quantile (ms)",
     # y = expression(bold(paste("FCE"[RT], " (ms)")))
@@ -1112,12 +1112,6 @@ for (cs in 1:10) {
 ```
 
 
-Save as table to test for TL.
-
-```{r save-hazard-functions, eval = F}
-write_csv(hazard_functions, file = "exp4_simon/figures/table_emp_hazard.csv")
-```
-
 
 
 ## Calculate delta-hazard functions
@@ -1148,7 +1142,7 @@ delta_hazard_functions <- hazard_functions %>%
     se = ifelse(soa == "0", se0,
       ifelse(soa == "50", se50,
         ifelse(soa == "100", se100, 
-          ifelse(soa == "-100", sem100, sem250)
+          ifelse(soa == "-150", sem150, sem250)
         )
       )
     ),
@@ -1161,6 +1155,13 @@ delta_hazard_functions <- hazard_functions %>%
 
 delta_hazard_functions$soa
 ```
+
+
+```{r}
+saveRDS(delta_hazard_functions, "exp4_simon/data/delta_hazard_empirical_exp4.rds")
+```
+
+
 
 ## Plot delta-hazard functions, separately for negative and nonnegative soas
 
@@ -1231,6 +1232,9 @@ delta_hazard_plot_pos <- delta_hazard_functions %>% filter(soa == "0 ms"|soa == 
 
 delta_hazard_plot_pos
 ```
+
+
+
 
 ```{r}
 #| label: plot-delta-hazard-neg
@@ -1329,7 +1333,7 @@ ggsave("exp4_simon/figures/delta_hazard_simon_50ms.png",
 ```
 
 
-Combine delta and delta-hazard plots in 1 Figure.
+## Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r fig-paper, eval=F}
 # combine 2 plots
@@ -1374,6 +1378,14 @@ combined_delta_df_pos <- bind_rows(
     ))
   )
 ```
+
+
+```{r}
+# wrangle_exp4.qmd (Simon)
+saveRDS(combined_delta_df_pos, "exp4_simon/data/combined_delta_exp4.rds")
+```
+
+
 
 ```{r}
 #| label: combine-delta-plot-pos
@@ -1779,6 +1791,5 @@ ggsave("exp4_simon/figures/delta_hazard_simon_50ms_subj.png",
 )
 ```
 
-#
 
 # End of File

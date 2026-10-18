@@ -537,26 +537,26 @@ p_direction_second <- epreds_grand_diffs_ssd %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
 
-table <- epreds_grand_diffs_ssd %>%
+table2 <- epreds_grand_diffs_ssd %>%
   group_by(contrast2, timebin) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast2, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second, by = c("timebin", "contrast2"))
 
-head(table)
+head(table2)
 ```
 
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp6_stopsignal/figures/table_stopsignal_effects_ssds_80_90CI.csv")
+write_csv(table2, file = "exp6_stopsignal/figures/table_stopsignal_effects_ssds_80_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
+kable(table2, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
 ```
 
 Plot.
@@ -587,6 +587,67 @@ p11 <- ggplot(epreds_grand_diffs_ssd, aes(
 
 p11
 ```
+
+### Select rows from table and table2.
+
+```{r}
+#| label: extract-examples-exp6
+# ---- 1. Requested examples ----
+# Suppression effect = hazard(no stop-signal) - hazard(stop-signal), per SSD.
+# Predicted onset: one 33 ms bin later for each 33 ms increase in SSD.
+examples <- tibble::tribble(
+  ~pattern,                         ~source,  ~ssd,  ~contrast2,  ~timebin_ms,
+  "effect present",                 "table",  "100", NA,          300,
+  "effect present",                 "table",  "133", NA,          333,
+  "effect present",                 "table",  "167", NA,          367,
+  "effect present",                 "table",  "200", NA,          400,
+  "effect larger for shorter SSD",  "table2", NA,    "100vs133",  300,
+  "effect larger for shorter SSD",  "table2", NA,    "133vs167",  333,
+  "effect larger for shorter SSD",  "table2", NA,    "167vs200",  367,
+  "effect absent",                  "table",  "100", NA,          267,
+  "effect absent",                  "table",  "133", NA,          300,
+  "effect absent",                  "table",  "167", NA,          333,
+  "effect absent",                  "table",  "200", NA,          367
+) %>%
+  dplyr::mutate(timebin = round(timebin_ms / 33.333))
+
+# ---- 2. Extraction function ----
+extract_row <- function(pattern, source, ssd, contrast2, timebin, timebin_ms) {
+  out <- if (source == "table") {
+    table %>%
+      dplyr::filter(contrast == !!ssd, timebin == !!timebin)
+  } else {
+    table2 %>%
+      dplyr::filter(contrast2 == !!contrast2, timebin == !!timebin)
+  }
+  if (nrow(out) == 0) warning("No match for: ", pattern, " / ", ssd, contrast2, " / ", timebin_ms, " ms")
+  dplyr::mutate(out, pattern = pattern, .before = 1)
+}
+
+# ---- 3. Extract, tidy, and save ----
+examples_final <- purrr::pmap_dfr(
+  examples %>% dplyr::select(pattern, source, ssd, contrast2, timebin, timebin_ms),
+  extract_row
+) %>%
+  dplyr::filter(.width == .9) %>%
+  dplyr::transmute(
+    pattern,
+    comparison = dplyr::if_else(is.na(contrast2),
+                                paste0("SSD ", contrast, " ms"),
+                                as.character(contrast2)),
+    timebin_ms = round(as.numeric(as.character(timebin)) * 33.333),
+    estimate   = dplyr::coalesce(diff, diff2),
+    lower      = .lower,
+    upper      = .upper,
+    p_positive
+  )
+
+examples_final
+
+dir.create("exp6_stopsignal/tables", showWarnings = FALSE)
+readr::write_csv(examples_final, "exp6_stopsignal/tables/examples_exp6.csv")
+```
+
 
 
 ### Subject-specific suppression effects
@@ -791,7 +852,290 @@ ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
 )
 ```
 
+# 5. Claude code to plot lines for significance
 
+## Keep only the congruent-minus-incongruent contrast
+
+
+```{r}
+#| label: setup-plots-exp6
+ssd_levels <- c("100 ms", "133 ms", "167 ms", "200 ms")
+
+bin_labels <- function(x) round(as.numeric(as.character(x)) * 33.333)  # bin index -> upper bound in ms
+
+# relabel contrast ("100", "133", ...) as an ordered SSD factor
+epreds_grand_diffs_ssd1 <- epreds_grand_diffs %>%
+  mutate(ssd = factor(paste0(contrast, " ms"), levels = ssd_levels))
+
+my_colors_ssd <- c(
+  "100 ms" = "#000000",
+  "133 ms" = "#7570B3FF",
+  "167 ms" = "#D95F02FF",
+  "200 ms" = "#F0E442"
+)
+```
+
+
+```{r}
+#| label: summary-first-level-exp6
+epreds_grand_diffs_ssd1_summary <- epreds_grand_diffs_ssd1 %>%
+  group_by(timebin, ssd) %>%
+  median_qi(diff, .width = c(0.8, 0.9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
+```
+
+```{r}
+#| label: plot-first-level-exp6
+seg_base <- 0.50  # height of the lowest significance bar
+
+p13 <- ggplot(epreds_grand_diffs_ssd1, aes(
+  x = timebin, y = diff,
+  fill = ssd, color = ssd
+)) +
+  stat_lineribbon(
+    alpha = 0.2,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_ssd1_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff, color = ssd),
+    size = 2,
+    inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_ssd1_summary %>%
+      filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(seg_y = seg_base + (as.numeric(ssd) - 1) * 0.03),  # one row per SSD
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = seg_y, yend = seg_y,
+      color = ssd
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-0.1, 0.62)) +
+  scale_x_discrete(labels = bin_labels) +
+  scale_fill_manual(values = my_colors_ssd) +
+  scale_color_manual(values = my_colors_ssd) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "Suppression effect in hazard",
+       color = "SSD", fill = "SSD")
+
+p13
+```
+
+```{r}
+#| label: save-first-level-exp6
+#| eval: false
+ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_90CI_1panel.png",
+       plot = p13, width = 12, height = 8, dpi = 400)
+```
+
+```{r}
+#| label: summary-second-level-exp6
+epreds_grand_diffs_ssd_summary <- epreds_grand_diffs_ssd %>%
+  group_by(timebin, contrast2) %>%
+  median_qi(diff2, .width = c(0.8, 0.9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0)
+```
+
+```{r}
+#| label: plot-second-level-exp6
+my_colors_ssd2 <- c(
+  "100vs133" = "#D95F02FF",
+  "133vs167" = "#7570B3FF",
+  "167vs200" = "#999999"
+)
+
+p14 <- ggplot(epreds_grand_diffs_ssd, aes(
+  x = timebin, y = diff2,
+  fill = contrast2, color = contrast2
+)) +
+  stat_lineribbon(
+    alpha = 0.4,
+    point_interval = "median_qi",
+    .width = c(.9)
+  ) +
+  geom_point(
+    data = epreds_grand_diffs_ssd_summary %>% filter(.width == .9),
+    aes(x = timebin, y = diff2, color = contrast2),
+    size = 2,
+    inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = epreds_grand_diffs_ssd_summary %>%
+      filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_ssd$contrast2))),
+    aes(
+      x = as.numeric(timebin) - 0.9,
+      xend = as.numeric(timebin) + 0,
+      y = 0.22, yend = 0.22,
+      color = contrast2
+    ),
+    linewidth = 1.5,
+    inherit.aes = FALSE
+  ) +
+  geom_hline(yintercept = 0, color = "red", lty = 3) +
+  scale_y_continuous(limits = c(-0.12, 0.25)) +
+  scale_x_discrete(labels = bin_labels) +
+  scale_fill_manual(values = my_colors_ssd2) +
+  scale_color_manual(values = my_colors_ssd2) +
+  theme(axis.text.x = element_text(angle = 90)) +
+  labs(x = "time bin (upper bound in ms)", y = "Suppression effect difference",
+       color = "SSD comparison", fill = "SSD comparison") +
+  facet_grid(cols = vars(contrast2))
+
+p14
+```
+
+```{r}
+#| label: save-second-level-exp6
+#| eval: false
+ggsave("exp6_stopsignal/figures/model_delta_hazard_ssds_exp6_90CI.png",
+       plot = p14, width = 12, height = 6, dpi = 400)
+```
+
+```{r}
+#| label: combine-model-plots-exp6
+p_combined_exp6 <- (p13 / p14) +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom")
+
+p_combined_exp6
+```
+
+```{r}
+#| label: save-combined-exp6
+#| eval: false
+ggsave("exp6_stopsignal/figures/model_results_90CI_2panels.png",
+       plot = p_combined_exp6, width = 14, height = 10, dpi = 400)
+```
+
+## Combine sample- and model-based delta-hazard plots
+
+```{r}
+#| label: emp-vs-model-exp6
+# ---- data ----
+ssd_levels <- c("100 ms", "133 ms", "167 ms", "200 ms")
+bin_width  <- 33.333
+
+# model-based: posterior median and 90% CrI (from the first-level summary above)
+mod <- epreds_grand_diffs_ssd1_summary %>%
+  filter(.width == .9) %>%
+  mutate(
+    time_ms = round(as.numeric(as.character(timebin)) * bin_width),
+    ssd = factor(ssd, levels = ssd_levels)
+  )
+
+# sample-based: SSD may be stored as "ssd" or "soa", as a number or "100 ms"
+emp_raw <- readRDS("exp6_stopsignal/data/delta_hazard_empirical_exp6.rds")
+ssd_col <- intersect(c("ssd", "soa"), names(emp_raw))[1]
+emp_raw$ssd_raw <- emp_raw[[ssd_col]]   # copy the SSD column without the .data pronoun
+
+emp <- emp_raw %>%
+  dplyr::mutate(
+    ssd = paste0(readr::parse_number(as.character(ssd_raw)), " ms"),
+    time_ms = round(bin * bin_width)
+  ) %>%
+  dplyr::filter(ssd %in% ssd_levels,
+                time_ms >= min(mod$time_ms), time_ms <= max(mod$time_ms)) %>%
+  dplyr::mutate(ssd = factor(ssd, levels = ssd_levels))
+
+# shared axis settings, so both panels are directly comparable
+x_breaks <- sort(unique(mod$time_ms))
+x_scale <- scale_x_continuous(breaks = x_breaks,
+                              limits = c(min(x_breaks) - 20, max(x_breaks) + 10))
+y_scale <- scale_y_continuous(limits = c(-0.1, 0.62))
+
+# one shape per SSD (solid shapes, no outline)
+my_shapes_ssd <- c(
+  "100 ms" = 16,  # circle
+  "133 ms" = 15,  # square
+  "167 ms" = 17,  # triangle
+  "200 ms" = 18   # diamond
+)
+
+# grey area: adjust these values (x in ms, y in delta-hazard units)
+rect_xmin <- 285
+rect_xmax <- 445
+rect_ymin <- -0.02
+rect_ymax <- 0.05
+
+seg_base <- 0.50  # height of the lowest significance bar
+
+# ---- left: sample-based delta-hazard ----
+p_left <- ggplot(emp, aes(x = time_ms, y = delta_h,
+                          color = ssd, shape = ssd, group = ssd)) +
+  annotate("rect",
+           xmin = rect_xmin, xmax = rect_xmax,
+           ymin = rect_ymin, ymax = rect_ymax,
+           fill = "grey85", alpha = 0.5) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_errorbar(aes(ymin = delta_h - se, ymax = delta_h + se),
+                width = 6, linewidth = 0.5, show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  scale_color_manual(values = my_colors_ssd, limits = ssd_levels) +
+  scale_shape_manual(values = my_shapes_ssd, limits = ssd_levels) +
+  x_scale + y_scale +
+  labs(x = "time bin (upper bound in ms)", y = "Suppression effect in hazard",
+       title = "Sample-based", color = "SSD", shape = "SSD") +
+  theme(axis.text.x = element_text(angle = 90))
+
+# ---- right: model-based delta-hazard ----
+p_right <- ggplot(mod, aes(x = time_ms, y = diff,
+                           color = ssd, fill = ssd, shape = ssd)) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
+              show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  geom_segment(
+    data = mod %>%
+      filter(significant) %>%
+      mutate(seg_y = seg_base + (as.numeric(ssd) - 1) * 0.03),
+    aes(x = time_ms - 30, xend = time_ms, y = seg_y, yend = seg_y, color = ssd),
+    linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
+  ) +
+  scale_color_manual(values = my_colors_ssd, limits = ssd_levels) +
+  scale_fill_manual(values = my_colors_ssd, limits = ssd_levels) +
+  scale_shape_manual(values = my_shapes_ssd, limits = ssd_levels) +
+  guides(fill = "none") +
+  x_scale + y_scale +
+  labs(x = "time bin (upper bound in ms)", y = "Suppression effect in hazard",
+       title = "Model-based", color = "SSD", shape = "SSD") +
+  theme(axis.text.x = element_text(angle = 90))
+
+# ---- combine ----
+p_emp_mod <- (p_left | p_right) +
+  plot_layout(guides = "collect", axes = "collect") +
+  plot_annotation(tag_levels = "A") &
+  theme(legend.position = "bottom")
+
+p_emp_mod
+```
+
+```{r}
+#| label: save-emp-vs-model-exp6
+#| eval: false
+ggsave("exp6_stopsignal/figures/delta_hazard_empirical_vs_model_exp6.png",
+       plot = p_emp_mod, width = 16, height = 7, dpi = 400)
+```
+
+
+
+
+
+
+
+
+old...
 # 5. Claude code to plot lines for significance
 
 ## First-level contrasts

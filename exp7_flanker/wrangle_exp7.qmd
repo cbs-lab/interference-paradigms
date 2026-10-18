@@ -933,16 +933,6 @@ for (cs in 1:8) {
 ```
 
 
-Save as table to test for TL
-
-
-```{r save-hazard-functions, eval = F}
-
-
-write_csv(hazard_functions, file = "exp7_flanker/figures/table_emp_hazard.csv")
-```
-
-
 
 
 
@@ -985,6 +975,9 @@ delta_hazard_functions <- hazard_functions %>%
 delta_hazard_functions$soa
 ```
 
+```{r}
+saveRDS(delta_hazard_functions, "exp7_flanker/data/delta_hazard_empirical_exp7.rds")
+```
 
 
 #### Plot delta-hazard functions
@@ -2998,6 +2991,15 @@ combined_delta_df <- bind_rows(
     "Delta-hazard plot (\u0394 hazard)"
   )))
 ```
+
+Save for Suppl. Figure
+
+```{r}
+# wrangle_exp7.qmd (Exp 4, flanker)
+saveRDS(combined_delta_df, "exp7_flanker/data/combined_delta_exp7.rds")
+```
+
+
 
 ```{r}
 #| label: combine-delta-plot

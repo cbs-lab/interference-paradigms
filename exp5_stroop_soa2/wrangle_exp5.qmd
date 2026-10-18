@@ -742,9 +742,9 @@ ggsave("exp5_stroop_soa2/figures/means_stroop_soa2.png", width = 14, height = 10
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+  #filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
-  dplyr::summarise(
+  dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
     rt = quantile(rt, seq(.1, .9, by = .1))
   )
@@ -1123,6 +1123,25 @@ Combine delta and delta-hazard plots in 1 Figure.
 ggsave("exp5_stroop_soa2/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
+## combine and save
+
+```{r}
+soa_levels_1c <- c("0 ms", "-33 ms", "-67 ms", "-100 ms")
+
+combined_delta_df <- bind_rows(
+  delta %>%
+    transmute(measure = "Delta-quantile plot (ms)",
+              x = quantile_avg, y = quantile_diff, se = se.x,
+              soa = as.character(soa)),
+  delta_hazard_functions %>%
+    transmute(measure = "Delta-hazard plot (\u0394 hazard)",
+              x = round(bin * 100 / 3), y = delta_h, se = se,
+              soa = paste0(as.character(soa), " ms"))
+) %>%
+  mutate(soa = factor(soa, levels = soa_levels_1c))
+
+saveRDS(combined_delta_df, "exp5_stroop_soa2/data/combined_delta_exp5.rds")
+```
 
 
 

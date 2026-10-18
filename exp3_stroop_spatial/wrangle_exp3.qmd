@@ -416,7 +416,7 @@ results_eha_agg <- data_agg %>%
   mutate(condacc = map(censored, calc_ca_2IV)) %>%
   mutate(lifetable_ca = map2(lifetable, condacc, join_lt_ca_2IV)) %>%
   # set haz_yaxis to .8, first_bin_shown to 1, aggregated_data to TRUE, and Nsubj to 20
-  mutate(plot = map2(.x = lifetable_ca, .y = pid, plot_eha_2IV, .8, 1, TRUE, 20))
+  mutate(plot = map2(.x = lifetable_ca, .y = pid, plot_eha_2IV, .6, 1, TRUE, 20))
 ```
 
 Show single plot.
@@ -793,7 +793,7 @@ ggsave("exp3_stroop_spatial/figures/means_stroop_spatial.png", width = 14, heigh
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+  #filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, compatibility, soa) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
@@ -1088,6 +1088,12 @@ delta_hazard_functions <- hazard_functions %>%
 delta_hazard_functions$soa
 ```
 
+
+```{r}
+saveRDS(delta_hazard_functions, "exp3_stroop_spatial/data/delta_hazard_empirical_exp3.rds")
+```
+
+
 ## Plot delta-hazard functions
 
 ```{r}
@@ -1181,7 +1187,7 @@ Combine delta and delta-hazard plots in 1 Figure.
 ggsave("exp3_stroop_spatial/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
-Create 1 Figure for positive SOAs according to format paper.
+##Create 1 Figure for positive SOAs according to format paper.
 
 
 
@@ -1215,6 +1221,12 @@ combined_delta_df_pos <- bind_rows(
     ))
   )
 ```
+
+```{r}
+# wrangle_exp3.qmd (Exp 2, spatial Stroop): positive SOAs only, as in your current figure
+saveRDS(combined_delta_df_pos, "exp3_stroop_spatial/data/combined_delta_exp3.rds")
+```
+
 
 
 ```{r}
@@ -1266,6 +1278,8 @@ delta_plots_combined_pos
 #| eval: false
 ggsave("exp3_stroop_spatial/figures/delta_plots_combined_pos.png", width = 14, height = 8, dpi = 400)
 ```
+
+
 
 
 # 9. Delta-hazard functions per subject

@@ -678,7 +678,7 @@ ggsave("exp6_stopsignal/figures/means_stopsignaltask.png", width = 14, height = 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+  #filter(rt > 200) %>% # Remove trials where response was too fast
   filter(rt < 9000) %>% 
   
   group_by(pid, condition) %>%
@@ -1002,6 +1002,13 @@ delta_hazard_functions <- hazard_functions %>%
 
 head(delta_hazard_functions)
 ```
+
+
+```{r}
+saveRDS(delta_hazard_functions, "exp6_stopsignal/data/delta_hazard_empirical_exp6.rds")
+```
+
+
 
 ## Plot delta-hazard functions
 

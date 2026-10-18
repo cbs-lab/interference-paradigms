@@ -812,7 +812,7 @@ ggsave("exp2_stroop_deadline/figures/means_stroop_deadline.png", width = 14, hei
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+ # filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, deadline) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),

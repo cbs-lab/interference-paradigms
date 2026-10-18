@@ -750,7 +750,7 @@ ggsave("exp1_stroop_soa/figures/means_stroop_soa.png", width = 14, height = 10, 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  filter(rt > 200) %>% # Remove trials where response was too fast
+  #filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
   dplyr::reframe(
     rt = quantile(rt, seq(.1, .9, by = .1)),
@@ -1012,13 +1012,6 @@ for (cs in 1:12) {
 # 19               20              21      22            23          24
 ```
 
-Save as table to test for TL.
-
-```{r save-hazard-functions, eval = F}
-write_csv(hazard_functions, file = "exp1_stroop_soa/figures/table_emp_hazard.csv")
-```
-
-
 
 ## Calculate delta-hazard functions
 
@@ -1200,6 +1193,14 @@ combined_delta_df <- bind_rows(
   )))
 ```
 
+Save for Supplementary Figure X.
+
+```{r}
+# wrangle_exp1.qmd (Exp 1A)
+saveRDS(combined_delta_df, "exp1_stroop_soa/data/combined_delta_exp1.rds")
+```
+
+
 
 ```{r}
 #| label: combine-delta-plot
@@ -1250,6 +1251,8 @@ delta_plots_combined
 
 
 ```
+
+
 
 
 
