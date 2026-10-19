@@ -6,7 +6,11 @@
 
 
 exp1_stroop_soa/wrangle_exp1_files/
-exp1_stroop_soa/models/
+exp1_stroop_soa/models/model_stroop_soa_full.rds
+exp1_stroop_soa/models/inputfile_hazard_modeling_50msbins_exp1.csv
+exp1_stroop_soa/models/inputfile_ca_modeling_50msbins_exp1.csv
+
+
 exp2_stroop_deadline/models/
 exp3_stroop_spatial/models/
 exp4_simon/models/

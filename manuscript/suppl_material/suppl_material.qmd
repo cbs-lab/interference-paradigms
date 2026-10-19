@@ -141,6 +141,8 @@ Third, delta-quantile plots define bins based on behavior;  delta-hazard plots d
 
 ## C.1. Descriptive statistics patterns
 
+In addition to the three patterns described in the main text (Section 3.1.1), visual inspection of Figure 3 reveals two further patterns:
+
 4. At SOA 0 ms, we additionally observe a pattern resembling a *task conflict* effect, in which the hazard of response occurrence is higher for neutral trials than for congruent (and incongruent) trials. Similar effects have previously been reported in mean RTs under specific conditions [@parrisTaskConflictStroop2014].
 
 5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA -50 ms, which intensifies for the -100 and -200 ms SOAs. This is likely due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].
@@ -1006,4 +1008,6 @@ knitr::include_graphics("../../exp6_stopsignal/figures/delta_hazard_stopsignal_3
 
 
 -->
+
+# References
 

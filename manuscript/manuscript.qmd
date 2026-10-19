@@ -23,7 +23,7 @@ affiliations:
     name: ETH Zurich
     department: Department of Health Sciences and Technology
 abstract: |
-  Everyday behaviour requires selecting a response to one stimulus feature while ignoring an irrelevant one, as in the classic Stroop, Simon, and flanker tasks used to study cognitive control. Two questions about this process have remained unresolved: do conflict effects emerge with a fixed delay after irrelevant or relevant feature onset, and is location-triggered response activation actively suppressed or does it merely fade with time? Standard analyses based on mean response time obscure the fine temporal structure needed to answer either question. Here, combining event history analysis with systematically varied timing between relevant and irrelevant information (Stroop, spatial Stroop, Simon, flanker), we show that (a) the conflict effect emerges time-locked to irrelevant feature onset, reaches a peak in about 100-150 ms, and then declines and often reverses into a negative congruency/compatibility effect, and (b) premature response activation triggered by spatial information is resolved by a selective suppression process. The same approach applied to a stop-signal task yielded a stable estimate of the stop-signal response time without relying on conventional race-model fitting. Our results demonstrate highly nonlinear conflict effect dynamics and constrain the architecture underlying conflict processing in computational modeling.
+  Everyday behaviour requires selecting a response to one stimulus feature while ignoring an irrelevant one, as in the classic Stroop, Simon, and flanker tasks used to study cognitive control. Two questions about this process have remained unresolved: do conflict effects emerge with a fixed delay after irrelevant or relevant feature onset, and is location-triggered response activation actively suppressed or does it merely fade with time? Standard analyses based on mean response time obscure the fine temporal structure needed to answer either question. Here, combining event history analysis with systematically varied timing between relevant and irrelevant information (Stroop, spatial Stroop, Simon, flanker), we show that (a) the conflict effect emerges time-locked to irrelevant feature onset, reaches a peak in about 100-150 ms, and then declines and often reverses into a negative congruency/compatibility effect, and (b) premature response activation triggered by spatial information is resolved by a selective suppression process. The same approach applied to a stop-signal task yielded a stable estimate of the stop-signal response time without relying on conventional race-model fitting. Our results demonstrate highly nonlinear conflict effect dynamics, suggest a shared response activation suppression mechanism across conflict tasks, and constrain the architecture underlying conflict processing in computational models.
 
 keywords: [conflict, interference, event history analysis, response suppression, Stroop, Simon, flanker]
 bibliography: references.bib
@@ -300,6 +300,8 @@ Rather than testing whether effects are significantly different from zero, our g
 
 For each Experiment, a first set of contrasts was defined to estimate the conflict effect in hazard (or conditional accuracy) at the group level, per SOA and time bin (congruent/compatible minus incongruent/incompatible). A second set of contrasts was defined to estimate the difference in conflict effect strength between pairs of (consecutive) SOA conditions, per time bin. Specifically, we judge each contrast estimate by its direction (sign), its strength (magnitude), its precision (credible interval width), and the proportion of the posterior distribution falling above or below zero, rather than only by whether the interval happens to exclude zero. As preregistered, all contrast effects are reported as median point estimates, and their effect sizes with 90% credible intervals.
 
+Our preregistered hypothesis about time-locking to irrelevant feature onset specifies the relative timing of effect onsets (a one-bin shift per SOA step) but not their absolute location. For each experiment, we therefore anchored the onset bin of one SOA on the sample-based delta-hazard functions; the onset bins for the remaining SOAs, and the bins preceding them, then follow from the preregistered hypothesis. The contrasts in Tables 3–8 thus test the preregistered hypothesis for RQ1, with the exception of the “effect present” contrast at the anchor bin itself, which is data-informed and not an independent test.
+
 ### Sample size determination
 
 In terms of the amount of data collected per participant, we designed each Experiment to achieve the maximum number of trials that we felt was reasonable for participants to complete whilst being able to maintain sufficiently focused on the task. This time constraint was ~90 minutes in our view. 
@@ -310,7 +312,7 @@ Note that we used N=10 in the (last-run) flanker task and doubled the repeated m
 
 ### High Performance Computing
 
-We employed ETH Zürich's central high-performance computing cluster named Euler to fit our models. Bash and R scripts to run each model are provided at **TODO**.
+We employed ETH Zürich's central high-performance computing cluster named Euler to fit our models. Bash and R scripts to run each model are provided in the folder called models for each Experiment (https://github.com/cbs-lab/interference-paradigms).
 
 ## Experiment 1A. Stroop task.
 
@@ -486,7 +488,8 @@ knitr::include_graphics("../exp1_stroop_soa/figures/delta_hazard_empirical_vs_mo
 
 #### Inferential statistics
 
-To estimate the conflict effect per SOA and time bin at the population level, while accounting for the nesting of trials within participants, we fitted a Bayesian hierarchical discrete-time hazard model. Panel B in @fig-delta1a shows the model-based estimates for each SOA and time bin.  @tbl-contrasts1a lists three sets of contrasts that together test whether the Stroop effect is time-locked to irrelevant feature appearance (ignoring SOA -200 ms), and correspond to three questions about the pattern of Stroop effect sizes across specific SOA(pair)-bin combinations.
+To estimate the conflict effect per SOA and time bin at the population level, while accounting for the nesting of trials within participants, we fitted a Bayesian hierarchical discrete-time hazard model. 
+Panel B in @fig-delta1a shows the model-based estimates for each SOA and time bin.  @tbl-contrasts1a lists three sets of contrasts that together test whether the Stroop effect is time-locked to irrelevant feature appearance (ignoring SOA -200 ms), and correspond to three questions about the pattern of Stroop effect sizes across specific SOA(pair)-bin combinations. Note that the anchor bin (bin 300 for SOA -100 ms) was taken from the sample-based delta-hazard functions.
 
 <!--Right now, I would say, these effects are reasonably precisely estimated, but many of them overlap with zero and we would conclude no clear difference between conditions.
 Then, if the direction of such small differences is in the predicted direction of a pre-registered hypothesis, one could say something about the possibility of small effects, which would need further investigation in the future.-->
@@ -649,7 +652,7 @@ knitr::include_graphics("../exp5_stroop_soa2/figures/delta_hazard_empirical_vs_m
 
 #### Inferential statistics
 
-Panel B in @fig-delta1c shows the model-based estimates for each SOA and time bin.  Because the Stroop effects and differences are rather small, all contrasts in @tbl-contrasts1c do not reach our preregistered criterion of 90%. Nevertheless, consistent with time-locking of the Stroop effect to irrelevant feature appearance, the first four contrasts in @tbl-contrasts1c show that the Stroop effect tends to be present in the idiosyncratic onset-bin for each SOA: bin 267 for SOA -100 ms (`r fmt_effect_1c(267, "-100 ms")`), bin 300 for SOA -67 ms (`r fmt_effect_1c(300, "-67 ms")`), bin 333 for SOA -33 ms(`r fmt_effect_1c(333, "-33 ms")`), and bin 367 for SOA 0 ms (`r fmt_effect_1c(367, "0 ms")`). 
+Panel B in @fig-delta1c shows the model-based estimates for each SOA and time bin.  Note that the anchor bin (bin 267 for SOA -100 ms) was taken from the sample-based delta-hazard functions. Because the Stroop effects and differences are rather small, all contrasts in @tbl-contrasts1c do not reach our preregistered criterion of 90%. Nevertheless, consistent with time-locking of the Stroop effect to irrelevant feature appearance, the first four contrasts in @tbl-contrasts1c show that the Stroop effect tends to be present in the SOA-specific onset-bin: bin 267 for SOA -100 ms (`r fmt_effect_1c(267, "-100 ms")`), bin 300 for SOA -67 ms (`r fmt_effect_1c(300, "-67 ms")`), bin 333 for SOA -33 ms(`r fmt_effect_1c(333, "-33 ms")`), and bin 367 for SOA 0 ms (`r fmt_effect_1c(367, "0 ms")`). 
 
 Furthermore, the Stroop effect indeed tends to be larger for SOA -100 ms than -67 ms in bin 267 (`r fmt_effect2_1c(267, "67vs100")`), and larger for SOA -33 ms than 0 ms in bin 333 (`r fmt_effect2_1c(333, "0vs33")`). However, inconsistent with time-locking to irrelevant feature appearance, the Stroop effect in bin 300 is estimated to be about equal for SOAs -67 ms and -33 ms (`r fmt_effect2_1c(300, "33vs67")`). 
 
@@ -735,7 +738,7 @@ The spatial Stroop effect seems to emerge in the same bin for each SOA.
 knitr::include_graphics("../exp3_stroop_spatial/figures/delta_hazard_empirical_vs_model_exp3_posSOA.png")
 ```
 
-@tbl-contrasts2-positive shows that (a) the spatial Stroop effect tended to be present only in two of the three predicted effect-onset bins, (b) spatial Stroop effect size was not different between SOA 0 and SOA 50 ms in bin 300 (`r fmt2_2(300, "0vs50", contrasts_hazard2_2)`), and between SOA 50 ms and SOA 100 ms in bin 350 (`r fmt2_2(350, "50vs100", contrasts_hazard2_2)`), and (c) a small, uncertain positive lean was present in one of the bins preceding the effect-onset bin for SOA 100 ms (bin 350: `r fmt_2(350, "100 ms", contrasts_hazard_2)`). 
+Given the anchor bin (bin 400 for SOA 100 ms; taken from the sample-based delta-hazard functions), @tbl-contrasts2-positive shows that (a) the spatial Stroop effect tended to be present only in two of the three predicted effect-onset bins, (b) spatial Stroop effect size was not different between SOA 0 and SOA 50 ms in bin 300 (`r fmt2_2(300, "0vs50", contrasts_hazard2_2)`), and between SOA 50 ms and SOA 100 ms in bin 350 (`r fmt2_2(350, "50vs100", contrasts_hazard2_2)`), and (c) a small, uncertain positive lean was present in one of the bins preceding the effect-onset bin for SOA 100 ms (bin 350: `r fmt_2(350, "100 ms", contrasts_hazard_2)`). 
 The results of the first two contrasts partly fit irrelevant-locking for the two longer SOAs, while contrasts 3 to 5 argue against it. 
 
 ```{r}
@@ -833,6 +836,7 @@ As shown in panel A of @fig-delta3-hazard, the Simon effect in hazard increases 
 knitr::include_graphics("../exp4_simon/figures/delta_hazard_empirical_vs_model_exp4_posSOA.png")
 ```
 
+Given the anchor bin (bin 300 for SOA 0 ms; taken from the sample-based delta-hazard functions),
 @tbl-contrasts3-positive shows that the Simon effect (a) tends to be present in all three predicted effect-onset bins (bin 300 for SOA 0 ms: `r fmt_3(300, "0 ms", contrasts_hazard_3)`; bin 350 for SOA 50 ms: `r fmt_3(350, "50 ms", contrasts_hazard_3)`; bin 400 for SOA 100 ms: `r fmt_3(400, "100 ms", contrasts_hazard_3)`), (b) tends to be somewhat larger for SOA 0 ms than SOA 50 ms in bin 300 (`r fmt2_3(300, "0vs50", contrasts_hazard2_3)`), and larger for SOA 50 ms than SOA 100 ms in bin 350 (`r fmt2_3(350, "50vs100", contrasts_hazard2_3)`), and (c) seems to be absent in the bins preceding the effect-onset bin for each SOA, as all estimated effects were small (|diff|<.007) and the posterior probabilities of a positive effect were close to chance. 
 
 ```{r}
@@ -928,9 +932,8 @@ Panel A in @fig-delta4 shows the sample-based delta-hazard plot for the flanker 
 knitr::include_graphics("../exp7_flanker/figures/delta_hazard_empirical_vs_model_exp7.png")
 ```
 
-Panel B of @fig-delta4 shows the model-based flanker effects for each SOA. 
-@tbl-contrasts4 shows that, for each SOA, the flanker effect tends to be present in the predicted effect-onset bin (bin 300 for SOA 0 ms: `r fmt_4(300, "0 ms", contrasts_flanker_4)`; bin 333 for SOA 33 ms: `r fmt_4(333, "33 ms", contrasts_flanker_4)`) or the following bin (bin 400 for SOA 67 ms: `r fmt_4(400, "67 ms", contrasts_flanker_4)`; bin 433 for SOA 100 ms: `r fmt_4(433, "100 ms", contrasts_flanker_4)`).
-Also, flanker effects tend to be larger for SOA 0 ms than SOA 33 ms in bin 300 (`r fmt2_4(300, "0vs33", contrasts_flanker2_4)`), larger for SOA 33 ms than SOA 67 ms in bin 333 (`r fmt2_4(333, "33vs67", contrasts_flanker2_4)`), and larger for SOA 67 ms than SOA 100 ms in bin 367 (`r fmt2_4(367, "67vs100", contrasts_flanker2_4)`). Finally, the flanker effect seems to be absent in the bins preceding the effect-onset bin for each SOA, as all estimated effects were small (|diff|<.011) and the posterior probabilities of a positive effect were close to chance (except for SOA 0 ms in bin 267: `r fmt_4(267, "0 ms", contrasts_flanker_4)`). 
+Panel B of @fig-delta4 shows the model-based flanker effects for each SOA. Given the anchor bin (bin 300 for SOA 0 ms; taken from the sample-based delta-hazard functions), @tbl-contrasts4 shows that, for each SOA, the flanker effect tends to be present in the predicted effect-onset bin (bin 300 for SOA 0 ms: `r fmt_4(300, "0 ms", contrasts_flanker_4)`; bin 333 for SOA 33 ms: `r fmt_4(333, "33 ms", contrasts_flanker_4)`) or the following bin (bin 400 for SOA 67 ms: `r fmt_4(400, "67 ms", contrasts_flanker_4)`; bin 433 for SOA 100 ms: `r fmt_4(433, "100 ms", contrasts_flanker_4)`).
+Also, flanker effects tend to be larger for SOA 0 ms than SOA 33 ms in bin 300 (`r fmt2_4(300, "0vs33", contrasts_flanker2_4)`), larger for SOA 33 ms than SOA 67 ms in bin 333 (`r fmt2_4(333, "33vs67", contrasts_flanker2_4)`), and larger for SOA 67 ms than SOA 100 ms in bin 367 (`r fmt2_4(367, "67vs100", contrasts_flanker2_4)`). Finally, the flanker effect seems to be absent in the bins preceding the effect-onset bin for each SOA, as all estimated effects were small (|diff|<.012) and the posterior probabilities of a positive effect were close to chance (except for SOA 0 ms in bin 267: `r fmt_4(267, "0 ms", contrasts_flanker_4)`). 
 
 
 <!--, flanker congruency effect contrast estimates for SOA 0 ms rise sharply from bin 300 ms, peaking at bin 367 ms (`r fmt_4(367, "0 ms")`), with three bins (333-400 ms, plus 567 and 600 ms in the reversed direction; see below) meeting the preregistered 90% quantile interval criterion. SOA 33 ms shows an almost identical profile shifted approximately one bin (33 ms) later, peaking at bin 400 ms (`r fmt_4(400, "33 ms")`), with two credible bins (400-433 ms). SOA 67 ms does not reach the criterion at any bin but shows its largest, most confident estimates later still, at bins 400 ms (`r fmt_4(400, "67 ms")`) and 467 ms (`r fmt_4(467, "67 ms")`). SOA 100 ms likewise does not reach the criterion, with its largest, most confident estimate at bin 467 ms (`r fmt_4(467, "100 ms")`) -- 100 ms later than SOA 0 ms's peak, matching the SOA increment closely. 
@@ -1011,6 +1014,7 @@ knitr::include_graphics("../exp6_stopsignal/figures/stopsignal_aggregated_N20_no
 
 @fig-delta5 shows the sample- and model-based delta-hazard plots. All four delta-hazard functions show a sharp rise from near zero, with the rise occurring earliest for SSD 100 ms (from bin 300 ms), progressively later for SSD 133 ms, 167 ms, and SSD 200 ms (from bin 333-400 ms), each SSD's curve peaking around delta-hazard ≈ .35-.40 within roughly 467-500 ms, before declining together toward bin 600 ms.
 
+
 ```{r}
 #| label: fig-delta5
 #| fig-cap: Delta-hazard plots for the suppression effect (no stop-signal minus stop-signal) in Experiment 5. (A) Sample-based estimates. (B) Model-based estimates. SSD = stop-signal delay, or target-stopsignal SOA.
@@ -1021,7 +1025,8 @@ knitr::include_graphics("../exp6_stopsignal/figures/stopsignal_aggregated_N20_no
 knitr::include_graphics("../exp6_stopsignal/figures/delta_hazard_empirical_vs_model_exp6.png")
 ```
 
-@tbl-contrasts5 shows that, for each SSD or SOA, the suppression effect tends to be present in the predicted effect-onset bin (bin 300 for SOA 100 ms: `r fmt_5(300, "100")`; bin 333 for SOA 133 ms: `r fmt_5(333, "133")`; bin 367 for SOA 167 ms: `r fmt_5(367, "167")`; bin 400 for SOA 200 ms: `r fmt_5(400, "200")`). Also, the suppression effect tends to be larger for SOA 100 ms than SOA 133 ms in bin 300 (`r fmt2_5(300, "100vs133")`), larger for SOA 133 ms than SOA 167 ms in bin 333 (`r fmt2_5(333, "133vs167")`), and larger for SOA 167 ms than SOA 200 ms in bin 367 (`r fmt2_5(367, "167vs200")`).
+Given the anchor bin (bin 400 for SSD 200 ms; taken from the sample-based delta-hazard functions),
+@tbl-contrasts5 shows that, for each SSD, the suppression effect tends to be present in its onset bin (bin 300 for SSD 100 ms: `r fmt_5(300, "100")`; bin 333 for SSD 133 ms: `r fmt_5(333, "133")`; bin 367 for SSD 167 ms: `r fmt_5(367, "167")`; bin 400 for SSD 200 ms: `r fmt_5(400, "200")`). Also, the suppression effect tends to be larger for SOA 100 ms than SOA 133 ms in bin 300 (`r fmt2_5(300, "100vs133")`), larger for SOA 133 ms than SOA 167 ms in bin 333 (`r fmt2_5(333, "133vs167")`), and larger for SOA 167 ms than SOA 200 ms in bin 367 (`r fmt2_5(367, "167vs200")`).
 Finally, the suppression effect seems to be absent in the bins preceding the effect-onset bin for each SOA, as all estimated effects were small (|diff|<.01) and the posterior probabilities of a positive effect were close to chance. 
 
 As shown in panel B of @fig-delta5, suppression effect contrast estimates only reached our preregistered 90% quantile interval criterion at consecutive bins from bin 333 ms onward for SSD 100 ms (`r fmt_5(333, "100")`), from bin 367 ms for SSD 133 ms (`r fmt_5(367, "133")`), and from bin 400 ms for both SSD 167 ms (`r fmt_5(400, "167")`) and SSD 200 ms (`r fmt_5(400, "200")`). Full reports on the contrasts are available in section I of the Supplementary Material.
@@ -1070,7 +1075,7 @@ tinytable::tt(
 
 ### Discussion
 
-Experiment 5 provides a first demonstration that the response suppression effect emerges time-locked to its triggering stimulus, yielding a near-constant (90% criterion defined) SSRT of approximately 233 ms. Hazard modeling thus allows to extract an estimate of SSRT without fitting a race model. The exception, SSD 200 ms, showed a model-based suppression onset that did not advance the expected further step, tying with SSD 167 ms instead; given the otherwise remarkably consistent pattern across the other three SSDs, we treat this as a boundary-condition departure (possibly reflecting reduced power at the longest SSD) rather than evidence against a fixed SSRT overall. 
+Experiment 5 provides a first demonstration that the response suppression effect emerges time-locked to its triggering stimulus, yielding a near-constant (90% criterion defined) SSRT of approximately 233 ms. Hazard modeling thus allows SSRT to be estimated without fitting a race model. The exception, SSD 200 ms, showed a model-based suppression onset that did not advance the expected further step, tying with SSD 167 ms instead; given the otherwise remarkably consistent pattern across the other three SSDs, we treat this as a boundary-condition departure (possibly reflecting reduced power at the longest SSD) rather than evidence against a fixed SSRT overall. 
 
 # General Discussion
 
@@ -1106,6 +1111,5 @@ The authors declare that they have no conflict of interest.
 
 # References
 
-:::{#refs}
-:::
+
 
