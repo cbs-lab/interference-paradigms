@@ -125,6 +125,7 @@ For each conflict task in which we manipulated SOA, Supplementary @fig-supp1 sho
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
+#| out-height: "90%"
 
 knitr::include_graphics("../../manuscript/suppl_material/figures/delta_plots_all_experiments.png")
 ```
@@ -133,9 +134,6 @@ There are three differences between delta-hazard and delta-quantile plots.
 First, delta-hazard plots are based on all trials; delta-quantile plots are based on all trials with correct overt responses.
 Second, quantiles are based on a cumulative measure -- the inverse of the cumulative distribution function -- while a hazard estimate is uniquely associated with its bin.
 Third, delta-quantile plots define bins based on behavior;  delta-hazard plots describe behavior based on a-priori defined bins.
-
-
-
 
 # Section C. Experiment 1A
 
@@ -180,14 +178,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.4. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
@@ -199,14 +199,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.5. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
@@ -218,14 +220,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.6. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
@@ -237,14 +241,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## C.7. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
@@ -256,14 +262,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section D. Experiment 1B
@@ -277,14 +285,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## D.2. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
@@ -296,14 +306,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## D.3. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
@@ -315,14 +327,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 17) %>%
-    select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+   # select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## D.4. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
@@ -335,14 +349,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-incongr") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
-    dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+     dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## D.5. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
@@ -355,14 +371,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-neutral") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## D.6. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
@@ -375,14 +393,16 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "incongr-neutral") %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -403,18 +423,19 @@ tinytable::tt(
 tinytable::tt(
   contrasts_all_table_1c %>%
     filter(timebin > 6, timebin < 16) %>%
-    select(contrast, soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+ #   select(contrast, soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast, levels = c("congr-incongr", "congr-neutral", "incongr-neutral")),
                     factor(soa, levels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0))
-  %>%
-       mutate(contrast = dplyr::recode(contrast, "congr-incongr" = "C−I",
+    select(Contrast = contrast, SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)) %>%
+       mutate(Contrast = dplyr::recode(Contrast, "congr-incongr" = "C−I",
                                    "congr-neutral" = "C−N", "incongr-neutral" = "I−N")),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). C−I = congruent minus incongruent; C−N = congruent minus neutral; I−N = incongruent minus neutral."
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive). C−I = congruent minus incongruent; C−N = congruent minus neutral; I−N = incongruent minus neutral."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## E.2. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
@@ -426,14 +447,16 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts2_table_1c %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
@@ -450,14 +473,16 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard_2 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model. 
@@ -469,14 +494,16 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca_2 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## F.2. Full second-level (SOA-pair) contrasts
@@ -490,14 +517,16 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard2_2 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model.
@@ -509,14 +538,16 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca2_2 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section G. Experiment 3
@@ -532,14 +563,16 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard_3 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+       select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model.
@@ -551,22 +584,22 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca_3 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+       select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
 ## G.2. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
-
-
 
 ```{r}
 #| label: tbl-hazard2-exp3-supp
@@ -575,15 +608,16 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard2_3 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+        select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 For the CA model.
@@ -596,14 +630,16 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca2_3 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+        select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section H. Experiment 4
@@ -617,14 +653,16 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_flanker_4 %>%
-    select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+  #  select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "33 ms", "67 ms", "100 ms")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## H.2. Comparing flanker effects across SOAs
@@ -636,14 +674,16 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_flanker2_4 %>%
-    select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+    select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 # Section I. Experiment 5
@@ -657,14 +697,16 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_ss_5 %>%
-    select(ssd_5, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
+    #select(ssd_5, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(ssd_5, levels = c("100", "133", "167", "200")), timebin_ms) %>%
-     mutate(across(c(diff, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
+      select(SSD = ssd_5, `Bin (ms)` = timebin_ms, Estimate = diff,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
 ) |> 
-  tinytable::format_tt(j = c("diff","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 ## I.2. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
@@ -676,14 +718,16 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_ss2_5 %>%
-    select(contrast2_5, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
+   # select(contrast2_5, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2_5, levels = c("100vs133", "133vs167", "167vs200")), timebin_ms) %>%
-     mutate(across(c(diff2, lower, upper), ~ round(.x, 3) + 0)),
-  digits = 2,
-  notes = "Note. Median point estimates with 90% credible intervals, interval width, and posterior probability of a positive effect (p_positive)."
+       select(Comparison = contrast2_5, `Bin (ms)` = timebin_ms, Estimate = diff2,
+           Lower = lower, Upper = upper, `CI width` = ci_width,
+           `p(positive)` = p_positive) %>%
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval   width, and posterior probability of a positive effect (p_positive)."
 ) |> 
-  tinytable::format_tt(j = c("diff2","lower","upper","ci_width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p_positive", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
 
