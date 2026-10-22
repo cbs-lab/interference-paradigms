@@ -88,3 +88,4 @@ manuscript/notes/*.docx
 
 exp4_simon/Prereg_Simon/
 exp3_stroop_spatial/Preregistration_spatialStroopDuo/
+**/*.quarto_ipynb
