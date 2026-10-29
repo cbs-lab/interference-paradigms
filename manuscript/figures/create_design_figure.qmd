@@ -139,22 +139,27 @@ base_frames <- function(fill1 = "white", fill2 = "white") {
     annotate("text",
              x = frame_w + shift / 2 + 0.12,
              y = shift / 2 + 0.06,
-             label = "SOA", fontface = "italic", size = 3.6, hjust = 0)
+             label = "SOA", fontface = "italic", size = 4.1, hjust = 0)
   )
 }
 
+
 panel_theme <- theme_void() +
-  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 18),
-        plot.margin = margin(8, 8, 8, 8))
+  theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 18,
+                                  margin = margin(b = 4)),
+        plot.margin = margin(2, 6, 2, 6))
+
 
 make_panel <- function(stimuli, title, fill1 = "white", fill2 = "white") {
   ggplot() +
     base_frames(fill1, fill2) +
     stimuli +
-    coord_fixed(xlim = c(-0.25, 3.1), ylim = c(-0.25, 2.2), clip = "off") +
+    coord_fixed(xlim = c(-0.05, 2.55), ylim = c(-0.05, 1.9),
+                expand = FALSE, clip = "off") +
     labs(title = title) +
     panel_theme
 }
+
 
 # frame centers (used repeatedly below)
 c1 <- c(frame_w / 2, frame_h / 2)                 # Frame 1 centre
@@ -246,17 +251,20 @@ p_stopsignal <- make_panel(stopsignal_stimuli, "Stop-signal")
 # 9. Combine all 5 panels in a single row and save as PNG
 # -----------------------------------------------------------------
 
+
+
+
+
 final_figure <- (p_stroop | p_spatial_stroop | p_simon | p_flanker | p_stopsignal) +
-  plot_annotation(
-  #  title = "Trial structure across paradigms",
-    theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 15))
-  )
+  plot_layout(widths = rep(1, 5))
 
 ggsave(
   filename = "manuscript/figures/trial_structure_figure.png",
   plot     = final_figure,
-  width    = 20, height = 4.6, dpi = 300, bg = "white"
+  width    = 20, height = 3.6, dpi = 300, bg = "white"
 )
+
+
 ```
 
 Save each panel...

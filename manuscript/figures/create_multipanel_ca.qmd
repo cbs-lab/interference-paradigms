@@ -1,0 +1,184 @@
+---
+title: "create_multipanel_ca"
+format: html
+---
+
+```{r}
+# combine_ca.R
+# Combines the model-based conditional accuracy (ca) contrast plots for the
+# negative SOAs of Exp 2 (spatial Stroop) and Exp 3 (Simon)
+# (manuscript Figures 11 and 14) into one figure:
+#   row A = Exp 2, row B = Exp 3;
+#   left  = conflict effect in ca per SOA (-150, -250 ms),
+#   right = difference between SOAs (-150 vs -250 ms).
+#
+# Requires that each effects file has saved its two ca panels, right after
+# p14_neg_ca is built, with:
+#   saveRDS(list(left = p13_neg_ca, right = p14_neg_ca), "<exp_folder>/figures/ca_panels.rds")
+#
+# Lives in manuscript/figures/; all paths are built from the project root with here().
+
+library(tidyverse)
+library(patchwork)
+library(here)
+
+out_dir <- here("manuscript", "figures")
+
+# ---- theme: set at render time (not stored in the saved plot objects) ----
+theme_set(
+  theme_bw() +
+    theme(
+      text = element_text(size = 9, face = "bold"),
+      plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+      legend.title = element_text(size = 9),
+      legend.text = element_text(size = 8),
+      legend.key.size = unit(0.4, "cm"),
+      plot.tag = element_text(size = 12, face = "bold"),
+      panel.grid.minor = element_blank()
+    )
+)
+
+# ---- experiments, in manuscript order ----
+exps <- tribble(
+  ~exp, ~folder,
+  "2",  "exp3_stroop_spatial",
+  "3",  "exp4_simon"
+) %>%
+  mutate(file = here(folder, "figures", "ca_panels.rds"))
+
+# ---- shrink point/line sizes that were set for single, large figures ----
+shrink <- function(p, pt = 1.2, line = 0.6, seg = 1) {
+  for (i in seq_len(length(p$layers))) {
+    geom <- class(p$layers[[i]]$geom)[1]
+    prm <- p$layers[[i]]$aes_params
+    if (geom == "GeomPoint")      prm$size <- pt
+    if (geom == "GeomLine")       prm$linewidth <- line
+    if (geom == "GeomSegment")    prm$linewidth <- seg
+    p$layers[[i]]$aes_params <- prm
+  }
+  p
+}
+
+# ---- build one row per experiment ----
+n <- nrow(exps)
+
+rows <- map(seq_len(n), function(i) {
+  panels <- readRDS(exps$file[i])
+  last <- i == n
+
+  # keep each experiment's own y-axis labels (e.g. "Spatial Stroop effect in ca");
+  # show the x-axis title only on the bottom row
+  # left panels: y from -0.5 to 1 (replaces the coord_cartesian(ylim = c(-1, 1))
+  # stored in the panel; a "Coordinate system already present" message is expected)
+  left  <- shrink(panels$left) +
+    coord_cartesian(ylim = c(-0.5, 1)) +
+    labs(x = if (last) "time bin (upper bound in ms)" else NULL)
+  right <- shrink(panels$right) + labs(x = if (last) "time bin (upper bound in ms)" else NULL)
+
+  (left | right) +
+    plot_layout(guides = "collect") &
+    theme(legend.position = "right")
+})
+
+# ---- stack rows; tag only the left panel of each row (A = Exp 2, B = Exp 3) ----
+tags <- as.vector(rbind(LETTERS[seq_len(n)], ""))
+
+p_all <- wrap_plots(rows, ncol = 1) +
+  plot_annotation(tag_levels = list(tags))
+
+p_all
+
+ggsave(file.path(out_dir, "ca_negSOA_exp2_exp3.png"),
+       plot = p_all, width = 7.5, height = 5.5, dpi = 400)
+```
+
+
+
+old..
+
+```{r}
+# Combines the model-based conditional accuracy (ca) contrast plots for the
+# negative SOAs of Exp 2 (spatial Stroop) and Exp 3 (Simon)
+# (manuscript Figures 11 and 14) into one figure:
+#   row A = Exp 2, row B = Exp 3;
+#   left  = conflict effect in ca per SOA (-150, -250 ms),
+#   right = difference between SOAs (-150 vs -250 ms).
+#
+# Requires that each effects file has saved its two ca panels, right after
+# p14_neg_ca is built, with:
+#   saveRDS(list(left = p13_neg_ca, right = p14_neg_ca), "<exp_folder>/figures/ca_panels.rds")
+#
+# Lives in manuscript/figures/; all paths are built from the project root with here().
+
+library(tidyverse)
+library(patchwork)
+library(here)
+
+out_dir <- here("manuscript", "figures")
+
+# ---- theme: set at render time (not stored in the saved plot objects) ----
+theme_set(
+  theme_bw() +
+    theme(
+      text = element_text(size = 9, face = "bold"),
+      plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+      legend.title = element_text(size = 9),
+      legend.text = element_text(size = 8),
+      legend.key.size = unit(0.4, "cm"),
+      plot.tag = element_text(size = 12, face = "bold"),
+      panel.grid.minor = element_blank()  
+    )
+)
+
+# ---- experiments, in manuscript order ----
+exps <- tribble(
+  ~exp, ~folder,
+  "2",  "exp3_stroop_spatial",
+  "3",  "exp4_simon"
+) %>%
+  mutate(file = here(folder, "figures", "ca_panels.rds"))
+
+# ---- shrink point/line sizes that were set for single, large figures ----
+shrink <- function(p, pt = 1.2, line = 0.6, seg = 1) {
+  for (i in seq_len(length(p$layers))) {
+    geom <- class(p$layers[[i]]$geom)[1]
+    prm <- p$layers[[i]]$aes_params
+    if (geom == "GeomPoint")      prm$size <- pt
+    if (geom == "GeomLine")       prm$linewidth <- line
+    if (geom == "GeomSegment")    prm$linewidth <- seg
+    p$layers[[i]]$aes_params <- prm
+  }
+  p
+}
+
+# ---- build one row per experiment ----
+n <- nrow(exps)
+
+rows <- map(seq_len(n), function(i) {
+  panels <- readRDS(exps$file[i])
+  last <- i == n
+
+  # keep each experiment's own y-axis labels (e.g. "Spatial Stroop effect in ca");
+  # show the x-axis title only on the bottom row
+  left  <- shrink(panels$left)  + labs(x = if (last) "time bin (upper bound in ms)" else NULL)
+  right <- shrink(panels$right) + labs(x = if (last) "time bin (upper bound in ms)" else NULL)
+
+  (left | right) +
+    plot_layout(guides = "collect") &
+    theme(legend.position = "right")
+})
+
+# ---- stack rows; tag only the left panel of each row (A = Exp 2, B = Exp 3) ----
+tags <- as.vector(rbind(LETTERS[seq_len(n)], ""))
+
+p_all <- wrap_plots(rows, ncol = 1) +
+  plot_annotation(tag_levels = list(tags))
+
+p_all
+```
+
+```{r}
+ggsave(file.path(out_dir, "ca_negSOA_exp2_exp3.png"),
+       plot = p_all, width = 7.5, height = 5.5, dpi = 400)
+```
+
