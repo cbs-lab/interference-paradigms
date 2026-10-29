@@ -1111,6 +1111,13 @@ ggsave("exp4_simon/figures/delta_hazard_empirical_vs_model_exp4_posSOA.png",
        plot = p_emp_mod, width = 16, height = 7, dpi = 400)
 ```
 
+Save data for new multi-exp plot.
+
+```{r}
+saveRDS(list(left = p_left, right = p_right),
+        "exp4_simon/figures/delta_panels.rds")
+```
+
 
 # 5. Claude code to plot lines for significance
 
@@ -2345,6 +2352,93 @@ epreds_grand_diffs_neg_ca_summary <- epreds_grand_diffs_neg_ca %>%
   median_qi(diff, .width = c(0.8, 0.9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
 
+epreds_grand_diffs_soa_neg_ca_summary <- epreds_grand_diffs_soa_neg_ca %>%
+  group_by(timebin, contrast, contrast2) %>%
+  median_qi(diff2, .width = c(0.8, 0.9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0)
+
+
+# ---- data: posterior median + 90% CrI per bin (already summarised above) ----
+ca_neg1 <- epreds_grand_diffs_neg_ca_summary %>%
+  filter(.width == .9) %>%
+  mutate(
+    time_ms = as.numeric(as.character(timebin)) * 50,
+    soa = factor(soa, levels = neg_soas)
+  )
+
+ca_neg2 <- epreds_grand_diffs_soa_neg_ca_summary %>%
+  filter(.width == .9) %>%
+  mutate(time_ms = as.numeric(as.character(timebin)) * 50)
+
+# shared axis settings
+x_scale_ca <- scale_x_continuous(breaks = seq(50, 600, 50), limits = c(25, 610))
+y_zoom_ca  <- coord_cartesian(ylim = c(-1, 1))   # zoom, so no ribbon rows are dropped
+
+my_shapes_soa_neg <- c("-150 ms" = 17, "-250 ms" = 18)
+seg_base_ca <- 0.85  # height of the lowest significance bar
+
+# ---- left: conflict effect in ca per SOA ----
+p13_neg_ca <- ggplot(ca_neg1, aes(x = time_ms, y = diff,
+                                  color = soa, fill = soa, shape = soa)) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
+              show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  geom_segment(
+    data = ca_neg1 %>%
+      filter(significant) %>%
+      mutate(seg_y = seg_base_ca + (as.numeric(soa) - 1) * 0.06),
+    aes(x = time_ms - 45, xend = time_ms, y = seg_y, yend = seg_y, color = soa),
+    linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
+  ) +
+  scale_color_manual(values = my_colors_soa_neg) +
+  scale_fill_manual(values = my_colors_soa_neg) +
+  scale_shape_manual(values = my_shapes_soa_neg) +
+  guides(fill = "none") +
+  x_scale_ca + y_zoom_ca +
+  labs(x = "time bin (upper bound in ms)", y = "Simon effect in ca",
+       color = "SOA", shape = "SOA") +
+  theme(axis.text.x = element_text(angle = 90))
+
+p13_neg_ca
+
+# ---- right: difference between SOAs (-150 minus -250 ms) ----
+p14_neg_ca <- ggplot(ca_neg2, aes(x = time_ms, y = diff2,
+                                  color = contrast2, fill = contrast2)) +
+  geom_hline(yintercept = 0, color = "black", lty = 3) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
+              show.legend = FALSE) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3, shape = 16) +
+  geom_segment(
+    data = ca_neg2 %>% filter(significant),
+    aes(x = time_ms - 45, xend = time_ms, y = 0.95, yend = 0.95, color = contrast2),
+    linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
+  ) +
+  scale_color_manual(values = my_colors_neg2,
+                     labels = c("-150vs-250" = "-150 vs. -250 ms")) +
+  scale_fill_manual(values = my_colors_neg2) +
+  guides(fill = "none") +
+  x_scale_ca + y_zoom_ca +
+  labs(x = "time bin (upper bound in ms)",
+       y = "Simon effect difference in ca",
+       color = "SOA comparison") +
+  theme(axis.text.x = element_text(angle = 90))
+
+p14_neg_ca
+```
+
+```{r}
+saveRDS(list(left = p13_neg_ca, right = p14_neg_ca),
+        "exp4_simon/figures/ca_panels.rds")
+```
+
+
+
+
+old..
+```{r}
 p13_neg_ca <- ggplot(epreds_grand_diffs_neg_ca, aes(x = timebin, y = diff, fill = soa, color = soa)) +
   stat_lineribbon(alpha = 0.2, point_interval = "median_qi", .width = c(.9)) +
   geom_point(
@@ -2374,10 +2468,7 @@ p13_neg_ca
 #        plot = p13_neg_ca, width = 12, height = 8, dpi = 400)
 
 # ---- second-level contrast ----
-epreds_grand_diffs_soa_neg_ca_summary <- epreds_grand_diffs_soa_neg_ca %>%
-  group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = c(0.8, 0.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)
+
 
 p14_neg_ca <- ggplot(epreds_grand_diffs_soa_neg_ca, aes(x = timebin, y = diff2,
                                                         fill = contrast2, color = contrast2)) +

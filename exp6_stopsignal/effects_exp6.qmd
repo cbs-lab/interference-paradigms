@@ -262,7 +262,6 @@ epreds_grand <- data_m1 %>%
     re_formula = NA # ignore random effects
   ) %>% 
   ungroup() %>%
- # dplyr::rename(word = prime) %>% 
   mutate(
     cond = factor(cond,
       levels = c(1, 2, 3, 4, 5),
@@ -1128,6 +1127,10 @@ ggsave("exp6_stopsignal/figures/delta_hazard_empirical_vs_model_exp6.png",
        plot = p_emp_mod, width = 16, height = 7, dpi = 400)
 ```
 
+```{r}
+saveRDS(list(left = p_left, right = p_right),
+        "exp6_stopsignal/figures/delta_panels.rds")
+```
 
 
 

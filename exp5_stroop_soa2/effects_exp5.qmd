@@ -1080,8 +1080,9 @@ p_right <- ggplot(mod, aes(x = time_ms, y = diff,
     data = mod %>%
       filter(significant) %>%
       mutate(seg_y = seg_base + (as.numeric(soa) - 1) * 0.01),
-    aes(x = time_ms - 0.9 * bin_ms, xend = time_ms,
-        y = seg_y, yend = seg_y, color = soa),
+   # aes(x = time_ms - 0.9 * bin_ms, xend = time_ms,
+  #      y = seg_y, yend = seg_y, color = soa),
+    aes(x = time_ms - 30, xend = time_ms, y = seg_y, yend = seg_y, color = soa),
     linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
   ) +
   scale_color_manual(values = my_colors_soa) +
@@ -1107,6 +1108,15 @@ p_emp_mod
 ggsave("exp5_stroop_soa2/figures/delta_hazard_empirical_vs_model_exp5.png",
        plot = p_emp_mod, width = 16, height = 7, dpi = 400)
 ```
+
+
+Save data for new multi-exp plot.
+
+```{r}
+saveRDS(list(left = p_left, right = p_right),
+        "exp5_stroop_soa2/figures/delta_panels.rds")
+```
+
 
 old..
 
