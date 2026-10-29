@@ -95,7 +95,7 @@ Goal-directed behaviour requires several abilities captured by the construct of 
 
 The mental processes underlying conflict detection and resolution are typically studied using laboratory tasks, such as the Stroop, Simon, and flanker task, in which one stimulus feature is made task-relevant and another is task-irrelevant [@stroopStudiesInterferenceSerial1935; @simonReactionsSourceStimulation1969; @eriksenEffectsNoiseLetters1974]. For example, in the classic Stroop task, the ink color of a letter string is task-relevant (green or red), while the meaning of the word it spells (e.g., GREEN or RED) is task-irrelevant [@macleodHalfCenturyResearch1991]. Responses to the task-relevant feature are typically slower, on average, when features "mismatch" than "match". This conflict effect[^1] in response times shows that the task-irrelevant feature cannot be completely ignored, thus demonstrating that these tasks elicit a conflict signal that needs resolving in order to remain on task. 
 
-[^1]: Conflict effects are also often referred to as (stimulus-stimulus) congruency or (stimulus-response) compatibility effects, depending on the task and the dimensional overlap among stimuli and/or between stimuli and responses [@kornblumDimensionalOverlapCognitive1990]. Because our results transcend this distinction, here we use the general term *conflict effect* to indicate the difference (in some statistic) between the matching and nonmatching conditions.
+[^1]: Conflict effects are also often referred to as (stimulus-stimulus) congruency or (stimulus-response) compatibility effects, depending on the task and the dimensional overlap among stimuli and/or between stimuli and responses [@kornblumDimensionalOverlapCognitive1990]. Because our results transcend this distinction, here we use the general term *conflict effect* to indicate the difference (in some statistic) between the matching and mismatching conditions.
 
 Typical data analysis of such laboratory tasks involves averaging response times over many trials into a mean average per condition.
 This can be meaningful if one assumes that cognitive processes are largely indifferent to when responses occur in time, such as on faster or slower trials.
@@ -110,11 +110,9 @@ In contrast to orthodox analysis methods that use means, quantile plots or delta
 We use this general approach to probe two central research questions in debates surrounding the structure and temporal sequence of cognitive control states. 
 Importantly, these questions focus on understanding *when* and *how* conflicting signals are processed as a trial unfolds. 
 
-
-
 ```{r}
 #| label: fig-intro-predictions
-#| fig-cap: Research questions (RQs) and distributional predictions. The relevant information appears at time point 0 (vertical striped line). The irrelevant information appears with a certain stimulus-onset-asynchrony (SOA) relative to relevant feature onset (vertical colored lines). Positive SOAs indicate relevant-first, and negative SOAs indicate irrelevant-first. Time on the x-axis is partitioned in bins with a width of 50 ms. Predictions are highlighted by the grey squares. (Top left) When the onset of the conflict effect in RT is time-locked to irrelevant feature onset, then the conflict effect in delta-hazard (hazard matching minus hazard nonmatching) functions should emerge at a fixed delay after irrelevant feature appearance, regardless of SOA (250 ms in the example). (Top right) When time-locked to relevant feature onset, it should emerge in the same bin for each SOA. We remain agnostic about what happens afterwards (dotted lines - the conflict effect might reach a peak and then decrease a bit, towards zero, or reverse below 0). Note that when the irrelevant feature is processed slower (Stroop task), the same pattern is predicted with negative SOAs as shown in brackets. (Bottom left) When the irrelevant feature is presented with a large negative SOA, it will activate the compatible response channel and sometimes trigger overt responses (around 250 ms after onset in the examples) before target responses appear. Because these overt responses will be correct in matching trials, and incorrect in nonmatching trials, we expect a strong positive conflict effect (PCE) in delta-ca (conditional accuracy matching minus conditional accuracy nonmatching) functions in the first few bins after relevant feature appearance (maximal value of 1 in the examples). When premature response activation is passively decaying, the decline in the delta-ca functions should be time-locked to irrelevant feature appearance and we expect to see a larger PCE for SOA -150 ms compared to SOA -250 ms in early bins. (Bottom right) When actively and selectively suppressed, the PCE should remain present until top-down suppression kicks in (triggered by - and thus time-locked to - the detection of target onset); we expect no effect of SOA and a smaller negative conflict effect (NCE) in later bins, because selective suppression of activation in one response channel - the incorrect one in nonmatching trials - results in disinhibition of the other one, and the decision process is thus temporarily biased more towards the correct response in nonmatching compared to matching trials when target signals reach the response system (Panis & Schmidt, 2016). 
+#| fig-cap: Research questions (RQs) and distributional predictions. The relevant feature appears at time point 0 (vertical striped line) and the irrelevant feature appears with a certain stimulus-onset-asynchrony (SOA) relative to relevant feature appearance (vertical colored lines). Positive (negative) SOAs indicate that the relevant feature appears first (last). Time on the x-axis is partitioned in bins with a width of 50 ms. Predictions are highlighted by the grey squares. (A) When the onset of the conflict effect in RT is time-locked to irrelevant feature onset, then the conflict effect in delta-hazard (hazard matching minus hazard mismatching) functions should emerge at a fixed delay after irrelevant feature appearance, regardless of SOA (250 ms in the example). (B) When time-locked to relevant feature appearance, it should emerge in the same bin for each SOA. We remain agnostic about what happens afterwards (dotted lines; the conflict effect might reach a peak and then decrease a bit, towards zero, or reverse below 0). Note that when the irrelevant feature is processed slower (Stroop task), the same pattern is predicted with negative SOAs as shown in brackets. (C) When the irrelevant feature appears well before the relevant feature, it will activate the spatially compatible response channel and sometimes trigger early, overt responses (around 250 ms after its appearance in the examples). Because these premature overt responses will be correct in matching trials, and incorrect in mismatching trials, we expect a strong positive conflict effect (PCE) in delta-ca (conditional accuracy matching minus conditional accuracy mismatching) functions in a few bins shortly after relevant feature appearance (maximal value of 1 in the examples). When premature response activation is passively decaying, the decline in the delta-ca functions should be time-locked to irrelevant feature appearance and we expect to see a larger PCE for SOA −150 ms compared to SOA −250 ms in a few early bins. (D) When actively and selectively suppressed, the PCE should remain present until top-down suppression kicks in (triggered by, and thus time-locked to, the detection of relevant feature appearance); we expect no effect of SOA and a smaller negative conflict effect (NCE) in later bins, because selective suppression of response channel activation, occurring in the incorrect response channel for mismatching trials and the correct channel for matching trials, predicts that mismatching trials become temporarily less error-prone than matching trials (Panis & Schmidt, 2016).
 #| fig-height: 2
 #| fig-width: 3
 #| echo: false
@@ -122,7 +120,7 @@ Importantly, these questions focus on understanding *when* and *how* conflicting
 knitr::include_graphics("figures/predicted_patterns.png")
 ```
 
-The first research question probes when conflict emerges (@fig-intro-predictions, top). Is the onset of the conflict effect in response times time-locked to the appearance of the task-relevant or task-irrelevant signal? 
+The first research question probes when conflict emerges (@fig-intro-predictions, A vs. B). Is the onset of the conflict effect in response times time-locked to the appearance of the task-irrelevant or task-relevant feature? 
 This matters because the answer diagnoses the architecture that generates conflict in the first place. 
 If the conflict effect is time-locked to the appearance of the irrelevant feature, it is consistent with parallel processing and dual-route accounts of cognitive control [@kornblumDimensionalOverlapCognitive1990; @neumannDirectParameterSpecification1990; @dejongConditionalUnconditionalAutomaticity1994]. 
 These accounts suggest that the irrelevant feature is processed up to the motor level via a fast, direct route that operates independently of the relevant feature's processing state.
@@ -133,31 +131,29 @@ We will address this first research question by manipulating the temporal offset
 
 ```{r}
 #| label: fig-intro-design
-#| fig-cap: Trial design in each conflict paradigm to test our research questions. In the Stroop task, the task-irrelevant word is pre-exposed in a neutral color for different durations. In the accessory spatial Stroop and Simon tasks, the task-irrelevant white spatial cue can appear before, during, or after the target display. In the flanker task, the task-irrelevant flankers can appear together or after the central target. In the stop-signal task, the stop-signal appears after the go-stimulus with some SOA or stop-signal delay (SSD); in contrast to the other tasks where participants only have to focus on one feature (see Table 1), here we expect the onset of the suppression effect to be time-locked to stop-signal onset. SOA = stimulus onset asynchrony, the time interval between the appearance of each feature on the screen.
+#| fig-cap: Trial design in each conflict task to test our research questions. For SOA 0 ms, the relevant and irrelevant features appear at the same time (not shown). In the Stroop task, the task-irrelevant word is pre-exposed in a neutral color for different durations. In the accessory spatial Stroop and Simon tasks, the task-irrelevant white spatial cue can appear after (see example spatial Stroop), before (see example Simon), or at the same time as the relevant feature (not shown). In the flanker task, the task-irrelevant flankers can appear after (see example) or at the same time as the central target (not shown). In the stop-signal task, the stop-signal always appears after the go-stimulus with some SOA or stop-signal delay (SSD); in contrast to the first four tasks where participants only have to focus on one feature (see Table 1), here we expect the onset of the suppression effect to be time-locked to stop-signal onset. SOA = stimulus onset asynchrony, the time interval between the appearance of each feature on the screen.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
 knitr::include_graphics("figures/trial_structure_figure.png")
 ```
 
-The second research question probes how premature response activation due to task-irrelevant location information is processed (@fig-intro-predictions, bottom). Is it actively suppressed, or does it decay passively [@hommelSpontaneousDecayResponsecode1994; @burleDynamicsFacilitationInterference2005; @luInfluenceIrrelevantLocation1995; @ridderinkhofMicroMacroadjustmentsTask2002]? 
-This matters because the answer determines how computational models of cognitive control should be configured. 
-Many computational models already include attentional enhancement of target features and suppression of distractor features at the level of visual perception [REFS required here]. 
-But, do these models need to add an inhibitory mechanism at the response level?
-Evidence for passive decay would argue that it is unnecessary, whereas evidence for active suppression would argue that response inhibition is also involved.
+The second research question probes how premature response activation due to task-irrelevant location information is processed (@fig-intro-predictions, C vs. D). Does it simply decay passively [@hommelSpontaneousDecayResponsecode1994; @luInfluenceIrrelevantLocation1995] or is it actively suppressed as posited by the activation–suppression hypothesis [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005]? 
+This matters because the answer determines how computational models of cognitive control should be configured. Many computational models already include attentional enhancement of target features and/or suppression of distractor features at the level of visual perception [@whiteDiffusionModelsFlanker2011; @gengAttentionalMechanismsDistractor2014; @leeRevisedDiffusionModel2024; @davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001] or assume that premature response activation self-terminates [@ulrichAutomaticControlledStimulus2015]. 
+But, do these models need to add an active, inhibitory mechanism at the response level? Evidence for passive decay would argue that it is unnecessary, whereas evidence for active suppression would argue that top-down initiated suppression of response channel activation is also involved.
 
-By manipulating when task-irrelevant spatial cues appear before the relevant signals and estimating conditional accuracy (ca) functions at a fine-grained temporal resolution, we can distinguish between these two accounts. 
-Passive decay predicts time-locking to the task-irrelevant cue, and thus an effect of SOA on the shape of the delta-ca function (see @fig-intro-predictions, bottom left).
-This is because the earlier the presentation of the task-irrelevant cue, the more decay in response activation should have occurred. 
-In contrast, active and selective suppression predicts no effect of SOA and a reversal of the early (positive) conflict effect into a negative conflict effect (see @fig-intro-predictions, bottom right).
-This is because of a suppression-induced imbalance in response channel activity, which favours the correct response more in nonmatching compared to matching conditions [@panisWhatShapingRT2016]. 
+By manipulating when the task-irrelevant feature (spatial cue) appears before the relevant feature and estimating conditional accuracy (ca) functions at a fine-grained temporal resolution, we can distinguish between these two accounts. 
+Passive decay predicts time-locking to the task-irrelevant feature, and thus an effect of SOA on the shape of the delta-ca function (see Figure 1C).
+This is because the earlier the presentation of the task-irrelevant feature, the more decay in response activation should have occurred. 
+In contrast, active and selective suppression predicts no effect of SOA and a reversal of the early (positive) conflict effect into a negative conflict effect (NCE; see Figure 1D).
+The NCE appears because selective suppression of premature response channel activation predicts that mismatching trials become temporarily less error-prone than matching trials [@panisWhatShapingRT2016]. 
 
 We investigate our research questions across a range of different cognitive control tasks, in order to test the generality of our findings across different task features (@tbl-intro). 
 By doing so, the results bear directly on theoretical debates about the locus and nature of conflict in cognitive control [@martinonDistributionalAnalysesReveal2024]. 
-If early conflict effects are time-locked to irrelevant information onset across diverse tasks, this would support domain-general mechanisms of parallel visual processing and response competition operating at the level of response selection. 
+If early conflict effects are time-locked to irrelevant feature appearance across diverse tasks, this would support domain-general mechanisms of parallel visual processing and response competition operating at the level of response selection. 
 In contrast, if time-locking varies across tasks, this would suggest that task-specific factors, such as whether dimensions are integral or separable, or whether conflict is spatial or semantic, modulate the temporal dynamics of conflict. 
-Similarly, signs of active suppression such as reversals in the sign of the conflict effect (from positive to negative) might appear only for the large negative SOAs in both accessory tasks, or for each SOA in each conflict task. 
-Such findings would inform theoretical and computational models of cognitive control by constraining assumptions about processing architecture, the time course of information flow from perception to action, and the modulating effect dynamics of reactive inhibitory motor control mechanisms.
+Similarly, signs of active suppression, such as a reversal in the sign of the conflict effect from positive to negative, might not only appear in delta-ca functions for the two large negative SOAs used to test RQ2 (see Figure 1D), but also in delta-hazard functions for all SOAs in each conflict task as illustrated by the blue dotted lines in Figures 1A and 1B. 
+Such findings would inform theories and computational models of cognitive control by constraining assumptions about processing architecture, the time course of information flow from perception to action, and the existence of a domain-general response activation suppression mechanism.
 
 ```{=typst}
 #set table(inset: (x: 5pt, y: 2.3pt))
@@ -215,11 +211,18 @@ methods_table <- data.frame(
 methods_table$SOAs <- gsub("/", "/\u200b", methods_table$SOAs)
 methods_table$Deadline <- gsub("/", "/\u200b", methods_table$Deadline)
 
+# Typst line break: "\" followed by a space (one backslash in the actual string)
+methods_table$Relevant   <- gsub("arrow direction", "arrow \\ direction",
+                                 methods_table$Relevant, fixed = TRUE)
+methods_table$Irrelevant <- gsub("arrow direction", "arrow \\ direction",
+                                 methods_table$Irrelevant, fixed = TRUE)
+
+
 tinytable::tt(
   methods_table,
-  width = c(0.05, 0.19, 0.04, 0.06, 0.05, 0.16, 0.13, 0.16, 0.16),
+  width = c(0.05, 0.21, 0.04, 0.07, 0.05, 0.19, 0.15, 0.12, 0.12),
   # digits = 2,
-  notes = "Note. For positive SOAs, the relevant information is presented first. For negative SOAs, the irrelevant information is presented first. Our first research question (RQ 1) about time-locking of the conflict effect is studied in all Experiments except 1B and 5. Experiment 1B is a follow-up on 1A and tests response deadline effects. Experiment 1C is a replication of 1A using a different response deadline and different SOA values.  Experiment 5 was added to test for time-locking of the suppression effect (RQ 1+). Note that arrow direction and stop-signal onset are the relevant and irrelevant feature, respectively, for the primary task: respond to arrow direction; For the secondary task in the stop-signal task - suppress any response when detecting the stop-signal -, the stop-signal is relevant and the arrow direction irrelevant. 1200 repeated measures were collected for target-only trials, and 200 for each target-stopsignal SOA. RQ2 about active suppression versus passive decay is studied directly in Experiments 2 and 3. N: number of participants. RM: number of repeated measures per condition. RQs: research questions tested in each Experiment (see also Figure 1). A: We used an accessory-stimulus version for this task (see Figure 2)."
+  notes = "Note. For positive SOAs, the relevant feature appears first. For negative SOAs, the irrelevant feature appears first. Our first research question (RQ 1) about time-locking of the conflict effect is studied in all Experiments except 1B and 5. Experiment 1B is a follow-up on 1A and tests response deadline effects. Experiment 1C is a replication of 1A using a different response deadline and different SOA values.  Experiment 5 was added to test for time-locking of the suppression effect (RQ 1+). Note that arrow direction and stop-signal onset are the relevant and irrelevant feature, respectively, for the primary task: respond to arrow direction; For the secondary task in the stop-signal task - suppress any response when the stop-signal is presented -, the stop-signal is relevant and the arrow direction irrelevant. 1200 repeated measures were collected for target-only trials, and 200 for each target-stopsignal SOA. RQ2 about passive decay versus active suppression in conditional accuracy is studied in Experiments 2 and 3. N: number of participants. RM: number of repeated measures per condition. RQs: research questions tested in each Experiment (see also Figure 1). A: We used an accessory-stimulus version for this task in which a separate spatial cue is acting as the irrelevant feature (see Figure 2)."
 ) |>
   tinytable::style_tt(align = "llcccllll", fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
@@ -348,7 +351,7 @@ Delta-quantile plots for RT were calculated as follows. For each participant and
 
 Inferential statistics were calculated using Bayesian generalized mixed effects regression models with the *brms* R package [@burknerbrms]. 
 We fit discrete-time hazard models to the RT data, and in Experiments 2 and 3 also conditional accuracy models to the accuracy data. 
-Because we did not want to make assumptions about how the hazard of response occurrence (or conditional accuracy) changes over time, we used an index coding approach to fit regression models [REF McElreath book].
+Because we did not want to make assumptions about how the hazard of response occurrence (or conditional accuracy) changes over time, we used an index coding approach to fit regression models [@mcelreathStatisticalRethinkingBayesian2018].
 An index coding approach specifies an intercept for each combination of time bin, conflict condition, and SOA.
 Therefore, it avoids the need to specify in advance how time may shape of our key dependent variables.
 We then allowed each intercept to vary across participants in a hierarchical structure.
@@ -541,7 +544,7 @@ Only the performance on go-trials was taken into account when presenting the sum
 # Results
 
 To provide a visual overview of the key dependent variables, we first visualize the descriptive distributions of the hazard and conditional accuracy functions for each experiment.
-Due to the amount of data across 7 experiments and space limitations, these plots are provided in supplementary materials.
+Due to the amount of data across 7 experiments and space limitations, these plots are provided in the supplemental material.
 Next, we test the research question(s) addressed by each experiment (see @tbl-intro).
 To do so, we plot and report the key contrasts between our experimental factors, both in terms of sample-based (descriptive) statistics, and model-based (inferential) statistics.
 Each experiment's result section ends with a short discussion section.
@@ -554,80 +557,53 @@ Before we look at the main results from each experiment, we first want to compar
 This is because delta-quantile plots are the most frequently used analysis tool when estimating the temporal profile of experimental effects in cognitive psychology.
 As such, we feel that a visual comparison could be useful to orient readers who are more familiar with quantile plots than hazard plots.
 
-Supplementary Figure 1 shows these results side-by-side for each relevant experiment.
+Supplementary Figure 1 in section B of the supplemental material shows these results side-by-side for each relevant experiment.
 The main thing to notice here is that they have a consistently different temporal profile across all experiments.
 Delta-hazard plots tend to start at zero, rise sharply, then fall back to zero or below.
 In contrast, delta-quantile plots tend to rise steadily in a relatively linear manner.
-This is largely expected from prior experiments [[REF??]].
-However, these results are useful as empirical confirmation within our sample that the use of delta-hazard analyses opens up the possibility that different conclusions could be made about the impact of time on cognitive states when compared to the most common approach this question in experimental psychology.
-In other words, if you are interested in investigating the temporal states of cognition, then the choice between using a hazard versus a quantile analysis may be quite a meaningful consideration to make.
+This is largely expected from prior experiments [@millerDeltaPlotsConflict2021; @mackenzieRoleTemporalOrder2022; @heuerStaggeredOnsetsProcessing2023].
+However, these results are useful as empirical confirmation within our sample that the use of delta-hazard analyses opens up the possibility that different conclusions could be made about the impact of time on cognitive states when compared to the most common approach in experimental psychology.
+In other words, if you are interested in investigating the temporal states of cognition, then the choice between using a hazard versus a quantile analysis may be quite a meaningful consideration to make [@panisAnalyzingResponseTimes2020].
 
 ## Experiment 1A
 
-### Descriptive statistics
-
-@fig-agg1a shows the descriptive statistics for the Stroop task at the group level.
-Sample-based discrete-time hazard and conditional accuracy functions for each combination of word-color Congruency and SOA. 
-The first 600 ms after color onset (time point zero) are divided into 12 time bins with a width of 50 ms. 
-Estimates have to be interpreted on a bin-by-bin basis, from left to right. 
-For example, in neutral trials with an SOA of -100 ms, and for the bin with an upper bound of 400 ms, h(400) = .51 and ca(400) = .97. 
-In other words, once the waiting time has increased until 350 ms (that bin's lower bound), then the hazard probability of response occurrence sometime in the next 50 ms equals 51 percent.
-When an overt response does occur between 350 and 400 ms, then it is estimated to be correct in 97 percent of the cases. 
-Visual inspection of @fig-agg1a reveals the following three patterns (two more patterns are described in section C.1 of the Supplementary Material).
-
-```{r}
-#| label: fig-agg1a
-#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A, by word-color congruency and SOA (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The sample-based hazard (top) and conditional accuracy (bottom) probability estimates are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion. Grey shaded areas indicate spurious outliers.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-knitr::include_graphics(
-  "../exp1_stroop_soa/figures/stroop_soa_aggregated_N20_noSurv.png"
-)
-```
-
-1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, -50, and -100 ms, and in bin 200 for SOA -200 ms. We added the grey shaded areas to indicate *spurious* outliers [@rainaReproducibilityNormalDistributions2026], that is bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
-
-2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although rather small here, Experiment 1B confirms the presence of the Stroop effect in bin 400 for SOA 0 ms with a 2s response deadline. The shift in the onset of the Stroop effect plateaus between SOA -100 ms and SOA -200 ms. Note that the possibility of observing this plateauing effect was preregistered. 
-
-3. For SOA -200 ms specifically, the hazard of response occurrence in bins 200 and 250 is higher in congruent and incongruent conditions compared to the neutral condition; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
+The descriptive statistics are plotted in Supplementary Figure 2 and show sensible patterns based on visual inspection and past studies. The shapes of these discrete-time hazard and conditional accuracy functions are fully described in section C.1 of the supplemental material.
 
 ### Research question 1: Time-locking of the Stroop effect
 
-#### Sample-based delta-hazard plot
-
-The sample-based delta-hazard functions for each SOA are plotted in the left panel in @fig-delta1a. 
-The Stroop effect in hazard increases monotonically with increasing word pre-exposure times, in bins 300, 350, and 400. 
-The Stroop effect is largely absent for SOA 0 ms.
-
+The sample- and model-based delta-hazard functions for each SOA in Experiment 1A are plotted in row A of @fig-delta-all. The Stroop effect in hazard increases monotonically with increasing word pre-exposure times, in bins 300, 350, and 400, for both types of estimates. For SOAs 0, −50, and −100 ms, the earliest bin in which the sample-based Stroop effect function turns positive visually, is bin 400, 350, and 300, respectively, suggesting that the Stroop conflict effect emerges about 400 ms after word (irrelevant feature) appearance. 
 
 ```{r}
-#| label: fig-delta1a
-#| fig-cap: Delta-hazard plots for the Stroop effect (matching minus nonmatching) in Experiment 1A. (A) Sample-based estimates, with error bars representing +/- 1 standard error of the difference between two binomial proportions. (B) Model-based estimates, with ribbons representing 90% quantile (credible) intervals. For each SOA, a horizontal segment shows that the 90% quantile interval does not include zero for that bin.
+#| label: fig-delta-all
+#| fig-cap: Delta-hazard plots for the conflict effect (matching minus mismatching) in each experiment. Sample-based estimates, with error bars representing +/- 1 standard error of the difference between two binomial proportions, are plotted in the left column. Model-based estimates, with ribbons representing 90% quantile (credible) intervals, are plotted in the right column. For each SOA, a horizontal segment shows that the 90% quantile interval does not include zero for that bin. (A) Experiment 1A. (B) Experiment 1C. (C) Experiment 2. (D) Experiment 3. (E) Experiment 4. (F) Experiment 5. SOA = stimulus-onset-asynchrony. SSD = stop-signal delay.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
+#| out-height: "90%"
 knitr::include_graphics(
-  "../exp1_stroop_soa/figures/delta_hazard_empirical_vs_model_exp1.png"
+  "../manuscript/figures/delta_hazard_all_exps.png"
 )
 ```
 
-#### Inferential statistics
+This leftward temporal shift in Stroop effect onset with increasing pre-exposure duration, however, plateaus between SOA −100 ms and SOA −200 ms. This plateau was preregistered as a possibility, because we reasoned that time-locking might only be observable as long as the relevant feature arrives first at the response level. As described in section C.1 of the Supplemental Material, the fastest responses for SOAs 0, −50, and −100 ms occur in bin 250 and are triggered by color (relevant feature) information, and the Stroop conflict effect tends to emerge ~400 ms after word (irrelevant feature) appearance. In contrast, the fastest responses for SOA −200 ms occur in bin 200 and are triggered by word (irrelevant feature) information, and the Stroop conflict effect emerges in bin 300. This is right after color (relevant feature) information arrives at the response level in bin 250 and activates the opposite response channel in mismatching trials. If our preregistered hypothesis of time-locking to irrelevant feature appearance would apply universally, then the Stroop effect should have emerged in bin 200 for SOA −200 ms, which is not what we observe.
 
-Panel B in @fig-delta1a shows the model-based estimates for each SOA and time bin.  
-@tbl-contrasts1a lists three sets of contrasts that together test whether the Stroop effect is time-locked to irrelevant feature appearance. 
-Note that the anchor bin (bin 300 for SOA -100 ms) was taken from the sample-based delta-hazard functions.
+According to the model-based estimates, the Stroop effect first meets our preregistered criterion (a 90% quantile interval excluding zero; horizontal segments in row A of @fig-delta-all) in bin 300 for SOAs −200 ms and −100 ms, in bin 400 for SOA −50 ms, and in no bin for SOA 0 ms. At the same time, the effect signs and sizes, and the posterior probabilities of a positive effect for the set of contrasts listed in @tbl-contrasts1a are more consistent with time-locking to irrelevant feature appearance (Figure 1A) than relevant feature appearance (Figure 1B). First, the Stroop effect size tends to differ between SOAs in certain bins. Contrast 5 shows that the Stroop effect tends to be larger for SOA -100 compared to SOA -50 ms in bin 300 (p(positive) = `r get_p2_1a(300, "50vs100")`), and contrast 6 shows the same for SOA -50 compared to SOA 0 ms in bin 350 (p(positive) = `r get_p2_1a(350, "0vs50")`). 
 
-First, for each SOA, is the Stroop effect present in the effect-onset bin (bin 400, 350, and 300 for SOAs 0, -50, and -100 ms, respectively) as predicted by the hypothesis of time-locking to irrelevant feature appearance? 
+Second, the Stroop effect tends to be present and absent in different bins for different SOAs. For SOA -100 ms, the Stroop effect tends to be present in bin 300 (contrast 1: `r fmt_effect_1a(300, "-100 ms")`) and absent in bin 250 (contrast 7: `r fmt_effect_1a(250, "-100 ms")`). For SOA -50 ms, the Stroop effect tends to be present in bin 350 (contrast 2: `r fmt_effect_1a(350, "-50 ms")`) and absent in bin 300 (contrast 8: `r fmt_effect_1a(300, "-50 ms")`). For SOA 0 ms, the Stroop effect tends to be present in bin 450 (contrast 4: `r fmt_effect_1a(450, "0 ms")`) and absent in bin 400 (contrast 3: `r fmt_effect_1a(400, "0 ms")`). For SOA 0 ms, the Stroop effect should have been present in bin 400 in case of perfect time-locking to irrelevant feature appearance. Full numeric values for both the per-SOA and SOA-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the supplemental material (sections C.2 to C.7).
+
+
+<!--First, for each SOA, is the Stroop effect present in the effect-onset bin (bin 400, 350, and 300 for SOAs 0, -50, and -100 ms, respectively) as predicted by the hypothesis of time-locking to irrelevant feature appearance? 
+
 Contrast 1 shows that the Stroop effect size's point estimate is indeed positive in bin 300 for SOA -100 ms, and that the true effect ranges between 0.001 and 0.06 with 90% posterior probability.
+
 The second contrast shows that the interval estimate of the Stroop effect includes zero in bin 350 for SOA -50ms, so this contrast (and all the following ones) does not meet the preregistered criterion; the posterior nonetheless favors a positive direction (p(positive) = `r get_p_1a(350, "-50 ms")`).
+
 In bin 400 for SOA 0 ms, the Stroop effect seems absent (`r fmt_effect_1a(400, "0 ms")`) but it tends to be present one bin later (`r fmt_effect_1a(450, "0 ms")`).
 
 Second, between consecutive SOAs, is the Stroop effect larger for the longer compared to shorter exposure duration in the former's effect-onset bin?
-Contrast 5 shows that the Stroop effect tends to be larger for SOA -100 compared to SOA -50 ms in bin 300 (`r fmt_effect2_1a(300, "50vs100")`), and contrast 6 shows the same for SOA -50 compared to SOA 0 ms in bin 350 (`r fmt_effect2_1a(350, "0vs50")`).
 
 Third, for each SOA, is the Stroop effect absent in the bins preceding the effect-onset bin? 
-Contrasts 7 to 12 show that the point estimates for the Stroop effect in these bins are indeed very small (|diff| ≤ .01), and that the posterior probability of a positive effect is close to chance for most bins, except for contrast 9 (`r fmt_effect_1a(250, "-50 ms")`) and 12 (`r fmt_effect_1a(250, "0 ms")`).
+Contrasts 7 to 12 show that the point estimates for the Stroop effect in these bins are indeed very small (|diff| ≤ .01), and that the posterior probability of a positive effect is close to chance for most bins, except for contrast 9 (`r fmt_effect_1a(250, "-50 ms")`) and 12 (`r fmt_effect_1a(250, "0 ms")`).-->
 
 
 ```{r}
@@ -680,15 +656,13 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-Full numeric values for both the per-SOA and SOA-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the Supplementary Material (sections C.2 to C.7).
-
 ### Discussion
 
-Although the quantile intervals of the Stroop effects often contained zero, and thus failed to reach our preregistered criterion of 90%, the set of results in @tbl-contrasts1a provides preliminary evidence favoring time-locking to irrelevant feature appearance over time-locking to relevant feature appearance (see @fig-intro-predictions, top left), at least for pre-exposure durations of 100 ms or less.
+Although the quantile intervals of the Stroop effects often contained zero, and thus failed to reach our preregistered criterion of 90%, the set of results in @tbl-contrasts1a provides preliminary evidence favoring time-locking to irrelevant feature appearance (Figure 1A) over time-locking to relevant feature appearance (Figure 1B), at least for pre-exposure durations of ~100 ms or less.
 
-When the SOA was -200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials. This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~ 100 ms. 
+With an SOA of -200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials. This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~100 ms. 
 
-Because the estimates for SOA 0 ms did not reach our preregistered criterion, we lack a well-estimated baseline onset against which to judge whether the shift at other SOAs is proportionate to the manipulated pre-exposure duration. In Experiment 1B, we therefore first check whether stronger Stroop effects at SOA 0 ms can be observed with response deadlines longer than 600 ms.
+Because none of the estimates for SOA 0 ms reached our preregistered criterion, we lack a well-estimated baseline onset against which to judge whether the shift at other SOAs is proportionate to the manipulated pre-exposure duration. In Experiment 1B, we therefore first check whether stronger Stroop effects at SOA 0 ms can be observed with response deadlines longer than 600 ms.
 
 ## Experiment 1B
 
@@ -728,7 +702,7 @@ knitr::include_graphics(
 )
 ```
 
-Full numeric values for both the per-deadline and deadline-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the Supplementary Material (sections D.1 to D.6).
+Full numeric values for both the per-deadline and deadline-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the supplemental material (sections D.1 to D.6).
 
 ### Discussion
 
@@ -847,7 +821,7 @@ tinytable::tt(
 
 <!--Stroop congruency effect (congruent minus incongruent) estimates for SOA -67 ms reach a moderate-to-large magnitude with high posterior probability across five consecutive bins (333-467 ms; peak at bin 433: `r fmt_effect_1c(433, "-67 ms")`), more bins than any other SOA. SOA -100 ms shows a broadly similar rise in posterior probability from bin 333 onward (e.g., bin 433: p(positive) ≈ `r get_p_1c(433, "-100 ms")`), but at smaller modeled magnitude and without any bin reaching the preregistered 90% quantile interval criterion. SOA -33 ms shows a comparable rise only later, from bin 433 onward (p(positive) ≈ `r get_p_1c(433, "-33 ms")`-`r get_p_1c(500, "-33 ms")`), again without reaching the criterion. SOA 0 ms shows the latest and weakest rise, reaching the criterion only at bin 500 (`r fmt_effect_1c(500, "0 ms")`). -->
 
-Full bin-by-bin estimates for the Stroop conflict, Stroop facilitation and Stroop interference effects for both contrast types are presented in section E of the Supplementary Material.
+Full bin-by-bin estimates for the Stroop conflict, Stroop facilitation and Stroop interference effects for both contrast types are presented in section E of the supplemental material.
 
 ### Discussion
 
@@ -954,7 +928,7 @@ tinytable::tt(
 Model-based contrast estimates for the spatial Stroop effect in conditional accuracy for both negative SOAs, and their difference, are shown in @fig-model2-ca.
 The model-based estimates corroborate a transition from a PCE to an NCE for both SOAs (panel A in @fig-model2-ca). First, SOA −250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA −150 ms reached this criterion at one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`). Second, SOA −150 ms showed a later, credible negative-going estimate (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`) that was present as a trend for SOA −250 ms (bin 300 ms: `r fmt_2(300, "-250 ms", contrasts_ca_2)`).
 
-The direct, paired contrast between the two negative SOAs did not reach the preregistered 90% criterion at any bin (panel B in @fig-model2-ca). The largest departure from chance occurred at bin 100 ms (`r fmt2_2(100, "-150vs-250", contrasts_ca2_2)`), a lean favoring a larger effect at SOA −250 ms than −150 ms. Full reports on inferential statistics are available in section F in the Supplementary Material.
+The direct, paired contrast between the two negative SOAs did not reach the preregistered 90% criterion at any bin (panel B in @fig-model2-ca). The largest departure from chance occurred at bin 100 ms (`r fmt2_2(100, "-150vs-250", contrasts_ca2_2)`), a lean favoring a larger effect at SOA −250 ms than −150 ms. Full reports on inferential statistics are available in section F in the supplemental material.
 
 ```{r}
 #| label: fig-model2-ca
@@ -1080,7 +1054,7 @@ knitr::include_graphics(
 )
 ```
 
-Full reports on inferential statistics are available in section G of the Supplementary Material.
+Full reports on inferential statistics are available in section G of the supplemental material.
 
 ### Discussion
 
@@ -1179,7 +1153,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-Beyond their respective onsets, flanker effect estimates decline for all SOAs and turn negative after 500 ms for the three shortest SOAs (SOA 0 ms, bin 567 ms: `r fmt_4(567, "0 ms")`; SOA 33 ms, bin 533 ms: `r fmt_4(533, "33 ms")`; SOA 67 ms, bin 600: `r fmt_4(600, "67 ms")`). Full bin-by-bin estimates for both the per-SOA and SOA-pair contrasts are reported in section H of the Supplementary Material.
+Beyond their respective onsets, flanker effect estimates decline for all SOAs and turn negative after 500 ms for the three shortest SOAs (SOA 0 ms, bin 567 ms: `r fmt_4(567, "0 ms")`; SOA 33 ms, bin 533 ms: `r fmt_4(533, "33 ms")`; SOA 67 ms, bin 600: `r fmt_4(600, "67 ms")`). Full bin-by-bin estimates for both the per-SOA and SOA-pair contrasts are reported in section H of the supplemental material.
 
 ### Discussion
 
@@ -1226,7 +1200,7 @@ Given the anchor bin (bin 400 for SSD 200 ms; taken from the sample-based delta-
 @tbl-contrasts5 shows that, for each SSD, the suppression effect tends to be present in its onset bin (bin 300 for SSD 100 ms: `r fmt_5(300, "100")`; bin 333 for SSD 133 ms: `r fmt_5(333, "133")`; bin 367 for SSD 167 ms: `r fmt_5(367, "167")`; bin 400 for SSD 200 ms: `r fmt_5(400, "200")`). Also, the suppression effect tends to be larger for SSD 100 ms than SSD 133 ms in bin 300 (`r fmt2_5(300, "100vs133")`), larger for SSD 133 ms than SSD 167 ms in bin 333 (`r fmt2_5(333, "133vs167")`), and larger for SSD 167 ms than SSD 200 ms in bin 367 (`r fmt2_5(367, "167vs200")`).
 Finally, the suppression effect seems to be absent in the bins preceding the effect-onset bin for each SSD, as all estimated effects were small (|diff|<.01) and the posterior probabilities of a positive effect were close to chance. 
 
-As shown in panel B of @fig-delta5, suppression effect contrast estimates only reached our preregistered 90% quantile interval criterion at consecutive bins from bin 333 ms onward for SSD 100 ms (`r fmt_5(333, "100")`), from bin 367 ms for SSD 133 ms (`r fmt_5(367, "133")`), and from bin 400 ms for both SSD 167 ms (`r fmt_5(400, "167")`) and SSD 200 ms (`r fmt_5(400, "200")`). Full reports on the contrasts are available in section I of the Supplementary Material.
+As shown in panel B of @fig-delta5, suppression effect contrast estimates only reached our preregistered 90% quantile interval criterion at consecutive bins from bin 333 ms onward for SSD 100 ms (`r fmt_5(333, "100")`), from bin 367 ms for SSD 133 ms (`r fmt_5(367, "133")`), and from bin 400 ms for both SSD 167 ms (`r fmt_5(400, "167")`) and SSD 200 ms (`r fmt_5(400, "200")`). Full reports on the contrasts are available in section I of the supplemental material.
 
 ```{r}
 #| label: tbl-contrasts5
@@ -1285,75 +1259,155 @@ Given the otherwise remarkably consistent pattern across the other three SSDs, w
 
 # General Discussion
 
--- Sven - I changed this to a mixture of text and my comments. I hope this is clear which is which. 
-
 In the current work, we show how estimating the temporal sequence of cognitive states on a fine-grained level can reveal new insight into the structure of mental processes that support cognitive control. Moreover, by studying these processes across a range of tasks, we are able to directly comment on the generality or specificity of the cognitive processes involved. 
 Our results help to refine and update long-standing debates in cognitive control, which surround when and how cognitive processes are deployed to detect and resolve conflict. 
 
 -- discuss RQ1
 We first comment on the two research questions that our work focussed on. 
 The first question focussed on *when* conflict emerges. 
-We show that the emergence of conflict seems time-locked to irrelevant feature onset in all tasks, except the spatial Stroop task (Table X - Sven add a link to the new summary hypothesis table). 
+We show that the emergence of conflict seems time-locked to irrelevant feature onset in all tasks, except the spatial Stroop task (Experiment 2 in @tbl-rq1), for absolute SOAs below ~100 ms.
 In the majority of experiments, therefore, conflict thus appears after a fixed processing delay regardless of how long the relevant feature has already been processed, and regardless of whether features overlap in space or time.
-The results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account (REFS).
-Sven - say more here on this??
+The results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992; @laviePerceptualLoadNecessary1995].
 
+Sven - say more here on this??
 What about the experiment that shows conflict is tagged to the relevant feature? 
 Should we make a comment here or in the earlier discussion of that experiment?
-I guess we don't want to appear like we are cherry-picking results to disucss.
+I guess we don't want to appear like we are cherry-picking results to discuss.
+
+We decided to trade off power and scope when allocating our resources, by investigating RQ1 across several conflict tasks with only 20 sessions per task. As it turned out, our experiments were underpowered to detect the small conflict effects in hazard in some time bins. Because the measured conflict effects were smallest for the divergent spatial Stroop task (Experiment 2 in @tbl-rq1), and many conflict effects did not reach our preregistered 90% criterion, future studies that want to revisit RQ1 should possibly default to reporting a range of interval bounds [@mcelreathStatisticalRethinkingBayesian2018], as well as increase the sample size and/or the number of repeated measures in each condition. 
+To do so, we suggest using the power-contours approach [@bakerPowerContoursOptimising2021], simulation-based approaches [@panisEventHistoryAnalysisPsychological2026], and/or small-N designs [@smithSmallBeautifulDefense2018]. 
+The small-N design approach seems particularly attractive, since our clearest results were obtained in Experiment 4 (flanker task) that had fewer participants, but more sessions per participant.
+
+```{r}
+#| label: tbl-rq1
+#| tbl-cap: "Summary of findings for RQ1: Is the conflict effect time-locked to irrelevant or relevant feature onset?"
+#| echo: false
+tick  <- "\u2713"  # ✓
+cross <- "\u2717"  # ✗
+
+rq1_table <- data.frame(
+  Experiment = c("1A", "1C", "2", "3", "4"),
+  Irrelevant = c(tick,  tick,  cross, tick,  tick),
+  Relevant   = c(cross, cross, tick,  cross, cross)
+)
+
+tinytable::tt(
+  rq1_table,
+  notes = paste(
+    "Note. \u2713 = results consistent with time-locking of the conflict effect",
+    "to the onset of that feature; \u2717 = results not consistent with it.",
+    "See the Results section of each Experiment for the set of contrast estimates. Note that these verdicts rest on directional evidence that didn’t meet the preregistered 90% criterion."
+  )
+) |>
+  tinytable::group_tt(j = list("Time-locked to feature onset" = 2:3)) |>
+  tinytable::style_tt(align = "lcc", fontsize = 0.85) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.8)
+```
 
 -- discuss RQ2
 The second research question focussed on how premature response activation due to task-irrelevant spatial information is processed.
 Is it actively suppressed, or does it passively decay [@hommelSpontaneousDecayResponsecode1994; @ridderinkhofMicroMacroadjustmentsTask2002]? 
-We show that when spatial cues arrive first (i.e., large negative SOAs in the Simon and spatial Stroop tasks), the evidence suggests that premature response activation is actively and selectively inhibited, as indicated by the predicted transition from a positive compatibility effect to a negative one [@panisWhatShapingRT2016]. 
-We also note some passive decay might have been present as well in Experiment 3 (cite prior work on passive decay??). 
+We show that when spatial cues arrive first (i.e., large negative SOAs in the Simon and spatial Stroop tasks), the evidence suggests that premature response activation is actively and selectively suppressed (@tbl-rq2), as posited by the activation–suppression hypothesis [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005].
+We also note that some passive decay might have been present as well in spatial Stroop Experiment 3 [@hommelSpontaneousDecayResponsecode1994]. 
+
+
 Sven - what does this mean in reference to the literature in the introduction? 
 We should make those points here.
+
+These findings suggest that theories and computational models of cognitive control should include an active and selective suppression mechanism at the response level, next to attentional suppression at the perceptual level [@whiteDiffusionModelsFlanker2011; @gengAttentionalMechanismsDistractor2014; @leeRevisedDiffusionModel2024; @davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001; @ulrichAutomaticControlledStimulus2015].
+Also, fitting model predictions to data can be done using delta-hazard instead of delta-quantile estimates to improve temporal sensitivity [@millerDeltaPlotsConflict2021].
+
+
+
+
+```{r}
+#| label: tbl-rq2
+#| tbl-cap: "Summary of findings for RQ2: Is premature response activation passively decaying or actively suppressed?"
+#| echo: false
+tick  <- "\u2713"  # ✓
+cross <- "\u2717"  # ✗
+
+rq2_table <- data.frame(
+  Experiment           = c("2", "3"),
+  `Passive decay`      = c(cross, tick),
+  `Active Suppression` = c(tick,  tick),
+  check.names = FALSE
+)
+
+tinytable::tt(
+  rq2_table,
+  notes = paste(
+    "Note. \u2713 = results consistent with the account;",
+    "\u2717 = results not consistent with it.",
+    "See the Results section of each Experiment for the set of contrast estimates. Note that some of these verdicts rest on directional evidence that didn’t meet the preregistered 90% criterion."
+  )
+) |>
+  tinytable::group_tt(j = list("Consistent with" = 2:3)) |>
+  tinytable::style_tt(align = "lcc", fontsize = 0.85) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.8)
+```
+
 
 -- discuss generality
 Sven - since we highlight generality in the intro, especially at the end of the intro, we should make an explicit comment about generality here.
 Are the results general or tied to particular features of each task? That is how we set things up, and so we need to return to it.
 e.g., ...
 
-Overall, our results show that different conflict tasks entail similar conflict effect temporal dynamics.
+Our results do not seem to be tied to particular tasks or stimuli. First, time-locking of conflict onset to irrelevant feature appearance seemed present regardless of whether conflict involves location (Simon), object orientation (flanker) or semantic (Stroop) information.
+Second, evidence for active suppression, such as reversals in the sign of the conflict effect from positive to negative, was found not only in the delta-ca functions of Experiments 2 and 3, but also in the delta-hazard functions for most SOAs in each conflict task. As shown in the left column of Supplementary Figure 1, for most SOAs in each task, the sample-based delta-hazard functions decline from their peak to zero and beyond, showing a reversal from a PCE state to an NCE state.
+Together, these findings suggest the existence of a direct route and of a response activationsuppression mechanism that are both active across tasks [@burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016; @hubnerConflictResolutionEriksen2019; @schmidtMasktriggeredThrustReversal2015].
+Sensible and plausible neurobiological substrates for the direct route and suppression mechanism, respectively, are the neural feedforward sweep [@lammeDistinctModesVision2000; @vanrullenPowerFeedforwardSweep2007] and the basal ganglia [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996; @dingBasalGangliasContributions2013; @vanschouwenburgSelectiveAttentionalEnhancement2015].
+
+Critically, the late reversal observed in the delta-hazard functions offers a more direct test of the activation–suppression hypothesis than has been possible with classic delta-quantile plots [@millerDeltaPlotsConflict2021], which are depicted in the right column of Supplementary Figure 1. Since @ridderinkhofMicroMacroadjustmentsTask2002, selective suppression of direct-route activation has mainly been inferred from negative-going delta-quantile-plot slopes in the slowest RT quantiles [e.g., @vandenwildenbergHeadHeedSurface2010]. However, a declining interference effect does not distinguish active suppression from passive decay of the automatic activation [@hommelSpontaneousDecayResponsecode1994], or from a self-terminating automatic input, as in the diffusion model for conflict tasks [@ulrichAutomaticControlledStimulus2015]. Moreover, delta-quantile plots compare quantiles that refer to different points in time in the two conditions [@panisAnalyzingResponseTimes2020]. Discrete-time hazard analysis avoids this problem by estimating, for each time bin after relevant feature onset, the conditional probability of responding given that no response has occurred yet. In this framework, decay or a transient automatic input predicts that mismatching and matching hazards converge late in the trial, whereas suppression that overshoots baseline predicts a period in which the mismatching hazard exceeds the matching hazard. We observed the latter pattern from approximately 500 ms after relevant feature appearance (see Figure 3 and Supplementary Figures 2, 4, 5, 6, and 7). In addition, conditional accuracy in this time window was higher for mismatching than for matching trials. On mismatching trials, the response primed by the irrelevant feature is the error response. A transient automatic activation that simply fades would at most bring mismatching accuracy back to matching levels. Suppression of that response below baseline, by contrast, predicts that mismatching trials become temporarily less error-prone than matching ones. Together, these descriptive results provide converging time-resolved evidence, from both response timing and response accuracy, that conflict is resolved by an active, temporally structured suppression process, and they show where in the trial this process overtakes the automatic activation it acts on.
+
+
+
+
+<!--Overall, our results show that different conflict tasks entail similar conflict effect temporal dynamics.
 A conflict build-up state is followed by a conflict resolution state in each trial of each classic conflict task. 
 
-Sven - what does this mean? And why is it interesting? Was there ever a reason to think otherwise? Is there a case to be made, in principle, for variation of temporal effects as a function of different task features? I think these questions matter so that avoid reporting something obvious as if it were interesting.
+Sven - what does this mean? And why is it interesting? Was there ever a reason to think otherwise? -->
 
 
--- computational models (inhibition and quantile vs hazard?)
+
+<!--Is there a case to be made, in principle, for variation of temporal effects as a function of different task features? 
+I think these questions matter so that avoid reporting something obvious as if it were interesting.-->
+
+
+<!-- computational models (inhibition and quantile vs hazard?)
 explain clearly why our data suggest the need for models to incorporate an inhibition mechanism at the response level. 
 And specifically explain which computational models you are referring to.
-You might mention that the basal ganglia could be a sensible and plausible neurobiological substrate.
+You might mention that 
 
 Explain why a decline in hazard is evidence of response suppression [@ridderinkhofMicroMacroadjustmentsTask2002]
-Our findings suggest the existence of a response suppression mechanism that is shared across tasks and SOAs [@burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016; @hubnerConflictResolutionEriksen2019; @schmidtMasktriggeredThrustReversal2015].
-why basal ganglia [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996; @dingBasalGangliasContributions2013; @vanschouwenburgSelectiveAttentionalEnhancement2015].
 
-These conclusions are only possible because we used delta-hazard instead of delta-quantile plots (Supp Figure 1). 
+why basal ganglia [].-->
+
+<!--These conclusions are only possible because we used delta-hazard instead of delta-quantile plots (Supp Figure 1). 
 Given the focus in the literature on using delta-quantile plots, this seems like an important observation.
 Delta-quantile plots invite linear interpretations of psychological effect dynamics [@millerDeltaPlotsConflict2021], while the delta-hazard plots show abrupt shifts in effect size (including its sign) when taking the passage of time into account [@rainaReproducibilityNormalDistributions2026; @wolkersdorferTemporalDynamicsSequential2020; @panisWhenDoesInhibition2022; @panisStudyingDynamicsVisual2020]. 
 These results are relevant to contemporary computational models of conflict since they have all been developed to fit delta plots for RT [e.g., @hubnerDualstageTwophaseModel2010; @janczykTenYearsDiffusion2026; @leeRevisedDiffusionModel2024; @millerDeltaPlotsConflict2021; @mittelstadtTimecourseDistractorbasedActivation2022; @ulrichAutomaticControlledStimulus2015; @whiteDiffusionModelsFlanker2011].
 Therefore, it is an open, empirical question how well each one can fit the temporal profile revealed by a delta-hazard plot, as well as the combined shapes of the hazard and conditional accuracy functions. 
-For example, we noticed that conflict effects often emerge first in conditional accuracy and only somewhat later in the hazard functions, consistent with early conflict detection triggering reactive cognitive control processes [@davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001; @wieckiComputationalModelInhibitory2013]. 
+For example, we noticed that conflict effects often emerge first in conditional accuracy and only somewhat later in the hazard functions, consistent with early conflict detection triggering reactive cognitive control processes [@davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001; @wieckiComputationalModelInhibitory2013]. -->
+
+
+
+
 
 -- limitations
 The current work has a number of limitations. 
-First, some of the effects that we report were directionally consistent with a predicted hypothesis, but the interval bound remained outside of our pre-registered criterion (90% quantile intervals).
-A higher dose of caution is therefore warranted for these results.
-Future studies should possibly default to reporting a range of interval bounds (REF McElreath), as well as increase the sample size and/or the number of repeated measures in each condition. 
-To do so, we suggest using the power-contours approach [@bakerPowerContoursOptimising2021], simulation-based approaches [@panisEventHistoryAnalysisPsychological2026], and/or small-N designs [@smithSmallBeautifulDefense2018]. 
-The small-N design approach seems particularly attractive, since our clearest results were obtained in the experiment with fewer participants, but more sessions per participant.
-Second, index coding...?? 
-Future EHA modeling studies could use HGAMS and splines to model the shape of the hazard functions. Say more?? Ref Wood and Pedersen et al 2019
+
+First, some of the effects that we report were directionally consistent with a predicted hypothesis, but the interval bound remained outside of our pre-registered criterion (90% quantile intervals). A higher dose of caution is therefore warranted for these results.
+Second, future EHA modeling studies could use hierarchical generalized additive models (HGAMs) and splines to model the shape of the smooth hazard functions [@wood2017; @Pedersen2019-ta]. Index coding as used here makes no assumptions about the shape of the hazard function, but it estimates each bin independently, which yields imprecise estimates in sparsely populated bins and a large number of varying effects. HGAMs could pool information across adjacent bins and allow continuous estimates of onset and peak latencies. They would need care, though, because smoothing penalties may attenuate the abrupt changes in effect size and sign reported here.
 Third, only one timescale was included in the models.
 Conflict effects are known to also depend on previous-trial congruency, and they may decrease in strength over the course of an experiment [@panisEventHistoryAnalysisPsychological2026]. 
 
 -- future directions
 The current work opens up a number of directions for future research. 
-First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA. 
-Second, once the behavioral profile of an effect is established, then it can guide a targeted search in absolute time for its neural correlates [@wangJointModelingLongitudinal2025]. 
-Third, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. 
+First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA.
+Second, the effect of task features (e.g., stronger suppression with higher proportion of mismatching trials) and clinical populations (e.g., later suppression in Parkinson's disease) on the onset of suppression effects can be studied in a temporally more precise fashion using delta-hazard plots. 
+Third, once the behavioral profile of an effect is established, it can guide a targeted search in absolute time for its neural correlates, for example using joint modeling [@wangJointModelingLongitudinal2025]. 
+Fourth, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. 
 Finally, more research on task sets and their "dimensional overlap" with irrelevant features is needed to explain why irrelevant features activate responses at all [@kayTasksTheirRole2023; @kieselControlInterferenceTask2010; @murStimulusEffectsDwarf2025; @besnerStroopEffectMyth1997].
 
 # Disclosures

@@ -1,5 +1,5 @@
 ---
-title: "Supplementary material"
+title: "Supplemental material"
 bibliography: suppl_material.bib
 csl: apa.csl
 wordcount: false
@@ -137,9 +137,34 @@ Third, delta-quantile plots define bins based on behavior;  delta-hazard plots d
 
 # Section C. Experiment 1A
 
-## C.1. Descriptive statistics patterns
+## C.1. Descriptive statistics 
 
-In addition to the three patterns described in the main text (Section 3.1.1), visual inspection of Figure 3 in the main text reveals two further patterns:
+Supplementary @fig-supp-agg1a shows the descriptive statistics for the Stroop task at the group level.
+Sample-based discrete-time hazard and conditional accuracy functions for each combination of word-color Congruency and SOA. 
+The first 600 ms after color onset (time point zero) are divided into 12 time bins with a width of 50 ms. 
+Estimates have to be interpreted on a bin-by-bin basis, from left to right. 
+For example, in neutral trials with an SOA of -100 ms, and for the bin with an upper bound of 400 ms, h(400) = .51 and ca(400) = .97. 
+In other words, once the waiting time has increased until 350 ms (that bin's lower bound), then the hazard probability of response occurrence sometime in the next 50 ms equals 51 percent.
+When an overt response does occur between 350 and 400 ms, then it is estimated to be correct in 97 percent of the cases. 
+
+```{r}
+#| label: fig-supp-agg1a
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A, by word-color congruency and SOA (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The sample-based hazard (top) and conditional accuracy (bottom) probability estimates are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion. Grey shaded areas indicate spurious outliers.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp1_stroop_soa/figures/stroop_soa_aggregated_N20_noSurv.png"
+)
+```
+
+Visual inspection of Supplementary @fig-supp-agg1a reveals the following five patterns.
+
+1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, -50, and -100 ms, and in bin 200 for SOA -200 ms. We added the grey shaded areas to indicate *spurious* outliers [@rainaReproducibilityNormalDistributions2026], that is bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
+
+2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although rather small here, Experiment 1B confirms the presence of the Stroop effect in bin 400 for SOA 0 ms with a 2s response deadline. The shift in the onset of the Stroop effect plateaus between SOA -100 ms and SOA -200 ms. Note that the possibility of observing this plateauing effect was preregistered. 
+
+3. For SOA -200 ms specifically, the hazard of response occurrence in bins 200 and 250 is higher in congruent and incongruent conditions compared to the neutral condition; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
 
 4. At SOA 0 ms, we additionally observe a pattern resembling a *task conflict* effect, in which the hazard of response occurrence is higher for neutral trials than for congruent (and incongruent) trials. Similar effects have previously been reported in mean RTs under specific conditions [@parrisTaskConflictStroop2014].
 
