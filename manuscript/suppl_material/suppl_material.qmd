@@ -109,9 +109,11 @@ deviations <- tibble(
 deviations %>%
   tinytable::tt(
     notes = "Note. Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
-    width = c(0.10, 0.13, 0.28, 0.28, 0.21)  # sums to ~1 = \linewidth
+    width = c(0.11, 0.10, 0.25, 0.26, 0.28)   # sums to ~1 = \linewidth
   ) %>%
-  tinytable::style_tt(fontsize = 0.75)
+  tinytable::style_tt(fontsize = 0.75) %>%
+ tinytable::style_tt(alignv = "t") #%>%
+  #tinytable::style_tt(tabularray_inner = "colsep=3pt")
 ```
 
 
