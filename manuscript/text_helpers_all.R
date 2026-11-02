@@ -235,7 +235,9 @@ fmt2_3 <- function(bin_ms, contrast2_label, tbl) {
 get_p_3 <- function(bin_ms, soa_label, tbl) {
   tbl %>% filter(timebin_ms == bin_ms, soa == soa_label) %>% pull(p_positive) %>% round(2)
 }
-
+get_p2_3 <- function(bin_ms, contrast2_label, tbl) {
+  tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label) %>% pull(p_positive) %>% round(2)
+}
 ## ---- Experiment 4 (Flanker) ------------------------------------------------
 
 contrasts_flanker_4 <- read_csv(here("exp7_flanker", "figures", "table_flanker_effects_80_90CI.csv"), show_col_types = FALSE) %>%
@@ -258,6 +260,9 @@ fmt2_4 <- function(bin_ms, contrast2_label, tbl = contrasts_flanker2_4) {
 }
 get_p_4 <- function(bin_ms, soa_label, tbl = contrasts_flanker_4) {
   tbl %>% filter(timebin_ms == bin_ms, soa == soa_label) %>% pull(p_positive) %>% round(2)
+}
+get_p2_4 <- function(bin_ms, contrast2_label, tbl = contrasts_flanker2_4) {
+  tbl %>% filter(timebin_ms == bin_ms, contrast2 == contrast2_label) %>% pull(p_positive) %>% round(2)
 }
 
 bin_counts_4 <- contrasts_flanker_4 %>% mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
@@ -285,9 +290,37 @@ fmt2_5 <- function(bin_ms, contrast2_label, tbl = contrasts_ss2_5) {
   fix_minus(sprintf("%.3f [%.3f, %.3f], width = %.2f, p(positive) = %.2f", row$diff2, row$lower, row$upper, row$ci_width, row$p_positive))
 }
 
+get_p_5 <- function(bin_ms, ssd_label, tbl = contrasts_ss_5) {
+  tbl %>% filter(timebin_ms == bin_ms, ssd_5 == ssd_label) %>% pull(p_positive) %>% round(2)
+}
+get_p2_5 <- function(bin_ms, contrast2_label, tbl = contrasts_ss2_5) {
+  tbl %>% filter(timebin_ms == bin_ms, contrast2_5 == contrast2_label) %>% pull(p_positive) %>% round(2)
+}
+
 onset_bins_5 <- contrasts_ss_5 %>%
   mutate(excludes_zero = (lower > 0) | (upper < 0)) %>%
   filter(excludes_zero) %>%
   group_by(ssd_5) %>%
   summarise(onset_ms = min(timebin_ms), n_credible_bins = n(), .groups = "drop") %>%
   mutate(ssd_num = as.numeric(ssd_5), apparent_ssrt = onset_ms - ssd_num)
+
+
+# Labels whose numbers keep their own sign:
+# "0vs50" -> "0 vs. 50", "-150vs-250" -> "−150 vs. −250", "2000vs1200" -> "2000 vs. 1200"
+fmt_pair <- function(x) {
+  parts <- strsplit(as.character(x), "vs", fixed = TRUE)
+  vapply(parts, function(p) {
+    p <- gsub("-", "\u2212", p, fixed = TRUE)
+    paste0(p[1], " vs. ", p[2])
+  }, character(1))
+}
+
+# Stroop labels stored without minus signs (all non-zero SOAs are negative):
+# "0vs50" -> "0 vs. −50", "100vs200" -> "−100 vs. −200"
+fmt_pair_neg <- function(x) {
+  parts <- strsplit(as.character(x), "vs", fixed = TRUE)
+  vapply(parts, function(p) {
+    p <- as.numeric(p)
+    paste(ifelse(p == 0, "0", paste0("\u2212", p)), collapse = " vs. ")
+  }, character(1))
+}

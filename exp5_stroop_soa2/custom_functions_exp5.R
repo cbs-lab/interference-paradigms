@@ -317,6 +317,17 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
   
   cutoff <- df %>% pull(cens_time) %>% max(na.rm=T)
   binsize <- df %>% pull(bin_width) %>% max(na.rm=T)
+  
+  # ---- shared x-axis: tick at every bin, label every 2nd bin ----
+  label_every <- 2  
+  bins     <- first_bin_shown:(cutoff / binsize)
+  show_lab <- seq_along(bins) %% label_every == 1 | label_every == 1
+  x_scale  <- scale_x_continuous(
+    breaks = bins,
+    labels = ifelse(show_lab, round(bins * binsize), ""),
+    limits = c(first_bin_shown, cutoff / binsize)
+  )
+  
   median_period <- extract_median_2IV(df)
   n_iv1 <- nlevels(df$condition1) 
   n_iv2 <- nlevels(df$condition2) 
@@ -372,9 +383,10 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                    show.legend = F) +
     #scale_color_brewer(palette = "Dark2") +
     scale_color_manual(values = cbPalette) +
-    scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
-                       limits = c(first_bin_shown,cutoff/binsize)) +
+    x_scale +
+    #scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
+    #                   labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
+    #                   limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,haz_yaxis)) +
     #geom_vline(data = anno,
     #           aes(xintercept = xint, group = soa)) +
@@ -409,14 +421,11 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
               show.legend = F) +
     #scale_color_brewer(palette = "Dark2") +
     scale_color_manual(values = cbPalette) +
-    scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
-                       limits = c(first_bin_shown,cutoff/binsize)) +
+    x_scale +
+    #scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
+    #                   labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
+    #                   limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,1)) +
-    #geom_vline(data = anno,
-    #           aes(xintercept = xint, group = soa)) +
-    #geom_vline(data = anno,
-    #           aes(xintercept = xint2, group = soa),linetype = 2) +
     labs(x = "time bin (upper bound in ms)", 
          y = "S(t)",
          color = "Congruency") +
@@ -441,14 +450,11 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                    show.legend = F) +
     #scale_color_brewer(palette = "Dark2") +
     scale_color_manual(values = cbPalette) +
-    scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
-                       limits = c(first_bin_shown,cutoff/binsize)) +
+    x_scale +
+    #scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
+    #                   labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
+    #                   limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,1)) +
-    #geom_vline(data = anno,
-    #           aes(xintercept = xint, group = soa)) +
-    #geom_vline(data = anno,
-    #           aes(xintercept = xint2, group = soa),linetype = 2) +
     labs(x = "time bin (upper bound in ms)", 
          y = "ca(t)",
          color = "Congruency") +
@@ -468,9 +474,10 @@ plot_eha_2IV <- function(df,subj,haz_yaxis=1,first_bin_shown=1,aggregated_data=F
                    show.legend = F) +
     #scale_color_brewer(palette = "Dark2") +
     scale_color_manual(values = cbPalette) +
-    scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
-                       labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
-                       limits = c(first_bin_shown,cutoff/binsize)) +
+    x_scale +
+    #scale_x_continuous(breaks = c(first_bin_shown:(cutoff/binsize)), 
+    #                   labels = round(c(first_bin_shown:(cutoff/binsize)*binsize)),
+    #                   limits = c(first_bin_shown,cutoff/binsize)) +
     scale_y_continuous(limits = c(0,.5)) +
     labs(x = "time bin (upper bound in ms)", 
          y = "P(t)",

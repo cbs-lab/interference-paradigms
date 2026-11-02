@@ -4,6 +4,7 @@ bibliography: suppl_material.bib
 csl: apa.csl
 wordcount: false
 functions: [place]
+lang: en
 format:
 #  html:
 #    # Inherits all settings from root _quarto.yml
@@ -71,17 +72,19 @@ deviations <- tibble(
     "1A (Stroop SOA)",
     "1B (Stroop deadline)",
     "1B (Stroop deadline)",
-    "1C (Stroop SOA2)"
+    "1C (Stroop SOA2)",
+    "4 (Flanker)"
   ),
   `Deviation type` = c(
     "Time-bin width", "Number of models",
     "Model structure and bin width",
-    "Number of models","Number of models"
+    "Number of models","Number of models","Number of models"
   ),
   `Preregistered plan` = c(
     "25 ms bins, analysis window 225\u2013600 ms (15 bins)",
     "Fitting hazard and conditional accuracy models",
     "Three separate hazard models (one per response deadline), each with its own analysis window and bin width (e.g., 100 ms bins across 700\u20131700 ms for the 2000 ms deadline; 75 ms bins across 400\u20131150 ms for 1200 ms; 50 ms bins across 250\u2013750 ms for 800 ms)",
+    "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models"
   ),
@@ -90,20 +93,22 @@ deviations <- tibble(
     "No conditional accuracy model was fitted",
     "A single model with a common, uniform 50 ms bin width and a common analysis window (250\u2013800 ms after color onset) applied across all three deadlines",
     "No conditional accuracy model was fitted",
-    "No conditional accuracy model was fitted"
+    "No conditional accuracy model was fitted",
+     "No conditional accuracy model was fitted"
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the ceiling effect in the sample-based conditional accuracy functions observed for SOA -50 ms around bin 400 would prevent any time-locking from being visible",
     "Practical simplification; a single common model was judged sufficient to test the core hypothesis (presence/absence of a Stroop effect per deadline) without requiring deadline-specific windows",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
-    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small"
+    "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
+    "Avoiding overload; fitting conditional accuracy model would not change our conclusions."
   )
 )
 
 deviations %>%
   tinytable::tt(
-    notes = "Note. General policy: all analyses not listed here follow the preregistered plan as specified. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
+    notes = "Note. Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
     width = c(0.10, 0.13, 0.28, 0.28, 0.21)  # sums to ~1 = \linewidth
   ) %>%
   tinytable::style_tt(fontsize = 0.75)
@@ -132,15 +137,15 @@ knitr::include_graphics("../../manuscript/suppl_material/figures/delta_plots_all
 
 There are three differences between delta-hazard and delta-quantile plots.
 First, delta-hazard plots are based on all trials; delta-quantile plots are based on all trials with correct overt responses.
-Second, quantiles are based on a cumulative measure -- the inverse of the cumulative distribution function -- while a hazard estimate is uniquely associated with its bin.
-Third, delta-quantile plots define bins based on behavior;  delta-hazard plots describe behavior based on a-priori defined bins.
+Second, quantiles are based on a cumulative measure -- the inverse of the cumulative distribution function -- while a hazard estimate conveys information about event occurrence that is specifically associated with the respective bin.
+Third, delta-quantile plots define time bins based on behavior;  delta-hazard plots describe behavior based on a-priori defined time bins.
 
 # Section C. Experiment 1A
 
 ## C.1. Descriptive statistics 
 
 Supplementary @fig-supp-agg1a shows the descriptive statistics for the Stroop task at the group level.
-Sample-based discrete-time hazard and conditional accuracy functions for each combination of word-color Congruency and SOA. 
+Sample-based discrete-time hazard and conditional accuracy functions are plotted for each combination of word-color Congruency and SOA. 
 The first 600 ms after color onset (time point zero) are divided into 12 time bins with a width of 50 ms. 
 Estimates have to be interpreted on a bin-by-bin basis, from left to right. 
 For example, in neutral trials with an SOA of -100 ms, and for the bin with an upper bound of 400 ms, h(400) = .51 and ca(400) = .97. 
@@ -160,15 +165,15 @@ knitr::include_graphics(
 
 Visual inspection of Supplementary @fig-supp-agg1a reveals the following five patterns.
 
-1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, -50, and -100 ms, and in bin 200 for SOA -200 ms. We added the grey shaded areas to indicate *spurious* outliers [@rainaReproducibilityNormalDistributions2026], that is bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
+1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, −50, and −100 ms, and in bin 200 for SOA −200 ms. We added the grey shaded areas to indicate *spurious* outliers that are the result of experimental artifacts, flawed measurements, or uncontrolled variables [@rainaReproducibilityNormalDistributions2026]: bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
 
-2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although rather small here, Experiment 1B confirms the presence of the Stroop effect in bin 400 for SOA 0 ms with a 2s response deadline. The shift in the onset of the Stroop effect plateaus between SOA -100 ms and SOA -200 ms. Note that the possibility of observing this plateauing effect was preregistered. 
+2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although the Stroop effect in bin 400 for SOA 0 ms is rather small here, Experiment 1B (SOA 0 ms, 2000 ms deadline) shows a posterior probability of a positive Stroop effect of .89 in bin 400, and an effect that meets our preregistered criterion from bin 450 onward. The shift in the onset of the Stroop effect plateaus between SOA −100 ms and SOA −200 ms. Note that the possibility of observing this plateau was preregistered.
 
-3. For SOA -200 ms specifically, the hazard of response occurrence in bins 200 and 250 is higher in congruent and incongruent conditions compared to the neutral condition; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
+3. For SOA −200 ms specifically, the hazard of response occurrence in bins 200 and 250 is higher in congruent and incongruent conditions compared to the neutral condition; in bin 200, conditional accuracy for responses that do occur is above chance for the congruent condition, below chance for the incongruent condition, and at chance for the neutral condition.
 
 4. At SOA 0 ms, we additionally observe a pattern resembling a *task conflict* effect, in which the hazard of response occurrence is higher for neutral trials than for congruent (and incongruent) trials. Similar effects have previously been reported in mean RTs under specific conditions [@parrisTaskConflictStroop2014].
 
-5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA -50 ms, which intensifies for the -100 and -200 ms SOAs. This is likely due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].
+5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA −50 ms, which intensifies for the −100 and −200 ms SOAs. This is possibly due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].
 
 ## C.2. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
 
@@ -250,7 +255,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-     mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+    mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair_neg(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -271,7 +277,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+    mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair_neg(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -292,7 +299,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair_neg(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -301,7 +309,22 @@ tinytable::tt(
 
 # Section D. Experiment 1B
 
-## D.1. Overall Stroop effect per deadline: Inferential statistics for first-level contrasts
+## D.1. Descriptive statistics
+
+Supplementary @fig-supp-agg1b shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero around 250 ms after color onset to their peak within roughly 400-500 ms. The peak hazard value increases with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with our preregistered hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. 
+
+```{r}
+#| label: fig-supp-agg1b
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1B, by word-color congruency and response deadline (aggregated data; N=20). Same conventions as in Supplementary Figure 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N20_noSurv.png"
+)
+```
+
+## D.2. Overall Stroop effect per deadline: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp
@@ -322,7 +345,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.2. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
+## D.3. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-facilitation
@@ -343,7 +366,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.3. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
+## D.4. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-interference
@@ -364,7 +387,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.4. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
+## D.5. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp
@@ -379,14 +402,15 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.5. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
+## D.6. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-facilitation
@@ -401,14 +425,15 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## D.6. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
+## D.7. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-interference
@@ -423,20 +448,32 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-
-
-
-
 # Section E. Experiment 1C
 
-## E.1. Stroop effects per SOA: Inferential statistics for first-level contrasts
+## E.1. Descriptive statistics
+
+Supplementary @fig-supp-agg1c shows the descriptive statistics at the group level. Hazard functions rise to their peak within roughly 400-500 ms after color onset across all four SOAs, with congruent and incongruent conditions visibly separating earlier, in absolute time, as SOA becomes more negative. 
+
+```{r}
+#| label: fig-supp-agg1c
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1C, by word-color congruency and SOA (aggregated data; N=20). Bin width is 33 ms. Same conventions as in Supplementary Figure 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp5_stroop_soa2/figures/stroop_soa2_aggregated_N20_noSurv.png"
+)
+```
+
+## E.2. Stroop effects per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
@@ -461,7 +498,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## E.2. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
+## E.3. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
@@ -475,7 +512,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair_neg(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -485,7 +523,25 @@ tinytable::tt(
 
 # Section F. Experiment 2
 
-## F.1. Full per-SOA inferential statistics
+## F.1. Descriptive statistics
+
+Supplementary @fig-supp-agg2 shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early and small spatial Stroop effect -- or positive conflict effect (PCE) -- turns into a negative conflict effect (NCE) for later bins, so that incompatible trials show a late hazard advantage over compatible trials. Conditional accuracy functions show small PCEs.
+
+For the negative SOAs (irrelevant presented first), from roughly bin 300 onward, an NCE appears in the hazard functions. Also, compared to positive SOAs, the hazard estimates are higher in early bins, reflecting cue-triggered response activation. The conditional accuracy functions for both SOAs show a transition from a PCE to a NCE: conditional accuracy for responses emitted before 200 ms after arrow onset is lower in incompatible trials compared to compatible trials, while it is higher for incompatible trials compared to compatible trials for responses emitted between 250 and 300 ms.
+
+```{r}
+#| label: fig-supp-agg2
+#| fig-cap: Descriptive statistics for the spatial Stroop task in Experiment 2, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp3_stroop_spatial/figures/stroop_spatial_aggregated_N20_noSurv.png"
+)
+```
+
+
+## F.2. Full per-SOA inferential statistics
 
 For the hazard model. 
 
@@ -529,7 +585,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## F.2. Full second-level (SOA-pair) contrasts
+## F.3. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
 
@@ -545,7 +601,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -566,7 +623,8 @@ tinytable::tt(
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -575,7 +633,24 @@ tinytable::tt(
 
 # Section G. Experiment 3
 
-## G.1. Full per-SOA inferential statistics
+## G.1. Descriptive statistics
+
+Supplementary @fig-supp-agg3 shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-450 ms after target onset across all five SOAs. For positive SOAs (0, 50, 100 ms), an early Simon effect -- or positive conflict effect (PCE) -- turns into a negative conflict effect (NCE) for later bins. Conditional accuracy functions show small PCEs.
+
+For negative SOAs, there is a late, temporary hazard advantage for incompatible trials (a reversed Simon effect). Again, compared to positive SOAs, the hazard estimates are higher in early bins, reflecting cue-triggered response activation. 
+The conditional accuracy functions for both SOAs show a transition from a PCE to a NCE: conditional accuracy for responses emitted before 250 ms after target onset is lower in incompatible trials compared to compatible trials, while it is higher for incompatible trials compared to compatible trials for responses emitted between about 350 and 500 ms. Note that the conditional accuracy functions now start at 1 and 0 for compatible and incompatible trials, respectively, strongly suggesting that only the cue's location is generating the first response channel activation. 
+
+```{r}
+#| label: fig-supp-agg3
+#| fig-cap: Descriptive statistics for the Simon task in Experiment 3, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics("../../exp4_simon/figures/simon_aggregated_N20_noSurv.png")
+```
+
+
+## G.2. Full per-SOA inferential statistics
 
 For the hazard model.
 
@@ -620,7 +695,7 @@ tinytable::tt(
 ```
 
 
-## G.2. Full second-level (SOA-pair) contrasts
+## G.3. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
 
@@ -636,7 +711,8 @@ tinytable::tt(
         select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+   mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -658,7 +734,8 @@ tinytable::tt(
         select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -667,7 +744,35 @@ tinytable::tt(
 
 # Section H. Experiment 4
 
-## H.1. Flanker effect per SOA
+## H.1. Descriptive statistics
+
+Supplementary @fig-supp-agg4 shows the descriptive statistics at the group level. Hazard functions peak within roughly 400-500 ms after target onset across all four SOAs, with the congruent-incongruent separation visibly shifting to later bins as SOA increases: clearly separated by bin 300 for SOA 0 ms, delayed to bin 333 for SOA 33 ms, to bin 367 or later for SOA 67 ms, and to bin 400 for SOA 100 ms. A similar time-locking pattern is also clearly visible in the conditional accuracy functions.
+
+```{r}
+#| label: fig-supp-agg4
+#| fig-cap: Descriptive statistics for the flanker task in Experiment 4, by target-flanker congruency and SOA (aggregated data; N=10, 2 sessions each). Same conventions as in Supplementary Figure 2.
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp7_flanker/figures/flanker_aggregated_N10_noSurv.png"
+)
+```
+
+## H.2. Delta-hazard plots per participant
+
+```{r}
+#| label: fig-supp-delta4
+#| fig-cap: Individual sample-based delta-hazard plots for the flanker task in Experiment 4, by SOA (N=10, 2 sessions each).
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+knitr::include_graphics(
+  "../../exp7_flanker/figures/delta_hazard_flanker_33ms_subj.png"
+)
+```
+
+## H.3. Flanker effect per SOA
 
 ```{r}
 #| label: tbl-flanker-exp4-supp
@@ -688,7 +793,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## H.2. Comparing flanker effects across SOAs
+## H.4. Comparing flanker effects across SOAs
 
 ```{r}
 #| label: tbl-flanker2-exp4-supp
@@ -702,7 +807,8 @@ tinytable::tt(
     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
@@ -711,7 +817,26 @@ tinytable::tt(
 
 # Section I. Experiment 5
 
-## I.1. Suppression effect per SSD: Inferential statistics for first-level contrasts
+## I.1. Descriptive statistics
+
+Supplementary @fig-supp-agg5 shows the descriptive statistics at the group level. Note there is only one independent variable here. The four SSD conditions produce visibly earlier-peaking but lower hazard functions than the no-stop-signal condition, which instead peaks later and remains substantially elevated through bin 600 ms; each SSD condition's hazard collapses toward zero at progressively later bins as SSD increases, reflecting that only the fastest, failed-inhibition responses drive hazard on stop-signal trials, and consistent with progressively later suppression onset for longer SSDs.
+
+```{r}
+#| label: fig-supp-agg5
+#| fig-cap: Descriptive statistics for the stop-signal task in Experiment 5, by stop-signal delay (SSD) with a no-stop-signal baseline (aggregated data; N=20). Same conventions as in Supplementary Figure 2.
+#| fig-height: 4
+#| fig-width: 8
+#| echo: false
+knitr::include_graphics(
+  "../../exp6_stopsignal/figures/stopsignal_aggregated_N20_noSurv.png"
+)
+```
+
+
+
+
+
+## I.2. Suppression effect per SSD: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-ss-exp5-supp
@@ -732,7 +857,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## I.2. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
+## I.3. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
@@ -746,7 +871,8 @@ tinytable::tt(
        select(Comparison = contrast2_5, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
-  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
+  mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0),
+         Comparison = fmt_pair(Comparison)),
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>

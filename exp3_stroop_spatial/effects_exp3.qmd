@@ -596,6 +596,7 @@ examples <- tibble::tribble(
   "effect present",               "table",  "100 ms", NA,         400,
   "effect present",               "table",  "50 ms",  NA,         350,
   "effect present",               "table",  "0 ms",    NA,         300,
+  "effect present",               "table",  "0 ms",    NA,         350,
     "effect larger for lower SOA",  "table2", NA,        "0vs50",  300,
   "effect larger for lower SOA",  "table2", NA,        "50vs100",  350,
 
