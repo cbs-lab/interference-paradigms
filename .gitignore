@@ -83,6 +83,7 @@ exp6_stopsignal/figures/tab*.csv
 exp7_flanker/figures/tab*.csv
 
 manuscript/notes/*.docx
+manuscript/notes/abstract*
 
 /.quarto/
 
