@@ -36,8 +36,15 @@ abstract: |
 keywords: [conflict, interference, event history analysis, response suppression, Stroop, Simon, flanker]
 bibliography: references.bib
 csl: apa.csl
-authornote: Ethical approval was obtained from the ETH Zürich Ethics Commission (Project 24 ETHICS-293).
-wordcount: true
+authornote: |
+  Ethical approval was obtained from the ETH Zürich Ethics Commission (Project 24 ETHICS-293).
+  Words: Introduction [sec-intro]{.wordcount}; Methods [sec-methods]{.wordcount};
+  Results [sec-results]{.wordcount}; General Discussion [sec-gd]{.wordcount}.
+  References: [n-refs]{.wordcount} ([ref-words]{.wordcount} words).
+  (total [total]{.wordcount}).
+#wordcount: true
+filters:
+  - section-wordcount.lua
 functions: [place, appendix]
 format:
 #  html:
@@ -99,7 +106,7 @@ source("text_helpers_all.R")
 
 \newpage
 
-# Introduction
+# Introduction {#sec-intro}
 
 Goal-directed behaviour requires several abilities captured by the construct of cognitive control. For example, in everyday life, one must be able to remain focussed on a current goal (e.g., drive to the supermarket), whilst avoiding distractions that conflict with that goal, such as driving to the cinema, meeting up with friends, or hanging out on social media. Our ability to remain task-focussed is a central feature of daily living, which varies across people, as well as within people at different moments in their life, such as when tired or overloaded. For this reason, attempts to understand the mental processes that support cognitive control have become a cornerstone of psychological and brain science research [@kornblumDimensionalOverlapCognitive1990; @ridderinkhofMicroMacroadjustmentsTask2002; @proctorReactionTimeDistribution2011; @badreCognitiveControl2025]. Here, in the current work, we move this research field forward by studying cognitive control processes at a finer-grained temporal resolution than is typical, in order to estimate the temporal sequence of cognitive states that support conflict detection and resolution. By doing so, we show how using a "temporal states" approach to studying cognition can be beneficial for theory and computational model development in psychology and brain science research.
 
@@ -246,7 +253,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-# Methods
+# Methods {#sec-methods}
 
 We report how we determined our sample size, all data exclusions (if any), all manipulations, and all measures in the study [@simmons2012]. 
 
@@ -566,7 +573,7 @@ At the end of each trial in the second practice block, feedback appeared for 300
 In the experimental blocks, "too slow" appeared in the go-trials if the participant did not respond before the response deadline. 
 Only the performance on go-trials was taken into account when presenting the summary of performance in the last block.
 
-# Results
+# Results {#sec-results}
 
 To provide a visual overview of the key dependent variables, we first visualize the descriptive distributions of the hazard and conditional accuracy functions for each experiment.
 Due to the amount of data across 7 experiments and space limitations, these plots are provided in the supplemental material.
@@ -600,7 +607,7 @@ The sample- and model-based delta-hazard functions for each SOA in Experiment 1A
 
 ```{r}
 #| label: fig-delta-all
-#| fig-cap: Delta-hazard plots for the conflict effect (matching minus mismatching) in each conflict experiment (A-E), and the suppression effect (target-only minus stop-signal present) in the stop-signal experiment (F). (Left) Sample-based estimates, with error bars representing +/- 1 standard error of the difference between two binomial proportions. (Right) Model-based estimates, with ribbons representing 90% quantile (credible) intervals. For each SOA, a horizontal segment shows that the 90% quantile interval does not include zero for that bin. (A) Experiment 1A. (B) Experiment 1C. (C) Experiment 2. (D) Experiment 3. (E) Experiment 4. (F) Experiment 5. SOA = stimulus-onset-asynchrony. SSD = stop-signal delay.
+#| fig-cap: Delta-hazard plots for the conflict effect (matching minus mismatching) in each conflict experiment (A-E), and the suppression effect (target-only minus stop-signal present) in the stop-signal experiment (F). (Left) Sample-based estimates, with error bars representing +/- 1 standard error of the difference between two binomial proportions. (Right) Model-based estimates, with ribbons representing 90% quantile (credible) intervals. For each SOA, a horizontal segment shows that the 90% quantile interval does not include zero for that bin. (A) Experiment 1A. (B) Experiment 1C. (C) Experiment 2. (D) Experiment 3. (E) Experiment 4. (F) Experiment 5. SOA = stimulus-onset-asynchrony. SSD = stop-signal delay. Compare to Figure 1 (A vs. B).
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -861,7 +868,7 @@ The direct, paired contrast between the two negative SOAs did not reach the prer
 
 ```{r}
 #| label: fig-ca-all
-#| fig-cap: Model-based conditional accuracy contrasts in Experiments 2 and 3 for both large, negative SOAs. (A) Spatial Stroop effects (matching minus mismatching) per SOA and time bin (left), and the difference in spatial Stroop effects between both SOAs per time bin (right). (B) Simon effects (matching minus mismatching) per SOA and time bin (left), and the difference in Simon effects between both SOAs per time bin (right).
+#| fig-cap: Model-based conditional accuracy contrasts in Experiments 2 and 3 for both large, negative SOAs. (A) Spatial Stroop effects (matching minus mismatching) per SOA and time bin (left), and the difference in spatial Stroop effects between both SOAs per time bin (right). (B) Simon effects (matching minus mismatching) per SOA and time bin (left), and the difference in Simon effects between both SOAs per time bin (right). Compare to Figure 1 (C vs. D).
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -1098,7 +1105,7 @@ tinytable::tt(
 Experiment 5 provides a clear demonstration that the response suppression effect emerges time-locked to its triggering stimulus, yielding a near-constant SSRT of approximately 200 ms.  However, SSD 200 ms showed a model-based suppression onset that did not shift one bin later as expected, tying with SSD 167 ms instead.
 Given the otherwise remarkably consistent pattern across the other three SSDs, we treat this as a boundary-condition departure (possibly reflecting reduced power at the longest SSD), rather than clear evidence against a fixed SSRT overall. 
 
-# General Discussion
+# General Discussion {#sec-gd}
 
 In the current work, we show how estimating the temporal sequence of cognitive states on a fine-grained level can reveal new insight into the structure of mental processes that support cognitive control. Moreover, by studying these processes across a range of tasks, we are able to directly comment on the generality or specificity of the cognitive processes involved. 
 Our results help to refine and update long-standing debates in cognitive control, which surround when and how cognitive processes are deployed to detect and resolve conflict. 

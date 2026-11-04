@@ -261,7 +261,7 @@ final_figure <- (p_stroop | p_spatial_stroop | p_simon | p_flanker | p_stopsigna
 ggsave(
   filename = "manuscript/figures/trial_structure_figure.png",
   plot     = final_figure,
-  width    = 20, height = 3.6, dpi = 300, bg = "white"
+  width    = 20, height = 3.6, dpi = 500, bg = "white"
 )
 
 
