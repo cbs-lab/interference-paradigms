@@ -868,7 +868,7 @@ The direct, paired contrast between the two negative SOAs did not reach the prer
 
 ```{r}
 #| label: fig-ca-all
-#| fig-cap: Model-based conditional accuracy contrasts in Experiments 2 and 3 for both large, negative SOAs. (A) Spatial Stroop effects (matching minus mismatching) per SOA and time bin (left), and the difference in spatial Stroop effects between both SOAs per time bin (right). (B) Simon effects (matching minus mismatching) per SOA and time bin (left), and the difference in Simon effects between both SOAs per time bin (right). Compare to Figure 1 (C vs. D).
+#| fig-cap: Model-based conditional accuracy contrasts in Experiments 2 and 3 for both large, negative SOAs. (A) Spatial Stroop effects (matching minus mismatching) per SOA and time bin (left), and the difference in spatial Stroop effects between both SOAs per time bin (right). (B) Simon effects (matching minus mismatching) per SOA and time bin (left), and the difference in Simon effects between both SOAs per time bin (right). Compare left panels to Figure 1 (C vs. D).
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
