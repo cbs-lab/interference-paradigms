@@ -26,7 +26,7 @@ abstract: |
  However, such aggregation conceals the opportunity to reveal sequential and temporally-defined cognitive states that occur over the course of a trial, and which can meaningfully impact our understanding of cognition. 
  Therefore, in the current work, we use an analytical method with a finer-grained temporal resolution, to investigate longstanding debates about how the mental processes of cognitive control are structured.
  Specifically, we use discrete-time event history analysis with systematic manipulation of when relevant and irrelevant information is presented in a range of laboratory tasks (Stroop, spatial Stroop, Simon, and flanker tasks).
- We show that conflict that arises between relevant and irrelevant features is primarily time-locked to the onset of the irrelevant feature.
+ Our results suggest that conflict that arises between relevant and irrelevant features is primarily time-locked to the onset of the irrelevant feature.
  As such, conflict appears after a fixed processing delay regardless of how long the relevant feature has already been processed.
  These results support theories that include a reflex-like, direct processing route, rather than an attentional gating mechanism.
  Furthermore, we find more evidence in favour of theories that propose premature response activation is resolved by an active, selective suppression mechanism, rather than passive decay.
@@ -411,6 +411,63 @@ A second set estimated the difference in conflict-effect size between pairs of (
 
 We used an estimation approach to evaluate our hypotheses [@cummingNewStatisticsWhy2014; @kruschkeBayesianNewStatistics2018; @mcelreathStatisticalRethinkingBayesian2020]. Rather than relying on a binary decision about whether an interval excludes zero, we judged each contrast by its direction (sign), its magnitude, its precision (the width of its credible interval), and the posterior probability that the effect is positive, p(positive), computed as the proportion of posterior draws above zero. As preregistered, all contrasts are summarised by the posterior median and a 90% quantile (credible) interval, and an effect was considered to meet our preregistered criterion when its 90% interval excluded zero. We report effects that did not meet this criterion together with their p(positive), so that readers can judge the strength of the evidence for themselves.
 
+##### Defining the key time window, critical contrasts, and discriminating contrasts
+
+Research Question 1 asks whether conflict effects are time-locked to the onset of the irrelevant feature (Figure 1A) or of the relevant feature (Figure 1B). Only the former was preregistered as a hypothesis. We therefore refer to the pattern in Figure 1A as predicted and to the pattern in Figure 1B as an alternative possibility.
+
+Our preregistration did not fix an absolute time window for conflict effects. Instead, it specified a relative pattern. Under time-locking to irrelevant-feature onset, the delta-hazard function should rise above zero one bin later for each one-step increase in SOA (SSD in Experiment 5). In Experiments 1A and 1C, where the irrelevant word precedes the color, it should rise one bin earlier for each one-step increase in word pre-exposure duration. Under time-locking to relevant-feature onset, effect onset should not shift with SOA. Because bin width equals the smallest SOA step in each experiment (50 ms in Experiments 1A, 2 and 3; 33 ms in Experiments 1C, 4 and 5), a one-step change in SOA corresponds to a one-bin shift.
+
+**Critical contrasts.** Let x denote the onset bin for SOA 0 ms (SSD 100 ms in Experiment 5). At SOA 0 ms, the irrelevant and relevant features appear together, so both possibilities expect the conflict effect to emerge in bin x. For each SOA, the predicted pattern then implies a positive effect in its onset bin and no positive effect in the preceding bin (per-SOA contrasts). It also implies a larger effect for the SOA with the earlier onset than for the next SOA, in the earlier of their two onset bins (SOA-difference contrasts). With three SOAs, this yields eight critical contrasts in a window of four bins; with four SOAs, eleven contrasts in five bins. Under the alternative, all SOAs share onset bin x, and consecutive SOAs do not differ at effect onset. Comparing the expected signs under both possibilities shows that only a subset of the critical contrasts discriminates between them (four of eight for three SOAs). With positive SOAs, these are the per-SOA contrasts for the longer SOAs in the bin preceding their predicted onset, together with the SOA-difference contrasts. In Experiments 1A and 1C, they are the per-SOA contrasts for the negative SOAs, together with the SOA-difference contrasts.
+
+We deviated from the preregistration when locating the window. We preregistered that x would be the earliest bin in which the SOA 0 conflict effect (SSD 100 suppression effect in Experiment 5) met our criterion (a 90% quantile interval excluding zero). In four of the six experiments testing time-locking (Experiments 1A, 1C, 2 and 3), this procedure could not be applied as intended: either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function. The time-locking hypothesis, however, concerns the left tail, that is, the bins in which the conflict effect first emerges. In Experiments 4 and 5, the criterion was first met one bin later (333 ms) than the visually selected onset (300 ms). To apply the same procedure across experiments, we located x in all experiments by visual comparison of the sample-based delta-hazard functions with the pattern in Figure 1A. We selected the window position at which the empirical functions most closely resembled that pattern. Note that the absolute location of the key window differs between experiments. The selected windows are shown as grey boxes in the delta-hazard figures.
+
+**Reporting.** Because the window was selected for its resemblance to Figure 1A, the critical contrasts are descriptive. They do not provide an independent test of time-locking to irrelevant-feature onset. Instead, they quantify how closely the data match the predicted pattern in the window where the match is most favourable. A clear mismatch within this window therefore counts against Figure 1A, whereas a match provides weaker support. No separate search was carried out for the window best matching Figure 1B. For each experiment, a table reports the posterior median, 90% quantile interval and p(positive) of each critical contrast, together with the sign expected under each possibility and whether the contrast discriminates between them. All contrasts, inside and outside the key window, are reported in the Supplemental Material.
+
+**Match profile.** This analysis was not preregistered. To check the visually selected window quantitatively, we computed a match profile. For every admissible position of x, that is, every position at which the full window falls within the modelled bins, we determined the posterior probability that each critical contrast matched its expected value. A contrast expected to be positive matched if it exceeded a threshold δ; a contrast expected to be zero matched if it did not exceed δ. We set δ to three times the posterior SD of the conflict effect in the earliest modelled bin, where no effect is expected, averaged over the SOAs included in the critical contrasts. Averaging these probabilities over a set of contrasts gives a match score. The profile serves two distinct purposes, each based on a different set of contrasts.
+
+*Localization.* The match score for Figure 1A across all critical contrasts shows where the predicted pattern fits best. Only this full set can localize the window, because it includes the contrasts expected to be zero, and these penalize a window placed too late. We considered the visual selection supported if it coincided with the maximum of this profile.
+
+*Discrimination.* The match scores for Figures 1A and 1B across the discriminating contrasts show which possibility the data favor at a given window position. Because each discriminating contrast has opposite expected values under the two possibilities, the two scores sum to one. This score cannot localize the window: when all discriminating contrasts are expected to be positive under Figure 1A, as in Experiments 1A and 1C, placing the window later inflates the score for Figure 1A. We therefore evaluated it only at window positions where the localization profile was at or near its maximum, and considered the comparison robust if it did not change across these positions. Match profiles are reported in the Supplemental Material.
+
+
+<!--
+As a sensitivity check, we repeated the analysis with δ = 0.005 and δ = 0.02. 
+Two things to fill in:
+
+the δ value for Experiment 1a, and later for each experiment if you report them all, perhaps in the match-profile table rather than the text;
+the bracket “[N of 7]”.
+
+If δ differs a lot between experiments, one sentence noting the range is enough.
+
+old...
+
+
+Research Question 1 asks whether conflict effects are time-locked to the onset of the irrelevant feature (Figure 1A) or of the relevant feature (Figure 1B). Only the former was preregistered as a hypothesis. We therefore refer to the pattern in Figure 1A as predicted and to the pattern in Figure 1B as an alternative possibility.
+
+Our preregistration did not fix an absolute time window for conflict effects. Instead, it specified a relative pattern. Under time-locking to irrelevant-feature onset, the delta-hazard function should rise from zero one bin later for each 50-ms increase in SOA. In Experiment 1, where the irrelevant word precedes the colour, it should rise one bin earlier for each 50-ms step. Under time-locking to relevant-feature onset, effect onset should not shift with SOA. Because bin width equals the SOA step (50 ms), a one-step change in SOA corresponds to a one-bin shift.
+
+Critical contrasts. Let x denote the onset bin for SOA 0 ms (SSD 100 ms in Experiment 5). At SOA 0 ms, the irrelevant and relevant features appear together, so both possibilities expect the conflict effect to emerge in bin x. For each SOA, the predicted pattern then implies an effect in its onset bin and an effect compatible with zero in the preceding bin. It also implies a larger effect for the SOA with the earlier onset than for the next SOA, in the earlier of their two onset bins. With three SOAs, this gives eight critical estimates in a window of four bins; with four SOAs, eleven estimates in five bins. Under the alternative, all SOAs share onset bin x. Comparing the expected signs under both possibilities shows that only a subset of the critical estimates discriminates between them [four of eight for three SOAs]. With positive SOAs, these are the zero estimates for the longer SOAs and the SOA differences. In Experiment 1, they are the onset estimates for the negative SOAs and the SOA differences.
+
+Locating the window: deviation from the preregistration. We preregistered that x would be the earliest bin in which the SOA 0 effect met [criterion]. In [N of 7] experiments, this procedure could not be applied as intended. Either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function. There, few trials remain at risk and estimates are imprecise. The time-locking hypothesis, however, concerns the left tail, that is, the bins in which the conflict effect first emerges. We therefore located x in all experiments by visual comparison of the sample-based delta-hazard functions with the pattern in Figure 1A. We selected the window position at which the empirical functions most closely resembled that pattern. As a result, the absolute bins in the key window differ between experiments. The selected windows are shown as grey boxes in the delta-hazard figures.
+
+Evaluation. Because the window was selected for its resemblance to Figure 1A, the critical estimates are descriptive. They do not provide an independent test of time-locking to irrelevant-feature onset. Instead, they quantify how closely the data match the predicted pattern in the window where the match is most favourable. A clear mismatch within this window therefore counts against Figure 1A, whereas a match provides weaker support. No separate search was carried out for the window best matching Figure 1B. For each experiment, a table reports the posterior median, 90% CrI and p(> 0) of each critical estimate, together with the sign expected under each possibility and whether the estimate discriminates between them.
+
+To assess how well defined the selected window is, we computed a match profile. For every admissible position of x within the modelled bins, we computed the posterior probability that each critical estimate showed its expected sign. An expected positive effect counted as matching if it exceeded the region of practical equivalence (ROPE). An expected null effect counted as matching if it fell within the ROPE. 
+
+δ was set to three times the posterior SD of the conflict effect in the earliest modelled bin (150–200 ms), where no effect is expected (δ = [value])."
+
+Averaging these probabilities across critical estimates, and separately across the discriminating estimates, gives a match score for each possibility at each window position. We also computed the joint probability that all discriminating estimates matched simultaneously. 
+
+The profile across all critical estimates indicates how well the window is localised, because only the expected null estimates penalise a window placed too late. The profile across discriminating estimates indicates, at each window position, which possibility the data favour. We consider the conclusion robust if the comparison between the two possibilities does not change across the window positions at which the full-set profile is near its maximum.
+
+old...
+
+Our preregistration left open the exact time window in which conflict effects would appear. We assumed that the conflict effect would be detected in each experiment in some time bins for SOA 0 ms (or SSD 100 ms for the stop-signal task), and the earliest of these bins would be defined as the onset-bin for SOA 0 ms, called bin x (e.g., bin 400 in Figure 1A). Then time-locking to irrelevant feature appearance with SOAs 0, 50, and 100 ms would imply a certain set of conflict effect contrast values within the key time window indicated by the grey box in Figure 1A, in relation to bin x.
+In particular, with respect to the estimated conflict effect-size for bin-SOA combinations and the estimated difference in conflict effect-size between consecutive SOAs per bin, time-locking to irrelevant feature appearance would imply (a) that the conflict effect appears in bin x+1 (e.g., bin 450) for SOA 50 ms, and bin x+2 (e.g., bin 500) for SOA 100 ms, (b) that the conflict effect is zero in bin x-1 for SOA 0 ms, bin x for SOA 50 ms, and bin x + 1 for SOA 100 ms, and (c) that the conflict effect is larger for SOA 0 ms than SOA 50 ms in bin x, and larger for SOA 50 ms than SOA 100 ms in bin x+1. These seven “critical” estimate values will be reported for each experiment, conditional on defining onset-bin x for SOA 0 ms. Note that the length of the key time window and the number of critical estimates depends on the number of SOAs involved (4 bins and 8 estimates in total in case of three SOAs; 5 bins and 11 estimates in total in case of four SOAs).
+
+However, empirical data can prevent one to identify bin x for SOA 0 ms, or show a pattern that does not resemble Figure 1A nor Figure 1B. As a result, the above procedure could fail, and we then selected another SOA to define the first onset-bin and the key time window. 
+In other words, the set of absolute time bins in the key time window can differ between tasks, because we did not preregister an absolute location of the key time window, but a specific pattern within a time window: an SOA-dependent rise from zero in the delta-hazard functions, with a one-bin-shift in effect onset as SOA increases with one step (or decreases in Stroop). Using this approach to localize the key time window where delta-hazard estimates tend to rise above zero, we report for each experiment the set of “critical” contrast estimates in this key time window that answer our preregistered hypothesis of time-locking to irrelevant feature onset (or to stop-signal onset in Experiment 5). The sign, size, and precision of this selected subset of contrast effects (reported in a Table for each experiment) should then be considered together to evaluate numerically whether the empirical pattern matches Figure 1A or Figure 1B more. Note that all contrasts, those inside and outside the key time window, are reported in the supplemental material.-->
+
 ### Sample size determination
 
 In terms of the amount of data collected per participant, we designed each experiment to achieve the maximum number of trials that we felt was reasonable for participants to complete whilst being able to maintain sufficiently focused on the task. 
@@ -440,7 +497,7 @@ A total of 21 participants (13 women, 8 men; *M*~age~ = 27.1 years, *SD* = 5.6) 
 
 ### Design
 
-We employed a factorial within-subjects design with two factors: word-color congruency (congruent, neutral, incongruent) and SOA (0, -50, -100, -200 ms). 
+We employed a factorial within-subjects design with two factors: word-color congruency (congruent, neutral, incongruent) and SOA (0, −50, −100, −200 ms). 
 
 ### Materials and procedure
 
@@ -617,68 +674,67 @@ knitr::include_graphics(
 )
 ```
 
-This leftward temporal shift in Stroop effect onset with increasing pre-exposure duration, however, plateaus between SOA −100 ms and SOA −200 ms. This plateau was preregistered as a possibility, because we reasoned that time-locking might only be observable as long as the relevant feature arrives first at the response level [@mackenzieRoleTemporalOrder2022]. As described in section C.1 of the Supplemental Material, the fastest responses for SOAs 0, −50, and −100 ms occur in bin 250 and are triggered by color (relevant feature) information, and the Stroop conflict effect tends to emerge ~400 ms after word (irrelevant feature) appearance. In contrast, the fastest responses for SOA −200 ms occur in bin 200 and are triggered by word (irrelevant feature) information, and the Stroop conflict effect emerges in bin 300. This is right after color (relevant feature) information arrives at the response level in bin 250 and activates the opposite response channel in mismatching trials. If our preregistered hypothesis of time-locking to irrelevant feature appearance would apply universally, then the Stroop effect should have emerged in bin 200 for SOA −200 ms, which is not what we observe. We chose to include SOA -200 instead of SOA -150 to maximize the chance of observing this theoretically informative plateau when designing this first experiment [@heuerStaggeredOnsetsProcessing2023].
+According to the model-based estimates, the Stroop effect first meets our preregistered criterion (a 90% quantile interval excluding zero; horizontal segments in row A of @fig-delta-all) in bin 300 for SOAs −200 and −100 ms, in bin 400 for SOA −50 ms, and in no bin for SOA 0 ms. 
+Because the onset bin for SOA 0 ms could therefore not be defined as preregistered, we located the key time window by visual inspection (see General Methods), placing the onset bin for SOA 0 ms at 400 ms. The localization profile (Supplementary Figure 3, left) supported this choice: The match score for Figure 1A across all eight critical contrasts was highest at 400 ms (0.72), followed by 450 ms (0.65), 350 ms (0.58) and 500 ms (0.36), indicating that the window is localized to within about one bin.
 
-According to the model-based estimates, the Stroop effect first meets our preregistered criterion (a 90% quantile interval excluding zero; horizontal segments in row A of @fig-delta-all) in bin 300 for SOAs −200 ms and −100 ms, in bin 400 for SOA −50 ms, and in no bin for SOA 0 ms. At the same time, the effect signs and sizes, and the posterior probabilities of a positive effect for the set of contrasts listed in @tbl-contrasts1a are more consistent with time-locking to irrelevant feature appearance (Figure 1A) than relevant feature appearance (Figure 1B), for the three shortest pre-exposure durations that avoid the plateau. First, the Stroop effect size tends to differ between SOAs in certain bins. Contrast 5 shows that the Stroop effect tends to be larger for SOA -100 compared to SOA -50 ms in bin 300 (p(positive) = `r get_p2_1a(300, "50vs100")`), and contrast 6 shows the same for SOA -50 compared to SOA 0 ms in bin 350 (p(positive) = `r get_p2_1a(350, "0vs50")`). 
+@tbl-critical-exp1a lists the eight critical contrasts for SOAs 0, −50 and −100 ms. SOA −200 ms is not included; see below. All four contrasts that discriminate between the two possibilities showed the sign predicted by time-locking to irrelevant-feature onset, with posterior probabilities of a positive effect between .81 and .96. First, the Stroop effect tended to be larger for SOA −100 than −50 ms in bin 300 (contrast 4; p(positive) = `r get_p2_1a(300, "50vs100")`), and larger for SOA −50 than 0 ms in bin 350 (contrast 5; p(positive) = `r get_p2_1a(350, "0vs50")`). Second, the Stroop effect was already present for SOA −100 ms in bin 300 (contrast 1: `r fmt_effect_1a(300, "-100 ms")`) and tended to be present for SOA −50 ms in bin 350 (contrast 2: `r fmt_effect_1a(350, "-50 ms")`). Under time-locking to color onset, both effects should have been zero in these bins. To summarize the discrimination between the two possibilities, we averaged the match scores across the four discriminating contrasts (Supplementary Figure 3, right). At the selected window position, the score was 0.82 for time-locking to word onset and 0.17 for time-locking to color onset. At 450 ms, the adjacent position with a similar localization score, the values were 0.93 and 0.07. The comparison therefore does not depend on the exact window position.
 
-Second, the Stroop effect tends to be present and absent in different bins for different SOAs. For SOA -100 ms, the Stroop effect tends to be present in bin 300 (contrast 1: `r fmt_effect_1a(300, "-100 ms")`) and absent in bin 250 (contrast 7: `r fmt_effect_1a(250, "-100 ms")`). For SOA -50 ms, the Stroop effect tends to be present in bin 350 (contrast 2: `r fmt_effect_1a(350, "-50 ms")`) and absent in bin 300 (contrast 8: `r fmt_effect_1a(300, "-50 ms")`). For SOA 0 ms, the Stroop effect tends to be present in bin 450 (contrast 4: `r fmt_effect_1a(450, "0 ms")`) and absent in bin 400 (contrast 3: `r fmt_effect_1a(400, "0 ms")`). For SOA 0 ms, the Stroop effect should have been present in bin 400 in case of perfect time-locking to irrelevant feature appearance. Full numeric values for both the per-SOA and SOA-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the supplemental material (sections C.2 to C.7).
+In line with both Figures 1A and 1B, the Stroop effect was absent in the bin preceding the predicted onset for SOA −100 ms (contrast 6: `r fmt_effect_1a(250, "-100 ms")`), SOA −50 ms (contrast 7: `r fmt_effect_1a(300, "-50 ms")`) and SOA 0 ms (contrast 8: `r fmt_effect_1a(350, "0 ms")`). The main deviation from the predicted pattern concerns SOA 0 ms. Its effect in bin 400 was small (contrast 3: `r fmt_effect_1a(400, "0 ms")`) and larger in bin 450 (0.041, p(positive) = .82; Supplementary Table 2), suggesting a slightly later onset than predicted. Full numeric values for the per-SOA and SOA-difference contrasts, for the Stroop conflict, facilitation and interference effects, are reported in the Supplemental Material (sections C.3 to C.8).
+
+
+
+<!--According to the model-based estimates, the Stroop effect first meets our preregistered criterion (a 90% quantile interval excluding zero; horizontal segments in row A of @fig-delta-all) in bin 300 for SOAs −200 ms and −100 ms, in bin 400 for SOA −50 ms, and in no bin for SOA 0 ms. At the same time, the effect signs and sizes, and the posterior probabilities of a positive effect for the set of contrasts listed in @tbl-critical-exp1a are more consistent with time-locking to irrelevant feature appearance (Figure 1A) than relevant feature appearance (Figure 1B), for the three shortest pre-exposure durations that avoid the plateau. First, the Stroop effect size tends to differ between SOAs in certain bins. Contrast 5 shows that the Stroop effect tends to be larger for SOA -100 compared to SOA -50 ms in bin 300 (p(positive) = `r get_p2_1a(300, "50vs100")`), and contrast 6 shows the same for SOA -50 compared to SOA 0 ms in bin 350 (p(positive) = `r get_p2_1a(350, "0vs50")`). 
+
+Second, the Stroop effect tends to be present and absent in different bins for different SOAs. For SOA -100 ms, the Stroop effect tends to be present in bin 300 (contrast 1: `r fmt_effect_1a(300, "-100 ms")`) and absent in bin 250 (contrast 7: `r fmt_effect_1a(250, "-100 ms")`). For SOA -50 ms, the Stroop effect tends to be present in bin 350 (contrast 2: `r fmt_effect_1a(350, "-50 ms")`) and absent in bin 300 (contrast 8: `r fmt_effect_1a(300, "-50 ms")`). For SOA 0 ms, the Stroop effect tends to be present in bin 450 (contrast 4: `r fmt_effect_1a(450, "0 ms")`) and absent in bin 400 (contrast 3: `r fmt_effect_1a(400, "0 ms")`). For SOA 0 ms, the Stroop effect should have been present in bin 400 in case of perfect time-locking to irrelevant feature appearance. Full numeric values for both the per-SOA and SOA-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the supplemental material (sections C.2 to C.7).-->
 
 
 ```{r}
-#| label: tbl-contrasts1a
-#| tbl-cap: Selected model-based contrast in Experiment 1A.
+#| label: tbl-critical-exp1a
+#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the key time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no positive effect). Rows in bold discriminate between A and B. Bins are labelled by their upper bound."
 #| echo: false
-#| warning: false
-examples_1a <- readr::read_csv(
-  "../exp1_stroop_soa/tables/examples_exp1a.csv",
-  show_col_types = FALSE
+
+library(tinytable)
+
+ex1a <- readr::read_csv(
+  here::here("exp1_stroop_soa/tables/examples_exp1a.csv"),
+  col_types = readr::cols(pred_A = "c", pred_B = "c")  # keep "0" as text
 )
 
-examples_1a_tbl <- examples_1a %>%
-  dplyr::mutate(
+comp_labels <- c(
+  "0 ms"    = "SOA 0 ms",
+  "-50 ms"  = "SOA \u221250 ms",
+  "-100 ms" = "SOA \u2212100 ms",
+  "0vs50"   = "SOA \u221250 vs 0 ms",
+  "50vs100" = "SOA \u2212100 vs \u221250 ms"
+)
+
+tab_1a <- ex1a %>%
+  dplyr::transmute(
     `No.` = dplyr::row_number(),
-    is_contrast = grepl("vs", comparison),
-    SOA = dplyr::if_else(is_contrast, "\u00a0", comparison),
-    `SOA comparison` = vapply(
-      strsplit(comparison, "vs"),
-      function(x) {
-        if (length(x) != 2) {
-          return("\u00a0")
-        }
-        x <- as.numeric(x)
-        paste(ifelse(x == 0, "0", paste0("−", x)), collapse = " vs. ")
-      },
-      character(1)
-    ),
-    Estimate = sprintf("%.3f", estimate),
-    `90% CrI` = sprintf("[%.3f, %.3f]", lower, upper),
-    `p(positive)` = sprintf("%.2f", p_positive)
-  ) %>%
-  dplyr::select(
-    `No.`,
-    Prediction = pattern,
-    SOA,
-    `SOA comparison`,
-    `Bin (ms)` = timebin_ms,
-    Estimate,
-    `90% CrI`,
-    `p(positive)`
+    `Pattern (A)`        = pattern,
+    Contrast           = unname(comp_labels[comparison]),
+    `Bin (ms)`           = timebin_ms,
+    `Estimate [90% quantile interval]` = sprintf("%.3f [%.3f, %.3f]", estimate, lower, upper),
+    `p(positive)`        = sprintf("%.2f", p_positive),
+    A                    = pred_A,
+    B                    = pred_B
   )
 
 
-tinytable::tt(
-  examples_1a_tbl,
-  notes = "Note. Prediction labels refer to time-locking to irrelevant feature appearance. Estimates are posterior medians of the Stroop effect (matching minus mismatching) in predicted hazard (SOA), or of the difference in Stroop effect between consecutive SOAs (SOA comparison), for the average participant, with 90% credible intervals. Bins are labelled by their upper bound. SOA comparisons such as 0 vs -50 refer to the difference in Stroop effect between SOA 0 ms and SOA -50 ms."
-) |>
+tt(tab_1a) %>%
+  style_tt(i = which(ex1a$discriminates), bold = TRUE) %>%
+  style_tt(j = 3:7, align = "c") |> 
   tinytable::style_tt(fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
+The leftward temporal shift in Stroop effect onset with increasing pre-exposure duration, however, does not extend to SOA −200 ms and plateaus between SOA −100 ms and SOA −200 ms. This plateau was preregistered as a possibility, because we reasoned that time-locking might only be observable as long as the relevant feature arrives first at the response level [@mackenzieRoleTemporalOrder2022]. As described in section C.1 of the Supplemental Material, the fastest responses for SOAs 0, −50, and −100 ms occur in bin 250 and are triggered by color (relevant feature) information, and the Stroop conflict effect tends to emerge ~400 ms after word (irrelevant feature) appearance. In contrast, the fastest responses for SOA −200 ms occur in bin 200 and are triggered by word (irrelevant feature) information, and the Stroop conflict effect emerges in bin 300. This is right after color (relevant feature) information arrives at the response level in bin 250 and activates the opposite response channel in mismatching trials. If our preregistered hypothesis of time-locking to irrelevant feature appearance applied universally, then the Stroop effect should have emerged in bin 200 for SOA −200 ms, which is not what we observe. We chose to include SOA -200 instead of SOA -150 to maximize the chance of observing this theoretically informative plateau when designing this first experiment [@heuerStaggeredOnsetsProcessing2023].
+
 ### Discussion
 
-Although the quantile intervals of the Stroop effects often contained zero, and thus failed to reach our preregistered criterion of 90%, the set of results in @tbl-contrasts1a provides preliminary evidence favoring time-locking to irrelevant feature appearance (Figure 1A) over time-locking to relevant feature appearance (Figure 1B), at least for pre-exposure durations of ~100 ms or less.
+Taken together, the critical contrasts for the three shortest pre-exposure durations are more consistent with time-locking to word (irrelevant-feature) onset than to color (relevant-feature) onset. Because most of these contrasts did not meet our preregistered 90% criterion, and because the window was selected visually, this evidence is preliminary and describes the match rather than testing it independently. It also holds only for pre-exposure durations of ~100 ms or less.
 
-With an SOA of -200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials (Supplementary Figure 2). This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~100 ms. 
+With a pre-exposure duration of 200 ms, the first responses appear already in bin 200, tend to display a higher hazard estimate in word-present trials compared to neutral trials, and their accuracy once emitted is above chance in congruent trials and below chance in incongruent trials (Supplementary Figure 2). This combined finding strongly suggests that word signals trigger response activation before color signals do when the pre-exposure duration is larger than ~100 ms. 
 
 None of the estimates for SOA 0 ms reached our preregistered criterion, which was highly unexpected. In Experiment 1B, we therefore first check whether stronger Stroop effects at SOA 0 ms can be observed with response deadlines longer than 600 ms.
 

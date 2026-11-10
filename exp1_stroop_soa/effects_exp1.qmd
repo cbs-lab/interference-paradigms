@@ -1126,26 +1126,27 @@ p12
 ### Select rows from table and table2.
 
 ```{r}
-# ---- 1. Requested examples ----
 examples <- tibble::tribble(
-  ~pattern,                       ~source,  ~soa,      ~contrast2, ~timebin_ms,
-  "effect present",               "table",  "-100 ms", NA,         300,
-  "effect present",               "table",  "-50 ms",  NA,         350,
-  "effect present",               "table",  "0 ms",    NA,         400,
-  "effect present",               "table",  "0 ms",    NA,         450,
-  "effect larger for lower SOA",  "table2", NA,        "50vs100",  300,
-  "effect larger for lower SOA",  "table2", NA,        "0vs50",    350,
-  "effect absent",                "table",  "-100 ms", NA,         250,
-  "effect absent",                "table",  "-50 ms",  NA,         300,
-  "effect absent",                "table",  "-50 ms",  NA,         250,
-  "effect absent",                "table",  "0 ms",    NA,         350,
-  "effect absent",                "table",  "0 ms",    NA,         300,
-  "effect absent",                "table",  "0 ms",    NA,         250
+  ~pattern,                      ~source,  ~soa,      ~contrast2, ~timebin_ms, ~pred_A, ~pred_B,
+  "effect present",              "table",  "-100 ms", NA,         300,         "+",     "0",
+  "effect present",              "table",  "-50 ms",  NA,         350,         "+",     "0",
+  "effect present",              "table",  "0 ms",    NA,         400,         "+",     "+",
+  "effect larger for lower SOA", "table2", NA,        "50vs100",  300,         "+",     "0",
+  "effect larger for lower SOA", "table2", NA,        "0vs50",    350,         "+",     "0",
+  "effect absent",               "table",  "-100 ms", NA,         250,         "0",     "0",
+  "effect absent",               "table",  "-50 ms",  NA,         300,         "0",     "0",
+  "effect absent",               "table",  "0 ms",    NA,         350,         "0",     "0"
 ) %>%
-  dplyr::mutate(timebin = round(timebin_ms / 50))
+  dplyr::mutate(
+    id            = dplyr::row_number(),
+    timebin       = round(timebin_ms / 50),
+    discriminates = pred_A != pred_B
+  )
+```
 
+```{r}
 # ---- 2. Extraction function (congr-incongr only) ----
-extract_row <- function(pattern, source, soa, contrast2, timebin, timebin_ms) {
+extract_row <- function(id, source, soa, contrast2, timebin) {
   out <- if (source == "table") {
     table %>%
       dplyr::filter(contrast == "congr-incongr", soa == !!soa, timebin == !!timebin)
@@ -1153,15 +1154,19 @@ extract_row <- function(pattern, source, soa, contrast2, timebin, timebin_ms) {
     table2 %>%
       dplyr::filter(contrast == "congr-incongr", contrast2 == !!contrast2, timebin == !!timebin)
   }
-  dplyr::mutate(out, pattern = pattern, .before = 1)
+  dplyr::mutate(out, id = id, .before = 1)
 }
 
-# ---- 3. Extract, tidy, and save ----
+# ---- 3. Extract, tidy, flag, and save ----
 examples_final <- purrr::pmap_dfr(
-  examples %>% dplyr::select(pattern, source, soa, contrast2, timebin, timebin_ms),
+  examples %>% dplyr::select(id, source, soa, contrast2, timebin),
   extract_row
 ) %>%
   dplyr::filter(.width == .9) %>%
+  dplyr::left_join(
+    examples %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
+    by = "id"
+  ) %>%
   dplyr::transmute(
     pattern,
     comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
@@ -1169,16 +1174,203 @@ examples_final <- purrr::pmap_dfr(
     estimate   = dplyr::coalesce(diff, diff2),
     lower      = .lower,
     upper      = .upper,
-    p_positive
-  )
+    p_positive,
+    pred_A, pred_B, discriminates
+  ) 
 
 examples_final
 
-dir.create("exp1_stroop_soa/tables", showWarnings = FALSE)
+#dir.create("exp1_stroop_soa/tables", showWarnings = FALSE)
 readr::write_csv(examples_final, "exp1_stroop_soa/tables/examples_exp1a.csv")
 ```
 
+# Setup threshold and match-profile
 
+```{r}
+### Match profile across candidate window positions
+#| label: match-profile-function
+
+
+
+# For each candidate anchor x (onset bin of SOA 0), build the critical cells:
+#   onset      : SOA k at bin x + direction*k     -> A "+"
+#   pre-onset  : SOA k at bin x + direction*k - 1 -> A "0"
+#   difference : consecutive SOAs (earlier-onset minus later-onset SOA),
+#                at the earlier of the two onset bins -> A "+"
+# Under B (common onset at x, anchored at SOA 0 where A and B coincide):
+#   a cell is "+" if its bin >= x, otherwise "0"; SOA differences are "0".
+# Consistency per draw: "+" -> estimate > rope; "0" -> |estimate| < rope.
+
+match_profile <- function(diffs, diffs_soa,
+                          soas, pairs,
+                          direction     = -1,      # -1 Stroop, +1 positive SOAs
+                          contrast_name = "congr-incongr",
+                          rope,
+                          bin_range     = 4:10) {
+
+  draws <- dplyr::bind_rows(
+    diffs %>%
+      dplyr::filter(contrast == contrast_name, soa %in% soas) %>%
+      dplyr::transmute(cell = as.character(soa),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff),
+    diffs_soa %>%
+      dplyr::filter(contrast == contrast_name, contrast2 %in% pairs) %>%
+      dplyr::transmute(cell = as.character(contrast2),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff2)
+  )
+
+  cells_for <- function(x) {
+    k       <- seq_along(soas) - 1
+    onset_A <- x + direction * k
+    dplyr::bind_rows(
+      tibble::tibble(type = "onset",     cell = soas, bin = onset_A,     pred_A = "+"),
+      tibble::tibble(type = "pre-onset", cell = soas, bin = onset_A - 1, pred_A = "0"),
+      tibble::tibble(type = "SOA difference", cell = pairs,
+                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
+                     pred_A = "+")
+    ) %>%
+      dplyr::mutate(
+        anchor = x,
+        pred_B = dplyr::case_when(
+          type == "SOA difference" ~ "0",
+          bin >= x                 ~ "+",
+          TRUE                     ~ "0"
+        ),
+        discriminates = pred_A != pred_B
+      )
+  }
+
+  # keep only anchors whose whole window lies within the modelled bins
+  cells <- purrr::map_dfr(bin_range, cells_for) %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::filter(all(bin %in% bin_range)) %>%
+    dplyr::ungroup()
+
+consistent <- function(v, pred) ifelse(pred == "+", v > rope, v <= rope)
+
+  per_draw <- cells %>%
+    dplyr::inner_join(draws, by = c("cell", "bin"),
+                      relationship = "many-to-many") %>%
+    dplyr::mutate(ok_A = consistent(value, pred_A),
+                  ok_B = consistent(value, pred_B))
+
+  cell_probs <- per_draw %>%
+    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
+    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
+
+  joint <- per_draw %>%
+    dplyr::filter(discriminates) %>%
+    dplyr::group_by(anchor, .draw) %>%
+    dplyr::summarise(all_A = all(ok_A), all_B = all(ok_B), .groups = "drop") %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::summarise(joint_A_discr = mean(all_A),
+                     joint_B_discr = mean(all_B), .groups = "drop")
+
+  profile <- cell_probs %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::summarise(
+      score_A_all   = mean(p_A),
+      score_B_all   = mean(p_B),
+      score_A_discr = mean(p_A[discriminates]),
+      score_B_discr = mean(p_B[discriminates]),
+      n_cells       = dplyr::n(),
+      .groups = "drop"
+    ) %>%
+    dplyr::left_join(joint, by = "anchor") %>%
+    dplyr::mutate(anchor_ms = anchor * 50, .after = anchor)
+
+  list(cells = cell_probs, profile = profile)
+}
+```
+
+```{r}
+#| label: match-profile-exp1a
+
+soas_1a  <- c("0 ms", "-50 ms", "-100 ms")
+pairs_1a <- c("0vs50", "50vs100")   # earlier-onset minus later-onset SOA
+
+# ROPE as in the joint-probability analysis: half the mean posterior SD
+# of the Stroop effect in bins 4-7, for the three SOAs of Exp 1a
+rope_1a <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", soa %in% soas_1a,
+                as.numeric(as.character(timebin)) %in% 4:7) %>%
+  dplyr::group_by(timebin, soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::summarise(rope = 0.5 * mean(sd_diff)) %>%
+  dplyr::pull(rope)
+rope_1a
+
+# calculate threshold pooled across SOA
+delta_1a <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", soa %in% soas_1a,
+                as.numeric(as.character(timebin)) == 4) %>%
+  dplyr::summarise(delta = 3 * sd(diff)) %>%
+  dplyr::pull(delta)
+delta_1a
+
+# per-SOA
+delta_1a_pure <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", soa %in% soas_1a,
+                as.numeric(as.character(timebin)) == 4) %>%
+  dplyr::group_by(soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
+  dplyr::pull(delta)
+delta_1a_pure
+
+
+mp_1a <- match_profile(
+  diffs = epreds_grand_diffs, diffs_soa = epreds_grand_diffs_soa,
+  soas = soas_1a, pairs = pairs_1a, direction = -1, rope = delta_1a_pure
+)
+
+mp_1a$profile
+mp_1a$cells %>% dplyr::filter(anchor == 8)   # selected window (x = 400 ms)
+
+readr::write_csv(mp_1a$profile, "exp1_stroop_soa/tables/match_profile_exp1a.csv")
+readr::write_csv(mp_1a$cells,   "exp1_stroop_soa/tables/match_profile_cells_exp1a.csv")
+```
+
+```{r}
+#| label: match-profile-plot-exp1a
+
+prof <- mp_1a$profile
+
+loc <- tibble::tibble(
+  anchor_ms = prof$anchor_ms, score = prof$score_A_all,
+  possibility = "A", panel = "Localization (all 8 contrasts)"
+)
+dis <- prof %>%
+  tidyr::pivot_longer(c(score_A_discr, score_B_discr),
+                      names_to = "possibility", values_to = "score") %>%
+  dplyr::transmute(
+    anchor_ms, score,
+    possibility = ifelse(possibility == "score_A_discr", "A", "B"),
+    panel = "Discrimination (4 discriminating contrasts)"
+  )
+
+p_mp_1a <- dplyr::bind_rows(loc, dis) %>%
+  dplyr::mutate(panel = factor(panel, levels = c(
+    "Localization (all 8 contrasts)",
+    "Discrimination (4 discriminating contrasts)"))) %>%
+  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
+  geom_vline(xintercept = 400, colour = "grey60", lty = 2) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  facet_wrap(~panel) +
+  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
+  scale_x_continuous(breaks = seq(350, 500, 50)) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "anchor x: onset bin of SOA 0 ms (upper bound in ms)",
+       y = "match score", colour = "Possibility")
+
+p_mp_1a
+
+ggsave("exp1_stroop_soa/figures/match_profile_exp1a.png",
+       plot = p_mp_1a, width = 9, height = 6, dpi = 400)
+```
 
 
 old..
