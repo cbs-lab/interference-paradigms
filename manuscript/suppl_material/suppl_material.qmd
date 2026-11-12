@@ -109,7 +109,7 @@ deviations <- tibble(
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions",
-    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5",
+    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5, where results are also reported at the preregistered position and lead to the same conclusion",
     "Quantitative check of the visually selected window and comparison between the predicted and alternative patterns"
   )
 )
@@ -189,7 +189,7 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 
 ```{r}
 #| label: fig-supp-match1a
-#| fig-cap: "Match profile for Experiment 1A, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean posterior probability that all eight critical contrasts match the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.00479. The vertical line marks the window selected by visual inspection. Only four positions are admissible given the modelled bins (200–500 ms)."
+#| fig-cap: "Match profile for Experiment 1A, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0152. The vertical line marks the window selected by visual inspection. Only four positions are admissible given the modelled bins (200–500 ms)."
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -197,7 +197,6 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 knitr::include_graphics(
   "../../exp1_stroop_soa/figures/match_profile_exp1a.png"
 )
-
 ```
 
 
@@ -499,7 +498,21 @@ knitr::include_graphics(
 )
 ```
 
-## E.2. Stroop effects per SOA: Inferential statistics for first-level contrasts
+## E.2. Match profile
+
+```{r}
+#| label: fig-supp-match1c
+#| fig-cap: "Match profile for Experiment 1C, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.00922. The vertical line marks the window selected by visual inspection (367 ms). Only five positions are admissible given the modelled bins (233–500 ms); the selected window is the earliest of these, so the profile cannot show whether an earlier window position would fit better."
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics(
+  "../../exp5_stroop_soa2/figures/match_profile_exp1c.png"
+)
+```
+
+## E.3. Stroop effects per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
@@ -524,7 +537,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## E.3. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
+## E.4. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
@@ -567,7 +580,21 @@ knitr::include_graphics(
 ```
 
 
-## F.2. Full per-SOA inferential statistics
+## F.2. Match profile (positive SOAs)
+
+```{r}
+#| label: fig-supp-match2
+#| fig-cap: "Match profile for Experiment 2 (SOAs 0, 50 and 100 ms), for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to cue onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to arrow onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0131. The vertical line marks the window selected by visual inspection (350 ms)."
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics(
+  "../../exp3_stroop_spatial/figures/match_profile_exp3.png"
+)
+```
+
+## F.3. Full per-SOA inferential statistics
 
 For the hazard model. 
 
@@ -611,7 +638,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## F.3. Full second-level (SOA-pair) contrasts
+## F.4. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
 
@@ -675,8 +702,21 @@ The conditional accuracy functions for both SOAs show a transition from a PCE to
 knitr::include_graphics("../../exp4_simon/figures/simon_aggregated_N20_noSurv.png")
 ```
 
+## G.2. Match profile (positive SOAs)
 
-## G.2. Full per-SOA inferential statistics
+```{r}
+#| label: fig-supp-match3
+#| fig-cap: "Match profile for Experiment 3 (SOAs 0, 50 and 100 ms), for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to cue onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0335. The vertical line marks the window selected by visual inspection (300 ms)."
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics(
+  "../../exp4_simon/figures/match_profile_exp4.png"
+)
+```
+
+## G.3. Full per-SOA inferential statistics
 
 For the hazard model.
 
@@ -721,7 +761,7 @@ tinytable::tt(
 ```
 
 
-## G.3. Full second-level (SOA-pair) contrasts
+## G.4. Full second-level (SOA-pair) contrasts
 
 For the hazard model.
 
@@ -785,6 +825,9 @@ knitr::include_graphics(
 )
 ```
 
+
+
+
 ## H.2. Delta-hazard plots per participant
 
 ```{r}
@@ -798,7 +841,21 @@ knitr::include_graphics(
 )
 ```
 
-## H.3. Flanker effect per SOA
+## H.3. Match profile
+
+```{r}
+#| label: fig-supp-match4
+#| fig-cap: "Match profile for Experiment 4, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to flanker onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to target onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0418. The vertical line marks the window selected by visual inspection (300 ms)."
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics(
+  "../../exp7_flanker/figures/match_profile_exp7.png"
+)
+```
+
+## H.4. Flanker effect per SOA
 
 ```{r}
 #| label: tbl-flanker-exp4-supp
@@ -819,7 +876,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## H.4. Comparing flanker effects across SOAs
+## H.5. Comparing flanker effects across SOAs
 
 ```{r}
 #| label: tbl-flanker2-exp4-supp
@@ -859,10 +916,22 @@ knitr::include_graphics(
 ```
 
 
+## I.2. Match profile
+
+```{r}
+#| label: fig-supp-match5
+#| fig-cap: "Match profile for Experiment 5, for each admissible position of the onset bin for SSD 100 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to stop-signal onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to go-signal (arrow) onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0262. The vertical line marks the window selected by visual inspection (300 ms)."
+#| fig-height: 3
+#| fig-width: 7
+#| echo: false
+
+knitr::include_graphics(
+  "../../exp6_stopsignal/figures/match_profile_exp6.png"
+)
+```
 
 
-
-## I.2. Suppression effect per SSD: Inferential statistics for first-level contrasts
+## I.3. Suppression effect per SSD: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-ss-exp5-supp
@@ -883,7 +952,7 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
 ```
 
-## I.3. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
+## I.4. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-ss2-exp5-supp

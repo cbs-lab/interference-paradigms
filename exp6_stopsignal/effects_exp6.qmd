@@ -407,7 +407,7 @@ ggsave("exp6_stopsignal/figures/pred_hazard_stop_first6subj_exp6.png", width = 1
 
 ## Average marginal effects (AMEs)
 
-### Stroop effects at population level
+### Suppression effects at population level
 
 Following Heiss (2021), we are actually interested in the difference in predicted hazard between target-only and stop-signal trials (suppression effect). When based on the grand mean, this is known as the grand average marginal effect (AME).
 
@@ -587,10 +587,236 @@ p11 <- ggplot(epreds_grand_diffs_ssd, aes(
 p11
 ```
 
-### Select rows from table and table2.
+
+### Select rows from table and table2 (critical contrasts)
+
+The onset bin for SSD 100 ms (x) is set by visual inspection. Under time-locking to stop-signal onset (A), the onset for SSD 133, 167 and 200 ms is one, two and three bins later. Under time-locking to go-signal (arrow) onset (B), all SSDs share onset bin x.
+
+```{r}
+#| label: window-exp5
+
+bin_w        <- 33.333
+x_sel_ms     <- 300                  # onset bin of SSD 100 ms (upper bound, ms), selected visually
+delta_bin_ms <- 267                  # bin used for the threshold delta (see General Methods)
+x_sel        <- round(x_sel_ms / bin_w)
+
+ssds_5  <- c("100", "133", "167", "200")
+pairs_5 <- c("100vs133", "133vs167", "167vs200")   # earlier-onset minus later-onset SSD
+
+onset_A <- x_sel + 0:3               # direction = +1: longer SSD, later onset
+
+examples_5 <- dplyr::bind_rows(
+  tibble::tibble(pattern = "effect present", source = "table",
+                 ssd = ssds_5, contrast2 = NA_character_, timebin = onset_A,
+                 pred_A = "+", pred_B = "+"),
+  tibble::tibble(pattern = "larger for shorter SSD", source = "table2",
+                 ssd = NA_character_, contrast2 = pairs_5, timebin = onset_A[1:3],
+                 pred_A = "+", pred_B = "0"),
+  tibble::tibble(pattern = "effect absent", source = "table",
+                 ssd = ssds_5, contrast2 = NA_character_, timebin = onset_A - 1,
+                 pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0"))
+) %>%
+  dplyr::mutate(
+    id            = dplyr::row_number(),
+    timebin_ms    = round(timebin * bin_w),
+    discriminates = pred_A != pred_B
+  )
+
+examples_5   # 11 rows, 6 discriminating
+```
+
+```{r}
+#| label: extract-examples-exp5
+
+extract_row_5 <- function(id, source, ssd, contrast2, timebin) {
+  out <- if (source == "table") {
+    table %>%
+      dplyr::filter(contrast == !!ssd,
+                    as.numeric(as.character(timebin)) == !!timebin)
+  } else {
+    table2 %>%
+      dplyr::filter(contrast2 == !!contrast2,
+                    as.numeric(as.character(timebin)) == !!timebin)
+  }
+  if (nrow(out) == 0) warning("No match for id ", id)
+  dplyr::mutate(out, id = id, .before = 1)
+}
+
+examples_final_5 <- purrr::pmap_dfr(
+  examples_5 %>% dplyr::select(id, source, ssd, contrast2, timebin),
+  extract_row_5
+) %>%
+  dplyr::filter(.width == .9) %>%
+  dplyr::left_join(
+    examples_5 %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
+    by = "id"
+  ) %>%
+  dplyr::transmute(
+    pattern,
+    comparison = dplyr::coalesce(as.character(contrast2), as.character(contrast)),
+    timebin_ms = round(as.numeric(as.character(timebin)) * bin_w),
+    estimate   = dplyr::coalesce(diff, diff2),
+    lower      = .lower,
+    upper      = .upper,
+    p_positive,
+    pred_A, pred_B, discriminates
+  )
+
+examples_final_5   # comparison: "100" ... "200" for SSDs, "100vs133" ... for SSD pairs
+
+dir.create("exp6_stopsignal/tables", showWarnings = FALSE)
+readr::write_csv(examples_final_5, "exp6_stopsignal/tables/examples_exp6_critical.csv")
+```
+
+### Setup threshold and match-profile
+
+
+```{r}
+#| label: match-profile-function-exp5
+
+match_profile_draws <- function(draws, units, pairs,
+                                direction = +1,
+                                delta,
+                                bin_range,
+                                bin_width = 33.333) {
+
+  cells_for <- function(x) {
+    k       <- seq_along(units) - 1
+    onset_A <- x + direction * k
+    dplyr::bind_rows(
+      tibble::tibble(type = "onset",     cell = units, bin = onset_A,     pred_A = "+"),
+      tibble::tibble(type = "pre-onset", cell = units, bin = onset_A - 1, pred_A = "0"),
+      tibble::tibble(type = "SOA difference", cell = pairs,
+                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
+                     pred_A = "+")
+    ) %>%
+      dplyr::mutate(
+        anchor = x,
+        pred_B = dplyr::case_when(
+          type == "SOA difference" ~ "0",
+          bin >= x                 ~ "+",
+          TRUE                     ~ "0"
+        ),
+        discriminates = pred_A != pred_B
+      )
+  }
+
+  # keep only anchors whose whole window lies within the modelled bins
+  cells <- purrr::map_dfr(bin_range, cells_for) %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::filter(all(bin %in% bin_range)) %>%
+    dplyr::ungroup()
+
+  consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
+
+  per_draw <- cells %>%
+    dplyr::inner_join(draws, by = c("cell", "bin"),
+                      relationship = "many-to-many") %>%
+    dplyr::mutate(ok_A = consistent(value, pred_A),
+                  ok_B = consistent(value, pred_B))
+
+  cell_probs <- per_draw %>%
+    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
+    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
+
+  profile <- cell_probs %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::summarise(
+      score_A_all   = mean(p_A),
+      score_A_discr = mean(p_A[discriminates]),
+      score_B_discr = mean(p_B[discriminates]),
+      n_cells       = dplyr::n(),
+      n_discr       = sum(discriminates),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(anchor_ms = round(anchor * bin_width), .after = anchor,
+                  delta = delta)
+
+  list(cells = cell_probs, profile = profile)
+}
+```
+
+```{r}
+#| label: match-profile-exp5
+
+draws_5 <- dplyr::bind_rows(
+  epreds_grand_diffs %>%
+    dplyr::filter(contrast %in% ssds_5) %>%
+    dplyr::transmute(cell = as.character(contrast),
+                     bin  = as.numeric(as.character(timebin)),
+                     .draw, value = diff),
+  epreds_grand_diffs_ssd %>%
+    dplyr::filter(contrast2 %in% pairs_5) %>%
+    dplyr::transmute(cell = as.character(contrast2),
+                     bin  = as.numeric(as.character(timebin)),
+                     .draw, value = diff2)
+)
+
+bins_5 <- sort(unique(draws_5$bin))
+bins_5   # modelled bins (7-18 = 233-600 ms)
+
+# delta: 3 x posterior SD of the suppression effect in the last early bin without a
+# visible effect (267 ms), averaged over the four SSDs
+delta_5 <- draws_5 %>%
+  dplyr::filter(cell %in% ssds_5, bin == round(delta_bin_ms / bin_w)) %>%
+  dplyr::group_by(cell) %>%
+  dplyr::summarise(sd_diff = sd(value), .groups = "drop") %>%
+  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
+  dplyr::pull(delta)
+delta_5
+
+mp_5 <- match_profile_draws(
+  draws = draws_5, units = ssds_5, pairs = pairs_5, direction = +1,
+  delta = delta_5, bin_range = bins_5, bin_width = bin_w
+)
+
+mp_5$profile                                   # admissible anchors: 267-500 ms
+mp_5$cells %>% dplyr::filter(anchor == x_sel)
+
+readr::write_csv(mp_5$profile, "exp6_stopsignal/tables/match_profile_exp6.csv")
+readr::write_csv(mp_5$cells,   "exp6_stopsignal/tables/match_profile_cells_exp6.csv")
+```
+
+```{r}
+#| label: match-profile-plot-exp5
+
+prof_5  <- mp_5$profile
+lab_loc <- sprintf("Localization (all %d contrasts)", unique(prof_5$n_cells))
+lab_dis <- sprintf("Discrimination (%d discriminating contrasts)", unique(prof_5$n_discr))
+
+p_mp_5 <- dplyr::bind_rows(
+  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_A_all,
+                 possibility = "A", panel = lab_loc),
+  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_A_discr,
+                 possibility = "A", panel = lab_dis),
+  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_B_discr,
+                 possibility = "B", panel = lab_dis)
+) %>%
+  dplyr::mutate(panel = factor(panel, levels = c(lab_loc, lab_dis))) %>%
+  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
+  geom_vline(xintercept = x_sel_ms, colour = "grey60", lty = 2) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  facet_wrap(~panel) +
+  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
+  scale_x_continuous(breaks = prof_5$anchor_ms) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "anchor x: onset bin of SSD 100 ms (upper bound in ms)",
+       y = "match score", colour = "Possibility") +
+  theme(panel.grid.minor = element_blank())
+
+p_mp_5
+
+ggsave("exp6_stopsignal/figures/match_profile_exp6.png",
+       plot = p_mp_5, width = 10, height = 6, dpi = 400)
+```
+
+
+old..
 
 ```{r}
 #| label: extract-examples-exp6
+#| eval: false
 # ---- 1. Requested examples ----
 # Suppression effect = hazard(no stop-signal) - hazard(stop-signal), per SSD.
 # Predicted onset: one 33 ms bin later for each 33 ms increase in SSD.
@@ -1061,10 +1287,10 @@ my_shapes_ssd <- c(
 )
 
 # grey area: adjust these values (x in ms, y in delta-hazard units)
-rect_xmin <- 285
-rect_xmax <- 445
-rect_ymin <- -0.02
-rect_ymax <- 0.05
+rect_xmin <- 250
+rect_xmax <- 410
+rect_ymin <- -0.04
+rect_ymax <- 0.11
 
 seg_base <- 0.50  # height of the lowest significance bar
 

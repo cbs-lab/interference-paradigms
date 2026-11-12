@@ -586,37 +586,47 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 p11
 ```
 
-### Select rows from table and table2.
+### Select rows from table and table2 (critical contrasts)
+
+The onset bin for SOA 0 ms (x) is set by visual inspection. Under time-locking to flanker onset (A), the onset for SOA 33, 67 and 100 ms is one, two and three bins later. Under time-locking to target onset (B), all SOAs share onset bin x.
 
 ```{r}
-#| label: extract-examples-exp7
-# ---- 1. Requested examples ----
-examples <- tibble::tribble(
-  ~pattern,                       ~source,  ~soa,     ~contrast2, ~timebin_ms,
-  "effect present",               "table",  "0 ms",   NA,         300,
-  "effect present",               "table",  "33 ms",  NA,         333,
-  "effect present",               "table",  "67 ms",  NA,         367,
-  "effect present",               "table",  "67 ms",  NA,         400,
-  "effect present",               "table",  "100 ms", NA,         400,
-  "effect present",               "table",  "100 ms", NA,         433,
-  "effect larger for lower SOA",  "table2", NA,       "0vs33",    300,
-  "effect larger for lower SOA",  "table2", NA,       "33vs67",   333,
-  "effect larger for lower SOA",  "table2", NA,       "67vs100",   367,
-  "effect absent",                "table",  "0 ms",   NA,         267,
-  "effect absent",                "table",  "33 ms",  NA,         300,
-  "effect absent",                "table",  "33 ms",  NA,         267,
-  "effect absent",                "table",  "67 ms",  NA,         333,
-  "effect absent",                "table",  "67 ms",  NA,         300,
-  "effect absent",                "table",  "67 ms",  NA,         267,
-  "effect absent",                "table",  "100 ms", NA,         367,
-  "effect absent",                "table",  "100 ms", NA,         333,
-  "effect absent",                "table",  "100 ms", NA,         300,
-  "effect absent",                "table",  "100 ms", NA,         267
-) %>%
-  dplyr::mutate(timebin = round(timebin_ms / 33.333))
+#| label: window-exp4
 
-# ---- 2. Extraction function (congr-incongr only) ----
-extract_row <- function(pattern, source, soa, contrast2, timebin, timebin_ms) {
+bin_w        <- 33.333
+x_sel_ms     <- 300                  # onset bin of SOA 0 ms (upper bound, ms), selected visually
+delta_bin_ms <- 267                  # bin used for the threshold delta
+x_sel        <- round(x_sel_ms / bin_w)
+
+soas_4  <- c("0 ms", "33 ms", "67 ms", "100 ms")
+pairs_4 <- c("0vs33", "33vs67", "67vs100")   # earlier-onset minus later-onset SOA
+
+onset_A <- x_sel + 0:3               # direction = +1 for positive SOAs
+
+examples <- dplyr::bind_rows(
+  tibble::tibble(pattern = "effect present", source = "table",
+                 soa = soas_4, contrast2 = NA_character_, timebin = onset_A,
+                 pred_A = "+", pred_B = "+"),
+  tibble::tibble(pattern = "larger for shorter SOA", source = "table2",
+                 soa = NA_character_, contrast2 = pairs_4, timebin = onset_A[1:3],
+                 pred_A = "+", pred_B = "0"),
+  tibble::tibble(pattern = "effect absent", source = "table",
+                 soa = soas_4, contrast2 = NA_character_, timebin = onset_A - 1,
+                 pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0"))
+) %>%
+  dplyr::mutate(
+    id            = dplyr::row_number(),
+    timebin_ms    = round(timebin * bin_w),
+    discriminates = pred_A != pred_B
+  )
+
+examples   # 11 rows, 6 discriminating
+```
+
+```{r}
+#| label: extract-examples-exp4
+
+extract_row <- function(id, source, soa, contrast2, timebin) {
   out <- if (source == "table") {
     table %>%
       dplyr::filter(contrast == "congr-incongr", soa == !!soa, timebin == !!timebin)
@@ -624,107 +634,181 @@ extract_row <- function(pattern, source, soa, contrast2, timebin, timebin_ms) {
     table2 %>%
       dplyr::filter(contrast == "congr-incongr", contrast2 == !!contrast2, timebin == !!timebin)
   }
-  if (nrow(out) == 0) warning("No match for: ", pattern, " / ", soa, contrast2, " / ", timebin_ms, " ms")
-  dplyr::mutate(out, pattern = pattern, .before = 1)
+  if (nrow(out) == 0) warning("No match for id ", id)
+  dplyr::mutate(out, id = id, .before = 1)
 }
 
-# ---- 3. Extract, tidy, and save ----
 examples_final <- purrr::pmap_dfr(
-  examples %>% dplyr::select(pattern, source, soa, contrast2, timebin, timebin_ms),
+  examples %>% dplyr::select(id, source, soa, contrast2, timebin),
   extract_row
 ) %>%
   dplyr::filter(.width == .9) %>%
+  dplyr::left_join(
+    examples %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
+    by = "id"
+  ) %>%
   dplyr::transmute(
     pattern,
     comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
-    timebin_ms = round(as.numeric(as.character(timebin)) * 33.333),
+    timebin_ms = round(as.numeric(as.character(timebin)) * bin_w),
     estimate   = dplyr::coalesce(diff, diff2),
     lower      = .lower,
     upper      = .upper,
-    p_positive
+    p_positive,
+    pred_A, pred_B, discriminates
   )
 
-examples_final %>% print(n = 22)
+examples_final
 
 dir.create("exp7_flanker/tables", showWarnings = FALSE)
-readr::write_csv(examples_final, "exp7_flanker/tables/examples_exp7.csv")
+readr::write_csv(examples_final, "exp7_flanker/tables/examples_exp7_critical.csv")
 ```
 
+### Setup threshold and match-profile
 
-
-old KL...
+Copy of the function in effects_exp1.qmd, with the bin width and modelled bins as arguments.
 
 ```{r}
-# ---- 1. Define your example requests here ----
-# For `table`: specify soa + timebin_ms (contrast is fixed at "congr-incongr")
-# For `table2`: specify contrast2 + timebin_ms (contrast is fixed too, check your table2 levels)
-# Leave the irrelevant column NA for each row.
+#| label: match-profile-function
 
-examples <- tibble::tribble(
-  ~source,   ~soa,     ~contrast2, ~timebin_ms,
-  # effect is present
-  "table",   "0 ms",  NA,         300,
-  "table",   "33 ms", NA,         333,
-  "table",   "67 ms", NA,         367,
-  "table",   "67 ms", NA,         400,
-  "table",   "100 ms", NA,         400,
-  "table",   "100 ms", NA,         433,
-  "table",   "100 ms", NA,         467,
-  # effect is larger for lower SOA
-  "table2",   NA, "0vs33",        300,
-  "table2",  NA,  "33vs67",   333,
-  "table2",  NA,  "33vs67",   367,
-  "table2",  NA,  "67vs100",   367,
-  "table2",  NA,  "67vs100",   400,
-  # effect is zero
-  "table",   "0 ms",  NA,         267,
-  "table",   "33 ms", NA,         300,
-  "table",   "33 ms", NA,         267,
-  "table",   "67 ms", NA,         333,
-  "table",   "67 ms", NA,         300,
-  "table",   "67 ms", NA,         267,
-  "table",   "100 ms", NA,        367,
-  "table",   "100 ms", NA,        333,
-  "table",   "100 ms", NA,        300,
-  "table",   "100 ms", NA,        267
-)
+match_profile <- function(diffs, diffs_soa,
+                          soas, pairs,
+                          direction     = +1,      # -1 Stroop, +1 positive SOAs
+                          contrast_name = "congr-incongr",
+                          delta,
+                          bin_range,
+                          bin_width     = 33.333) {
 
-# ---- 2. Convert requested ms back to the bin index used in your tables ----
-# (matches how you generated ms labels: round(timebin * 33.333))
-examples <- examples %>%
-  dplyr::mutate(timebin = round(timebin_ms / 33.333))
+  draws <- dplyr::bind_rows(
+    diffs %>%
+      dplyr::filter(contrast == contrast_name, soa %in% soas) %>%
+      dplyr::transmute(cell = as.character(soa),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff),
+    diffs_soa %>%
+      dplyr::filter(contrast == contrast_name, contrast2 %in% pairs) %>%
+      dplyr::transmute(cell = as.character(contrast2),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff2)
+  )
 
-# ---- 3. Extraction function ----
-extract_row <- function(source, soa, contrast2, timebin, timebin_ms) {
-  if (source == "table") {
-    table %>%
-      dplyr::filter(soa == !!soa, timebin == !!timebin) %>%
-      dplyr::mutate(source = "table", requested_ms = timebin_ms, .before = 1)
-  } else if (source == "table2") {
-    table2 %>%
-      dplyr::filter(contrast2 == !!contrast2, timebin == !!timebin) %>%
-      dplyr::mutate(source = "table2", requested_ms = timebin_ms, .before = 1)
-  } else {
-    stop("source must be 'table' or 'table2'")
+  cells_for <- function(x) {
+    k       <- seq_along(soas) - 1
+    onset_A <- x + direction * k
+    dplyr::bind_rows(
+      tibble::tibble(type = "onset",     cell = soas, bin = onset_A,     pred_A = "+"),
+      tibble::tibble(type = "pre-onset", cell = soas, bin = onset_A - 1, pred_A = "0"),
+      tibble::tibble(type = "SOA difference", cell = pairs,
+                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
+                     pred_A = "+")
+    ) %>%
+      dplyr::mutate(
+        anchor = x,
+        pred_B = dplyr::case_when(
+          type == "SOA difference" ~ "0",
+          bin >= x                 ~ "+",
+          TRUE                     ~ "0"
+        ),
+        discriminates = pred_A != pred_B
+      )
   }
-}
 
-# ---- 4. Run across all requested examples and combine ----
-examples_extracted <- purrr::pmap_dfr(
-  examples %>% dplyr::select(source, soa, contrast2, timebin, timebin_ms),
-  extract_row
+  cells <- purrr::map_dfr(bin_range, cells_for) %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::filter(all(bin %in% bin_range)) %>%
+    dplyr::ungroup()
+
+  consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
+
+  per_draw <- cells %>%
+    dplyr::inner_join(draws, by = c("cell", "bin"),
+                      relationship = "many-to-many") %>%
+    dplyr::mutate(ok_A = consistent(value, pred_A),
+                  ok_B = consistent(value, pred_B))
+
+  cell_probs <- per_draw %>%
+    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
+    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
+
+  profile <- cell_probs %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::summarise(
+      score_A_all   = mean(p_A),
+      score_A_discr = mean(p_A[discriminates]),
+      score_B_discr = mean(p_B[discriminates]),
+      n_cells       = dplyr::n(),
+      n_discr       = sum(discriminates),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(anchor_ms = round(anchor * bin_width), .after = anchor)
+
+  list(cells = cell_probs, profile = profile)
+}
+```
+
+```{r}
+#| label: match-profile-exp4
+
+bins_4 <- sort(unique(as.numeric(as.character(epreds_grand_diffs$timebin))))
+bins_4   # modelled bins (7-18 = 233-600 ms)
+
+# delta: 3 x posterior SD of the flanker effect in the last early bin without a
+# visible effect (267 ms), averaged over the four SOAs
+delta_4 <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "congr-incongr", soa %in% soas_4,
+                as.numeric(as.character(timebin)) == round(delta_bin_ms / bin_w)) %>%
+  dplyr::group_by(soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
+  dplyr::pull(delta)
+delta_4
+
+mp_4 <- match_profile(
+  diffs = epreds_grand_diffs, diffs_soa = epreds_grand_diffs_soa,
+  soas = soas_4, pairs = pairs_4, direction = +1, delta = delta_4,
+  bin_range = bins_4, bin_width = bin_w
 )
 
-examples_extracted %>%
-  dplyr::filter(.width == .9) %>%
-  dplyr::mutate(timebin_ms = round(as.numeric(as.character(timebin)) * 33.333)) %>%
-  dplyr::select(-timebin, -requested_ms, -source, -contrast, -.width) %>%
-  dplyr::relocate(timebin_ms, .before = 1) %>%
-  dplyr::relocate(contrast2, .after = diff) %>%
-  dplyr::relocate(diff2, .after = contrast2) %>%
-  print(n = 22)
-  
-``` 
+mp_4$profile                                   # admissible anchors: 267-500 ms
+mp_4$cells %>% dplyr::filter(anchor == x_sel)
+
+readr::write_csv(mp_4$profile, "exp7_flanker/tables/match_profile_exp7.csv")
+readr::write_csv(mp_4$cells,   "exp7_flanker/tables/match_profile_cells_exp7.csv")
+```
+
+```{r}
+#| label: match-profile-plot-exp4
+
+prof_4  <- mp_4$profile
+lab_loc <- sprintf("Localization (all %d contrasts)", unique(prof_4$n_cells))
+lab_dis <- sprintf("Discrimination (%d discriminating contrasts)", unique(prof_4$n_discr))
+
+p_mp_4 <- dplyr::bind_rows(
+  tibble::tibble(anchor_ms = prof_4$anchor_ms, score = prof_4$score_A_all,
+                 possibility = "A", panel = lab_loc),
+  tibble::tibble(anchor_ms = prof_4$anchor_ms, score = prof_4$score_A_discr,
+                 possibility = "A", panel = lab_dis),
+  tibble::tibble(anchor_ms = prof_4$anchor_ms, score = prof_4$score_B_discr,
+                 possibility = "B", panel = lab_dis)
+) %>%
+  dplyr::mutate(panel = factor(panel, levels = c(lab_loc, lab_dis))) %>%
+  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
+  geom_vline(xintercept = x_sel_ms, colour = "grey60", lty = 2) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  facet_wrap(~panel) +
+  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
+  scale_x_continuous(breaks = prof_4$anchor_ms) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "anchor x: onset bin of SOA 0 ms (upper bound in ms)",
+       y = "match score", colour = "Possibility") +
+  theme(panel.grid.minor = element_blank())
+
+p_mp_4
+
+ggsave("exp7_flanker/figures/match_profile_exp7.png",
+       plot = p_mp_4, width = 10, height = 6, dpi = 400)
+```
 
 
 

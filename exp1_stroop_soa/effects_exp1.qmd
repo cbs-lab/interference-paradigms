@@ -1199,13 +1199,13 @@ readr::write_csv(examples_final, "exp1_stroop_soa/tables/examples_exp1a.csv")
 #                at the earlier of the two onset bins -> A "+"
 # Under B (common onset at x, anchored at SOA 0 where A and B coincide):
 #   a cell is "+" if its bin >= x, otherwise "0"; SOA differences are "0".
-# Consistency per draw: "+" -> estimate > rope; "0" -> |estimate| < rope.
+# Consistency per draw: "+" -> estimate > delta; "0" -> |estimate| < delta
 
 match_profile <- function(diffs, diffs_soa,
                           soas, pairs,
                           direction     = -1,      # -1 Stroop, +1 positive SOAs
                           contrast_name = "congr-incongr",
-                          rope,
+                          delta, #threshold
                           bin_range     = 4:10) {
 
   draws <- dplyr::bind_rows(
@@ -1248,7 +1248,7 @@ match_profile <- function(diffs, diffs_soa,
     dplyr::filter(all(bin %in% bin_range)) %>%
     dplyr::ungroup()
 
-consistent <- function(v, pred) ifelse(pred == "+", v > rope, v <= rope)
+consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
 
   per_draw <- cells %>%
     dplyr::inner_join(draws, by = c("cell", "bin"),
@@ -1313,7 +1313,7 @@ delta_1a
 # per-SOA -> used in ms.!!
 delta_1a_pure <- epreds_grand_diffs %>%
   dplyr::filter(contrast == "congr-incongr", soa %in% soas_1a,
-                as.numeric(as.character(timebin)) == 4) %>%
+                as.numeric(as.character(timebin)) == 5) %>%   # 250 ms
   dplyr::group_by(soa) %>%
   dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
   dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
@@ -1323,7 +1323,7 @@ delta_1a_pure
 
 mp_1a <- match_profile(
   diffs = epreds_grand_diffs, diffs_soa = epreds_grand_diffs_soa,
-  soas = soas_1a, pairs = pairs_1a, direction = -1, rope = delta_1a_pure
+  soas = soas_1a, pairs = pairs_1a, direction = -1, delta = delta_1a_pure
 )
 
 mp_1a$profile
@@ -1364,12 +1364,14 @@ p_mp_1a <- dplyr::bind_rows(loc, dis) %>%
   scale_x_continuous(breaks = seq(350, 500, 50)) +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "anchor x: onset bin of SOA 0 ms (upper bound in ms)",
-       y = "match score", colour = "Possibility")
+       y = "match score", colour = "Possibility") +
+  theme(panel.grid.minor = element_blank())
+  
 
 p_mp_1a
 
 ggsave("exp1_stroop_soa/figures/match_profile_exp1a.png",
-       plot = p_mp_1a, width = 9, height = 6, dpi = 400)
+       plot = p_mp_1a, width = 10, height = 6, dpi = 400)
 ```
 
 

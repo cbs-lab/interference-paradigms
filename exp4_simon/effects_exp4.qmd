@@ -590,7 +590,234 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 p11
 ```
 
-### Select rows from table and table2.
+
+### Select rows from table and table2 (positive SOAs; critical contrasts)
+
+The onset bin for SOA 0 ms (x) is set by visual inspection. Under time-locking to cue onset (A), the onset for SOA 50 and 100 ms is one and two bins later. Under time-locking to color onset (B), all SOAs share onset bin x.
+
+```{r}
+#| label: window-exp3
+
+x_sel_ms     <- 300                  # onset bin of SOA 0 ms (upper bound, ms), selected visually
+delta_bin_ms <- 250                  # bin used for the threshold delta
+bin_w        <- 50
+x_sel        <- x_sel_ms / bin_w
+
+soas_3  <- c("0 ms", "50 ms", "100 ms")
+pairs_3 <- c("0vs50", "50vs100")     # earlier-onset minus later-onset SOA
+
+onset_A <- x_sel + 0:2               # direction = +1 for positive SOAs
+
+examples <- dplyr::bind_rows(
+  tibble::tibble(pattern = "effect present", source = "table",
+                 soa = soas_3, contrast2 = NA_character_, timebin = onset_A,
+                 pred_A = "+", pred_B = "+"),
+  tibble::tibble(pattern = "larger for shorter SOA", source = "table2",
+                 soa = NA_character_, contrast2 = pairs_3, timebin = onset_A[1:2],
+                 pred_A = "+", pred_B = "0"),
+  tibble::tibble(pattern = "effect absent", source = "table",
+                 soa = soas_3, contrast2 = NA_character_, timebin = onset_A - 1,
+                 pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0"))
+) %>%
+  dplyr::mutate(
+    id            = dplyr::row_number(),
+    timebin_ms    = timebin * bin_w,
+    discriminates = pred_A != pred_B
+  )
+
+examples   # 8 rows, 4 discriminating
+```
+
+```{r}
+#| label: extract-examples-exp3
+
+extract_row <- function(id, source, soa, contrast2, timebin) {
+  out <- if (source == "table") {
+    table %>%
+      dplyr::filter(contrast == "compatible-incompatible", soa == !!soa, timebin == !!timebin)
+  } else {
+    table2 %>%
+      dplyr::filter(contrast == "compatible-incompatible", contrast2 == !!contrast2, timebin == !!timebin)
+  }
+  if (nrow(out) == 0) warning("No match for id ", id)
+  dplyr::mutate(out, id = id, .before = 1)
+}
+
+examples_final <- purrr::pmap_dfr(
+  examples %>% dplyr::select(id, source, soa, contrast2, timebin),
+  extract_row
+) %>%
+  dplyr::filter(.width == .9) %>%
+  dplyr::left_join(
+    examples %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
+    by = "id"
+  ) %>%
+  dplyr::transmute(
+    pattern,
+    comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
+    timebin_ms = as.numeric(as.character(timebin)) * bin_w,
+    estimate   = dplyr::coalesce(diff, diff2),
+    lower      = .lower,
+    upper      = .upper,
+    p_positive,
+    pred_A, pred_B, discriminates
+  )
+
+examples_final
+
+dir.create("exp4_simon/tables", showWarnings = FALSE)
+readr::write_csv(examples_final, "exp4_simon/tables/examples_exp4_critical.csv")
+```
+
+### Setup threshold and match-profile
+
+Copy of the function in effects_exp1.qmd, with the bin width and modelled bins as arguments.
+
+```{r}
+#| label: match-profile-function
+
+match_profile <- function(diffs, diffs_soa,
+                          soas, pairs,
+                          direction     = +1,      # -1 Stroop, +1 positive SOAs
+                          contrast_name = "compatible-incompatible",
+                          delta,
+                          bin_range,
+                          bin_width     = 50) {
+
+  draws <- dplyr::bind_rows(
+    diffs %>%
+      dplyr::filter(contrast == contrast_name, soa %in% soas) %>%
+      dplyr::transmute(cell = as.character(soa),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff),
+    diffs_soa %>%
+      dplyr::filter(contrast == contrast_name, contrast2 %in% pairs) %>%
+      dplyr::transmute(cell = as.character(contrast2),
+                       bin  = as.numeric(as.character(timebin)),
+                       .draw, value = diff2)
+  )
+
+  cells_for <- function(x) {
+    k       <- seq_along(soas) - 1
+    onset_A <- x + direction * k
+    dplyr::bind_rows(
+      tibble::tibble(type = "onset",     cell = soas, bin = onset_A,     pred_A = "+"),
+      tibble::tibble(type = "pre-onset", cell = soas, bin = onset_A - 1, pred_A = "0"),
+      tibble::tibble(type = "SOA difference", cell = pairs,
+                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
+                     pred_A = "+")
+    ) %>%
+      dplyr::mutate(
+        anchor = x,
+        pred_B = dplyr::case_when(
+          type == "SOA difference" ~ "0",
+          bin >= x                 ~ "+",
+          TRUE                     ~ "0"
+        ),
+        discriminates = pred_A != pred_B
+      )
+  }
+
+  cells <- purrr::map_dfr(bin_range, cells_for) %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::filter(all(bin %in% bin_range)) %>%
+    dplyr::ungroup()
+
+  consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
+
+  per_draw <- cells %>%
+    dplyr::inner_join(draws, by = c("cell", "bin"),
+                      relationship = "many-to-many") %>%
+    dplyr::mutate(ok_A = consistent(value, pred_A),
+                  ok_B = consistent(value, pred_B))
+
+  cell_probs <- per_draw %>%
+    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
+    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
+
+  profile <- cell_probs %>%
+    dplyr::group_by(anchor) %>%
+    dplyr::summarise(
+      score_A_all   = mean(p_A),
+      score_A_discr = mean(p_A[discriminates]),
+      score_B_discr = mean(p_B[discriminates]),
+      n_cells       = dplyr::n(),
+      n_discr       = sum(discriminates),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(anchor_ms = round(anchor * bin_width), .after = anchor)
+
+  list(cells = cell_probs, profile = profile)
+}
+```
+
+```{r}
+#| label: match-profile-exp3
+
+bins_3 <- sort(unique(as.numeric(as.character(epreds_grand_diffs$timebin))))
+bins_3   # modelled bins
+
+# delta: 3 x posterior SD of the Simon effect in the last early bin without a
+# visible effect (250 ms), averaged over the three positive SOAs
+delta_3 <- epreds_grand_diffs %>%
+  dplyr::filter(contrast == "compatible-incompatible", soa %in% soas_3,
+                as.numeric(as.character(timebin)) == delta_bin_ms / bin_w) %>%
+  dplyr::group_by(soa) %>%
+  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
+  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
+  dplyr::pull(delta)
+delta_3
+
+mp_3 <- match_profile(
+  diffs = epreds_grand_diffs, diffs_soa = epreds_grand_diffs_soa,
+  soas = soas_3, pairs = pairs_3, direction = +1, delta = delta_3,
+  bin_range = bins_3, bin_width = bin_w
+)
+
+mp_3$profile
+mp_3$cells %>% dplyr::filter(anchor == x_sel)
+
+readr::write_csv(mp_3$profile, "exp4_simon/tables/match_profile_exp4.csv")
+readr::write_csv(mp_3$cells,   "exp4_simon/tables/match_profile_cells_exp4.csv")
+```
+
+```{r}
+#| label: match-profile-plot-exp3
+
+prof_3  <- mp_3$profile
+lab_loc <- sprintf("Localization (all %d contrasts)", unique(prof_3$n_cells))
+lab_dis <- sprintf("Discrimination (%d discriminating contrasts)", unique(prof_3$n_discr))
+
+p_mp_3 <- dplyr::bind_rows(
+  tibble::tibble(anchor_ms = prof_3$anchor_ms, score = prof_3$score_A_all,
+                 possibility = "A", panel = lab_loc),
+  tibble::tibble(anchor_ms = prof_3$anchor_ms, score = prof_3$score_A_discr,
+                 possibility = "A", panel = lab_dis),
+  tibble::tibble(anchor_ms = prof_3$anchor_ms, score = prof_3$score_B_discr,
+                 possibility = "B", panel = lab_dis)
+) %>%
+  dplyr::mutate(panel = factor(panel, levels = c(lab_loc, lab_dis))) %>%
+  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
+  geom_vline(xintercept = x_sel_ms, colour = "grey60", lty = 2) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  facet_wrap(~panel) +
+  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
+  scale_x_continuous(breaks = prof_3$anchor_ms) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "anchor x: onset bin of SOA 0 ms (upper bound in ms)",
+       y = "match score", colour = "Possibility") +
+  theme(panel.grid.minor = element_blank())
+
+p_mp_3
+
+ggsave("exp4_simon/figures/match_profile_exp4.png",
+       plot = p_mp_3, width = 10, height = 6, dpi = 400)
+```
+
+
+old...
+
 
 ```{r}
 #| label: extract-examples-exp4
@@ -1042,10 +1269,10 @@ my_shapes_soa_pos <- c(
 )
 
 # grey area: adjust these values for Exp 4 (x in ms, y in delta-hazard units)
-rect_xmin <- 225
-rect_xmax <- 360
-rect_ymin <- -0.01
-rect_ymax <- 0.03
+rect_xmin <- 230
+rect_xmax <- 420
+rect_ymin <- -0.03
+rect_ymax <- 0.05
 
 seg_base <- 0.16  # height of the lowest significance bar
 
