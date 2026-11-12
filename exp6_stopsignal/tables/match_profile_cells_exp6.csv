@@ -1,0 +1,89 @@
+anchor,type,cell,bin,pred_A,pred_B,discriminates,p_A,p_B
+8,SOA difference,100vs133,8,+,0,TRUE,0.001875,0.998125
+8,SOA difference,133vs167,9,+,0,TRUE,0.061375,0.938625
+8,SOA difference,167vs200,10,+,0,TRUE,0.192375,0.807625
+8,onset,100,8,+,+,FALSE,5e-4,5e-4
+8,onset,133,9,+,+,FALSE,0.069625,0.069625
+8,onset,167,10,+,+,FALSE,0.0995,0.0995
+8,onset,200,11,+,+,FALSE,0.238375,0.238375
+8,pre-onset,100,7,0,0,FALSE,0.999875,0.999875
+8,pre-onset,133,8,0,+,TRUE,0.99875,0.00125
+8,pre-onset,167,9,0,+,TRUE,0.89025,0.10975
+8,pre-onset,200,10,0,+,TRUE,0.91675,0.08325
+9,SOA difference,100vs133,9,+,0,TRUE,0.19625,0.80375
+9,SOA difference,133vs167,10,+,0,TRUE,0.714875,0.285125
+9,SOA difference,167vs200,11,+,0,TRUE,0.681375,0.318625
+9,onset,100,9,+,+,FALSE,0.166625,0.166625
+9,onset,133,10,+,+,FALSE,0.59625,0.59625
+9,onset,167,11,+,+,FALSE,0.699375,0.699375
+9,onset,200,12,+,+,FALSE,0.877875,0.877875
+9,pre-onset,100,8,0,0,FALSE,0.9995,0.9995
+9,pre-onset,133,9,0,+,TRUE,0.930375,0.069625
+9,pre-onset,167,10,0,+,TRUE,0.9005,0.0995
+9,pre-onset,200,11,0,+,TRUE,0.761625,0.238375
+10,SOA difference,100vs133,10,+,0,TRUE,0.794125,0.205875
+10,SOA difference,133vs167,11,+,0,TRUE,0.935375,0.064625
+10,SOA difference,167vs200,12,+,0,TRUE,0.993375,0.006625
+10,onset,100,10,+,+,FALSE,0.9695,0.9695
+10,onset,133,11,+,+,FALSE,0.991375,0.991375
+10,onset,167,12,+,+,FALSE,1,1
+10,onset,200,13,+,+,FALSE,0.99925,0.99925
+10,pre-onset,100,9,0,0,FALSE,0.833375,0.833375
+10,pre-onset,133,10,0,+,TRUE,0.40375,0.59625
+10,pre-onset,167,11,0,+,TRUE,0.300625,0.699375
+10,pre-onset,200,12,0,+,TRUE,0.122125,0.877875
+11,SOA difference,100vs133,11,+,0,TRUE,0.946625,0.053375
+11,SOA difference,133vs167,12,+,0,TRUE,0.82675,0.17325
+11,SOA difference,167vs200,13,+,0,TRUE,0.999125,8.75e-4
+11,onset,100,11,+,+,FALSE,0.999875,0.999875
+11,onset,133,12,+,+,FALSE,1,1
+11,onset,167,13,+,+,FALSE,1,1
+11,onset,200,14,+,+,FALSE,1,1
+11,pre-onset,100,10,0,0,FALSE,0.0305,0.0305
+11,pre-onset,133,11,0,+,TRUE,0.008625,0.991375
+11,pre-onset,167,12,0,+,TRUE,0,1
+11,pre-onset,200,13,0,+,TRUE,7.5e-4,0.99925
+12,SOA difference,100vs133,12,+,0,TRUE,0.965,0.035
+12,SOA difference,133vs167,13,+,0,TRUE,0.5415,0.4585
+12,SOA difference,167vs200,14,+,0,TRUE,0.905125,0.094875
+12,onset,100,12,+,+,FALSE,1,1
+12,onset,133,13,+,+,FALSE,1,1
+12,onset,167,14,+,+,FALSE,1,1
+12,onset,200,15,+,+,FALSE,1,1
+12,pre-onset,100,11,0,0,FALSE,1.25e-4,1.25e-4
+12,pre-onset,133,12,0,+,TRUE,0,1
+12,pre-onset,167,13,0,+,TRUE,0,1
+12,pre-onset,200,14,0,+,TRUE,0,1
+13,SOA difference,100vs133,13,+,0,TRUE,0.564,0.436
+13,SOA difference,133vs167,14,+,0,TRUE,0.698875,0.301125
+13,SOA difference,167vs200,15,+,0,TRUE,0.403125,0.596875
+13,onset,100,13,+,+,FALSE,1,1
+13,onset,133,14,+,+,FALSE,1,1
+13,onset,167,15,+,+,FALSE,1,1
+13,onset,200,16,+,+,FALSE,1,1
+13,pre-onset,100,12,0,0,FALSE,0,0
+13,pre-onset,133,13,0,+,TRUE,0,1
+13,pre-onset,167,14,0,+,TRUE,0,1
+13,pre-onset,200,15,0,+,TRUE,0,1
+14,SOA difference,100vs133,14,+,0,TRUE,0.029875,0.970125
+14,SOA difference,133vs167,15,+,0,TRUE,0.16125,0.83875
+14,SOA difference,167vs200,16,+,0,TRUE,0.26075,0.73925
+14,onset,100,14,+,+,FALSE,1,1
+14,onset,133,15,+,+,FALSE,1,1
+14,onset,167,16,+,+,FALSE,1,1
+14,onset,200,17,+,+,FALSE,1,1
+14,pre-onset,100,13,0,0,FALSE,0,0
+14,pre-onset,133,14,0,+,TRUE,0,1
+14,pre-onset,167,15,0,+,TRUE,0,1
+14,pre-onset,200,16,0,+,TRUE,0,1
+15,SOA difference,100vs133,15,+,0,TRUE,0.006125,0.993875
+15,SOA difference,133vs167,16,+,0,TRUE,0.017125,0.982875
+15,SOA difference,167vs200,17,+,0,TRUE,0.004125,0.995875
+15,onset,100,15,+,+,FALSE,1,1
+15,onset,133,16,+,+,FALSE,1,1
+15,onset,167,17,+,+,FALSE,1,1
+15,onset,200,18,+,+,FALSE,1,1
+15,pre-onset,100,14,0,0,FALSE,0,0
+15,pre-onset,133,15,0,+,TRUE,0,1
+15,pre-onset,167,16,0,+,TRUE,0,1
+15,pre-onset,200,17,0,+,TRUE,0,1
