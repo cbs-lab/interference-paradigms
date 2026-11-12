@@ -189,7 +189,7 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 
 ```{r}
 #| label: fig-supp-match1a
-#| fig-cap: "Match profile for Experiment 1A, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0152. The vertical line marks the window selected by visual inspection. Only four positions are admissible given the modelled bins (200–500 ms)."
+#| fig-cap: "Match profile for Experiment 1A, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0152. The vertical line marks the window selected by visual inspection. Only four positions are admissible given the modeled bins (200–500 ms)."
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -199,6 +199,7 @@ knitr::include_graphics(
 )
 ```
 
+Contrast numbers refer to Table 3 of the main text. At the visually selected window position (400 ms), the localization profile score across all eight critical contrasts was `r mp_score("1A", 400)`. It was `r mp_score("1A", 450)` at 450 ms, `r mp_score("1A", 350)` at 350 ms and `r mp_score("1A", 500)` at 500 ms. At the selected position, the discrimination profile score was `r mp_score("1A", 400, "score_A_discr")` for time-locking to word onset (A) and `r mp_score("1A", 400, "score_B_discr")` for time-locking to color onset (B). At 450 ms, the adjacent position with a similar localization score, the discrimination profile scores were `r mp_score("1A", 450, "score_A_discr")` and `r mp_score("1A", 450, "score_B_discr")`. Only at 350 ms, where the localization score was low, was time-locking to color onset favored (`r mp_score("1A", 350, "score_A_discr")` vs `r mp_score("1A", 350, "score_B_discr")`).
 
 ## C.3. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
 
@@ -502,7 +503,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: fig-supp-match1c
-#| fig-cap: "Match profile for Experiment 1C, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.00922. The vertical line marks the window selected by visual inspection (367 ms). Only five positions are admissible given the modelled bins (233–500 ms); the selected window is the earliest of these, so the profile cannot show whether an earlier window position would fit better."
+#| fig-cap: "Match profile for Experiment 1C, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.00922. The vertical line marks the window selected by visual inspection (367 ms). Only five positions are admissible given the modeled bins (233–500 ms); the selected window is the earliest of these, so the profile cannot show whether an earlier window position would fit better."
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -511,6 +512,8 @@ knitr::include_graphics(
   "../../exp5_stroop_soa2/figures/match_profile_exp1c.png"
 )
 ```
+
+Contrast numbers refer to Table 4 of the main text. The localization profile was relatively flat: the match score across all eleven critical contrasts was `r mp_score("1C", 367)` at the visually selected position (367 ms), `r mp_score("1C", 400)` at 400 ms, `r mp_score("1C", 433)` at 433 ms, `r mp_score("1C", 467)` at 467 ms and `r mp_score("1C", 500)` at 500 ms. Its maximum thus lay at 467 ms rather than at the selected position, but the differences between positions were small. At the selected position, the discrimination profile score was `r mp_score("1C", 367, "score_A_discr")` for time-locking to word onset (A) and `r mp_score("1C", 367, "score_B_discr")` for time-locking to color onset (B). The discriminating contrasts with a positive estimate were about as large as δ (`r range_1c_discr`). At the later positions (400–500 ms), the discrimination profile scores for A were higher (range `r mp_range("1C", 367, "score_A_discr")`), with the highest score at 467 ms, where the localization profile also peaked. Because this position was not selected in advance and the localization profile was flat, we do not interpret this further. Of the non-discriminating contrasts, the Stroop effect was absent in the bin preceding the predicted onset for SOA −100 ms (contrast 8) and SOA −67 ms (contrast 9). In contrast to perfect time-locking to irrelevant-feature appearance, however, it tended to be present already in the bin preceding the predicted onset for SOA −33 ms (contrast 10). For SOA 0 ms, the effect was equally small in the bin preceding the predicted onset (contrast 11) and in the predicted onset bin itself (contrast 4), so its onset is not clearly located.
 
 ## E.3. Stroop effects per SOA: Inferential statistics for first-level contrasts
 
@@ -593,6 +596,8 @@ knitr::include_graphics(
   "../../exp3_stroop_spatial/figures/match_profile_exp3.png"
 )
 ```
+
+Contrast numbers refer to Table 5 of the main text. The localization profile score across all eight critical contrasts was highest at 300 ms (`r mp_score("2", 300)`), followed by 250 ms (`r mp_score("2", 250)`) and 400 ms (`r mp_score("2", 400)`), and was `r mp_score("2", 350)` at the visually selected position (350 ms). Because the localization profile scores only the match with the preregistered pattern (A, time-locking to cue onset), it cannot locate the window that best matches the alternative pattern (B, time-locking to arrow onset). At the selected position, the discrimination profile score was `r mp_score("2", 350, "score_A_discr")` for A and `r mp_score("2", 350, "score_B_discr")` for B. At 300 ms, the position with the highest localization score, B was also favored, but less clearly (`r mp_score("2", 300, "score_A_discr")` vs `r mp_score("2", 300, "score_B_discr")`). At the other positions, the scores were close to 0.50 (`r mp_range("2", c(300, 350), "score_A_discr")` for A). Of the non-discriminating contrasts, the spatial Stroop effect was absent for SOA 0 ms in bin 300 (contrast 6). The effects in the predicted onset bins were small and uncertain (contrasts 1–3), and for SOA 100 ms the effect in bin 450 was close to zero (contrast 3), probably because by then the spatial Stroop effect was already declining towards the negative conflict effect observed in later bins for all three SOAs.
 
 ## F.3. Full per-SOA inferential statistics
 
@@ -715,6 +720,8 @@ knitr::include_graphics(
   "../../exp4_simon/figures/match_profile_exp4.png"
 )
 ```
+
+Contrast numbers refer to Table 6 of the main text. The localization profile score across all eight critical contrasts was highest at the visually selected position (300 ms; `r mp_score("3", 300)`), followed by 400 ms (`r mp_score("3", 400)`), and was lower at all other positions (`r mp_range("3", c(300, 400))`). At the selected position, the discrimination profile score was `r mp_score("3", 300, "score_A_discr")` for time-locking to cue onset (A) and `r mp_score("3", 300, "score_B_discr")` for time-locking to color onset (B). At 400 ms, A was also favored (`r mp_score("3", 400, "score_A_discr")` vs `r mp_score("3", 400, "score_B_discr")`). At the positions with low localization scores, the discrimination profile alternated between the two possibilities (e.g., `r mp_score("3", 350, "score_A_discr")` vs `r mp_score("3", 350, "score_B_discr")` at 350 ms). At the selected window, the discrimination rests mainly on the near-zero effects in the bins preceding the predicted onsets (contrasts 7 and 8); the two SOA-difference contrasts had the predicted sign but were smaller than δ. Of the non-discriminating contrasts, the Simon effect was absent for SOA 0 ms in bin 250 (contrast 6). In the predicted onset bins, the Simon effect was present for SOA 100 ms (contrast 3), the only critical contrast that met our preregistered criterion, and tended to be present for SOA 50 ms (contrast 2) and SOA 0 ms (contrast 1).
 
 ## G.3. Full per-SOA inferential statistics
 
@@ -855,6 +862,8 @@ knitr::include_graphics(
 )
 ```
 
+Contrast numbers refer to Table 7 of the main text. The localization profile score across all eleven critical contrasts was `r mp_score("4", 300)` at the visually selected position (300 ms) and highest at 333 ms (`r mp_score("4", 333)`), the preregistered position, and was lower at all other positions (`r mp_range("4", c(300, 333))`). At the selected position, the discrimination profile score was `r mp_score("4", 300, "score_A_discr")` for time-locking to flanker onset (A) and `r mp_score("4", 300, "score_B_discr")` for time-locking to target onset (B). At 333 ms, A was also favored (`r mp_score("4", 333, "score_A_discr")` vs `r mp_score("4", 333, "score_B_discr")`). At later positions with lower localization scores, B was favored (e.g., `r mp_score("4", 433, "score_A_discr")` vs `r mp_score("4", 433, "score_B_discr")` at 433 ms). These windows fall into bins where the flanker effect is already present for the longer SOAs, and where the effect for the shorter SOAs has already peaked and declines, so that the SOA-difference contrasts become negative. Because a contrast expected to be zero counted as a match whenever it did not exceed δ, these negative differences count in favor of B, although they are expected when the flanker-effect functions are shifted in time. The later window positions are therefore not informative about time-locking. Of the non-discriminating contrasts, the flanker effect was absent for SOA 0 ms in bin 267 (contrast 8). In the predicted onset bins, it tended to be present for SOA 0 ms (contrast 1) and SOA 33 ms (contrast 2), but was small for SOA 67 ms (contrast 3) and SOA 100 ms (contrast 4).
+
 ## H.4. Flanker effect per SOA
 
 ```{r}
@@ -929,6 +938,8 @@ knitr::include_graphics(
   "../../exp6_stopsignal/figures/match_profile_exp6.png"
 )
 ```
+
+Contrast numbers refer to Table 8 of the main text. The localization profile score across all eleven critical contrasts was `r mp_score("5", 300)` at the visually selected position (300 ms) and highest at 333 ms (`r mp_score("5", 333)`), the preregistered position, and was lower at all other positions (`r mp_range("5", c(300, 333))`). At the selected position, the discrimination profile score was `r mp_score("5", 300, "score_A_discr")` for time-locking to stop-signal onset (A) and `r mp_score("5", 300, "score_B_discr")` for time-locking to go-signal onset (B). At 333 ms, A was also favored (`r mp_score("5", 333, "score_A_discr")` vs `r mp_score("5", 333, "score_B_discr")`). At later positions with lower localization scores, B was favored (e.g., `r mp_score("5", 433, "score_A_discr")` vs `r mp_score("5", 433, "score_B_discr")` at 433 ms), because these windows fall into the bins where the suppression effect is already present, and of similar size, for all SSDs. Of the non-discriminating contrasts, the suppression effect was absent for SSD 100 ms in bin 267 (contrast 8). In the predicted onset bins, the suppression effect was present for SSD 200 ms (contrast 4), the only critical contrast that met our preregistered criterion, and tended to be present for SSD 133 ms (contrast 2) and SSD 167 ms (contrast 3). For SSD 100 ms, the effect was still small in its predicted onset bin (contrast 1).
 
 
 ## I.3. Suppression effect per SSD: Inferential statistics for first-level contrasts
