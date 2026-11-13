@@ -2598,7 +2598,8 @@ ca_neg2 <- epreds_grand_diffs_soa_neg_ca_summary %>%
   mutate(time_ms = as.numeric(as.character(timebin)) * 50)
 
 # shared axis settings
-x_scale_ca <- scale_x_continuous(breaks = seq(50, 600, 50), limits = c(25, 610))
+x_scale_ca <- scale_x_continuous(breaks = seq(50, 600, 50), limits = c(25, 610),
+                                 oob = scales::oob_keep)
 y_zoom_ca  <- coord_cartesian(ylim = c(-1, 1))   # zoom, so no ribbon rows are dropped
 
 my_shapes_soa_neg <- c("-150 ms" = 17, "-250 ms" = 18)

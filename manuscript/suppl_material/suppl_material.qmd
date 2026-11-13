@@ -59,6 +59,11 @@ source("../text_helpers_all.R")
 #show figure: set block(breakable: true)
 ```
 
+```{=typst}
+#show figure.caption: set text(size: 10pt)
+```
+
+
 # Section A. Deviations from preregistration
 
 ```{r}
@@ -114,14 +119,14 @@ deviations <- tibble(
   )
 )
 
-deviations %>%
+deviations |>
   tinytable::tt(
     notes = "Note. Apart from the two rows applying to all time-locking experiments, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
     width = c(0.11, 0.10, 0.25, 0.26, 0.28)   # sums to ~1 = \linewidth
-  ) %>%
-  tinytable::style_tt(fontsize = 0.75) %>%
- tinytable::style_tt(alignv = "t") #%>%
-  #tinytable::style_tt(tabularray_inner = "colsep=3pt")
+  ) |>
+  tinytable::style_tt(fontsize = 0.75) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75) |>
+  tinytable::style_tt(alignv = "t")
 ```
 
 
@@ -222,7 +227,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |>
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## C.4. Stroop facilitation effect per SOA: Inferential statistics for first-level contrasts
@@ -243,7 +249,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## C.5. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
@@ -264,7 +271,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## C.6. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
@@ -286,7 +294,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## C.7. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
@@ -308,7 +317,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## C.8. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
@@ -330,14 +340,15 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 # Section D. Experiment 1B
 
 ## D.1. Descriptive statistics
 
-Supplementary @fig-supp-agg1b shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise from near zero around 250 ms after color onset to their peak within roughly 400-500 ms. The peak hazard value increases with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with our preregistered hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. 
+Supplementary @fig-supp-agg1b shows the descriptive statistics at the group level. Across all three deadlines, hazard functions rise to their peak within roughly 400-500 ms after color onset. The peak hazard value increases with decreasing deadlines. The congruent-incongruent separation visible in the hazard functions is clearest for the 2000 ms deadline, smaller for the 1200 ms deadline, and negligible for the 800 ms deadline, consistent with our preregistered hypothesis that a shorter deadline curtails the opportunity for the Stroop congruency effect to emerge. 
 
 ```{r}
 #| label: fig-supp-agg1b
@@ -368,7 +379,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## D.3. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
@@ -389,7 +401,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## D.4. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
@@ -410,7 +423,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## D.5. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
@@ -433,7 +447,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## D.6. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
@@ -456,7 +471,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## D.7. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
@@ -479,7 +495,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 # Section E. Experiment 1C
@@ -537,7 +554,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive). C−I = congruent minus incongruent; C−N = congruent minus neutral; I−N = incongruent minus neutral."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## E.4. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
@@ -559,7 +577,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 
@@ -573,7 +592,7 @@ For the negative SOAs (irrelevant presented first), from roughly bin 300 onward,
 
 ```{r}
 #| label: fig-supp-agg2
-#| fig-cap: Descriptive statistics for the spatial Stroop task in Experiment 2, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
+#| fig-cap: Descriptive statistics for the spatial Stroop task in Experiment 2, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility and a higher hazard compared to positive SOAs.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -597,7 +616,7 @@ knitr::include_graphics(
 )
 ```
 
-Contrast numbers refer to Table 5 of the main text. The localization profile score across all eight critical contrasts was highest at 300 ms (`r mp_score("2", 300)`), followed by 250 ms (`r mp_score("2", 250)`) and 400 ms (`r mp_score("2", 400)`), and was `r mp_score("2", 350)` at the visually selected position (350 ms). Because the localization profile scores only the match with the preregistered pattern (A, time-locking to cue onset), it cannot locate the window that best matches the alternative pattern (B, time-locking to arrow onset). At the selected position, the discrimination profile score was `r mp_score("2", 350, "score_A_discr")` for A and `r mp_score("2", 350, "score_B_discr")` for B. At 300 ms, the position with the highest localization score, B was also favored, but less clearly (`r mp_score("2", 300, "score_A_discr")` vs `r mp_score("2", 300, "score_B_discr")`). At the other positions, the scores were close to 0.50 (`r mp_range("2", c(300, 350), "score_A_discr")` for A). Of the non-discriminating contrasts, the spatial Stroop effect was absent for SOA 0 ms in bin 300 (contrast 6). The effects in the predicted onset bins were small and uncertain (contrasts 1–3), and for SOA 100 ms the effect in bin 450 was close to zero (contrast 3), probably because by then the spatial Stroop effect was already declining towards the negative conflict effect observed in later bins for all three SOAs.
+Contrast numbers refer to Table 5 of the main text. The localization profile score across all eight critical contrasts was highest at 300 ms (`r mp_score("2", 300)`), followed by 250 ms (`r mp_score("2", 250)`) and 400 ms (`r mp_score("2", 400)`), and was `r mp_score("2", 350)` at the visually selected position (350 ms). Because the localization profile scores only the match with the preregistered pattern (A, time-locking to cue onset), it cannot locate the window that best matches the alternative pattern (B, time-locking to arrow onset). At the selected position, the discrimination profile score was `r mp_score("2", 350, "score_A_discr")` for A and `r mp_score("2", 350, "score_B_discr")` for B. At 300 ms, B was also favored, but less clearly (`r mp_score("2", 300, "score_A_discr")` vs `r mp_score("2", 300, "score_B_discr")`). At the other positions, the scores were close to 0.50 (`r mp_range("2", c(300, 350), "score_A_discr")` for A). Of the non-discriminating contrasts, the spatial Stroop effect was absent for SOA 0 ms in bin 300 (contrast 6). The effects in the predicted onset bins were small and uncertain (contrasts 1–3), and for SOA 100 ms the effect in bin 450 was close to zero (contrast 3), probably because by then the spatial Stroop effect was already declining towards the negative conflict effect observed in later bins for all three SOAs.
 
 ## F.3. Full per-SOA inferential statistics
 
@@ -619,7 +638,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 For the CA model. 
@@ -640,7 +660,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## F.4. Full second-level (SOA-pair) contrasts
@@ -664,7 +685,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 For the CA model.
@@ -686,7 +708,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 # Section G. Experiment 3
@@ -700,7 +723,7 @@ The conditional accuracy functions for both SOAs show a transition from a PCE to
 
 ```{r}
 #| label: fig-supp-agg3
-#| fig-cap: Descriptive statistics for the Simon task in Experiment 3, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility.
+#| fig-cap: Descriptive statistics for the Simon task in Experiment 3, by cue-response compatibility and SOA (aggregated data; N=20). Same conventions as in Supplementary Figure 2. Note that the early outliers for negative SOAs are critical instead of spurious, showing systematic effects of compatibility and a higher hazard compared to positive SOAs.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
@@ -743,7 +766,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 For the CA model.
@@ -764,7 +788,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 
@@ -789,7 +814,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 For the CA model.
@@ -812,7 +838,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 # Section H. Experiment 4
@@ -831,9 +858,6 @@ knitr::include_graphics(
   "../../exp7_flanker/figures/flanker_aggregated_N10_noSurv.png"
 )
 ```
-
-
-
 
 ## H.2. Delta-hazard plots per participant
 
@@ -882,7 +906,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## H.5. Comparing flanker effects across SOAs
@@ -904,7 +929,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 # Section I. Experiment 5
@@ -915,7 +941,7 @@ Supplementary @fig-supp-agg5 shows the descriptive statistics at the group level
 
 ```{r}
 #| label: fig-supp-agg5
-#| fig-cap: Descriptive statistics for the stop-signal task in Experiment 5, by stop-signal delay (SSD) with a no-stop-signal baseline (aggregated data; N=20). Same conventions as in Supplementary Figure 2.
+#| fig-cap: Descriptive statistics for the stop-signal task in Experiment 5, by stop-signal delay (SSD) with go-trials (no stop-signal) as a baseline (aggregated data; N=20). Same conventions as in Supplementary Figure 2.
 #| fig-height: 4
 #| fig-width: 8
 #| echo: false
@@ -923,7 +949,6 @@ knitr::include_graphics(
   "../../exp6_stopsignal/figures/stopsignal_aggregated_N20_noSurv.png"
 )
 ```
-
 
 ## I.2. Match profile
 
@@ -960,7 +985,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 ## I.4. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
@@ -982,7 +1008,8 @@ tinytable::tt(
   notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive)."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
-  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE)
+  tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
 <!--
