@@ -85,7 +85,7 @@ deviations <- tibble(
   `Deviation type` = c(
     "Time-bin width", "Number of models",
     "Model structure and bin width",
-    "Number of models","Number of models","Number of models","Locating the key window","Additional analysis"
+    "Number of models","Number of models","Number of models","Locating the window","Additional analysis"
   ),
   `Preregistered plan` = c(
     "25 ms bins, analysis window 225\u2013600 ms (15 bins)",
@@ -180,7 +180,7 @@ knitr::include_graphics(
 
 Visual inspection of Supplementary @fig-supp-agg1a reveals the following five patterns.
 
-1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, −50, and −100 ms, and in bin 200 for SOA −200 ms. We added the grey shaded areas to indicate *spurious* outliers that are the result of experimental artifacts, flawed measurements, or uncontrolled variables [@rainaReproducibilityNormalDistributions2026]: bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
+1. The onset of the RT and accuracy distribution -- when hazard lifts off from zero and conditional accuracy differs from chance for non-neutral conditions -- is located in bin 250 for SOAs 0, −50, and −100 ms, and in bin 200 for SOA −200 ms. We added the gray shaded areas to indicate *spurious* outliers that are the result of experimental artifacts, flawed measurements, or uncontrolled variables [@rainaReproducibilityNormalDistributions2026]: bins in which very few responses occur, leading to hazard estimates that are practically zero, *and* conditional accuracy estimates that are close to .5 or show no systematic pattern (within and across SOAs).
 
 2. Regarding RQ1 on time-locking, the onset of the Stroop conflict effect (congruent hazard > incongruent hazard) shifts closer to time point zero with increasing pre-exposure duration of the word. For word pre-exposure durations of 0, 50, 100, and 200 ms, the first bin at which the Stroop effect is visually apparent is bin 400, 350, 300, and 300, respectively. Although the Stroop effect in bin 400 for SOA 0 ms is rather small here, Experiment 1B (SOA 0 ms, 2000 ms deadline) shows a posterior probability of a positive Stroop effect of .89 in bin 400, and an effect that meets our preregistered criterion from bin 450 onward. The shift in the onset of the Stroop effect plateaus between SOA −100 ms and SOA −200 ms. Note that the possibility of observing this plateau was preregistered.
 
