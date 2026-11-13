@@ -169,7 +169,7 @@ When an overt response does occur between 350 and 400 ms, then it is estimated t
 
 ```{r}
 #| label: fig-supp-agg1a
-#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A, by word-color congruency and SOA (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The sample-based hazard (top) and conditional accuracy (bottom) probability estimates are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion. Grey shaded areas indicate spurious outliers.
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1A, by word-color congruency and SOA (aggregated data; N=20). Negative SOAs indicate that the word was pre-exposed in a neutral color for that duration. The sample-based hazard (top) and conditional accuracy (bottom) probability estimates are plotted at the upper bound of each time bin (width = 50 ms). Conditional accuracy for bin t is undefined when h(t) = 0. Error bars represent +/- 1 SE for the respective proportion. Gray shaded areas indicate spurious outliers.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
