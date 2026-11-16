@@ -4,6 +4,7 @@
 .Ruserdata
 .DS_Store
 
+old_version/
 
 exp1_stroop_soa/wrangle_exp1_files/
 exp1_stroop_soa/models/model_stroop_soa_full.rds

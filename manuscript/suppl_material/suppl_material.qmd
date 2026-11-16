@@ -73,19 +73,18 @@ source("../text_helpers_all.R")
 
 deviations <- tibble(
   Experiment = c(
-    "1A (Stroop SOA)",
-    "1A (Stroop SOA)",
-    "1B (Stroop deadline)",
-    "1B (Stroop deadline)",
-    "1C (Stroop SOA2)",
+    "1A (Stroop-soa1)",
+    "1A (Stroop-soa1)",
+    "1B (Stroop-deadline)",
+    "1B (Stroop-deadline)",
+    "1C (Stroop-soa2)",
     "4 (Flanker)",
-    "All time-locking experiments (1A, 1C, 2–5)",
     "All time-locking experiments (1A, 1C, 2–5)"
   ),
   `Deviation type` = c(
     "Time-bin width", "Number of models",
     "Model structure and bin width",
-    "Number of models","Number of models","Number of models","Locating the window","Additional analysis"
+    "Number of models","Number of models","Number of models","Locating the window"
   ),
   `Preregistered plan` = c(
     "25 ms bins, analysis window 225\u2013600 ms (15 bins)",
@@ -94,8 +93,7 @@ deviations <- tibble(
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
-    "Onset bin for SOA 0 ms (x) = earliest bin where the SOA 0 effect meets the 90% criterion",
-    "Not preregistered"
+    "Onset bin for SOA 0 ms (x) = earliest bin where the SOA 0 effect meets the 90% criterion"
   ),
   `Actual analysis` = c(
     "50 ms bins, bins 4\u201310 (200\u2013500 ms)",
@@ -104,8 +102,7 @@ deviations <- tibble(
     "No conditional accuracy model was fitted",
     "No conditional accuracy model was fitted",
      "No conditional accuracy model was fitted",
-    "x located by visual comparison with Figure 1A",
-    "Match profiles (localization and discrimination)"
+    "x located by visual comparison with Figure 1A"
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
@@ -114,14 +111,13 @@ deviations <- tibble(
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions",
-    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5, where results are also reported at the preregistered position and lead to the same conclusion",
-    "Quantitative check of the visually selected window and comparison between the predicted and alternative patterns"
+    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5"
   )
 )
 
 deviations |>
   tinytable::tt(
-    notes = "Note. Apart from the two rows applying to all time-locking experiments, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
+    notes = "Note. Apart from the row applying to all time-locking experiments, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
     width = c(0.11, 0.10, 0.25, 0.26, 0.28)   # sums to ~1 = \linewidth
   ) |>
   tinytable::style_tt(fontsize = 0.75) |>
@@ -190,23 +186,7 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 
 5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA −50 ms, which intensifies for the −100 and −200 ms SOAs. This is possibly due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].
 
-## C.2. Match profile
-
-```{r}
-#| label: fig-supp-match1a
-#| fig-cap: "Match profile for Experiment 1A, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0152. The vertical line marks the window selected by visual inspection. Only four positions are admissible given the modeled bins (200–500 ms)."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp1_stroop_soa/figures/match_profile_exp1a.png"
-)
-```
-
-Contrast numbers refer to Table 3 of the main text. At the visually selected window position (400 ms), the localization profile score across all eight critical contrasts was `r mp_score("1A", 400)`. It was `r mp_score("1A", 450)` at 450 ms, `r mp_score("1A", 350)` at 350 ms and `r mp_score("1A", 500)` at 500 ms. At the selected position, the discrimination profile score was `r mp_score("1A", 400, "score_A_discr")` for time-locking to word onset (A) and `r mp_score("1A", 400, "score_B_discr")` for time-locking to color onset (B). At 450 ms, the adjacent position with a similar localization score, the discrimination profile scores were `r mp_score("1A", 450, "score_A_discr")` and `r mp_score("1A", 450, "score_B_discr")`. Only at 350 ms, where the localization score was low, was time-locking to color onset favored (`r mp_score("1A", 350, "score_A_discr")` vs `r mp_score("1A", 350, "score_B_discr")`).
-
-## C.3. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
+## C.2. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
 
 Supplementary @tbl-contrasts1-exp1a-supp shows the numeric values of the delta-hazard estimates, 90% credible intervals, interval width, and posterior probability of a positive effect, per time bin and SOA. 
 
@@ -231,7 +211,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.4. Stroop facilitation effect per SOA: Inferential statistics for first-level contrasts
+## C.3. Stroop facilitation effect per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-facilitation
@@ -253,7 +233,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.5. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
+## C.4. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-interference
@@ -275,7 +255,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.6. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
+## C.5. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp
@@ -298,7 +278,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.7. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
+## C.6. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-facilitation
@@ -321,7 +301,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.8. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
+## C.7. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-interference
@@ -431,7 +411,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp
-#| tbl-cap: Full deadline-pair contrasts for the Stroop effect (congruent minus incongruent).
+#| tbl-cap: Full deadline-difference contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
@@ -455,7 +435,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-facilitation
-#| tbl-cap: Full deadline-pair contrasts for the facilitation effect (congruent minus neutral).
+#| tbl-cap: Full deadline-difference contrasts for the facilitation effect (congruent minus neutral).
 #| echo: false
 
 tinytable::tt(
@@ -479,7 +459,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-interference
-#| tbl-cap: Full deadline-pair contrasts for the interference effect (incongruent minus neutral).
+#| tbl-cap: Full deadline-difference contrasts for the interference effect (incongruent minus neutral).
 #| echo: false
 
 tinytable::tt(
@@ -516,23 +496,7 @@ knitr::include_graphics(
 )
 ```
 
-## E.2. Match profile
-
-```{r}
-#| label: fig-supp-match1c
-#| fig-cap: "Match profile for Experiment 1C, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to word onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.00922. The vertical line marks the window selected by visual inspection (367 ms). Only five positions are admissible given the modeled bins (233–500 ms); the selected window is the earliest of these, so the profile cannot show whether an earlier window position would fit better."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp5_stroop_soa2/figures/match_profile_exp1c.png"
-)
-```
-
-Contrast numbers refer to Table 4 of the main text. The localization profile was relatively flat: the match score across all eleven critical contrasts was `r mp_score("1C", 367)` at the visually selected position (367 ms), `r mp_score("1C", 400)` at 400 ms, `r mp_score("1C", 433)` at 433 ms, `r mp_score("1C", 467)` at 467 ms and `r mp_score("1C", 500)` at 500 ms. Its maximum thus lay at 467 ms rather than at the selected position, but the differences between positions were small. At the selected position, the discrimination profile score was `r mp_score("1C", 367, "score_A_discr")` for time-locking to word onset (A) and `r mp_score("1C", 367, "score_B_discr")` for time-locking to color onset (B). The discriminating contrasts with a positive estimate were about as large as δ (`r range_1c_discr`). At the later positions (400–500 ms), the discrimination profile scores for A were higher (range `r mp_range("1C", 367, "score_A_discr")`), with the highest score at 467 ms, where the localization profile also peaked. Because this position was not selected in advance and the localization profile was flat, we do not interpret this further. Of the non-discriminating contrasts, the Stroop effect was absent in the bin preceding the predicted onset for SOA −100 ms (contrast 8) and SOA −67 ms (contrast 9). In contrast to perfect time-locking to irrelevant-feature appearance, however, it tended to be present already in the bin preceding the predicted onset for SOA −33 ms (contrast 10). For SOA 0 ms, the effect was equally small in the bin preceding the predicted onset (contrast 11) and in the predicted onset bin itself (contrast 4), so its onset is not clearly located.
-
-## E.3. Stroop effects per SOA: Inferential statistics for first-level contrasts
+## E.2. Stroop effects per SOA: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
@@ -558,11 +522,11 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## E.4. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
+## E.3. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
-#| tbl-cap: Full SOA-pair contrasts for the Stroop effect (congruent minus incongruent).
+#| tbl-cap: Full SOA-difference contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
@@ -601,24 +565,7 @@ knitr::include_graphics(
 )
 ```
 
-
-## F.2. Match profile (positive SOAs)
-
-```{r}
-#| label: fig-supp-match2
-#| fig-cap: "Match profile for Experiment 2 (SOAs 0, 50 and 100 ms), for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to cue onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to arrow onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0131. The vertical line marks the window selected by visual inspection (350 ms)."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp3_stroop_spatial/figures/match_profile_exp3.png"
-)
-```
-
-Contrast numbers refer to Table 5 of the main text. The localization profile score across all eight critical contrasts was highest at 300 ms (`r mp_score("2", 300)`), followed by 250 ms (`r mp_score("2", 250)`) and 400 ms (`r mp_score("2", 400)`), and was `r mp_score("2", 350)` at the visually selected position (350 ms). Because the localization profile scores only the match with the preregistered pattern (A, time-locking to cue onset), it cannot locate the window that best matches the alternative pattern (B, time-locking to arrow onset). At the selected position, the discrimination profile score was `r mp_score("2", 350, "score_A_discr")` for A and `r mp_score("2", 350, "score_B_discr")` for B. At 300 ms, B was also favored, but less clearly (`r mp_score("2", 300, "score_A_discr")` vs `r mp_score("2", 300, "score_B_discr")`). At the other positions, the scores were close to 0.50 (`r mp_range("2", c(300, 350), "score_A_discr")` for A). Of the non-discriminating contrasts, the spatial Stroop effect was absent for SOA 0 ms in bin 300 (contrast 6). The effects in the predicted onset bins were small and uncertain (contrasts 1–3), and for SOA 100 ms the effect in bin 450 was close to zero (contrast 3), probably because by then the spatial Stroop effect was already declining towards the negative conflict effect observed in later bins for all three SOAs.
-
-## F.3. Full per-SOA inferential statistics
+## F.2. Full per-SOA inferential statistics
 
 For the hazard model. 
 
@@ -664,13 +611,13 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## F.4. Full second-level (SOA-pair) contrasts
+## F.3. Full second-level (SOA-difference) contrasts
 
 For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts.
+#| tbl-cap: Full model-based SOA-difference hazard contrasts.
 #| echo: false
 
 tinytable::tt(
@@ -693,7 +640,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp2-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts.
+#| tbl-cap: Full model-based SOA-difference conditional accuracy contrasts.
 #| echo: false
 
 tinytable::tt(
@@ -730,23 +677,7 @@ The conditional accuracy functions for both SOAs show a transition from a PCE to
 knitr::include_graphics("../../exp4_simon/figures/simon_aggregated_N20_noSurv.png")
 ```
 
-## G.2. Match profile (positive SOAs)
-
-```{r}
-#| label: fig-supp-match3
-#| fig-cap: "Match profile for Experiment 3 (SOAs 0, 50 and 100 ms), for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eight critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to cue onset (A). (Right) Discrimination: mean posterior probability that the four discriminating contrasts match the pattern expected under A or under time-locking to color onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0335. The vertical line marks the window selected by visual inspection (300 ms)."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp4_simon/figures/match_profile_exp4.png"
-)
-```
-
-Contrast numbers refer to Table 6 of the main text. The localization profile score across all eight critical contrasts was highest at the visually selected position (300 ms; `r mp_score("3", 300)`), followed by 400 ms (`r mp_score("3", 400)`), and was lower at all other positions (`r mp_range("3", c(300, 400))`). At the selected position, the discrimination profile score was `r mp_score("3", 300, "score_A_discr")` for time-locking to cue onset (A) and `r mp_score("3", 300, "score_B_discr")` for time-locking to color onset (B). At 400 ms, A was also favored (`r mp_score("3", 400, "score_A_discr")` vs `r mp_score("3", 400, "score_B_discr")`). At the positions with low localization scores, the discrimination profile alternated between the two possibilities (e.g., `r mp_score("3", 350, "score_A_discr")` vs `r mp_score("3", 350, "score_B_discr")` at 350 ms). At the selected window, the discrimination rests mainly on the near-zero effects in the bins preceding the predicted onsets (contrasts 7 and 8); the two SOA-difference contrasts had the predicted sign but were smaller than δ. Of the non-discriminating contrasts, the Simon effect was absent for SOA 0 ms in bin 250 (contrast 6). In the predicted onset bins, the Simon effect was present for SOA 100 ms (contrast 3), the only critical contrast that met our preregistered criterion, and tended to be present for SOA 50 ms (contrast 2) and SOA 0 ms (contrast 1).
-
-## G.3. Full per-SOA inferential statistics
+## G.2. Full per-SOA inferential statistics
 
 For the hazard model.
 
@@ -793,13 +724,13 @@ tinytable::tt(
 ```
 
 
-## G.4. Full second-level (SOA-pair) contrasts
+## G.3. Full second-level (SOA-difference) contrasts
 
 For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair hazard contrasts.
+#| tbl-cap: Full model-based SOA-difference hazard contrasts.
 #| echo: false
 
 tinytable::tt(
@@ -823,7 +754,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp3-supp
-#| tbl-cap: Full model-based SOA-pair conditional accuracy contrasts.
+#| tbl-cap: Full model-based SOA-difference conditional accuracy contrasts.
 #| echo: false
 
 tinytable::tt(
@@ -872,23 +803,7 @@ knitr::include_graphics(
 )
 ```
 
-## H.3. Match profile
-
-```{r}
-#| label: fig-supp-match4
-#| fig-cap: "Match profile for Experiment 4, for each admissible position of the onset bin for SOA 0 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to flanker onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to target onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0418. The vertical line marks the window selected by visual inspection (300 ms)."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp7_flanker/figures/match_profile_exp7.png"
-)
-```
-
-Contrast numbers refer to Table 7 of the main text. The localization profile score across all eleven critical contrasts was `r mp_score("4", 300)` at the visually selected position (300 ms) and highest at 333 ms (`r mp_score("4", 333)`), the preregistered position, and was lower at all other positions (`r mp_range("4", c(300, 333))`). At the selected position, the discrimination profile score was `r mp_score("4", 300, "score_A_discr")` for time-locking to flanker onset (A) and `r mp_score("4", 300, "score_B_discr")` for time-locking to target onset (B). At 333 ms, A was also favored (`r mp_score("4", 333, "score_A_discr")` vs `r mp_score("4", 333, "score_B_discr")`). At later positions with lower localization scores, B was favored (e.g., `r mp_score("4", 433, "score_A_discr")` vs `r mp_score("4", 433, "score_B_discr")` at 433 ms). These windows fall into bins where the flanker effect is already present for the longer SOAs, and where the effect for the shorter SOAs has already peaked and declines, so that the SOA-difference contrasts become negative. Because a contrast expected to be zero counted as a match whenever it did not exceed δ, these negative differences count in favor of B, although they are expected when the flanker-effect functions are shifted in time. The later window positions are therefore not informative about time-locking. Of the non-discriminating contrasts, the flanker effect was absent for SOA 0 ms in bin 267 (contrast 8). In the predicted onset bins, it tended to be present for SOA 0 ms (contrast 1) and SOA 33 ms (contrast 2), but was small for SOA 67 ms (contrast 3) and SOA 100 ms (contrast 4).
-
-## H.4. Flanker effect per SOA
+## H.3. Flanker effect per SOA
 
 ```{r}
 #| label: tbl-flanker-exp4-supp
@@ -910,11 +825,11 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## H.5. Comparing flanker effects across SOAs
+## H.4. Comparing flanker effects across SOAs
 
 ```{r}
 #| label: tbl-flanker2-exp4-supp
-#| tbl-cap: Full model-based SOA-pair flanker contrasts.
+#| tbl-cap: Full model-based SOA-difference flanker contrasts.
 #| echo: false
 
 tinytable::tt(
@@ -937,7 +852,7 @@ tinytable::tt(
 
 ## I.1. Descriptive statistics
 
-Supplementary @fig-supp-agg5 shows the descriptive statistics at the group level. Note there is only one independent variable here. The four SSD conditions produce visibly earlier-peaking but lower hazard functions than the no-stop-signal condition, which instead peaks later and remains substantially elevated through bin 600 ms; each SSD condition's hazard collapses toward zero at progressively later bins as SSD increases, reflecting that only the fastest, failed-inhibition responses drive hazard on stop-signal trials, and consistent with progressively later suppression onset for longer SSDs.
+Supplementary @fig-supp-agg5 shows the descriptive statistics at the group level. Note there is only one independent variable here. The four SSD conditions produce visibly earlier-peaking but lower hazard functions than the go-trials (no stop-signal), which instead peak later and remain substantially elevated through bin 600 ms; each SSD condition's hazard collapses toward zero at progressively later bins as SSD increases, reflecting that only the fastest, failed-inhibition responses drive hazard on stop-signal trials, and consistent with progressively later suppression onset for longer SSDs.
 
 ```{r}
 #| label: fig-supp-agg5
@@ -950,28 +865,11 @@ knitr::include_graphics(
 )
 ```
 
-## I.2. Match profile
-
-```{r}
-#| label: fig-supp-match5
-#| fig-cap: "Match profile for Experiment 5, for each admissible position of the onset bin for SSD 100 ms. (Left) Localization: mean, across the eleven critical contrasts, of the posterior probability that each matches the pattern expected under time-locking to stop-signal onset (A). (Right) Discrimination: mean posterior probability that the six discriminating contrasts match the pattern expected under A or under time-locking to go-signal (arrow) onset (B); the two scores sum to one. Matching was defined relative to δ = 0.0262. The vertical line marks the window selected by visual inspection (300 ms)."
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics(
-  "../../exp6_stopsignal/figures/match_profile_exp6.png"
-)
-```
-
-Contrast numbers refer to Table 8 of the main text. The localization profile score across all eleven critical contrasts was `r mp_score("5", 300)` at the visually selected position (300 ms) and highest at 333 ms (`r mp_score("5", 333)`), the preregistered position, and was lower at all other positions (`r mp_range("5", c(300, 333))`). At the selected position, the discrimination profile score was `r mp_score("5", 300, "score_A_discr")` for time-locking to stop-signal onset (A) and `r mp_score("5", 300, "score_B_discr")` for time-locking to go-signal onset (B). At 333 ms, A was also favored (`r mp_score("5", 333, "score_A_discr")` vs `r mp_score("5", 333, "score_B_discr")`). At later positions with lower localization scores, B was favored (e.g., `r mp_score("5", 433, "score_A_discr")` vs `r mp_score("5", 433, "score_B_discr")` at 433 ms), because these windows fall into the bins where the suppression effect is already present, and of similar size, for all SSDs. Of the non-discriminating contrasts, the suppression effect was absent for SSD 100 ms in bin 267 (contrast 8). In the predicted onset bins, the suppression effect was present for SSD 200 ms (contrast 4), the only critical contrast that met our preregistered criterion, and tended to be present for SSD 133 ms (contrast 2) and SSD 167 ms (contrast 3). For SSD 100 ms, the effect was still small in its predicted onset bin (contrast 1).
-
-
-## I.3. Suppression effect per SSD: Inferential statistics for first-level contrasts
+## I.2. Suppression effect per SSD: Inferential statistics for first-level contrasts
 
 ```{r}
 #| label: tbl-ss-exp5-supp
-#| tbl-cap: Full model-based suppression-effect estimates (no stop-signal minus stop-signal hazard) per SSD and time bin.
+#| tbl-cap: Full model-based suppression-effect estimates (go-trials minus stop-signal trials) per SSD and time bin.
 #| echo: false
 
 tinytable::tt(
@@ -982,18 +880,18 @@ tinytable::tt(
            Lower = lower, Upper = upper, `CI width` = ci_width,
            `p(positive)` = p_positive) %>%
      mutate(across(c(Estimate, Lower, Upper), ~ round(.x, 3) + 0)),
-  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive). Positive values indicate reduced hazard on stop-signal trials relative to no-stop-signal trials."
+  notes = "Note. Median point estimates with 90% quantile (credible) intervals (Lower, Upper), interval width, and posterior probability of a positive effect, p(positive). Positive values indicate reduced hazard on stop-signal trials relative to go-trials."
 ) |> 
   tinytable::format_tt(j = c("Estimate", "Lower", "Upper", "CI width"), digits = 3, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## I.4. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
+## I.3. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
-#| tbl-cap: Full model-based SSD-pair suppression contrasts.
+#| tbl-cap: Full model-based SSD-difference contrasts.
 #| echo: false
 
 tinytable::tt(
