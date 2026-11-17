@@ -1,0 +1,35 @@
+Codebook
+
+- Experiment: 3 (spatial Stroop) 
+- One row = one trial of one participant
+- N = 24 participants
+- Raw data; no exclusions applied 
+- Example data filename: Data_DUO_subj1_sess1_stroop_spatial.txt (~260 kB)
+
+| Column | Variable name      | Description                          | Type / units | Values                                    |
+|--------|--------------------|--------------------------------------|--------------|-------------------------------------------|
+| 1      | `pid`              | Participant ID (anonymised)          | integer      | 1–24                                      |
+| 2      | `ss`               | Session number within experiment     | integer      | 1                                         |
+| 3      | `rd`               | Randomization                        | integer      | constant that differs between subjects    |
+| 4      | `gen`              | Gender                               | integer      | 1=female, 2=male                          |
+| 5      | `age`              | Age                                  | integer      | minimum 21, maximum 49                    |
+| 6      | `hand`             | Handedness                           | integer      | 1=left, 2=right                           |
+| 7      | `glasses`          | Wearing glasses/lenses               | integer      | 1=no, 2=yes                               |
+| 8      | `practice`         | Practice block                       | integer      | 0=no, 1=yes                               |
+| 9      | `bl`               | Block number within experiment       | integer      | 1-56                                      |
+| 10     | `tr`               | Trial number within block            | integer      | 1-40                                      |
+| 11     | `target`           | Relevant feature value               | integer      | 1=left, 2=right                           |
+| 12     | `location`         | Irrelevant feature value             | integer      | 1=left, 2=right                           |
+| 13     | `soa`              | Stimulus-onset asynchrony            | integer      | 1=0ms, 2=50ms, 3=100ms, 4=-150ms, 5=-250ms|
+| 14     | `fixationduration` | duration fixation screen             | double       | time in seconds                           |
+| 15     | `c1duration`       | duration c1 screen                   | double       | time in seconds                           |
+| 16     | `c2duration`       | duration c2 screen                   | double       | time in seconds                           |
+| 17     | `c3duration`       | duration c3 screen                   | double       | time in seconds                           |
+| 18     | `c4duration`       | duration c4 screen                   | double       | time in seconds                           |
+| 19     | `targetduration`   | duration target screen               | double       | time in seconds                           |
+| 20     | `c5duration`       | duration c5 screen                   | double       | time in seconds                           |
+| 21     | `c6duration`       | duration c6 screen                   | double       | time in seconds                           |
+| 22     | `fix2duration`     | Duration second fixation             | double       | time in seconds                           |
+| 23     | `rt`               | Response time from target onset      | double       | time in seconds                           |
+| 24     | `resp`             | Emitted response                     | integer      | 1=left, 2=right, 0=no response            |
+| 25     | `respac`           | Response accuracy                    | integer      | 0=error, 1=correct, 10=no response        |

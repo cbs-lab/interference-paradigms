@@ -1,0 +1,38 @@
+Codebook
+
+- Experiment: 7 (Flanker)
+- One row = one trial of one participant
+- N = 10 participants
+- 2 sessions each
+- Raw data; no exclusions applied 
+- Example data filename: WP2_2_1e_flanker_task_subj1_session1.txt (~180 kB)
+
+| Column | Variable name      | Description                          | Type / units | Values                                  |
+|--------|--------------------|--------------------------------------|--------------|-----------------------------------------|
+| 1      | `pid`              | Participant ID (anonymised)          | integer      | 5-14                                    |
+| 2      | `ss`               | Session number within experiment     | integer      | 1-2                                       |
+| 3      | `rd`               | Randomization                        | integer      | constant that differs between subjects  |
+| 4      | `gen`              | Gender                               | integer      | 1=female, 2=male                        |
+| 5      | `age`              | Age                                  | integer      | minimum 20, maximum 43                  |
+| 6      | `hand`             | Handedness                           | integer      | 1=left, 2=right                         |
+| 7      | `glasses`          | Wearing glasses/lenses               | integer      | 1=no, 2=yes                             |
+| 8      | `practice`         | Practice block                       | integer      | 0=no, 1=yes                             |
+| 9      | `bl`               | Block number within experiment       | integer      | 1-41                                    |
+| 10     | `tr`               | Trial number within block            | integer      | 1-48                                    |
+| 11     | `target`           | Relevant feature value               | integer      | 1=left, 2=right                         |
+| 12     | `flanker`          | Irrelevant feature value             | integer      | 1=left, 2=right                         |
+| 13     | `soa`              | Stimulus-onset asynchrony            | integer      | 1=0ms, 2=33ms, 3=67ms, 4=100ms          |
+| 14     | `fixationduration` | duration fixation screen             | double       | time in seconds                         |
+| 15     | `blankduration`    | duration blank screen                | double       | time in seconds                         |
+| 16     | `targetdur`        | duration target screen               | double       | time in seconds                         |
+| 17     | `c1dur`            | Duration c1 screen                   | double       | time in seconds                         |
+| 18     | `c2dur`            | Duration c2 screen                   | double       | time in seconds                         |
+| 19     | `c3dur`            | Duration c3 screen                   | double       | time in seconds                         |
+| 20     | `soa33`            | Measured SOA for soa=33ms            | double       | time in seconds                         |
+| 21     | `soa67`            | Measured SOA for soa=67ms            | double       | time in seconds                         |
+| 22     | `soa100`           | Measured SOA for soa=100ms           | double       | time in seconds                         |
+| 23     | `deadline`         | Measured deadline                    | double       | time in seconds                         |
+| 24     | `follow`           | Measured trial duration              | double       | time in seconds                         |
+| 25     | `rt`               | Response time from target onset      | double       | time in seconds                         |
+| 26     | `resp`             | Emitted response                     | integer      | 1=left, 2=right, 0=no response          |
+| 27     | `respac`           | Response accuracy                    | integer      | 0=error, 1=correct, 10=no response      |

@@ -1,0 +1,43 @@
+Codebook
+
+- Experiment: 6 (stop-signal)
+- One row = one trial of one participant
+- N = 20 participants
+- Raw data; no exclusions applied 
+- Example data filename: WP_2_1f_subj1_session1_stopsignal.txt (~380 kB)
+
+| Column | Variable name      | Description                          | Type / units | Values                                  |
+|--------|--------------------|--------------------------------------|--------------|-----------------------------------------|
+| 1      | `pid`              | Participant ID (anonymised)          | integer      | 4–23                                    |
+| 2      | `ss`               | Session number within experiment     | integer      | 1                                       |
+| 3      | `rd`               | Randomization                        | integer      | constant that differs between subjects  |
+| 4      | `gen`              | Gender                               | integer      | 1=female, 2=male                        |
+| 5      | `age`              | Age                                  | integer      | minimum 20, maximum 43                  |
+| 6      | `hand`             | Handedness                           | integer      | 1=left, 2=right                         |
+| 7      | `glasses`          | Wearing glasses/lenses               | integer      | 1=no, 2=yes                             |
+| 8      | `practice`         | Practice block                       | integer      | 0=no, 1=yes                             |
+| 9      | `bl`               | Block number within experiment       | integer      | 1-52                                    |
+| 10     | `tr`               | Trial number within block            | integer      | 1-40                                    |
+| 11     | `go`               | Relevant feature value               | integer      | 1=left, 2=right                         |
+| 12     | `stopsignal`       | Irrelevant feature value present     | integer      | 1=no, 2=yes                             |
+| 13     | `soa`              | Stimulus-onset asynchrony or SSD     | integer      | 1=100ms, 2=133ms, 3=167ms, 4=200ms      |
+| 14     | `fixationduration` | duration fixation screen             | double       | time in seconds                         |
+| 15     | `blankduration`    | duration blank screen                | double       | time in seconds                         |
+| 16     | `goduration`       | duration target screen.              | double       | time in seconds                         |
+| 17     | `c1duration`       | duration c1 screen                   | double       | time in seconds                         |
+| 18     | `c2duration`       | duration c2 screen                   | double       | time in seconds                         |
+| 19     | `c3duration`       | duration c3 screen                   | double       | time in seconds                         |
+| 20     | `c4duration`       | duration c4 screen                   | double       | time in seconds                         |
+| 21     | `c5duration`       | duration c5 screen                   | double       | time in seconds                         |
+| 22     | `c6duration`       | duration c6 screen                   | double       | time in seconds                         |
+| 23     | `c7duration`       | duration c7 screen                   | double       | time in seconds                         |
+| 24     | `bl2duration`      | Duration second blank screen         | double       | time in seconds                         |
+| 25     | `soa100`           | Measured SOA for SSD=100ms           | double       | time in seconds                         |
+| 26     | `soa133`           | Measured SOA for SSD=100ms           | double       | time in seconds                         |
+| 27     | `soa167`           | Measured SOA for SSD=100ms           | double       | time in seconds                         |
+| 28     | `soa200`           | Measured SOA for SSD=100ms           | double       | time in seconds                         |
+| 29     | `deadline`         | Measured deadline                    | double       | time in seconds                         |
+| 30     | `trialduration`    | Measured trial duration              | double       | time in seconds                         |
+| 31     | `rt`               | Response time from target onset      | double       | time in seconds                         |
+| 32     | `resp`             | Emitted response                     | integer      | 1=left, 2=right, 0=no response          |
+| 33     | `respac`           | Response accuracy                    | integer      | 0=error, 1=correct, 10=no response      |

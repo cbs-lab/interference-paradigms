@@ -37,7 +37,6 @@ keywords: [conflict, interference, event history analysis, hazard function, resp
 bibliography: references.bib
 csl: apa.csl
 authornote: |
-  Ethical approval was obtained from the ETH Zürich Ethics Commission (Project 24 ETHICS-293).
   Words: Introduction [sec-intro]{.wordcount}; Methods [sec-methods]{.wordcount};
   Results [sec-results]{.wordcount}; General Discussion [sec-gd]{.wordcount}.
   References: [n-refs]{.wordcount} ([ref-words]{.wordcount} words).
@@ -259,7 +258,7 @@ We report how we determined our sample size, all data exclusions (if any), all m
 
 ## Preregistration and Open Science
 
-All studies reported in this paper were preregistered prior to data collection. Preregistration documents, fitted models, raw data, and analysis code are publicly available as detailed in @tbl-resources. Each experiment was preregistered via OSF. Supplementary Table 1 summarizes all deviations from each preregistered analysis plan, along with justifications; analyses not listed there follow the preregistered plan as specified. Brief in-text pointers to this Supplementary Table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.
+All reported studies and analyses were preregistered prior to data collection unless otherwise specified. Preregistration documents, fitted models, raw data, and analysis code are publicly available as detailed in @tbl-resources. Each experiment was preregistered via OSF. Supplementary Table 1 summarizes all deviations from each preregistered analysis plan, along with justifications; analyses not listed there follow the preregistered plan as specified. Brief in-text pointers to Supplementary Table 1 are given in the Results where a deviation is directly relevant to interpreting a specific reported value.
 
 ```{r}
 #| label: tbl-resources
@@ -337,7 +336,7 @@ The primary dependent measures were response time and accuracy.
 
 ### Procedure
 
-The experiments were performed in a dimly lit room. Information on gender, age, handedness, and vision correction was collected. Most participants were tested individually in one session of 90 minutes. After signing the informed consent, participants received written instructions and performed one or two practice blocks (see below). After each block of trials, a summary of their performance in the last block appeared (percentage of correct responses, number of errors, mean correct response time), and before each block participants were required to press a button to start the next block of trials. Participants were required to keep their index fingers resting on the buttons during each block of trials. Participants were instructed to respond as quickly and accurately as possible, and to fixate the fixation dot when present.
+The experiments were performed in a dimly lit room. Information on gender, age, handedness, and vision correction was collected. Most participants were tested individually in one session of 90 minutes. After obtaining informed consent, participants received written instructions and performed one or two practice blocks (see below). After each block of trials, a summary of their performance in the last block appeared (percentage of correct responses, number of errors, mean correct response time), and before each block participants were required to press a button to start the next block of trials. Participants were required to keep their index fingers resting on the buttons during each block of trials. Participants were instructed to respond as quickly and accurately as possible, and to fixate the fixation dot when present.
 
 ### Statistical Analysis
 
@@ -1133,24 +1132,58 @@ Third, once the behavioral profile of an effect is established, it can guide a t
 Fourth, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. 
 Finally, more research on task sets and their "dimensional overlap" with irrelevant features is needed to explain why irrelevant features activate responses at all [@kayTasksTheirRole2023; @kieselControlInterferenceTask2010; @murStimulusEffectsDwarf2025; @besnerStroopEffectMyth1997].
 
-# Disclosures
 
-## Data and code availability
+\newpage
 
-Raw data and analysis scripts are available at
+# Disclosures and Open Practices
+
+## Data, code, and materials. 
+
+Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://doi.org/10.xxxx/xxxxx [@panis2026archive].
 https://github.com/cbs-lab/interference-paradigms. 
 
-## Author contributions
+## Preregistration.
+
+All experiments and analyses were preregistered at OSF (see Table 2). Deviations from preregistration plans are reported in Supplementary Table 1.
+
+## Ethics.
+
+All experiments were approved by the ETH Zürich Ethics Commission (Project 24 ETHICS-293). All participants gave informed consent.
+
+## Conflicts of interest.
+
+The authors declare that they comply with the PCI rule of having no financial conflicts of interest in relation to the content of the article, and have no non-financial conflicts of interest. 
+
+## Funding.
+
+This research received no specific funding.
+
+## Use of AI tools.
+
+Claude AI (Opus 5.5) was used for language editing. All output was checked by the authors, who take full responsibility for the content.
+
+
+## Author contributions.
 
 We follow the CRediT taxonomy (<https://credit.niso.org/>).
 S. Panis: Conceptualization, Methodology, Data Curation, Software, Investigation, Visualization, Formal Analysis, Writing – original draft. 
 R. Ramsey: Conceptualization, Methodology, Software, Visualization, Formal Analysis, Supervision, Resources, Writing – review & editing.
 
-## Competing interests
-
-The authors declare that they have no conflict of interest.
+\newpage
 
 # References
+
+::: {#refs}
+:::
+
+\newpage
+
+# Appendix: PCI Psychology TOP Checklist and Disclosures {.appendix}
+
+
+
+
+
 
 
 

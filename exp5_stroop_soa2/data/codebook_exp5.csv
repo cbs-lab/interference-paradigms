@@ -1,0 +1,31 @@
+Codebook
+
+- Experiment: 5 (Stroop-soa2)
+- One row = one trial of one participant
+- N = 20 participants
+- Raw data; no exclusions applied 
+- Example data filename: WP2_1_data_Stroop_SOA_take2_subj1_sess1.txt (~180 kB)
+
+| Column | Variable name      | Description                          | Type / units | Values                                  |
+|--------|--------------------|--------------------------------------|--------------|-----------------------------------------|
+| 1      | `pid`              | Participant ID (anonymised)          | integer      | 1–20                                    |
+| 2      | `ss`               | Session number within experiment     | integer      | 1                                       |
+| 3      | `rd`               | Randomization                        | integer      | constant that differs between subjects  |
+| 4      | `gen`              | Gender                               | integer      | 1=female, 2=male                        |
+| 5      | `age`              | Age                                  | integer      | minimum 20, maximum 43                  |
+| 6      | `hand`             | Handedness                           | integer      | 1=left, 2=right                         |
+| 7      | `glasses`          | Wearing glasses/lenses               | integer      | 1=no, 2=yes                             |
+| 8      | `practice`         | Practice block                       | integer      | 0=no, 1=yes                             |
+| 9      | `bl`               | Block number within experiment       | integer      | 1-51                                    |
+| 10     | `tr`               | Trial number within block            | integer      | 1-48                                    |
+| 11     | `word`             | Irrelevant feature value             | integer      | 1=GREEN, 2=RED, 3=XXXX                  |
+| 12     | `color`            | Relevant feature value               | integer      | 1=green, 2=red                          |
+| 13     | `soa`              | Stimulus-onset asynchrony            | integer      | 1=0ms, 2=-33ms, 3=-67ms, 4=-100ms      |
+| 14     | `fixationduration` | duration fixation screen             | double       | time in seconds                         |
+| 15     | `blankduration`    | duration blank screen                | double       | time in seconds                         |
+| 16     | `wordduration`     | word pre-exposure duration           | double       | time in seconds                         |
+| 17     | `targetduration`   | Duration Stroop stimulus             | double       | time in seconds                         |
+| 18     | `rt`               | Response time from target onset      | double       | time in seconds                         |
+| 19     | `resp`             | Emitted response                     | integer      | 1=left, 2=right, 0=no response          |
+| 20     | `respac`           | Response accuracy                    | integer      | 0=error, 1=correct, 10=no response      |
+
