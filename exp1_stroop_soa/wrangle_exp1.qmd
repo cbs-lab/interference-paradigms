@@ -1133,7 +1133,7 @@ ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png",
 ```
 
 
-# Combine delta and delta-hazard plots in 1 Figure.
+## Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r fig-paper, eval=F}
 # combine 2 plots
@@ -1142,16 +1142,6 @@ ggsave("exp1_stroop_soa/figures/delta_hazard_stroop_50ms.png",
   theme(legend.position = "bottom")
 ```
 
-
---
-Combine delta and delta-hazard plots in 1 Figure using `facet_wrap()`,
-with each panel keeping all 4 SOA lines (as in the original single-panel
-plots), matching the rotated x-axis-label format of the aggregated figure.
-
-Stack the two data frames into one long format with a `measure` column to
-facet on. Convert the delta-hazard `bin` index to milliseconds so both
-panels share a common "time (ms)" x-axis unit (facet scales are left free
-since the two measures differ in both x-range and y-range/units).
 
 ```{r}
 #| label: delta-hazard-relabel
@@ -1247,14 +1237,7 @@ delta_plots_combined <- combined_delta_df %>%
   )
 
 delta_plots_combined
-
-
-
 ```
-
-
-
-
 
 ```{r save-fig-paper, eval=F}
 ggsave("exp1_stroop_soa/figures/delta_plots_combined.png",

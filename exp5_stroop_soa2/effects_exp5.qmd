@@ -37,6 +37,15 @@ theme_set(
 
 # 1. read in model object
 
+If stored locally, after downloading from OSF:
+
+```{r}
+#| label: read-model
+# Load a local model
+m1 <- readRDS("exp5_stroop_soa2/models/model_stroop_soa2_full.rds")
+```
+
+
 If stored on the OSF:
 
 ```{r}
@@ -49,136 +58,7 @@ if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp5_stroo
 }
 ```
 
-If stored locally:
-
-```{r}
-#| label: read-model
-# Load a local model
-m1 <- readRDS("exp5_stroop_soa2/models/model_stroop_soa2_full.rds")
-```
-
-# 2. look at the point and interval estimates for model m1
-
-using posterior_samples and tidybayes
-
-```{r}
-#| label: wrangle-posterior-samples
-
-post <- as_draws_df(m1) %>% #
-  select(-lp__) %>%
-  as_tibble()
-
-post_summary <- posterior_summary(m1, robust = TRUE)
-
-# all fixed effects
-post_qi_b <- post %>%
-  select(starts_with("b_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(post_qi_b)
-
-# varying effects - SD
-post_qi_sd <- post %>%
-  select(starts_with("sd_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(post_qi_sd)
-
-# individual item and SD variation
-# all individual pt variation
-vary_vals <- post %>%
-  select(starts_with("r_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(vary_vals)
-```
-
-# 3. fixed effects
-
-## Visualise fixed effects
-
-Using posterior_samples and tidybayes
-
-```{r}
-#| label: plot-fixed-effects
-
-## fixed effects of interest
-tidy_fixed <- post %>%
-  select(starts_with("b_")) %>% # select and rename in simpler labels
-  pivot_longer(everything()) %>% # move from wide to long
-  mutate(key = factor(name, levels = unique(name)))
-
-head(tidy_fixed)
-tail(tidy_fixed)
-
-
-p_tidy_fixed <- ggplot(tidy_fixed, aes(x = value, y = name, fill = name)) +
-  geom_vline(xintercept = 0, color = "grey", alpha = 5 / 10) +
-  stat_halfeye(point_size = 1) +
-  labs(
-    title = "Coefficient plot for fixed effects (predictors)",
-    x = NULL, y = NULL
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  theme(
-    panel.grid = element_blank(),
-    panel.grid.major.y = element_line(color = alpha("firebrick4", 1 / 2), linetype = 3),
-    axis.text.y = element_text(hjust = 0),
-    axis.ticks.y = element_blank(),
-    legend.position = "none"
-  ) +
-  labs(x = "cloglog-hazard") +
-  coord_cartesian(xlim = c(-10, 5)) +
-  scale_x_continuous(breaks = seq(-10, 5, 5))
-p_tidy_fixed
-
-# ggsave ("exp1/figures/b2_fixef.png",
-#        width = 8, height = 6)
-```
-
-## Make a table of fixed effects
-
-```{r}
-#| label: tab-fixed-effects
-
-fix_tab <- post_qi_b %>%
-  mutate(name = factor(name, levels = unique(name))) %>%
-  arrange(name) %>%
-  select(name, value, .lower, .upper)
-fix_tab
-
-# write_csv(fix_tab, "exp1/tables/b2_fix_tab.csv")
-# this table data can be read in when generating the manuscript and papaja/quarto/typst can produce the table formatting etc.
-```
-
-# 3. Model inference for model m1.
-
-## Diagnostics
-
-The Pareto k estimates can be displayed as follows.
-
-```{r pareto-M1i}
-data_m1 <- m1$data
-
-loo(m1)$diagnostics %>%
-  data.frame() %>%
-  # attach the `id` values
-  bind_cols(data_m1) %>%
-  mutate(id = 1:n()) %>%
-  ggplot(aes(x = id, y = pareto_k)) +
-  geom_point(alpha = 3 / 4) +
-  geom_text(
-    data = . %>% filter(pareto_k > .2),
-    aes(x = id + 2, label = id),
-    size = 3, hjust = 0
-  ) +
-  theme(panel.grid = element_blank())
-```
-
-Observations with Pareto k values above .7 are problematic.
+# 2. Model inference for model m1.
 
 ## Posterior distributions of the population-level parameters of m1
 
@@ -189,9 +69,6 @@ post <- as_draws_df(m1) %>%
   select(-lp__) %>%
   as_tibble()
 
-post_summary <- posterior_summary(m1, robust = TRUE)
-post_summary[1:60, ]
-
 post_qi_b <- post %>%
   select(starts_with("b_")) %>%
   pivot_longer(everything()) %>%
@@ -199,6 +76,8 @@ post_qi_b <- post %>%
   median_qi(value) %>%
   arrange(name)
 head(post_qi_b) # 30 "fixed" effects
+
+post_qi_b %>% print(n=80)
 ```
 
 Visualise fixed effects.
@@ -326,31 +205,6 @@ Save plot of predicted hazard.
 ggsave("exp5_stroop_soa2/figures/predicted_hazard_exp5.png", width = 10, height = 8, dpi = 400)
 ```
 
-
-Again, for the "average" participant at the population level, but now using posterior draws.
-
-```{r epred-grand-post}
-tidy_fixed %>%
-  mutate(haz = 1 - exp((-1) * exp(value))) %>% # inverse cloglog
-  dplyr::rename(word = condition) %>% 
-
-  ggplot(aes(
-    x = timebin, y = haz,
-    fill = word, color = word
-  )) +
-  stat_lineribbon(aes(linetype = word),
-    point_interval = "median_qi",
-    .width = c(.8,.95),
-    alpha = 0.5
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
-  scale_x_discrete(labels = c(4:10) * 50, breaks = 4:10) +
-  theme(axis.text.x = element_text(angle = 90)) +
-  scale_y_continuous(limits = c(0, .7)) +
-  labs(x = "time bin (upper bound in ms)", y = "predicted hazard") +
-  facet_wrap(~soa)
-```
 
 Second, for each participant in the data set.
 
@@ -588,10 +442,7 @@ p11
 ```
 
 
-
-
-
-### Select rows from table and table2.
+### Select rows from table and table2 to create Table 4.
 
 ```{r}
 #| label: examples-exp1c
@@ -659,181 +510,6 @@ dir.create("exp5_stroop_soa2/tables", showWarnings = FALSE)
 readr::write_csv(examples_final, "exp5_stroop_soa2/tables/examples_exp1c.csv")
 ```
 
-### Setup threshold and match-profile
-
-Copy of the function in effects_exp1.qmd, with the bin width and the modelled bins as arguments (33.333 ms; bins 7–15 = 233–500 ms).
-
-```{r}
-#| label: match-profile-function
-
-# For each candidate anchor x (onset bin of SOA 0), build the critical cells:
-#   onset      : SOA k at bin x + direction*k     -> A "+"
-#   pre-onset  : SOA k at bin x + direction*k - 1 -> A "0"
-#   difference : consecutive SOAs (earlier-onset minus later-onset SOA),
-#                at the earlier of the two onset bins -> A "+"
-# Under B (common onset at x, anchored at SOA 0 where A and B coincide):
-#   a cell is "+" if its bin >= x, otherwise "0"; SOA differences are "0".
-# Consistency per draw: "+" -> estimate > delta; "0" -> estimate <= delta
-
-match_profile <- function(diffs, diffs_soa,
-                          soas, pairs,
-                          direction     = -1,      # -1 Stroop, +1 positive SOAs
-                          contrast_name = "congr-incongr",
-                          delta,                   # threshold
-                          bin_range     = 7:15,    # modelled bins in Exp 1C
-                          bin_width     = 33.333) {
-
-  draws <- dplyr::bind_rows(
-    diffs %>%
-      dplyr::filter(contrast == contrast_name, soa %in% soas) %>%
-      dplyr::transmute(cell = as.character(soa),
-                       bin  = as.numeric(as.character(timebin)),
-                       .draw, value = diff),
-    diffs_soa %>%
-      dplyr::filter(contrast == contrast_name, contrast2 %in% pairs) %>%
-      dplyr::transmute(cell = as.character(contrast2),
-                       bin  = as.numeric(as.character(timebin)),
-                       .draw, value = diff2)
-  )
-
-  cells_for <- function(x) {
-    k       <- seq_along(soas) - 1
-    onset_A <- x + direction * k
-    dplyr::bind_rows(
-      tibble::tibble(type = "onset",     cell = soas, bin = onset_A,     pred_A = "+"),
-      tibble::tibble(type = "pre-onset", cell = soas, bin = onset_A - 1, pred_A = "0"),
-      tibble::tibble(type = "SOA difference", cell = pairs,
-                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
-                     pred_A = "+")
-    ) %>%
-      dplyr::mutate(
-        anchor = x,
-        pred_B = dplyr::case_when(
-          type == "SOA difference" ~ "0",
-          bin >= x                 ~ "+",
-          TRUE                     ~ "0"
-        ),
-        discriminates = pred_A != pred_B
-      )
-  }
-
-  # keep only anchors whose whole window lies within the modelled bins
-  cells <- purrr::map_dfr(bin_range, cells_for) %>%
-    dplyr::group_by(anchor) %>%
-    dplyr::filter(all(bin %in% bin_range)) %>%
-    dplyr::ungroup()
-
-  consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
-
-  per_draw <- cells %>%
-    dplyr::inner_join(draws, by = c("cell", "bin"),
-                      relationship = "many-to-many") %>%
-    dplyr::mutate(ok_A = consistent(value, pred_A),
-                  ok_B = consistent(value, pred_B))
-
-  cell_probs <- per_draw %>%
-    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
-    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
-
-  joint <- per_draw %>%
-    dplyr::filter(discriminates) %>%
-    dplyr::group_by(anchor, .draw) %>%
-    dplyr::summarise(all_A = all(ok_A), all_B = all(ok_B), .groups = "drop") %>%
-    dplyr::group_by(anchor) %>%
-    dplyr::summarise(joint_A_discr = mean(all_A),
-                     joint_B_discr = mean(all_B), .groups = "drop")
-
-  profile <- cell_probs %>%
-    dplyr::group_by(anchor) %>%
-    dplyr::summarise(
-      score_A_all   = mean(p_A),
-      score_B_all   = mean(p_B),
-      score_A_discr = mean(p_A[discriminates]),
-      score_B_discr = mean(p_B[discriminates]),
-      n_cells       = dplyr::n(),
-      n_discr       = sum(discriminates),
-      .groups = "drop"
-    ) %>%
-    dplyr::left_join(joint, by = "anchor") %>%
-    dplyr::mutate(anchor_ms = round(anchor * bin_width), .after = anchor)
-
-  list(cells = cell_probs, profile = profile)
-}
-```
-
-```{r}
-#| label: match-profile-exp1c
-
-soas_1c  <- c("0 ms", "-33 ms", "-67 ms", "-100 ms")
-pairs_1c <- c("0vs33", "33vs67", "67vs100")   # earlier-onset minus later-onset SOA
-
-# delta: 3 x posterior SD of the Stroop effect in the earliest modelled bin
-# (bin 7 = 233 ms), averaged over the four SOAs (same definition as Exp 1A)
-delta_1c <- epreds_grand_diffs %>%
-  dplyr::filter(contrast == "congr-incongr", soa %in% soas_1c,
-                as.numeric(as.character(timebin)) == 7) %>%
-  dplyr::group_by(soa) %>%
-  dplyr::summarise(sd_diff = sd(diff), .groups = "drop") %>%
-  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
-  dplyr::pull(delta)
-delta_1c   # report in the caption of the supplementary figure
-
-mp_1c <- match_profile(
-  diffs = epreds_grand_diffs, diffs_soa = epreds_grand_diffs_soa,
-  soas = soas_1c, pairs = pairs_1c, direction = -1, delta = delta_1c,
-  bin_range = 7:15, bin_width = 33.333
-)
-
-mp_1c$profile                                  # admissible anchors: bins 11-15 (367-500 ms)
-mp_1c$cells %>% dplyr::filter(anchor == 11)    # selected window (x = 367 ms)
-
-readr::write_csv(mp_1c$profile, "exp5_stroop_soa2/tables/match_profile_exp1c.csv")
-readr::write_csv(mp_1c$cells,   "exp5_stroop_soa2/tables/match_profile_cells_exp1c.csv")
-```
-
-```{r}
-#| label: match-profile-plot-exp1c
-
-prof_1c <- mp_1c$profile
-n_all   <- unique(prof_1c$n_cells)   # 11
-n_discr <- unique(prof_1c$n_discr)   # 6
-
-lab_loc <- sprintf("Localization (all %d contrasts)", n_all)
-lab_dis <- sprintf("Discrimination (%d discriminating contrasts)", n_discr)
-
-loc_1c <- tibble::tibble(
-  anchor_ms = prof_1c$anchor_ms, score = prof_1c$score_A_all,
-  possibility = "A", panel = lab_loc
-)
-dis_1c <- prof_1c %>%
-  tidyr::pivot_longer(c(score_A_discr, score_B_discr),
-                      names_to = "possibility", values_to = "score") %>%
-  dplyr::transmute(
-    anchor_ms, score,
-    possibility = ifelse(possibility == "score_A_discr", "A", "B"),
-    panel = lab_dis
-  )
-
-p_mp_1c <- dplyr::bind_rows(loc_1c, dis_1c) %>%
-  dplyr::mutate(panel = factor(panel, levels = c(lab_loc, lab_dis))) %>%
-  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
-  geom_vline(xintercept = 367, colour = "grey60", lty = 2) +   # visually selected window
-  geom_line(linewidth = 1) +
-  geom_point(size = 3) +
-  facet_wrap(~panel) +
-  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
-  scale_x_continuous(breaks = prof_1c$anchor_ms) +
-  scale_y_continuous(limits = c(0, 1)) +
-  labs(x = "anchor x: onset bin of SOA 0 ms (upper bound in ms)",
-       y = "match score", colour = "Possibility") +
-  theme(panel.grid.minor = element_blank())
-
-p_mp_1c
-
-ggsave("exp5_stroop_soa2/figures/match_profile_exp1c.png",
-       plot = p_mp_1c, width = 10, height = 6, dpi = 400)
-```
-
 
 ### Subject-specific Stroop effects
 
@@ -863,25 +539,25 @@ epreds_pid_diffs # 160 000 rows
 Summarize the contrasts in predicted hazard values.
 
 ```{r epred-pid-diff-summary}
-table <- epreds_pid_diffs %>%
+table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
-head(table)
+head(table3)
 ```
 
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table, file = "exp5_stroop_soa2/figures/table_stroop_soa2_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp5_stroop_soa2/figures/table_stroop_soa2_effects_pid_80_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
 ```
 
 Plot the contrasts in predicted hazard values.
@@ -910,128 +586,7 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
 p22
 ```
 
-
-# 4. varying effects
-
-## Variance at the group level (i.e., intercepts and effects across participants)
-
-```{r}
-#| label: varying-effects
-
-## varying effects of interest, including item, as well as participant and effects across pts
-tidy_vary <- post %>%
-  select(contains("sd_")) %>%
-  pivot_longer(everything()) %>%
-  mutate(
-    key = factor(name, levels = unique(name)),
-    term = if_else(str_detect(key, "stimd:compatd"), "interaction",
-      if_else(str_detect(key, "compatd"), "compatibility",
-        if_else(str_detect(key, "stimd"), "stimulus", "intercept")
-      )
-    ),
-    term = factor(term, levels = c(
-      "intercept", "stimulus", "compatibility",
-      "interaction"
-    ))
-  ) %>%
-  arrange(term)
-head(tidy_vary)
-tail(tidy_vary)
-
-check.vary <- tidy_vary %>%
-  group_by(key, term) %>%
-  distinct(key, term)
-check.vary
-
-p_tidy_vary <- ggplot(tidy_vary, aes(x = value, y = fct_rev(term))) +
-  geom_vline(xintercept = 0, color = "grey", alpha = 5 / 10) +
-  stat_halfeye() +
-  labs(
-    title = "SD plot for varying effects",
-    x = NULL, y = NULL
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  theme(
-    panel.grid = element_blank(),
-    panel.grid.major.y = element_line(color = alpha("firebrick4", 1 / 2), linetype = 3),
-    # axis.text.y  = element_blank(),
-    # axis.ticks.y = element_blank(),
-    legend.position = "none"
-  )
-p_tidy_vary
-
-ggsave("exp1_stroop_soa/figures/b2_vary.png",
-  width = 8, height = 6
-)
-```
-
-## Variance within group levels i.e., at the individual item and participant level
-
-Note - this should be in a centred metric, so that deviation from the group average (zero) can be visualised.
-
-## filter and wrangle varying effects within participants
-
-```{r}
-#| label: wrangle-vary-pid
-
-# 102 pts x 4 terms = 408 params
-tidy_varyvals <- post_summary %>%
-  data.frame() %>%
-  rownames_to_column("param") %>%
-  filter(
-    str_detect(param, "r_pid"),
-    str_detect(param, "cor", negate = TRUE)
-  ) %>%
-  mutate(
-    term = if_else(str_detect(param, "stimd:compatd"), "interaction",
-      if_else(str_detect(param, "compatd"), "compatibility",
-        if_else(str_detect(param, "stimd"), "stimulus", "intercept")
-      )
-    ),
-    term = factor(term, levels = c(
-      "intercept", "stimulus", "compatibility",
-      "interaction"
-    ))
-  ) %>%
-  arrange(term, Estimate) %>%
-  mutate(
-    rank = rep(1:102, times = 4),
-    outlier = if_else(Q2.5 > 0 | Q97.5 < 0, "yes", "no"),
-    outlier = factor(outlier, levels = c("no", "yes"))
-  )
-head(tidy_varyvals)
-
-check.vary.pt <- tidy_varyvals %>%
-  group_by(term) %>%
-  tally()
-check.vary.pt
-```
-
-## plot varying effects via caterpillar plots
-
-```{r}
-#| label: plot-vary-pid
-
-p_tidy_varyvals <- ggplot(tidy_varyvals, aes(x = rank, y = Estimate, colour = outlier)) +
-  geom_pointrange(aes(ymin = Q2.5, ymax = Q97.5), fatten = 0.5) +
-  geom_hline(yintercept = 0, colour = "red") +
-  scale_colour_manual(values = c("darkgrey", "black")) +
-  labs(
-    title = "Varying effects by participant",
-    x = "participant #"
-  ) +
-  theme(axis.text.x = element_blank()) +
-  guides(colour = "none") +
-  facet_grid(~term)
-p_tidy_varyvals
-
-ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
-  width = 8, height = 6
-)
-```
-
-
-# 5. Claude code to plot lines for significance
+# 3. Create plots with lines for significance
 
 ## Keep only the congruent-minus-incongruent contrast
 
@@ -1183,7 +738,7 @@ ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa_exp5_90CI.png", width = 
 ggsave("exp5_stroop_soa2/figures/model_results_90CI_4panels.png", width = 14, height = 10, dpi = 400)
 ```
 
-## Combine sample- and model-based delta-hazard plots
+## Combine sample- and model-based delta-hazard plots for Figure 3
 
 ```{r}
 # ---- data ----
@@ -1303,155 +858,4 @@ saveRDS(list(left = p_left, right = p_right),
         "exp5_stroop_soa2/figures/delta_panels.rds")
 ```
 
-
-old..
-
-# 5. Claude code to plot lines for significance
-
-## First-level contrasts
-
-
-```{r}
-epreds_grand_diffs_summary <- epreds_grand_diffs %>%
-  group_by(timebin, soa, contrast) %>%
-  median_qi(diff, .width = c(.8,.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
-```
-
-```{r}
-p13 <- ggplot(epreds_grand_diffs, aes(
-  x = timebin, y = diff,
-  fill = contrast
-)) +
-  stat_lineribbon(
-    alpha = 0.4,
-    point_interval = "median_qi",
-    .width = c(.9)
-  ) +
-  # Significance rug: horizontal segment at top of each panel
-  geom_segment(
-    data = epreds_grand_diffs_summary %>% filter(.width == .9) %>% filter(significant),
-    aes(
-      x = as.numeric(timebin) - 0.9, #0.4
-      xend = as.numeric(timebin) + 0., #0.4
-      y = 0.23, yend = 0.23,
-      color = contrast
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-  ) +
-  #   geom_segment(
-  #   data = epreds_grand_diffs_summary %>% filter(.width == .8) %>% filter(significant),
-  #   aes(
-  #     x = as.numeric(timebin) - 0.9, #0.4
-  #     xend = as.numeric(timebin) + 0., #0.4
-  #     y = -0.23, yend = -0.23,
-  #     color = contrast
-  #   ),
-  #   linewidth = 1.5,
-  #   inherit.aes = FALSE
-  # ) +
-  geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.25, 0.25)) +
-  scale_x_discrete(labels = round(c(7:15) * 33.333), breaks = 7:15) +
-  scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
-  scale_color_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
-  guides(color = "none") +  # suppress duplicate legend
-  theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  facet_grid(rows = vars(contrast), cols = vars(soa))
-
-p13
-```
-
-
-```{r save-contrast-segment, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_exp5_80_90CI.png", width = 12, height = 8, dpi = 400)
-```
-
-
-## Second-level contrasts:
-
-```{r}
-epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
-  group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = c(.8,.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)
-```
-
-```{r}
-my_colors <- c(
-  "0vs33" = "#D95F02FF",
-  "33vs67" = "#7570B3FF",
-  "67vs100" = "#999999"
-)
-
-p14 <- ggplot(epreds_grand_diffs_soa, aes(
-  x = timebin, y = diff2,
-  fill = contrast2
-)) +
-  stat_lineribbon(
-    alpha = 0.4,
-    point_interval = "median_qi",
-    .width = c(.9)
-  ) +
-  geom_segment(
-  data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>% 
-    filter(significant) %>%
-    mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
-    aes(
-      x = as.numeric(timebin) - 0.9,
-      xend = as.numeric(timebin) + 0,
-      y = 0.27, yend = 0.27,
-      color = contrast2
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-    ) +
-  #    geom_segment(
-  # data = epreds_grand_diffs_soa_summary %>% filter(.width == .8) %>% 
-  #   filter(significant) %>%
-  #   mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
-  #   aes(
-  #     x = as.numeric(timebin) - 0.9,
-  #     xend = as.numeric(timebin) + 0,
-  #     y = -0.27, yend = -0.27,
-  #     color = contrast2
-  #   ),
-  #   linewidth = 1.5,
-  #   inherit.aes = FALSE
-  #   ) +
-  geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.3, 0.3)) +
-  scale_x_discrete(labels = round(c(7:15) * 33.333), breaks = 7:15) +
-  scale_fill_manual(values = my_colors) +
-  scale_color_manual(values = my_colors) +
-  guides(color = "none") +
-  theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  facet_grid(rows = vars(contrast), cols = vars(contrast2))
-
-p14
-```
-
-
-
-```{r save-contrast-segment, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_delta_hazard_soa2_soas_exp5_80_90CI.png", width = 12, height = 8, dpi = 400)
-```
-
-## Create 1 Figure with model-based plots
-
-```{r fig-revision, eval=F}
-# combine 2 plots
-#p11_theme <- p11 + theme(legend.position = "none")
-
-(p13 | p14) +
-  plot_annotation(tag_levels = "A") +
-  theme(legend.position = "bottom")
-```
-
-```{r save-fig-revision, eval=F}
-ggsave("exp5_stroop_soa2/figures/model_results_80_90CI.png", width = 20, height = 14, dpi = 400)
-```
 

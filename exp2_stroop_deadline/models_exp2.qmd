@@ -61,11 +61,6 @@ unique(ptb_raw$condition2) # "incongruent", "congruent", "neutral
 unique(ptb_raw$period) # 1:24
 ```
 
-Read in a fitted model...
-
-```{r}
-# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
-```
 
 Wrangle data.
 
@@ -246,10 +241,3 @@ write_csv(timeinfo, output_file)
 ```
 
 It took Euler ... hours to fit the brm model to the ptb data set.
-
-# 4. Fit model in Mac
-
-To fit the same model on a normal PC, you can run the following code (depending on the number of cpus available this might take a long time...).
-
-
-

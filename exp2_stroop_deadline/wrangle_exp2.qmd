@@ -1169,7 +1169,7 @@ ggsave("exp2_stroop_deadline/figures/delta_hazard_stroop_deadline_50ms.png", wid
 
 
 
-Combine delta and delta-hazard plots in 1 Figure.
+## Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r fig-paper, eval=F}
 # combine 2 plots
@@ -1181,8 +1181,6 @@ Combine delta and delta-hazard plots in 1 Figure.
 ```{r save-fig-paper, eval=F}
 ggsave("exp2_stroop_deadline/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
-
-
 
 
 # 9. Delta-hazard functions per subject
