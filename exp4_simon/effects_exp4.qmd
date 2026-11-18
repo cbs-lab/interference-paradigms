@@ -442,7 +442,7 @@ p11
 ```
 
 
-### Select rows from table and table2 (positive SOAs; critical contrasts)
+### Select rows from table and table2 (positive SOAs; critical contrasts) for Table 6
 
 The onset bin for SOA 0 ms (x) is set by visual inspection. Under time-locking to cue onset (A), the onset for SOA 50 and 100 ms is one and two bins later. Under time-locking to color onset (B), all SOAs share onset bin x.
 

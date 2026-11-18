@@ -57,128 +57,7 @@ If stored locally:
 m1 <- readRDS("exp6_stopsignal/models/model_stopsignal_full.rds")
 ```
 
-# 2. look at the point and interval estimates for model m1
-
-using posterior_samples and tidybayes
-
-```{r}
-#| label: wrangle-posterior-samples
-
-post <- as_draws_df(m1) %>% #
-  select(-lp__) %>%
-  as_tibble()
-
-post_summary <- posterior_summary(m1, robust = TRUE)
-
-# all fixed effects
-post_qi_b <- post %>%
-  select(starts_with("b_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(post_qi_b)
-
-# varying effects - SD
-post_qi_sd <- post %>%
-  select(starts_with("sd_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(post_qi_sd)
-
-# individual item and SD variation
-# all individual pt variation
-vary_vals <- post %>%
-  select(starts_with("r_")) %>%
-  pivot_longer(everything()) %>%
-  group_by(name) %>%
-  median_qi(value)
-head(vary_vals)
-```
-
-# 3. fixed effects
-
-## Visualise fixed effects
-
-Using posterior_samples and tidybayes
-
-```{r}
-#| label: plot-fixed-effects
-
-## fixed effects of interest
-tidy_fixed <- post %>%
-  select(starts_with("b_")) %>% # select and rename in simpler labels
-  pivot_longer(everything()) %>% # move from wide to long
-  mutate(key = factor(name, levels = unique(name)))
-
-head(tidy_fixed)
-tail(tidy_fixed)
-
-
-p_tidy_fixed <- ggplot(tidy_fixed, aes(x = value, y = name, fill = name)) +
-  geom_vline(xintercept = 0, color = "grey", alpha = 5 / 10) +
-  stat_halfeye(point_size = 1) +
-  labs(
-    title = "Coefficient plot for fixed effects (predictors)",
-    x = NULL, y = NULL
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  theme(
-    panel.grid = element_blank(),
-    panel.grid.major.y = element_line(color = alpha("firebrick4", 1 / 2), linetype = 3),
-    axis.text.y = element_text(hjust = 0),
-    axis.ticks.y = element_blank(),
-    legend.position = "none"
-  ) +
-  labs(x = "cloglog-hazard") +
-  coord_cartesian(xlim = c(-10, 5)) +
-  scale_x_continuous(breaks = seq(-10, 5, 5))
-p_tidy_fixed
-
-# ggsave ("exp1/figures/b2_fixef.png",
-#        width = 8, height = 6)
-```
-
-## Make a table of fixed effects
-
-```{r}
-#| label: tab-fixed-effects
-
-fix_tab <- post_qi_b %>%
-  mutate(name = factor(name, levels = unique(name))) %>%
-  arrange(name) %>%
-  select(name, value, .lower, .upper)
-fix_tab
-
-# write_csv(fix_tab, "exp1/tables/b2_fix_tab.csv")
-# this table data can be read in when generating the manuscript and papaja/quarto/typst can produce the table formatting etc.
-```
-
-# 3. Model inference for model m1.
-
-## Diagnostics
-
-The Pareto k estimates can be displayed as follows.
-
-```{r pareto-M1i}
-data_m1 <- m1$data
-
-loo(m1)$diagnostics %>%
-  data.frame() %>%
-  # attach the `id` values
-  bind_cols(data_m1) %>%
-  mutate(id = 1:n()) %>%
-  ggplot(aes(x = id, y = pareto_k)) +
-  geom_point(alpha = 3 / 4) +
-  geom_text(
-    data = . %>% filter(pareto_k > .2),
-    aes(x = id + 2, label = id),
-    size = 3, hjust = 0
-  ) +
-  theme(panel.grid = element_blank())
-```
-
-Observations with Pareto k values above .7 are problematic.
+# 2. Model inference for model m1.
 
 ## Posterior distributions of the population-level parameters of m1
 
@@ -188,9 +67,6 @@ Wrangle the posterior draws.
 post <- as_draws_df(m1) %>%
   select(-lp__) %>%
   as_tibble()
-
-post_summary <- posterior_summary(m1, robust = TRUE)
-post_summary[1:30, ]
 
 post_qi_b <- post %>%
   select(starts_with("b_")) %>%
@@ -251,8 +127,6 @@ ggsave("exp6_stopsignal/figures/posterior_distr_exp6.png", width = 10, height = 
 
 Following Heiss (2021), we can plot the expected value of the posterior predictive distribution -- the predicted hazard values -- for the "average" participant at the population level, and for each participant in the data set.
 
-First, at the population level, using add_epred_draws().
-
 ```{r epred-grand}
 data_m1 <- as_tibble(m1$data)
 
@@ -311,32 +185,6 @@ Save plot of predicted hazard.
 #| label: save-pred-hazard
 #| eval: false
 ggsave("exp6_stopsignal/figures/predicted_hazard_exp6.png", width = 10, height = 8, dpi = 400)
-```
-
-
-Again, for the "average" participant at the population level, but now using posterior draws.
-
-```{r epred-grand-post}
-tidy_fixed %>%
-  mutate(haz = 1 - exp((-1) * exp(value))) %>% # inverse cloglog
-  dplyr::rename(word = condition) %>% 
-
-  ggplot(aes(
-    x = timebin, y = haz,
-    fill = word, color = word
-  )) +
-  stat_lineribbon(aes(linetype = word),
-    point_interval = "median_qi",
-    .width = c(.8,.95),
-    alpha = 0.5
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  scale_color_brewer(palette = "Dark2") +
-  scale_x_discrete(labels = c(4:10) * 50, breaks = 4:10) +
-  theme(axis.text.x = element_text(angle = 90)) +
-  scale_y_continuous(limits = c(0, .7)) +
-  labs(x = "time bin (upper bound in ms)", y = "predicted hazard") +
-  facet_wrap(~soa)
 ```
 
 Second, for each participant in the data set.
@@ -588,7 +436,8 @@ p11
 ```
 
 
-### Select rows from table and table2 (critical contrasts)
+
+### Select rows from table and table2 to create Table 8.
 
 The onset bin for SSD 100 ms (x) is set by visual inspection. Under time-locking to stop-signal onset (A), the onset for SSD 133, 167 and 200 ms is one, two and three bins later. Under time-locking to go-signal (arrow) onset (B), all SSDs share onset bin x.
 
@@ -668,211 +517,6 @@ dir.create("exp6_stopsignal/tables", showWarnings = FALSE)
 readr::write_csv(examples_final_5, "exp6_stopsignal/tables/examples_exp6_critical.csv")
 ```
 
-### Setup threshold and match-profile
-
-
-```{r}
-#| label: match-profile-function-exp5
-
-match_profile_draws <- function(draws, units, pairs,
-                                direction = +1,
-                                delta,
-                                bin_range,
-                                bin_width = 33.333) {
-
-  cells_for <- function(x) {
-    k       <- seq_along(units) - 1
-    onset_A <- x + direction * k
-    dplyr::bind_rows(
-      tibble::tibble(type = "onset",     cell = units, bin = onset_A,     pred_A = "+"),
-      tibble::tibble(type = "pre-onset", cell = units, bin = onset_A - 1, pred_A = "0"),
-      tibble::tibble(type = "SOA difference", cell = pairs,
-                     bin = pmin(head(onset_A, -1), tail(onset_A, -1)),
-                     pred_A = "+")
-    ) %>%
-      dplyr::mutate(
-        anchor = x,
-        pred_B = dplyr::case_when(
-          type == "SOA difference" ~ "0",
-          bin >= x                 ~ "+",
-          TRUE                     ~ "0"
-        ),
-        discriminates = pred_A != pred_B
-      )
-  }
-
-  # keep only anchors whose whole window lies within the modelled bins
-  cells <- purrr::map_dfr(bin_range, cells_for) %>%
-    dplyr::group_by(anchor) %>%
-    dplyr::filter(all(bin %in% bin_range)) %>%
-    dplyr::ungroup()
-
-  consistent <- function(v, pred) ifelse(pred == "+", v > delta, v <= delta)
-
-  per_draw <- cells %>%
-    dplyr::inner_join(draws, by = c("cell", "bin"),
-                      relationship = "many-to-many") %>%
-    dplyr::mutate(ok_A = consistent(value, pred_A),
-                  ok_B = consistent(value, pred_B))
-
-  cell_probs <- per_draw %>%
-    dplyr::group_by(anchor, type, cell, bin, pred_A, pred_B, discriminates) %>%
-    dplyr::summarise(p_A = mean(ok_A), p_B = mean(ok_B), .groups = "drop")
-
-  profile <- cell_probs %>%
-    dplyr::group_by(anchor) %>%
-    dplyr::summarise(
-      score_A_all   = mean(p_A),
-      score_A_discr = mean(p_A[discriminates]),
-      score_B_discr = mean(p_B[discriminates]),
-      n_cells       = dplyr::n(),
-      n_discr       = sum(discriminates),
-      .groups = "drop"
-    ) %>%
-    dplyr::mutate(anchor_ms = round(anchor * bin_width), .after = anchor,
-                  delta = delta)
-
-  list(cells = cell_probs, profile = profile)
-}
-```
-
-```{r}
-#| label: match-profile-exp5
-
-draws_5 <- dplyr::bind_rows(
-  epreds_grand_diffs %>%
-    dplyr::filter(contrast %in% ssds_5) %>%
-    dplyr::transmute(cell = as.character(contrast),
-                     bin  = as.numeric(as.character(timebin)),
-                     .draw, value = diff),
-  epreds_grand_diffs_ssd %>%
-    dplyr::filter(contrast2 %in% pairs_5) %>%
-    dplyr::transmute(cell = as.character(contrast2),
-                     bin  = as.numeric(as.character(timebin)),
-                     .draw, value = diff2)
-)
-
-bins_5 <- sort(unique(draws_5$bin))
-bins_5   # modelled bins (7-18 = 233-600 ms)
-
-# delta: 3 x posterior SD of the suppression effect in the last early bin without a
-# visible effect (267 ms), averaged over the four SSDs
-delta_5 <- draws_5 %>%
-  dplyr::filter(cell %in% ssds_5, bin == round(delta_bin_ms / bin_w)) %>%
-  dplyr::group_by(cell) %>%
-  dplyr::summarise(sd_diff = sd(value), .groups = "drop") %>%
-  dplyr::summarise(delta = 3 * mean(sd_diff)) %>%
-  dplyr::pull(delta)
-delta_5
-
-mp_5 <- match_profile_draws(
-  draws = draws_5, units = ssds_5, pairs = pairs_5, direction = +1,
-  delta = delta_5, bin_range = bins_5, bin_width = bin_w
-)
-
-mp_5$profile                                   # admissible anchors: 267-500 ms
-mp_5$cells %>% dplyr::filter(anchor == x_sel)
-
-readr::write_csv(mp_5$profile, "exp6_stopsignal/tables/match_profile_exp6.csv")
-readr::write_csv(mp_5$cells,   "exp6_stopsignal/tables/match_profile_cells_exp6.csv")
-```
-
-```{r}
-#| label: match-profile-plot-exp5
-
-prof_5  <- mp_5$profile
-lab_loc <- sprintf("Localization (all %d contrasts)", unique(prof_5$n_cells))
-lab_dis <- sprintf("Discrimination (%d discriminating contrasts)", unique(prof_5$n_discr))
-
-p_mp_5 <- dplyr::bind_rows(
-  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_A_all,
-                 possibility = "A", panel = lab_loc),
-  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_A_discr,
-                 possibility = "A", panel = lab_dis),
-  tibble::tibble(anchor_ms = prof_5$anchor_ms, score = prof_5$score_B_discr,
-                 possibility = "B", panel = lab_dis)
-) %>%
-  dplyr::mutate(panel = factor(panel, levels = c(lab_loc, lab_dis))) %>%
-  ggplot(aes(x = anchor_ms, y = score, colour = possibility)) +
-  geom_vline(xintercept = x_sel_ms, colour = "grey60", lty = 2) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 3) +
-  facet_wrap(~panel) +
-  scale_colour_manual(values = c(A = "#D95F02FF", B = "#7570B3FF")) +
-  scale_x_continuous(breaks = prof_5$anchor_ms) +
-  scale_y_continuous(limits = c(0, 1)) +
-  labs(x = "anchor x: onset bin of SSD 100 ms (upper bound in ms)",
-       y = "match score", colour = "Possibility") +
-  theme(panel.grid.minor = element_blank())
-
-p_mp_5
-
-ggsave("exp6_stopsignal/figures/match_profile_exp6.png",
-       plot = p_mp_5, width = 10, height = 6, dpi = 400)
-```
-
-
-old..
-
-```{r}
-#| label: extract-examples-exp6
-#| eval: false
-# ---- 1. Requested examples ----
-# Suppression effect = hazard(no stop-signal) - hazard(stop-signal), per SSD.
-# Predicted onset: one 33 ms bin later for each 33 ms increase in SSD.
-examples <- tibble::tribble(
-  ~pattern,                         ~source,  ~ssd,  ~contrast2,  ~timebin_ms,
-  "effect present",                 "table",  "100", NA,          300,
-  "effect present",                 "table",  "133", NA,          333,
-  "effect present",                 "table",  "167", NA,          367,
-  "effect present",                 "table",  "200", NA,          400,
-  "effect larger for shorter SSD",  "table2", NA,    "100vs133",  300,
-  "effect larger for shorter SSD",  "table2", NA,    "133vs167",  333,
-  "effect larger for shorter SSD",  "table2", NA,    "167vs200",  367,
-  "effect absent",                  "table",  "100", NA,          267,
-  "effect absent",                  "table",  "133", NA,          300,
-  "effect absent",                  "table",  "167", NA,          333,
-  "effect absent",                  "table",  "200", NA,          367
-) %>%
-  dplyr::mutate(timebin = round(timebin_ms / 33.333))
-
-# ---- 2. Extraction function ----
-extract_row <- function(pattern, source, ssd, contrast2, timebin, timebin_ms) {
-  out <- if (source == "table") {
-    table %>%
-      dplyr::filter(contrast == !!ssd, timebin == !!timebin)
-  } else {
-    table2 %>%
-      dplyr::filter(contrast2 == !!contrast2, timebin == !!timebin)
-  }
-  if (nrow(out) == 0) warning("No match for: ", pattern, " / ", ssd, contrast2, " / ", timebin_ms, " ms")
-  dplyr::mutate(out, pattern = pattern, .before = 1)
-}
-
-# ---- 3. Extract, tidy, and save ----
-examples_final <- purrr::pmap_dfr(
-  examples %>% dplyr::select(pattern, source, ssd, contrast2, timebin, timebin_ms),
-  extract_row
-) %>%
-  dplyr::filter(.width == .9) %>%
-  dplyr::transmute(
-    pattern,
-    comparison = dplyr::if_else(is.na(contrast2),
-                                paste0("SSD ", contrast, " ms"),
-                                as.character(contrast2)),
-    timebin_ms = round(as.numeric(as.character(timebin)) * 33.333),
-    estimate   = dplyr::coalesce(diff, diff2),
-    lower      = .lower,
-    upper      = .upper,
-    p_positive
-  )
-
-examples_final
-
-dir.create("exp6_stopsignal/tables", showWarnings = FALSE)
-readr::write_csv(examples_final, "exp6_stopsignal/tables/examples_exp6.csv")
-```
-
 
 
 ### Subject-specific suppression effects
@@ -904,25 +548,25 @@ epreds_pid_diffs # 160 000 rows
 Summarize the contrasts in predicted hazard values.
 
 ```{r epred-pid-diff-summary}
-table <- epreds_pid_diffs %>%
+table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, contrast) %>%
   median_qi(.width = c(.8,.9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
-head(table)
+head(table3)
 ```
 
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table, file = "exp6_stopsignal/figures/table_stopsignal_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp6_stopsignal/figures/table_stopsignal_effects_pid_80_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
 ```
 
 Plot the contrasts in predicted hazard values.
@@ -957,127 +601,7 @@ ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_first6subj.png", width =
 ```
 
 
-
-# 4. varying effects
-
-## Variance at the group level (i.e., intercepts and effects across participants)
-
-```{r}
-#| label: varying-effects
-
-## varying effects of interest, including item, as well as participant and effects across pts
-tidy_vary <- post %>%
-  select(contains("sd_")) %>%
-  pivot_longer(everything()) %>%
-  mutate(
-    key = factor(name, levels = unique(name)),
-    term = if_else(str_detect(key, "stimd:compatd"), "interaction",
-      if_else(str_detect(key, "compatd"), "compatibility",
-        if_else(str_detect(key, "stimd"), "stimulus", "intercept")
-      )
-    ),
-    term = factor(term, levels = c(
-      "intercept", "stimulus", "compatibility",
-      "interaction"
-    ))
-  ) %>%
-  arrange(term)
-head(tidy_vary)
-tail(tidy_vary)
-
-check.vary <- tidy_vary %>%
-  group_by(key, term) %>%
-  distinct(key, term)
-check.vary
-
-p_tidy_vary <- ggplot(tidy_vary, aes(x = value, y = fct_rev(term))) +
-  geom_vline(xintercept = 0, color = "grey", alpha = 5 / 10) +
-  stat_halfeye() +
-  labs(
-    title = "SD plot for varying effects",
-    x = NULL, y = NULL
-  ) +
-  scale_fill_brewer(palette = "Dark2") +
-  theme(
-    panel.grid = element_blank(),
-    panel.grid.major.y = element_line(color = alpha("firebrick4", 1 / 2), linetype = 3),
-    # axis.text.y  = element_blank(),
-    # axis.ticks.y = element_blank(),
-    legend.position = "none"
-  )
-p_tidy_vary
-
-ggsave("exp1_stroop_soa/figures/b2_vary.png",
-  width = 8, height = 6
-)
-```
-
-## Variance within group levels i.e., at the individual item and participant level
-
-Note - this should be in a centred metric, so that deviation from the group average (zero) can be visualised.
-
-## filter and wrangle varying effects within participants
-
-```{r}
-#| label: wrangle-vary-pid
-
-# 102 pts x 4 terms = 408 params
-tidy_varyvals <- post_summary %>%
-  data.frame() %>%
-  rownames_to_column("param") %>%
-  filter(
-    str_detect(param, "r_pid"),
-    str_detect(param, "cor", negate = TRUE)
-  ) %>%
-  mutate(
-    term = if_else(str_detect(param, "stimd:compatd"), "interaction",
-      if_else(str_detect(param, "compatd"), "compatibility",
-        if_else(str_detect(param, "stimd"), "stimulus", "intercept")
-      )
-    ),
-    term = factor(term, levels = c(
-      "intercept", "stimulus", "compatibility",
-      "interaction"
-    ))
-  ) %>%
-  arrange(term, Estimate) %>%
-  mutate(
-    rank = rep(1:102, times = 4),
-    outlier = if_else(Q2.5 > 0 | Q97.5 < 0, "yes", "no"),
-    outlier = factor(outlier, levels = c("no", "yes"))
-  )
-head(tidy_varyvals)
-
-check.vary.pt <- tidy_varyvals %>%
-  group_by(term) %>%
-  tally()
-check.vary.pt
-```
-
-## plot varying effects via caterpillar plots
-
-```{r}
-#| label: plot-vary-pid
-
-p_tidy_varyvals <- ggplot(tidy_varyvals, aes(x = rank, y = Estimate, colour = outlier)) +
-  geom_pointrange(aes(ymin = Q2.5, ymax = Q97.5), fatten = 0.5) +
-  geom_hline(yintercept = 0, colour = "red") +
-  scale_colour_manual(values = c("darkgrey", "black")) +
-  labs(
-    title = "Varying effects by participant",
-    x = "participant #"
-  ) +
-  theme(axis.text.x = element_blank()) +
-  guides(colour = "none") +
-  facet_grid(~term)
-p_tidy_varyvals
-
-ggsave("exp1_stroop_soa/figures//b2_varyvals.png",
-  width = 8, height = 6
-)
-```
-
-# 5. Claude code to plot lines for significance
+# 3. Create plots with lines for significance
 
 ## Keep only the congruent-minus-incongruent contrast
 
@@ -1242,7 +766,7 @@ ggsave("exp6_stopsignal/figures/model_results_90CI_2panels.png",
        plot = p_combined_exp6, width = 14, height = 10, dpi = 400)
 ```
 
-## Combine sample- and model-based delta-hazard plots
+# 4. Manuscript: Combine sample- and model-based delta-hazard plots
 
 ```{r}
 #| label: emp-vs-model-exp6
@@ -1353,165 +877,9 @@ ggsave("exp6_stopsignal/figures/delta_hazard_empirical_vs_model_exp6.png",
        plot = p_emp_mod, width = 16, height = 7, dpi = 400)
 ```
 
+Save for Figure 3.
+
 ```{r}
 saveRDS(list(left = p_left, right = p_right),
         "exp6_stopsignal/figures/delta_panels.rds")
 ```
-
-
-
-
-
-
-
-old...
-# 5. Claude code to plot lines for significance
-
-## First-level contrasts
-
-
-```{r}
-epreds_grand_diffs_summary <- epreds_grand_diffs %>%
-  group_by(timebin, contrast) %>%
-  median_qi(diff, .width = c(.8,.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
-```
-
-```{r}
-p13 <- ggplot(epreds_grand_diffs, aes(
-  x = timebin, y = diff,
-  fill = contrast
-)) +
-  stat_lineribbon(
-    alpha = 0.4,
-    point_interval = "median_qi",
-    .width = c(.9)
-  ) +
-  # Significance rug: horizontal segment at top of each panel
-  geom_segment(
-    data = epreds_grand_diffs_summary %>% filter(.width == .9) %>% filter(significant),
-    aes(
-      x = as.numeric(timebin) - 0.9, #0.4
-      xend = as.numeric(timebin) + 0., #0.4
-      y = 0.6, yend = 0.6,
-      color = contrast
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-  ) +
-  # geom_segment(
-  #   data = epreds_grand_diffs_summary %>% filter(.width == .8) %>% filter(significant),
-  #   aes(
-  #     x = as.numeric(timebin) - 0.9, #0.4
-  #     xend = as.numeric(timebin) + 0., #0.4
-  #     y = -0.1, yend = -0.1,
-  #     color = contrast
-  #   ),
-  #   linewidth = 1.5,
-  #   inherit.aes = FALSE
-  # ) +
-  geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.2, 0.6)) +
-  scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
-  scale_fill_manual(values = c("#000000", "#7570B3FF", "#D95F02FF","#F0E442")) +
-  scale_color_manual(values = c("#000000", "#7570B3FF", "#D95F02FF","#F0E442")) +
-  
-  guides(color = "none") +  # suppress duplicate legend
-  theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard with no stop-signal") +
-  facet_grid(rows = vars(contrast))
-
-p13
-```
-
-
-```{r save-contrast-segment, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_stopsignal_exp6_80_90CI.png", width = 12, height = 8, dpi = 400)
-```
-
-
-## Second-level contrasts:
-
-```{r}
-epreds_grand_diffs_ssd_summary <- epreds_grand_diffs_ssd %>%
-  group_by(timebin, contrast2) %>%
-  median_qi(diff2, .width = c(.8,.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)
-```
-
-```{r}
-my_colors <- c(
-  "100vs133" = "#D95F02FF",
-  "133vs167" = "#7570B3FF",
-  "167vs200" = "#999999"
-)
-
-p14 <- ggplot(epreds_grand_diffs_ssd, aes(
-  x = timebin, y = diff2,
-  fill = contrast2
-)) +
-  stat_lineribbon(
-    alpha = 0.4,
-    point_interval = "median_qi",
-    .width = c(.9)
-  ) +
-  geom_segment(
-  data = epreds_grand_diffs_ssd_summary %>% filter(.width == .9) %>%
-    filter(significant) %>%
-    mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_ssd$contrast2))),
-    aes(
-      x = as.numeric(timebin) - 0.9,
-      xend = as.numeric(timebin) + 0,
-      y = 0.2, yend = 0.2,
-      color = contrast2
-    ),
-    linewidth = 1.5,
-    inherit.aes = FALSE
-    ) +
-  #    geom_segment(
-  # data = epreds_grand_diffs_ssd_summary %>% filter(.width == .8) %>%
-  #   filter(significant) %>%
-  #   mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_ssd$contrast2))),
-  #   aes(
-  #     x = as.numeric(timebin) - 0.9,
-  #     xend = as.numeric(timebin) + 0,
-  #     y = -0.1, yend = -0.1,
-  #     color = contrast2
-  #   ),
-  #   linewidth = 1.5,
-  #   inherit.aes = FALSE
-  #   ) +
-  geom_hline(yintercept = 0, color = "red", lty = 3) +
-  scale_y_continuous(limits = c(-0.1, 0.2)) +
-  scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
-  scale_fill_manual(values = my_colors) +
-  scale_color_manual(values = my_colors) +
-  guides(color = "none") +
-  theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  facet_grid(cols = vars(contrast2))
-
-p14
-```
-
-
-
-```{r save-contrast-segment, eval=F}
-ggsave("exp6_stopsignal/figures/model_delta_hazard_ssds_exp6_80_90CI.png", width = 12, height = 8, dpi = 400)
-```
-
-## Create 1 Figure with model-based plots
-
-```{r fig-revision, eval=F}
-# combine 2 plots
-#p11_theme <- p11 + theme(legend.position = "none")
-
-(p13 | p14) +
-  plot_annotation(tag_levels = "A") +
-  theme(legend.position = "bottom")
-```
-
-```{r save-fig-revision, eval=F}
-ggsave("exp6_stopsignal/figures/model_results_80_90CI.png", width = 20, height = 14, dpi = 400)
-```
-

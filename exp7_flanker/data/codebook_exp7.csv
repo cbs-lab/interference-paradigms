@@ -13,7 +13,7 @@ Codebook
 | 2      | `ss`               | Session number within experiment     | integer      | 1-2                                       |
 | 3      | `rd`               | Randomization                        | integer      | constant that differs between subjects  |
 | 4      | `gen`              | Gender                               | integer      | 1=female, 2=male                        |
-| 5      | `age`              | Age                                  | integer      | minimum 20, maximum 43                  |
+| 5      | `age`              | Age                                  | integer      | minimum 18, maximum 50                  |
 | 6      | `hand`             | Handedness                           | integer      | 1=left, 2=right                         |
 | 7      | `glasses`          | Wearing glasses/lenses               | integer      | 1=no, 2=yes                             |
 | 8      | `practice`         | Practice block                       | integer      | 0=no, 1=yes                             |

@@ -100,6 +100,8 @@ raw %>%
     sd_age   = sd(age, na.rm = TRUE)
   )
 
+max(raw$age)
+min(raw$age)
 
 # gender information
 raw %>%
@@ -1177,6 +1179,8 @@ delta_plots_combined <- combined_delta_df %>%
 
 delta_plots_combined
 ```
+
+Save for Supplementary Figure 1.
 
 ```{r save-fig-paper, eval=F}
 ggsave("exp6_stopsignal/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)

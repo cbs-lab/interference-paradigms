@@ -438,7 +438,7 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 p11
 ```
 
-### Select rows from table and table2.
+### Select rows from table and table2 for Table 5
 
 ```{r}
 #| label: window-exp2
