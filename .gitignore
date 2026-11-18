@@ -88,6 +88,9 @@ manuscript/notes/abstract*
 
 /.quarto/
 
+exp7_flanker/preregistration/
+exp6_stopsignal/preregistration/
+exp5_stroop_soa2/Preregistration/
 exp4_simon/Prereg_Simon/
 exp3_stroop_spatial/Preregistration_spatialStroopDuo/
 **/*.quarto_ipynb
