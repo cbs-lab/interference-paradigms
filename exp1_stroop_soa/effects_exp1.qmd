@@ -839,7 +839,7 @@ ggsave("exp1_stroop_soa/figures/delta_hazard_empirical_vs_model_exp1.png",
        plot = p_emp_mod, width = 16, height = 7, dpi = 400)
 ```
 
-Save data for new multi-exp plot.
+Save data for new multi-exp plot (Figure 3)
 
 ```{r}
 saveRDS(list(left = p_left, right = p_right),

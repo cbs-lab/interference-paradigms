@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-This file fits a Bayesian glmer to the Simon task hazard (and ca) data. We used the HPC named Euler to fit models.
+Here files are prepared to fit a Bayesian glmer to the Simon task (hazard and conditional accuracy data). We used the HPC named Euler to fit models.
 
 # 0. Setup
 
@@ -45,7 +45,7 @@ detectCores()
 plan(multicore)
 ```
 
-# 1. Read in the data and/or models
+# 1. Read in the data.
 
 Read in person-trial-bin data.
 
@@ -60,12 +60,6 @@ unique(ptb_raw$pid) # 1:20
 unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
 unique(ptb_raw$condition2) # "compatible", "incompatible
 unique(ptb_raw$period) # 1:12
-```
-
-Read in a fitted model...
-
-```{r}
-# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
 ```
 
 Wrangle data.
@@ -134,12 +128,9 @@ head(datatest)
 dim(datatest) # 327203 rows
 ```
 
-# 3. Fit model in Euler
+# 3. Fit hazard model in Euler
 
 To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 46552882.
-
-
-
 
 
 In the Shell script named "submit_model_stroop_spatial_full.sh" we (a) specify the number of cpus, the requested time, and filenames, (b) load R, and (c) call the R script.
@@ -254,13 +245,10 @@ write_csv(timeinfo, output_file)
 
 It took Euler ... hours to fit the brm model to the ptb data set.
 
-# 4. Fit model in Mac
-
-To fit the same model on a normal PC, you can run the following code (depending on the number of cpus available this might take a long time...).
 
 
 
-# 5. Read in the ca data and/or models
+# 4. Read in the ca data 
 
 Read in person-trial-bin data.
 
@@ -277,12 +265,6 @@ unique(ca_raw$condition2) # "compatible", "incompatible
 unique(ca_raw$drt) # 1:12
 
 summary(ca_raw)
-```
-
-Read in a fitted model...
-
-```{r}
-# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
 ```
 
 Wrangle data.
@@ -352,56 +334,8 @@ head(datatest)
 dim(datatest) # 327203 rows
 ```
 
-# 3. Fit model in Euler
+# 3. Fit ca model in Euler
 
-To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 65931288 (may 9 26)
-
-
-
-########
-
-# 5. Old stuff...
-
-# Select data for Scaling Study 1
-
-```{r}
-sum(table(ptb_data$pid))
-
-head(ptb_data) # 228135 rows
-
-ptb_data %>% group_by(pid) %>% summarize(max(trial))
-
-# 20% of 2400 trials = 480
-ptb_data_scaling_study1 <- ptb_data %>%
-  filter(trial < 481)
-
-summary(ptb_data_scaling_study1) # 47285 rows
-table(ptb_data_scaling_study1$pid,ptb_data_scaling_study1$prime,ptb_data_scaling_study1$soa)
-
-# save minimal file
-save_data_scaling1 <- ptb_data_scaling_study1 %>% 
-  select(pid,event,prime,soa,timebin)
-
-write_csv(save_data_scaling1, 
-          file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
-          col_names=F)
-
-# test
-datatest <- read_csv(file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
-                  col_names=F)
-
-head(datatest) # all double
-
-datatest <- datatest %>% rename(pid=X1,event=X2,prime=X3,soa=X4,timebin=X5) %>%
-  mutate(timebin = factor(timebin, levels=c(4:10)),
-         prime = factor(prime, levels=c(1,2,3)),
-         soa = factor(soa, levels = c(1,2,3,4)),
-         pid = factor(pid, levels = c(1:20))) 
-
-head(datatest,n=17)
-
-summary(datatest) # 20 pids, 3 primes, 4 soa, 4-10 timebins, 480 trials
-```
-
+To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 65931288.
 
 

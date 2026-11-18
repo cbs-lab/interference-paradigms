@@ -97,6 +97,8 @@ raw %>%
     sd_age   = sd(age, na.rm = TRUE)
   )
 
+max(raw$age)
+min(raw$age)
 
 # gender information
 raw %>%
@@ -1379,6 +1381,7 @@ combined_delta_df_pos <- bind_rows(
   )
 ```
 
+Save for Supplementary Figure 1.
 
 ```{r}
 # wrangle_exp4.qmd (Simon)

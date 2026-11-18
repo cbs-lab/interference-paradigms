@@ -1183,7 +1183,7 @@ combined_delta_df <- bind_rows(
   )))
 ```
 
-Save for Supplementary Figure X.
+Save for Supplementary Figure 1.
 
 ```{r}
 # wrangle_exp1.qmd (Exp 1A)

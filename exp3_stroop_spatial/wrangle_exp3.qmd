@@ -1187,9 +1187,8 @@ Combine delta and delta-hazard plots in 1 Figure.
 ggsave("exp3_stroop_spatial/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)
 ```
 
-##Create 1 Figure for positive SOAs according to format paper.
 
-
+## Combine delta and delta-hazard plots in 1 Figure.
 
 ```{r}
 #| label: combine-delta-data-pos
@@ -1222,8 +1221,10 @@ combined_delta_df_pos <- bind_rows(
   )
 ```
 
+Save for Supplementary Figure 1.
+
 ```{r}
-# wrangle_exp3.qmd (Exp 2, spatial Stroop): positive SOAs only, as in your current figure
+# save
 saveRDS(combined_delta_df_pos, "exp3_stroop_spatial/data/combined_delta_exp3.rds")
 ```
 

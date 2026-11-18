@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-This file fits a Bayesian glmer to the spatial stroop data. We used the HPC named Euler to fit models.
+Here filees are prepared to fit a Bayesian glmer to the spatial stroop data (hazard and conditional accuracy model). We used the HPC named Euler to fit models.
 
 # 0. Setup
 
@@ -59,12 +59,6 @@ unique(ptb_raw$pid) # 1:20
 unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
 unique(ptb_raw$condition2) # "compatible", "incompatible
 unique(ptb_raw$period) # 1:12
-```
-
-Read in a fitted model...
-
-```{r}
-# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
 ```
 
 Wrangle data.
@@ -247,18 +241,12 @@ output_file <- paste0("/cluster/home/spanis/walltime_model_stroop_spatial_full.c
 write_csv(timeinfo, output_file)
 ```
 
-It took Euler ... hours to fit the brm model to the ptb data set.
-
-# 4. Fit model in Mac
-
-To fit the same model on a normal PC, you can run the following code (depending on the number of cpus available this might take a long time...).
+It took Euler ... hours to fit the brm hazard model to the ptb data set.
 
 
 
 
-
-
-# 5. Read in the ca data and/or models
+# 4. Read in the ca data 
 
 Read in person-trial data.
 
@@ -304,7 +292,7 @@ head(ca_data,n=17)
 summary(ca_data) # 40971 rows
 ```
 
-# 2. Select ca data for fitting full model with HPC Euler
+# 5. Select ca data for fitting full model with HPC Euler
 
 ```{r}
 #| label: select-data-ca
@@ -341,167 +329,7 @@ head(datatest)
 dim(datatest) # 40971 rows
 ```
 
-# 3. Fit model in Euler
+# 6. Fit ca model in Euler
 
 To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 65743699 (May 7, 2026).
-
-In the Shell script named "submit_model_stroop_spatial_full.sh" we (a) specify the number of cpus, the requested time, and filenames, (b) load R, and (c) call the R script.
-
-```{r}
-#| label: shell-script-example
-#| echo: true
-#| eval: false
-
-#!/bin/bash
-
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=120
-#SBATCH --mem-per-cpu=2G
-#SBATCH --time=100:00:00
-#SBATCH --job-name="model_stroop_spatial_full"
-#SBATCH --output="output_model_stroop_spatial_full.out"
-#SBATCH --error="error_model_stroop_spatial_full.err"
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=sven.panis@gmail.com
-
-# Load R module if needed
-module load stack/2024-06 r/4.4.0
-
-# Run your R script
-Rscript model_stroop_spatial_full_script.R
-```
-
-In the R script named "model_stroop_spatial_full_script.R", we load the data and specify the brm model. We requested 4 chains and 30 threads per chain (within-chain parallelization).
-
-```{r}
-#| label: r-script-example
-#| echo: true
-#| eval: false
-
-#!/usr/bin/env Rscript
-
-# Load libraries
-library(tidyverse)
-library(brms)
-library(cmdstanr)
-
-
-# Set global options
-options(mc.cores = 4)
-#Sys.setenv(LOCAL_CPPFLAGS = '-march=native') # CPU optimization
-
-# Generate dataset
-data <- read_csv(file="/cluster/home/spanis/dataforeuler_stroop_soa_spatial.csv", col_names=F)
-
-cat("Data loaded.\n")
-
-data <- data %>% 
-  rename(pid=X1,event=X2,compt=X3,soa=X4,timebin=X5) %>%
-  mutate(timebin = factor(timebin, levels=c(3:12)),
-         comp = factor(comp, levels=c(1,2)),
-         soa = factor(soa, levels = c(1,2,3,4,5)),
-         pid = factor(pid, levels = c(1:20)))
-
-# Define the model (adjust complexity as needed for your use case)
-formula = bf(
-  event ~  0 + timebin:comp:soa + (0 + timebin:comp:soa | pid)
-)
-
-# Set priors
-priors <- c(
-  set_prior("skew_normal(-1,1,-2)", class = "b"),
-  set_prior("normal(0, 0.5)", class = "sd"),
-  set_prior("lkj(2)", class = "cor") 
-)
-
-# Record start time
-start_time <- Sys.time()
-
-# Fit the model
-fit <- brm(
-  formula = formula,
-  data = data,
-  family = bernoulli(link="cloglog"),
-  prior = priors,
-  chains = 4,
-  cores = 4,
-  threads = 30,
-  save_pars = save_pars(all=TRUE),
-  backend = "cmdstanr",
-  iter = 3000,
-  warmup = 1000,
-  control = list(adapt_delta = 0.999,
-                       step_size = 0.04,
-                       max_treedepth = 12),
-  init = "0",
-  seed = 123,
-  refresh = 0  # Suppress output
-  #silent = 2    # Suppress warnings
-)
-
-cat("Model fitted./n")
-
-# Record end time
-  end_time <- Sys.time()
-  wall_time <- as.numeric(difftime(end_time, start_time, units = "mins"))
-
-# Save the model output
-model_file <- paste0("/cluster/home/spanis/model_stroop_spatial_full.rds")
-saveRDS(fit, file = model_file)
-
-# Save wall time
-timeinfo <- tibble(time = wall_time)
-output_file <- paste0("/cluster/home/spanis/walltime_model_stroop_spatial_full.csv")
-write_csv(timeinfo, output_file)
-```
-
-It took Euler ... hours to fit the brm model to the ptb data set.
-
-
-
-##################
-# 5. Old stuff...
-
-# Select data for Scaling Study 1
-
-```{r}
-sum(table(ptb_data$pid))
-
-head(ptb_data) # 228135 rows
-
-ptb_data %>% group_by(pid) %>% summarize(max(trial))
-
-# 20% of 2400 trials = 480
-ptb_data_scaling_study1 <- ptb_data %>%
-  filter(trial < 481)
-
-summary(ptb_data_scaling_study1) # 47285 rows
-table(ptb_data_scaling_study1$pid,ptb_data_scaling_study1$prime,ptb_data_scaling_study1$soa)
-
-# save minimal file
-save_data_scaling1 <- ptb_data_scaling_study1 %>% 
-  select(pid,event,prime,soa,timebin)
-
-write_csv(save_data_scaling1, 
-          file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
-          col_names=F)
-
-# test
-datatest <- read_csv(file="models_stroop_soa/dataforeuler_scalingstudy1.csv", 
-                  col_names=F)
-
-head(datatest) # all double
-
-datatest <- datatest %>% rename(pid=X1,event=X2,prime=X3,soa=X4,timebin=X5) %>%
-  mutate(timebin = factor(timebin, levels=c(4:10)),
-         prime = factor(prime, levels=c(1,2,3)),
-         soa = factor(soa, levels = c(1,2,3,4)),
-         pid = factor(pid, levels = c(1:20))) 
-
-head(datatest,n=17)
-
-summary(datatest) # 20 pids, 3 primes, 4 soa, 4-10 timebins, 480 trials
-```
-
-
 
