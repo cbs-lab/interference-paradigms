@@ -75,55 +75,65 @@ deviations <- tibble(
   Experiment = c(
     "1A (Stroop-soa1)",
     "1A (Stroop-soa1)",
+    "1A (Stroop-soa1)",
     "1B (Stroop-deadline)",
     "1B (Stroop-deadline)",
     "1C (Stroop-soa2)",
     "4 (Flanker)",
+    "All time-locking experiments (1A, 1C, 2–5)",
     "All time-locking experiments (1A, 1C, 2–5)"
   ),
   `Deviation type` = c(
-    "Time-bin width", "Number of models",
+    "Time-bin width", "Number of models", "Effects and contrasts",
     "Model structure and bin width",
-    "Number of models","Number of models","Number of models","Locating the window"
+    "Number of models","Number of models","Number of models","Locating the window","Contrast evaluation"
   ),
   `Preregistered plan` = c(
-    "25 ms bins, analysis window 225\u2013600 ms (15 bins)",
+    "25 ms bins, analysis window 225\u2013600 ms (15 bins)", 
     "Fitting hazard and conditional accuracy models",
+     "Facilitation (congruent − neutral) and interference (incongruent − neutral) effects per time bin and SOA; SOA-difference contrasts relative to SOA 0 (−50, −100 and −200 ms vs 0 ms) in every time bin; overall judgement of partial versus perfect time-locking",
     "Three separate hazard models (one per response deadline), each with its own analysis window and bin width (e.g., 100 ms bins across 700\u20131700 ms for the 2000 ms deadline; 75 ms bins across 400\u20131150 ms for 1200 ms; 50 ms bins across 250\u2013750 ms for 800 ms)",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
-    "Onset bin for SOA 0 ms (x) = earliest bin where the SOA 0 effect meets the 90% criterion"
+    "Onset bin for SOA 0 ms (x) = earliest bin where the SOA 0 effect meets the 90% criterion",
+    "Contrasts evaluated with reference to the 90% quantile interval (Exp 1A: by sign and size; Exps 1C, 2–5: an interval excluding zero as criterion)"
   ),
   `Actual analysis` = c(
     "50 ms bins, bins 4\u201310 (200\u2013500 ms)",
     "No conditional accuracy model was fitted",
+    "Main analysis based on the overall Stroop effect (congruent − incongruent), using eight critical contrasts in the selected window (per-SOA effects and differences between consecutive SOAs, excluding SOA −200 ms), as in Exps 1C, 2–5; facilitation and interference effects and all consecutive SOA differences reported in Supplementary Sections C.2–C.7",
     "A single model with a common, uniform 50 ms bin width and a common analysis window (250\u2013800 ms after color onset) applied across all three deadlines",
     "No conditional accuracy model was fitted",
     "No conditional accuracy model was fitted",
      "No conditional accuracy model was fitted",
-    "x located by visual comparison with Figure 1A"
+    "x located by visual comparison with Figure 1A",
+    "Discriminating subset of critical contrasts identified and evaluated by direction (p(positive) > .50; predicted absences judged visually as close to zero); 90% criterion still reported for all contrasts"
+    
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the ceiling effect in the sample-based conditional accuracy functions observed for SOA -50 ms around bin 400 would prevent any time-locking from being visible",
+     "Facilitation and interference effects were smaller than expected; the overall Stroop effect and consecutive SOA differences directly test the predicted one-bin shift per SOA step and allow the same analysis as in the later experiments",
     "Practical simplification; a single common model was judged sufficient to test the core hypothesis (presence/absence of a Stroop effect per deadline) without requiring deadline-specific windows",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions",
-    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5"
+    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5",
+     "Most predicted effects did not meet the 90% criterion, so the criterion alone could not discriminate between the predicted and alternative patterns; evidence strength is reported separately"
   )
 )
 
 deviations |>
   tinytable::tt(
-    notes = "Note. Apart from the row applying to all time-locking experiments, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
+    notes = "Note. Apart from the rows applying to all time-locking experiments, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
     width = c(0.11, 0.10, 0.25, 0.26, 0.28)   # sums to ~1 = \linewidth
   ) |>
   tinytable::style_tt(fontsize = 0.75) |>
   tinytable::style_tt(i = "notes", fontsize = 0.75) |>
   tinytable::style_tt(alignv = "t")
 ```
+
 
 
 ```{=typst}

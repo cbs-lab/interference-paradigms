@@ -53,7 +53,7 @@ If stored on the OSF:
 if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp1_stroop_soa/models/model_stroop_soa_full.rds")) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_stroop_soa_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp1_stroop_soa")
+    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp1_stroop_soa/models")
 }
 ```
 

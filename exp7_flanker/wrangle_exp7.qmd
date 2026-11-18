@@ -1572,6 +1572,7 @@ delta_plots_combined <- combined_delta_df %>%
 delta_plots_combined
 ```
 
+Save plot.
 
 ```{r save-fig-paper, eval=F}
 ggsave("exp7_flanker/figures/delta_plots_combined.png", width = 20, height = 14, dpi = 400)

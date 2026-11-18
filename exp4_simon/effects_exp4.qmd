@@ -47,7 +47,7 @@ If stored on the OSF:
 if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon/models/model_simon_full.rds")) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_simon_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon")
+    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon/models")
 }
 ```
 
@@ -880,7 +880,7 @@ If stored on the OSF:
 if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon/models/camodel_simon_full.rds")) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "camodel_simon_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon")
+    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon/models")
 }
 ```
 
