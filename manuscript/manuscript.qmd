@@ -409,9 +409,9 @@ A second set estimated the difference in conflict-effect size between pairs of (
 
 We used an estimation approach to evaluate our hypotheses [@cummingNewStatisticsWhy2014; @kruschkeBayesianNewStatistics2018; @mcelreathStatisticalRethinkingBayesian2020]. Rather than relying on a binary decision about whether an interval excludes zero, we judged each contrast by its direction (sign), its magnitude, its precision (the width of its credible interval), and the posterior probability that the effect is positive, p(positive), computed as the proportion of posterior draws above zero. As preregistered, all contrasts are summarized by the posterior median and a 90% quantile (credible) interval, and an effect was considered to meet our preregistered criterion when its 90% interval excluded zero (in Experiment 1A, the preregistration referred to the sign and size of effects relative to this interval). We report effects that did not meet this criterion together with their p(positive), so that readers can judge the strength of the evidence for themselves.
 
-##### Selecting a time window with contrasts to report
+##### Selecting a time window with contrasts to report for RQ1
 
-Research Question 1 asks whether conflict effects are time-locked to the appearance of the irrelevant feature (Figure 1A) or of the relevant feature (Figure 1B). Only the former was preregistered as a hypothesis. We therefore refer to the pattern in Figure 1A as the predicted pattern and to the pattern in Figure 1B as the alternative pattern; the data could also match neither. 
+Research question 1 asks whether conflict effects are time-locked to the appearance of the irrelevant feature (Figure 1A) or of the relevant feature (Figure 1B). Only the former was preregistered as a hypothesis. We therefore refer to the pattern in Figure 1A as the predicted pattern and to the pattern in Figure 1B as the alternative pattern; the data could also match neither. 
 
 Our preregistration did not fix an absolute time window for testing time-locking of conflict effects. Instead, it specified a relative pattern. Under time-locking to irrelevant-feature appearance, the delta-hazard function should rise above zero one bin later for each one-step increase in SOA (SSD in Experiment 5). In Experiments 1A and 1C, where the irrelevant word precedes the color (negative SOAs), it should rise one bin earlier for each one-step increase in word pre-exposure duration. Under time-locking to relevant-feature appearance, effect onset should not shift with SOA. Because bin width equals the smallest SOA step in each experiment (50 ms in Experiments 1A, 2 and 3; 33 ms in Experiments 1C, 4 and 5), a one-step change in SOA corresponds to a one-bin shift.
 
@@ -866,7 +866,7 @@ knitr::include_graphics(
 
 ### Discussion
 
-Even in a window selected for its resemblance to Figure 1A, the discriminating contrasts favored time-locking to relevant (arrow) feature appearance (Figure 1B). Because all spatial Stroop effects were small and none of the predicted effects met our preregistered criterion, this mismatch is not clear-cut, and the evidence for Figure 1B is directional.
+Even in a window selected for its resemblance to Figure 1A, the discriminating contrasts favored time-locking to relevant (arrow) feature appearance (Figure 1B). Because none of the predicted effects met our preregistered criterion, the evidence for Figure 1B is directional.
 The results obtained with negative SOAs favor the active suppression account (Figure 1D) over the passive decay account (Figure 1C): conditional accuracy showed a transition from a PCE to an NCE, and the conflict effect tended to be larger at SOA −250 ms than at SOA −150 ms, which is the opposite of what passive decay predicts.
 
 ## Experiment 3. Accessory Simon task.
