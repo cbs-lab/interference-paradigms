@@ -1123,7 +1123,7 @@ Second, future hazard modeling studies could use hierarchical generalized additi
 Third, only one time scale was included in the models.
 Conflict effects are known to also depend on previous-trial congruency, and they may decrease in strength over the course of an experiment [@panisEventHistoryAnalysisPsychological2026]. 
  
-Regarding constraints on generality, we expect our findings to generalize to healthy young adults performing speeded, two-choice manual conflict tasks under conditions similar to ours. Our participants were adults recruited in Zürich (mean ages between about 25 and 31 years) with normal or corrected-to-normal vision, tested individually in the laboratory; we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations. The conclusions are also tied to specific task versions and timing parameters: time-locking was examined for absolute SOAs up to about 100 ms, with response deadlines of mostly 600 ms and bin widths of 33 or 50 ms; the Simon and spatial Stroop tasks used an accessory-stimulus version with a separate spatial cue, and the flanker and stop-signal tasks used arrow stimuli. Whether the results extend to classic Simon or flanker versions, to other response modalities, or to other SOAs remains to be tested. Because the time window was located by visual inspection and most predicted effects did not meet our preregistered criterion, the time-locking pattern should be confirmed in independent studies. We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
+Regarding constraints on generality, we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. Our participants were recruited in Zürich with normal or corrected-to-normal vision, and tested individually in the laboratory; we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations. The conclusions are also tied to specific task versions and timing parameters: time-locking was examined for absolute SOAs up to about 100 ms, with response deadlines of mostly 600 ms and bin widths of 33 or 50 ms; the Simon and spatial Stroop tasks used an accessory-stimulus version with a separate spatial cue, and the flanker and stop-signal tasks used arrow stimuli. Whether the results extend to classic Simon or flanker versions, to other response modalities, or to other SOAs remains to be tested. Because the time window was located by visual inspection and most predicted effects did not meet our preregistered criterion, the time-locking pattern should be confirmed in independent studies. We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
  
 The current work opens up a number of directions for future research. 
 First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA.
@@ -1160,8 +1160,7 @@ This research received no specific funding.
 
 ## Use of AI tools.
 
-Claude AI (Opus 5.5) was used for language editing. All output was checked by the authors, who take full responsibility for the content.
-
+Claude AI (Opus 5.5) was used to create the files text_helpers_all.R and section-wordcount.lua. All output was checked by the authors, who take full responsibility for the content.
 
 ## Author contributions.
 

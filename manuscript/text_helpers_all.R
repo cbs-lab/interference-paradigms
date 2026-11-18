@@ -1,8 +1,6 @@
 # text_helpers_all.R
 #
-# Shared across manuscript_richcode.qmd and suppl_material.qmd. Source this
-# file from both (each renders as its own R session, so each needs its own
-# `source()` call).
+# Shared across manuscript.qmd and suppl_material.qmd. 
 #
 # This file does two things, for every experiment (1A, 1B, 1C, 2, 3, 4, 5):
 #   1. Reads the pre-computed contrast-table CSVs written by each
