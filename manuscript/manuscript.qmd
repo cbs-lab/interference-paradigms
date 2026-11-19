@@ -25,7 +25,8 @@ abstract: |
  The most common way to measure cognitive control is via laboratory tasks that measure response times and accuracy and compute an average response over many trials.
  However, such aggregation conceals the opportunity to reveal sequential and temporally-defined cognitive states that occur over the course of a trial, and which can meaningfully impact our understanding of cognition. 
  Therefore, in the current work, we use an analytical method with a finer-grained temporal resolution, to investigate longstanding debates about how the mental processes of cognitive control are structured.
- Specifically, we use discrete-time event history analysis with systematic manipulation of when relevant and irrelevant information is presented in a range of laboratory tasks (Stroop, spatial Stroop, Simon, flanker, and stop-signal tasks). We show that conflict that arises between relevant and irrelevant features is primarily time-locked to the onset of the irrelevant feature, except for the spatial Stroop task, although this evidence was mostly directional.
+ Specifically, we use discrete-time event history analysis with systematic manipulation of when relevant and irrelevant information is presented in a range of laboratory tasks (Stroop, spatial Stroop, Simon, flanker, and stop-signal tasks). 
+ We show that conflict that arises between relevant and irrelevant features is primarily time-locked to the onset of the irrelevant feature.
  In most tasks, therefore, conflict appears after a fixed processing delay, regardless of how long the relevant feature has already been processed.
  These results support theories that include a reflex-like, direct processing route, rather than an attentional gating mechanism.
  Furthermore, we find more evidence in favor of theories that propose premature response activation is resolved by an active, selective suppression mechanism, rather than passive decay.
@@ -656,33 +657,38 @@ library(tinytable)
 
 ex1a <- readr::read_csv(
   here::here("exp1_stroop_soa/tables/examples_exp1a.csv"),
-  col_types = readr::cols(pred_A = "c", pred_B = "c")  # keep "0" as text
+  col_types = readr::cols(pred_A = "c", pred_B = "c") # keep "0" as text
 )
 
 comp_labels <- c(
-  "0 ms"    = "SOA 0 ms",
-  "-50 ms"  = "SOA \u221250 ms",
+  "0 ms" = "SOA 0 ms",
+  "-50 ms" = "SOA \u221250 ms",
   "-100 ms" = "SOA \u2212100 ms",
-  "0vs50"   = "SOA \u221250 vs 0 ms",
+  "0vs50" = "SOA \u221250 vs 0 ms",
   "50vs100" = "SOA \u2212100 vs \u221250 ms"
 )
 
 tab_1a <- ex1a %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
-    `Prediction under A`        = pattern,
-    Contrast           = unname(comp_labels[comparison]),
-    `Bin (ms)`           = timebin_ms,
-    `Estimate [90% quantile interval]` = sprintf("%.3f [%.3f, %.3f]", estimate, lower, upper),
-    `p(positive)`        = sprintf("%.2f", p_positive),
-    A                    = pred_A,
-    B                    = pred_B
+    `Prediction under A` = pattern,
+    Contrast = unname(comp_labels[comparison]),
+    `Bin (ms)` = timebin_ms,
+    `Estimate [90% quantile interval]` = sprintf(
+      "%.3f [%.3f, %.3f]",
+      estimate,
+      lower,
+      upper
+    ),
+    `p(positive)` = sprintf("%.2f", p_positive),
+    A = pred_A,
+    B = pred_B
   )
 
 
 tt(tab_1a) %>%
   style_tt(i = which(ex1a$discriminates), bold = TRUE) %>%
-  style_tt(j = 3:7, align = "c") |> 
+  style_tt(j = 3:7, align = "c") |>
   tinytable::style_tt(fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
@@ -751,32 +757,34 @@ Because the first bin that met the criterion for SOA 0 ms lies at the end of the
 
 ex1c <- readr::read_csv(
   here::here("exp5_stroop_soa2/tables/examples_exp1c.csv"),
-  col_types = readr::cols(pred_A = "c", pred_B = "c")  # keep "0" as text
+  col_types = readr::cols(pred_A = "c", pred_B = "c") # keep "0" as text
 )
 
 comp_labels_1c <- c(
-  "0 ms"    = "SOA 0 ms",
-  "-33 ms"  = "SOA \u221233 ms",
-  "-67 ms"  = "SOA \u221267 ms",
+  "0 ms" = "SOA 0 ms",
+  "-33 ms" = "SOA \u221233 ms",
+  "-67 ms" = "SOA \u221267 ms",
   "-100 ms" = "SOA \u2212100 ms",
-  "0vs33"   = "SOA \u221233 vs 0 ms",
-  "33vs67"  = "SOA \u221267 vs \u221233 ms",
+  "0vs33" = "SOA \u221233 vs 0 ms",
+  "33vs67" = "SOA \u221267 vs \u221233 ms",
   "67vs100" = "SOA \u2212100 vs \u221267 ms"
 )
 
 tab_1c <- ex1c %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
-    `Prediction under A`        = pattern,
-    Contrast             = unname(comp_labels_1c[comparison]),
-    `Bin (ms)`           = timebin_ms,
+    `Prediction under A` = pattern,
+    Contrast = unname(comp_labels_1c[comparison]),
+    `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      round(estimate, 3) + 0, round(lower, 3) + 0, round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
-    `p(positive)`        = sprintf("%.2f", p_positive),
-    A                    = pred_A,
-    B                    = pred_B
+    `p(positive)` = sprintf("%.2f", p_positive),
+    A = pred_A,
+    B = pred_B
   )
 
 tt(tab_1c) %>%
@@ -818,10 +826,10 @@ ex2 <- readr::read_csv(
 )
 
 comp_labels_2 <- c(
-  "0 ms"    = "SOA 0 ms",
-  "50 ms"   = "SOA 50 ms",
-  "100 ms"  = "SOA 100 ms",
-  "0vs50"   = "SOA 0 vs 50 ms",
+  "0 ms" = "SOA 0 ms",
+  "50 ms" = "SOA 50 ms",
+  "100 ms" = "SOA 100 ms",
+  "0vs50" = "SOA 0 vs 50 ms",
   "50vs100" = "SOA 50 vs 100 ms"
 )
 
@@ -829,11 +837,13 @@ tab_2 <- ex2 %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
     `Prediction under A` = pattern,
-    Contrast      = unname(comp_labels_2[comparison]),
-    `Bin (ms)`    = timebin_ms,
+    Contrast = unname(comp_labels_2[comparison]),
+    `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      round(estimate, 3) + 0, round(lower, 3) + 0, round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
@@ -893,10 +903,10 @@ ex3 <- readr::read_csv(
 )
 
 comp_labels_3 <- c(
-  "0 ms"    = "SOA 0 ms",
-  "50 ms"   = "SOA 50 ms",
-  "100 ms"  = "SOA 100 ms",
-  "0vs50"   = "SOA 0 vs 50 ms",
+  "0 ms" = "SOA 0 ms",
+  "50 ms" = "SOA 50 ms",
+  "100 ms" = "SOA 100 ms",
+  "0vs50" = "SOA 0 vs 50 ms",
   "50vs100" = "SOA 50 vs 100 ms"
 )
 
@@ -904,11 +914,13 @@ tab_3 <- ex3 %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
     `Prediction under A` = pattern,
-    Contrast      = unname(comp_labels_3[comparison]),
-    `Bin (ms)`    = timebin_ms,
+    Contrast = unname(comp_labels_3[comparison]),
+    `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      round(estimate, 3) + 0, round(lower, 3) + 0, round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
@@ -958,12 +970,12 @@ ex4 <- readr::read_csv(
 )
 
 comp_labels_4 <- c(
-  "0 ms"    = "SOA 0 ms",
-  "33 ms"   = "SOA 33 ms",
-  "67 ms"   = "SOA 67 ms",
-  "100 ms"  = "SOA 100 ms",
-  "0vs33"   = "SOA 0 vs 33 ms",
-  "33vs67"  = "SOA 33 vs 67 ms",
+  "0 ms" = "SOA 0 ms",
+  "33 ms" = "SOA 33 ms",
+  "67 ms" = "SOA 67 ms",
+  "100 ms" = "SOA 100 ms",
+  "0vs33" = "SOA 0 vs 33 ms",
+  "33vs67" = "SOA 33 vs 67 ms",
   "67vs100" = "SOA 67 vs 100 ms"
 )
 
@@ -971,11 +983,13 @@ tab_4 <- ex4 %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
     `Prediction under A` = pattern,
-    Contrast      = unname(comp_labels_4[comparison]),
-    `Bin (ms)`    = timebin_ms,
+    Contrast = unname(comp_labels_4[comparison]),
+    `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      round(estimate, 3) + 0, round(lower, 3) + 0, round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
@@ -1018,10 +1032,10 @@ ex5 <- readr::read_csv(
 )
 
 comp_labels_5 <- c(
-  "100"      = "SSD 100 ms",
-  "133"      = "SSD 133 ms",
-  "167"      = "SSD 167 ms",
-  "200"      = "SSD 200 ms",
+  "100" = "SSD 100 ms",
+  "133" = "SSD 133 ms",
+  "167" = "SSD 167 ms",
+  "200" = "SSD 200 ms",
   "100vs133" = "SSD 100 vs 133 ms",
   "133vs167" = "SSD 133 vs 167 ms",
   "167vs200" = "SSD 167 vs 200 ms"
@@ -1031,11 +1045,13 @@ tab_5 <- ex5 %>%
   dplyr::transmute(
     `No.` = dplyr::row_number(),
     `Prediction under A` = pattern,
-    Contrast      = unname(comp_labels_5[comparison]),
-    `Bin (ms)`    = timebin_ms,
+    Contrast = unname(comp_labels_5[comparison]),
+    `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      round(estimate, 3) + 0, round(lower, 3) + 0, round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
@@ -1062,30 +1078,33 @@ We first comment on the two research questions that our work focused on.
 The first question focused on *when* conflict emerges. 
 For absolute SOAs up to ~100 ms, the discriminating contrasts favored time-locking of conflict onset to irrelevant feature appearance in all conflict tasks except the spatial Stroop task, although this evidence was mostly directional and weakest in Experiment 1C (Table 9).
 In the majority of experiments, therefore, conflict appears after a fixed processing delay regardless of how long the relevant feature has already been processed, and regardless of whether features overlap in space or time.
-These results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. The appearance of a mismatching task-irrelevant feature thus causes the emergence of the conflict effect in RTs after a more-or-less fixed and relatively short processing delay, given that the relevant feature has already activated the correct response channel.
+These results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
+The appearance of a mismatching task-irrelevant feature thus causes the emergence of the conflict effect in RTs after a more-or-less fixed and relatively short processing delay, given that the relevant feature has already activated the correct response channel.
 
-The spatial Stroop task was the exception: there, the conflict effect emerged in the same bin for each SOA, a pattern that favored time-locking to relevant feature appearance (@tbl-findings), although none of the spatial Stroop effects met our preregistered criterion. Because the spatial Stroop and Simon tasks used identical displays and the same accessory spatial cue, and differed only in the relevant feature (arrow direction versus color), this difference cannot be attributed to the irrelevant feature or the stimulus layout. One possibility is that when the relevant feature is itself spatial, the location of the cue is coded in the same spatial reference frame as the arrows, so that its influence on responding is gated by the selection of the relevant feature, consistent with an attentional gating account for this task specifically  [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
-
-Before moving to discuss the second research question, we offer a note of caution.
-By investigating RQ1 across several conflict tasks, we decided to trade off precision within an experiment with wider scope and reach across a series of different experiments.
-The upside of this approach is that we can ask questions about the generality of effects, but the downside is a reduction in precision within an experiment.
-As it turned out, many of our predicted conflict effects, and differences in conflict effect between SOAs, were small, most notably in the spatial Stroop task, and most of them did not reach our preregistered 90% criterion.
-Future studies that revisit RQ1 could therefore report a range of interval widths [@mcelreathStatisticalRethinkingBayesian2020], and increase the sample size and/or the number of repeated measures per condition, guided by power contours [@bakerPowerContoursOptimising2021] or simulation-based planning [@panisEventHistoryAnalysisPsychological2026]. 
-Moreover, small-N designs [@smithSmallBeautifulDefense2018] seem particularly attractive: Experiment 4 (flanker task), which had fewer participants but more sessions per participant, yielded a consistent pattern at the level of individual participants, with 9 of 10 participants showing a pattern visually consistent with time-locking to flanker onset.
+The spatial Stroop task was the exception because the conflict effect emerged in the same bin for each SOA, a pattern that favored time-locking to relevant feature appearance (@tbl-findings), although none of the spatial Stroop effects met our preregistered criterion. Because the spatial Stroop and Simon tasks used identical displays and the same accessory spatial cue, and differed only in the relevant feature (arrow direction versus color), this difference cannot be attributed to the irrelevant feature or the stimulus layout. One possibility is that when the relevant feature is itself spatial, the location of the cue is coded in the same spatial reference frame as the arrows, so that its influence on responding is gated by the selection of the relevant feature, consistent with an attentional gating account for this task specifically [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
 
 
 ```{r}
 #| label: tbl-findings
 #| tbl-cap: "Summary of findings for RQ1 (Is the conflict effect, or the suppression effect in Experiment 5, time-locked to irrelevant or relevant feature appearance?) and RQ2 (Is premature response activation passively decaying or actively suppressed?)."
 #| echo: false
-tick  <- "\u2713"; cross <- "\u2717"; na <- "\u2013"
+tick <- "\u2713"
+cross <- "\u2717"
+na <- "\u2013"
 
 findings_table <- data.frame(
   Experiment = c("1A", "1C", "2", "3", "4", "5"),
-  Task       = c("Stroop", "Stroop", "Spatial Stroop", "Simon", "Flanker", "Stop-signal"),
+  Task = c(
+    "Stroop",
+    "Stroop",
+    "Spatial Stroop",
+    "Simon",
+    "Flanker",
+    "Stop-signal"
+  ),
   Irrelevant = c(tick, paste0("(", tick, ")"), cross, tick, tick, tick),
-  Relevant   = c(cross, cross, tick, cross, cross, cross),
-  `Passive decay`      = c(na, na, cross, tick, na, na),
+  Relevant = c(cross, cross, tick, cross, cross, cross),
+  `Passive decay` = c(na, na, cross, tick, na, na),
   `Active suppression` = c(na, na, tick, tick, na, na),
   check.names = FALSE
 )
@@ -1102,8 +1121,12 @@ tinytable::tt(
     "All RQ1 verdicts rest on directional evidence (no predicted discriminating effect met the preregistered 90% criterion), except in Experiment 1A, where one did (mostly directional); see the Results of each experiment."
   )
 ) |>
-  tinytable::group_tt(j = list("RQ1: Time-locked to feature appearance" = 3:4,
-                               "RQ2: Consistent with" = 5:6)) |>
+  tinytable::group_tt(
+    j = list(
+      "RQ1: Time-locked to feature appearance" = 3:4,
+      "RQ2: Consistent with" = 5:6
+    )
+  ) |>
   tinytable::style_tt(align = "llcccc", fontsize = 0.85) |>
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
@@ -1113,30 +1136,37 @@ Is it actively suppressed, or does it passively decay [@hommelSpontaneousDecayRe
 We show that when spatial cues arrive first (i.e., large negative SOAs in the Simon and spatial Stroop tasks), the evidence suggests that premature response activation is actively and selectively suppressed (RQ2 in @tbl-findings), as posited by the activation-suppression hypothesis [@ridderinkhofMicroMacroadjustmentsTask2002; @burleDynamicsFacilitationInterference2005].
 We also note that some passive decay might have been present as well in the Simon task [@hommelSpontaneousDecayResponsecode1994]. 
 These findings suggest that theories and computational models of cognitive control should include an active and selective suppression mechanism at the response level, next to attentional suppression at the perceptual level [@whiteDiffusionModelsFlanker2011; @gengAttentionalMechanismsDistractor2014; @leeRevisedDiffusionModel2024; @davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001; @ulrichAutomaticControlledStimulus2015].
-Also, fitting model predictions to data can be done using delta-hazard and delta-ca plots instead of quantile-based delta plots for RT and accuracy, to generally improve the temporal sensitivity of the fitting procedure [@millerDeltaPlotsConflict2021].
 
-Our results do not seem to be tied to particular tasks or stimuli. First, in three of the four tasks, although only weakly so in Experiment 1C, time-locking of conflict onset to irrelevant feature appearance seemed present regardless of whether conflict involves location (Simon), arrow direction (flanker) or semantic (Stroop) information.
-Second, evidence for active suppression, such as a reversal in the sign of the conflict effect from positive to negative, was found not only in the delta-ca functions of Experiments 2 and 3, but also in the delta-hazard functions for most SOAs in each conflict task. As shown in the left column of Supplementary Figure 1, for most SOAs in each task, the sample-based delta-hazard functions decline from their peak to zero and beyond, showing a reversal from a PCE state to an NCE state.
-Together, these findings suggest the existence of a direct route and of a response activation-suppression mechanism that are both active across tasks [@burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016; @hubnerConflictResolutionEriksen2019; @schmidtMasktriggeredThrustReversal2015].
-Plausible neurobiological substrates for the direct route and suppression mechanism, respectively, are the neural feedforward sweep [@lammeDistinctModesVision2000; @vanrullenPowerFeedforwardSweep2007; @schmidtPrimesTargetsRapid2006] and the basal ganglia [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996; @dingBasalGangliasContributions2013; @vanschouwenburgSelectiveAttentionalEnhancement2015].
-Interestingly, the suppression effect in the stop-signal task seemed to emerge time-locked to stop-signal appearance, suggesting that direct route processing (bottom-up stop-signal detection) plus the subsequent initiation of global suppression of any response activation via the basal ganglia takes about 200 ms.
+The results do not seem to be tied to particular tasks or stimuli, but appear to reflect largely general mechanisms. 
+First, in three of the four tasks, although only weakly so in Experiment 1C, time-locking of conflict onset to irrelevant feature appearance seemed present regardless of whether conflict involves location (Simon), arrow direction (flanker) or semantic (Stroop) information.
+Second, evidence for active suppression, such as a reversal in the sign of the conflict effect from positive to negative, was found not only in the delta-ca functions of Experiments 2 and 3, but also in the delta-hazard functions for most SOAs in each conflict task (Supplementary Figure 1). 
+These findings suggest that the direct route processing pathway and the response activation-suppression mechanism are active across varying task features [@burleDynamicsFacilitationInterference2005; @panisWhatShapingRT2016; @hubnerConflictResolutionEriksen2019; @schmidtMasktriggeredThrustReversal2015].
+Such findings gain some plausibility by being consistent with neurobiological evidence.
+A task general direct processing route has been associated with a neural feedforward sweep from visual cortices to more anterior brain regions [@lammeDistinctModesVision2000; @vanrullenPowerFeedforwardSweep2007; @schmidtPrimesTargetsRapid2006], whereas general suppression mechanisms have been associated with the basal ganglia [@wieckiComputationalModelInhibitory2013; @minkBASALGANGLIAFOCUSED1996; @dingBasalGangliasContributions2013; @vanschouwenburgSelectiveAttentionalEnhancement2015].^[For more detailed discussion of the interpretation of the late reversal, see the discussion of Supplementary Figure 1.]
 
-Critically, the late reversal observed in the delta-hazard functions offers a more direct test of the activation-suppression hypothesis than has been possible with classic delta-quantile plots [@millerDeltaPlotsConflict2021], which are depicted in the right column of Supplementary Figure 1. Since @ridderinkhofMicroMacroadjustmentsTask2002, selective suppression of direct-route activation has mainly been inferred from negative-going delta-quantile-plot slopes in the slowest RT quantiles [e.g., @vandenwildenbergHeadHeedSurface2010]. However, a late declining interference effect does not distinguish active suppression from passive decay of the automatic activation [@hommelSpontaneousDecayResponsecode1994], or from a self-terminating automatic input, as in the diffusion model for conflict tasks [@ulrichAutomaticControlledStimulus2015]. Moreover, delta-quantile plots compare quantiles that refer to different points in time in the two conditions [@panisAnalyzingResponseTimes2020]. Discrete-time hazard analysis avoids this problem by estimating, for each time bin after relevant feature appearance, the conditional probability of responding given that no response has occurred yet. In this framework, decay or a transient automatic input predicts that mismatching and matching hazards converge late in the trial, whereas suppression that overshoots baseline predicts a period in which the mismatching hazard exceeds the matching hazard [@schmidtMasktriggeredThrustReversal2015]. We observed the latter pattern from approximately 500 ms after relevant feature appearance (see Figure 3 and Supplementary Figures 2, 4, 5, 6, and 7). In addition, conditional accuracy in this time window also tended to be higher for mismatching than for matching trials (most clearly in Supplementary Figures 5, 6, and 7). On mismatching trials, the response primed by the irrelevant feature is the error response. A transient automatic activation that simply fades would at most bring mismatching accuracy back to matching levels. Suppression of that response below baseline, by contrast, predicts that mismatching trials become temporarily less error-prone than matching ones. 
-Together, these descriptive results suggest, from both response timing and response accuracy, that conflict is resolved by an active, temporally structured suppression process.
+The current work has two limitations that are worth discussing. 
+First, many of the reported effects were in the pre-registered direction but below our inference criterion mark of a 90% quantile interval excluding zero.
+A higher dose of caution is therefore warranted for these results.
+Future studies could consider reporting a range of interval widths and evaluate them all [@mcelreathStatisticalRethinkingBayesian2020], as well as increase the sample size and/or the number of repeated observations per participant [@bakerPowerContoursOptimising2021 @panisEventHistoryAnalysisPsychological2026].
+More generally, the use of small-N designs may be particularly appealing [@smithSmallBeautifulDefense2018], given that Experiment 4 (flanker task) had fewer participants but more sessions per participant and yielded the most consistent pattern of results.
 
-The current work has a number of limitations. 
-First, most of the predicted effects that discriminated between the time-locking accounts were only directionally consistent with them: their 90% quantile intervals included zero. A higher dose of caution is therefore warranted for these results.
-Second, future hazard modeling studies could use hierarchical generalized additive models (HGAMs) and splines to model the shape of the hazard functions [@wood2017; @Pedersen2019-ta]. Index coding as used here makes no assumptions about the shape of the hazard function, but it estimates each bin independently, which yields imprecise estimates in sparsely populated bins and a large number of varying effects. HGAMs could pool information across adjacent bins and allow continuous estimates of onset and peak latencies. They would need care, though, because smoothing penalties may attenuate the abrupt changes in effect size and sign reported here.
-Third, only one time scale was included in the models.
+A second limitation concerns our modelling approach. 
+We used an index coding approach that makes no assumptions about the shape of the hazard function and estimates each bin independently, which yields imprecise estimates in sparsely populated bins and necessitates a higher number of varying effects. 
+Future hazard modelling studies could use hierarchical generalized additive models (HGAMs) and splines to model the shape of the hazard functions [@wood2017; @Pedersen2019-ta]. 
+HGAMs could pool information across adjacent bins and allow continuous estimates of onset and peak latencies.^[They would need care, though, because smoothing penalties may attenuate the abrupt changes in effect size and sign reported here.] 
+Furthermore, we only used one time scale in our models.
 Conflict effects are known to also depend on previous-trial congruency, and they may decrease in strength over the course of an experiment [@panisEventHistoryAnalysisPsychological2026]. 
  
-Regarding constraints on generality, we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. Our participants were recruited in Zürich with normal or corrected-to-normal vision, and tested individually in the laboratory; we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations. The conclusions are also tied to specific task versions and timing parameters: time-locking was examined for absolute SOAs up to about 100 ms, with response deadlines of mostly 600 ms and bin widths of 33 or 50 ms; the Simon and spatial Stroop tasks used an accessory-stimulus version with a separate spatial cue, and the flanker and stop-signal tasks used arrow stimuli. Whether the results extend to classic Simon or flanker versions, to other response modalities, or to other SOAs remains to be tested. Because the time window was located by visual inspection and most predicted effects did not meet our preregistered criterion, the time-locking pattern should be confirmed in independent studies. We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
+Regarding constraints on generality [REF HERE Simons et al., 2017], we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. As such, we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations, or with variation to parameters that determine task structure, such as timing parameters and task features. We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
  
 The current work opens up a number of directions for future research. 
 First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA.
 Second, the effect of task features [e.g., stronger suppression with higher proportion of mismatching trials, @ridderinkhofMicroMacroadjustmentsTask2002] and clinical populations [e.g., later suppression in Parkinson's disease, @Wylie2010qm] on the onset of suppression effects can be studied in a temporally more precise fashion using delta-hazard plots. 
-Third, once the behavioral profile of an effect is established, it can guide a targeted search in absolute time for its neural correlates, for example using joint modeling [@wangJointModelingLongitudinal2025]. 
+Third, once the behavioral profile of an effect is established, it can guide a targeted search in absolute time for its neural correlates, for example using joint modelling [@wangJointModelingLongitudinal2025]. 
 Fourth, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. 
+Fifth, computational model predictions can be tested on delta-hazard and delta-ca plots 
+instead of quantile-based plots for RT and accuracy, to generally improve the temporal
+sensitivity of the fitting procedure [REF Miller & Schwarz, 2021].
 Finally, more research on task sets and their "dimensional overlap" with irrelevant features is needed to explain why irrelevant features activate responses at all [@kayTasksTheirRole2023; @kieselControlInterferenceTask2010; @murStimulusEffectsDwarf2025; @besnerStroopEffectMyth1997].
 
 
