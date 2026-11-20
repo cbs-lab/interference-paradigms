@@ -77,7 +77,7 @@ post_qi_b <- post %>%
   arrange(name)
 head(post_qi_b) # 30 "fixed" effects
 
-post_qi_b %>% print(n=80)
+post_qi_b %>% print(n=108)
 ```
 
 Visualise fixed effects.

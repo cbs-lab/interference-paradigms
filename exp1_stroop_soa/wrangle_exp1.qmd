@@ -1052,6 +1052,7 @@ delta_hazard_functions <- hazard_functions %>%
 delta_hazard_functions$soa
 ```
 
+
 ## Plot delta-hazard functions
 
 ```{r}

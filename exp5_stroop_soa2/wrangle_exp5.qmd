@@ -1026,7 +1026,6 @@ Save sample-based delta-hazard functions.
 saveRDS(delta_hazard_functions, "exp5_stroop_soa2/data/delta_hazard_empirical_exp5.rds")
 ```
 
-
 ## Plot delta-hazard functions
 
 ```{r}
