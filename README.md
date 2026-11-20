@@ -133,8 +133,18 @@ exp7 = Experiment 4 (flanker task)
    estimates, per-SOA and SOA-difference contrasts, and visualisations. 
    Inputs: a) .rds file from OSF containing the hazard model object
            b) .rds file from OSF containing the conditional accuracy model object (for Experiments 2 and 3 in ms.)
-   Outputs: a) 
-   
+           c) delta_hazard_empirical_expX.rds, from folder data/
+   Outputs: a) posterior_distr_expX.png: a plot of the draws from the posterior distribution for each population-level parameter
+            b) predicted_hazard_expX.png: a plot of the predicted hazard function for the average participant in each experimental condtion
+            c) pred_hazard_first6subj_expX.png: predicted hazard function in each condition for the first six participants
+            d) table_xxxx_80_90.csv: per-SOA contrasts, in folder tables/
+            e) table_xxxx_soas_80_90.csv: SOA-difference contrasts, in tables/
+            f) examples_expX.csv: Table with critical, preregistered contrasts, in tables/
+            g) tabl_xxxxx_pid_80_90.csv: subject-specific per-SOA contrasts, in tables/
+            h) model_delta_hazard_expX_90CI.png: model-based delta-hazard plot, in figures/
+            i) model_delta_hazard_soa_expX_80_90CI.png: plot of the SOA-difference contrasts, in figures/
+            j) delta_hazard_empirical_vs_model_expX.png: plot of sample- and model-based delta-hazard plots, in figures/
+            k) delta_panels.rds (to create a row in Figure 3 in the manuscript), in figures/
 
 ## Dependencies
 

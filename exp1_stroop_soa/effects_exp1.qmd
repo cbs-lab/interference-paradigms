@@ -7,8 +7,8 @@ editor_options:
   chunk_output_type: console
 ---
 
-This file visualises and tabulates parameters from the hazard model generated
-from the models_exp1.qmd script.
+This file visualises and tabulates parameters from the hazard model saved on OSF, and generated
+via the files from models_exp1.qmd.
 
 # 0. Setup
 
@@ -320,7 +320,7 @@ Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
 
-write_csv(table, file = "exp1_stroop_soa/figures/table_stroop_effects_80_90.csv")
+write_csv(table, file = "exp1_stroop_soa/tables/table_stroop_effects_80_90.csv")
 ```
 
 Show table.
@@ -404,7 +404,7 @@ head(table2)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table2, file = "exp1_stroop_soa/figures/table_stroop_effects_soas_80_90.csv")
+write_csv(table2, file = "exp1_stroop_soa/tables/table_stroop_effects_soas_80_90.csv")
 ```
 
 Show table.
@@ -542,7 +542,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp1_stroop_soa/figures/tabl_stroop_effects_pid_80_90.csv")
+write_csv(table3, file = "exp1_stroop_soa/tables/tabl_stroop_effects_pid_80_90.csv")
 ```
 
 Show table.
