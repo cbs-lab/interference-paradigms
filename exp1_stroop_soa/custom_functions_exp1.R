@@ -1,3 +1,6 @@
+# Helper functions adapted from Panis & Ramsey (2026).
+# Note that only the plot_eha* functions require manual changes to plot your variables!
+
 # function censor creates censored observations and discrete response times (drt), 
 # given a user-defined censoring time (timeout) and bin width in ms
 censor <- function(df, timeout, bin_width){
