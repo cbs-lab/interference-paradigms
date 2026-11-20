@@ -896,35 +896,10 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
   xlim(200, 550) +
   labs(
     x = "RT Quantile (ms)",
-    # y = expression(bold(paste("FCE"[RT], " (ms)")))
     y = "Stroop effect (ms)"
   ) +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
   facet_wrap(~pid)
-
-
-#+  theme(
-# legend.direction = "vertical",
-# legend.position.inside = c(0.1, 0.8),
-#    legend.title = element_text(size = 12, face = "bold"),
-#    legend.text = element_text(size = 11),
-#    legend.key.size = unit(2, "line"),
-#    legend.spacing.y = unit(-0.35, "cm")
-#  ) +
-#  guides(
-#    color = guide_legend(
-##      override.aes = list(size = 3),
-###      byrow = TRUE,
-#      position = "inside"
-#    ),
-#    linetype = guide_legend(
-#      override.aes = list(linewidth = 0.75),
-#      byrow = TRUE,
-#      position = "inside"
-#    ),
-#    fill = guide_legend(position = "inside"),
-#    shape = guide_legend(position = "inside")
-#  )
 
 delta_plot_subj
 ```
@@ -1063,9 +1038,10 @@ delta_hazard_plot <- delta_hazard_functions %>%
     aes(
       ymin = (delta_h - se),
       ymax = (delta_h + se),
-      width = .1, color = soa
+      color = soa
     ),
     linewidth = 0.5,
+    width = .1, 
     show.legend = FALSE
   ) +
   geom_line(aes(color = soa, linetype = soa),
@@ -1091,7 +1067,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
     values = c("solid", "dashed", "twodash", "dotdash"),
     labels = c("0ms", "-50ms", "-100ms", "-200ms")
   ) +
-  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(4, 12)) +
+  scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
   scale_y_continuous(limits = c(-0.2, 0.2), breaks = c(-0.2, -.1, 0, .1, .2)) +
   labs(
     x = "time bin (upper bound in ms)",
@@ -1527,11 +1503,8 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
     ),
     linetype = guide_legend(
       override.aes = list(linewidth = 0.75),
-      byrow = TRUE #
-      # position = "inside"
-    ) # ,
-    # fill = guide_legend(position = "inside"),
-    # shape = guide_legend(position = "inside")
+      byrow = TRUE 
+    ) 
   ) +
   facet_wrap(~subj)
 
@@ -1565,11 +1538,6 @@ delta_hazard_functions_comp <- hazard_functions %>%
     I100 = V17 - V13,
     F200 = V21 - V19,
     I200 = V23 - V19,
-    #  bin = c(1:12)
-    # `0` = V3 - V5, # congruent - incongruent
-    # `50` = V9 - V11,
-    # `100` = V15 - V17,
-    # `200` = V21 - V23,
     bin = c(1:12),
     seF0 = sqrt(((V3 * (1 - V3)) / V4) + ((V1 * (1 - V1)) / V2)),
     seI0 = sqrt(((V5 * (1 - V5)) / V6) + ((V1 * (1 - V1)) / V2)),

@@ -7,7 +7,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-This file fits a Bayesian glmer to the stroop-soa data. We used the HPC named Euler to fit models.
+This file provides the information to fit a Bayesian glmer to the stroop-soa data. We used the HPC named Euler to fit our models.
 
 # 0. Setup
 

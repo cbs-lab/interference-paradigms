@@ -8,7 +8,7 @@ This project contains the data processing and analysis workflow for our study on
 the conflict (congruency/compatibility) effect studied in Stroop, (accessory) Simon, (accessory) spatial 
 Stroop, and flanker tasks, and the global suppression effect in the stop-signal task. We manipulated the 
 stimulus-onset-asynchrony (SOA) between relevant and irrelevant information onset (stop-signal delay in the stop-signal task), 
-and used EHA/SAT to analyse the RT/accuracy data (Panis & Ramsey, 2026). 
+and used EHA/SAT to analyse the RT/accuracy data and study the shape of the temporal conflict-effect profiles (Panis & Ramsey, 2026). 
 
 ## Workflow components
 
@@ -30,7 +30,7 @@ and used EHA/SAT to analyse the RT/accuracy data (Panis & Ramsey, 2026).
 ## Data availability
 
 Raw data and experiment scripts are available via this GitHub repo; fitted model objects via the
-OSF. They can be downloaded when running `effects_expX.qmd`.
+OSF. They can be downloaded when running `effects_expX.qmd`. See below.
 
 ## Repository structure
 
@@ -88,18 +88,53 @@ interference_paradigms/
 
 ## Analysis pipeline
 
-For each Experiment X (1 to 7 is the chronological order), run scripts in this order (script 2 can be skipped):
+For each expX (X = 1 to 7 is the chronological order), run scripts in the following order (script 2 can be skipped).
+Note that "Experiment Y" (Y = 1A, 1B, 1C, 2, 3, 4, or 5) refers to the Experiment's label as used in the manuscript and 
+suppemental material.
+exp1 = Experiment 1A (Stroop-soa1)
+exp2 = Experiment 1B (Stroop-deadline)
+exp3 = Experiment 2 (spatial Stroop)
+exp4 = Experiment 3 (Simon task)
+exp5 = Experiment 1C (stroop-soa2)
+exp6 = Experiment 5 (stop-signal task)
+exp7 = Experiment 4 (flanker task)
+
 
 1. **`wrangle_expX.qmd`** — Loads and wrangles raw data, applies exclusions, calculates life tables and sample-based delta-hazard 
    and delta-quantile plots, and produces some plots and files.
    Uses the "custom_functions_expX.R" file containing helper functions from Panis & Ramsey (2026) to facilitate data wrangling.
- 
+   Inputs:  a) raw data files from folder data/
+            b) source(custom_functions_expX.R)
+   Outputs: a) Plot of descriptive (hazard, survivor, and conditional accuracy) functions for each participant and for
+               data aggregated across participants, in folder figures/
+            b) two csv files (inputfile_hazard_modeling and inputfile_ca_modeling) in folder models/
+            c) plot of the means (RT and error rate) in folder figures/
+            d) delta(-quantile) plots for each participant and averaged across participants, in folder figures/
+            e) delta-hazard plot for data aggregated across participants, in folder figures/
+            f) delta_hazard_empirical_expX.rds: sample-based delta-hazard values, in folder data/
+            g) combined_delta_expX.rds: sample-based delta-quantile and delta-hazard values, in folder data/
+            h) delta_plots_combined.png: sample-based delta-quantile and delta-hazard plots, in folder figures/
+            i) delta_hazard_xxx_subj.png: sample-based delta-hazard plots per participant, in folder figures/
+            j) For Stroop tasks: delta_hazard_xxx_components.png: sample-based delta-hazard plots for the facilitation and 
+               interference effect components of the Stroop conflict effect for data aggregated across participants, in folder figures/
+            
+            
 2. **`models_expX.qmd`** — Prepares and saves the data files used for fitting Bayesian multilevel models using
-   brms. Fitted model objects are saved to OSF and can be downloaded in the next file, so the user does 
+   brms. Fitted model objects are stored on the OSF and can be downloaded in the next file, so the user does 
    not need to refit the models. Note that we used the High-Performance Cluster at ETH Zürich, named Euler.
+   Inputs:  a) inputfile_hazard_modeling, from folder models/ 
+            b) inputfile_ca_modeling (for Experiments 2 and 3 in ms.), from folder models/
+   Outputs: a) dataforeuler_xxxx_full.csv, in folder models/
+            b) dataforeuler_xxxx_full_ca.csv (for Experiments 2 and 3 in ms.), in folder models/
+            
+   The Shell and R scripts we used to run the model on Euler are also available in folder models/.
 
 3. **`effects_expX.qmd`** — Loads the fitted model objects from OSF. Derives posterior
    estimates, per-SOA and SOA-difference contrasts, and visualisations. 
+   Inputs: a) .rds file from OSF containing the hazard model object
+           b) .rds file from OSF containing the conditional accuracy model object (for Experiments 2 and 3 in ms.)
+   Outputs: a) 
+   
 
 ## Dependencies
 
@@ -113,6 +148,10 @@ install.packages("renv")
 # Restore the project library
 renv::restore()
 ```
+
+Depending on your system setup, running `renv::restore()` might generate an error for some package and stop. 
+In that case, simply install the necessary packages manually using renv::install(packagename).
+The first setup section of each code file lists the necessary packages to run the code in that file.
 
 Key packages include `brms`, `cmdstanr`, `tidybayes`, `tidyverse`, and `bayesplot`.
 See `renv.lock` for the full package manifest.
