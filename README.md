@@ -145,6 +145,7 @@ exp7 = Experiment 4 (flanker task)
             i) model_delta_hazard_soa_expX_80_90CI.png: plot of the SOA-difference contrasts, in figures/
             j) delta_hazard_empirical_vs_model_expX.png: plot of sample- and model-based delta-hazard plots, in figures/
             k) delta_panels.rds (to create a row in Figure 3 in the manuscript), in figures/
+            l) ca_panels.rds (for Experiments 2 and 3; to create Figure 4 in the ms.)
 
 ## Dependencies
 

@@ -323,7 +323,7 @@ Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
 
-write_csv(table, file = "exp5_stroop_soa2/figures/table_stroop_soa2_effects_80_90CI.csv")
+write_csv(table, file = "exp5_stroop_soa2/tables/table_stroop_soa2_effects_80_90CI.csv")
 ```
 
 Show table.
@@ -405,7 +405,7 @@ head(table2)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table2, file = "exp5_stroop_soa2/figures/table_stroop_soa2_effects_soas_80_90CI.csv")
+write_csv(table2, file = "exp5_stroop_soa2/tables/table_stroop_soa2_effects_soas_80_90CI.csv")
 ```
 
 Show table.
@@ -551,7 +551,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp5_stroop_soa2/figures/table_stroop_soa2_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp5_stroop_soa2/tables/table_stroop_soa2_effects_pid_80_90CI.csv")
 ```
 
 Show table.

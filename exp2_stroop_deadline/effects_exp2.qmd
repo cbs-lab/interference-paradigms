@@ -328,7 +328,7 @@ Save summary as table.
 
 head(table)
 
-write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_80_90.csv")
+write_csv(table, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_80_90.csv")
 ```
 
 Show table.
@@ -410,7 +410,7 @@ head(table)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_deadlines_80_90CI.csv")
+write_csv(table, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_deadlines_80_90CI.csv")
 ```
 
 Show table.
@@ -488,7 +488,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp2_stroop_deadline/figures/table_stroop_deadline_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_pid_80_90CI.csv")
 ```
 
 Show table.

@@ -305,7 +305,7 @@ Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
 
-write_csv(table, file = "exp6_stopsignal/figures/table_stopsignal_effects_80_90CI.csv")
+write_csv(table, file = "exp6_stopsignal/tables/table_stopsignal_effects_80_90CI.csv")
 ```
 
 Show table.
@@ -397,7 +397,7 @@ head(table2)
 Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
-write_csv(table2, file = "exp6_stopsignal/figures/table_stopsignal_effects_ssds_80_90CI.csv")
+write_csv(table2, file = "exp6_stopsignal/tables/table_stopsignal_effects_ssds_80_90CI.csv")
 ```
 
 Show table.
@@ -560,7 +560,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp6_stopsignal/figures/table_stopsignal_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp6_stopsignal/tables/table_stopsignal_effects_pid_80_90CI.csv")
 ```
 
 Show table.
