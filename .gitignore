@@ -75,13 +75,7 @@ exp7_flanker/figures/*subject*.png
 
 models_stroop_soa/
 
-exp1_stroop_soa/figures/tab*.csv
-exp2_stroop_deadline/figures/tab*.csv
-exp3_stroop_spatial/figures/tab*.csv
-exp4_simon/figures/tab*.csv
-exp5_stroop_soa2/figures/tab*.csv
-exp6_stopsignal/figures/tab*.csv
-exp7_flanker/figures/tab*.csv
+
 
 manuscript/notes/*.docx
 manuscript/notes/abstract*
