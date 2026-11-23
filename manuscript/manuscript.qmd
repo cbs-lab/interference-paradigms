@@ -1080,7 +1080,7 @@ Our results help to refine and update long-standing debates in cognitive control
 
 We first comment on the two research questions that our work focused on. 
 The first question focused on *when* conflict emerges. 
-For absolute SOAs up to ~100 ms, the discriminating contrasts favored time-locking of conflict onset to irrelevant feature appearance in all conflict tasks except the spatial Stroop task, although this evidence was mostly directional and weakest in Experiment 1C (@tbl-findings).
+For absolute SOAs up to ~100 ms, the discriminating contrasts favored time-locking of conflict onset to irrelevant feature appearance in all conflict tasks except the spatial Stroop task, although this evidence was directional (mostly directional in Experiment 1A) and weakest in Experiment 1C (@tbl-findings).
 In the majority of experiments, therefore, conflict appears after a fixed processing delay regardless of how long the relevant feature has already been processed, and regardless of whether features overlap in space or time.
 These results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
 The appearance of a mismatching task-irrelevant feature thus causes the emergence of the conflict effect in RTs after a more-or-less fixed and relatively short processing delay, given that the relevant feature has already activated the correct response channel.
