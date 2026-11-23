@@ -48,12 +48,12 @@ fmt_p <- function(p) sprintf("%.2f", p)
 
 ## ---- Experiment 1A (Stroop, SOA) ------------------------------------------
 
-contrasts_table_1a <- read_csv(here("exp1_stroop_soa", "figures", "table_stroop_effects_80_90.csv"), show_col_types = FALSE) %>%
+contrasts_table_1a <- read_csv(here("exp1_stroop_soa", "tables", "table_stroop_effects_80_90.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts2_table_1a <- read_csv(here("exp1_stroop_soa", "figures", "table_stroop_effects_soas_80_90.csv"), show_col_types = FALSE) %>%
+contrasts2_table_1a <- read_csv(here("exp1_stroop_soa", "tables", "table_stroop_effects_soas_80_90.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
@@ -80,12 +80,12 @@ get_p2_1a <- function(bin_ms, contrast2_label, contrast_label = "congr-incongr",
 
 ## ---- Experiment 1B (Stroop, response deadline) ----------------------------
 
-contrasts_table_1b <- read_csv(here("exp2_stroop_deadline", "figures", "table_stroop_deadline_effects_80_90.csv"), show_col_types = FALSE) %>%
+contrasts_table_1b <- read_csv(here("exp2_stroop_deadline", "tables", "table_stroop_deadline_effects_80_90.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts2_table_1b <- read_csv(here("exp2_stroop_deadline", "figures", "table_stroop_deadline_effects_deadlines_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts2_table_1b <- read_csv(here("exp2_stroop_deadline", "tables", "table_stroop_deadline_effects_deadlines_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
@@ -117,12 +117,12 @@ bin_counts_1b <- contrasts_table_1b %>%
 
 ## ---- Experiment 1C (Stroop, SOA replication) ------------------------------
 
-contrasts_all_table_1c <- read_csv(here("exp5_stroop_soa2", "figures", "table_stroop_soa2_effects_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_all_table_1c <- read_csv(here("exp5_stroop_soa2", "tables", "table_stroop_soa2_effects_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)
 
-contrasts2_table_1c <- read_csv(here("exp5_stroop_soa2", "figures", "table_stroop_soa2_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts2_table_1c <- read_csv(here("exp5_stroop_soa2", "tables", "table_stroop_soa2_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9, contrast == "congr-incongr") %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)
@@ -158,13 +158,13 @@ bin_counts_1c <- contrasts_all_table_1c %>%
 # preregistered negative-SOA labels; see manuscript's "Note on a labeling
 # error") is applied here, once, so both the manuscript and supplement see
 # correctly-labeled SOAs without needing to repeat the recode().
-contrasts_hazard_2 <- read_csv(here("exp3_stroop_spatial", "figures", "table_stroop_spatial_effects_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_hazard_2 <- read_csv(here("exp3_stroop_spatial", "tables", "table_stroop_spatial_effects_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   mutate(soa = dplyr::recode(soa, "-100 ms" = "-150 ms", "-200 ms" = "-250 ms")) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts_hazard2_2 <- read_csv(here("exp3_stroop_spatial", "figures", "table_stroop_spatial_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_hazard2_2 <- read_csv(here("exp3_stroop_spatial", "tables", "table_stroop_spatial_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   mutate(contrast2 = dplyr::recode(contrast2, "-100vs-200" = "-150vs-250")) %>%
   filter(width == .9) %>%
@@ -172,12 +172,12 @@ contrasts_hazard2_2 <- read_csv(here("exp3_stroop_spatial", "figures", "table_st
 
 ## ---- Experiment 2: conditional accuracy (CA) model ------------------------
 
-contrasts_ca_2 <- read_csv(here("exp3_stroop_spatial", "figures", "table_stroop_spatial_effects_80_90CI_ca.csv"), show_col_types = FALSE) %>%
+contrasts_ca_2 <- read_csv(here("exp3_stroop_spatial", "tables", "table_stroop_spatial_effects_80_90CI_ca.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts_ca2_2 <- read_csv(here("exp3_stroop_spatial", "figures", "table_stroop_spatial_effects_soas_80_90CI_ca.csv"), show_col_types = FALSE) %>%
+contrasts_ca2_2 <- read_csv(here("exp3_stroop_spatial", "tables", "table_stroop_spatial_effects_soas_80_90CI_ca.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
@@ -204,13 +204,13 @@ bin_counts_ca_2 <- contrasts_ca_2 %>% mutate(excludes_zero = (lower > 0) | (uppe
 
 ## ---- Experiment 3 (Accessory Simon): hazard model -------------------------
 
-contrasts_hazard_3 <- read_csv(here("exp4_simon", "figures", "table_simon_effects_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_hazard_3 <- read_csv(here("exp4_simon", "tables", "table_simon_effects_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   mutate(soa = dplyr::recode(soa, "-100 ms" = "-150 ms", "-200 ms" = "-250 ms")) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts_hazard2_3 <- read_csv(here("exp4_simon", "figures", "table_simon_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_hazard2_3 <- read_csv(here("exp4_simon", "tables", "table_simon_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   mutate(contrast2 = dplyr::recode(contrast2, "-100vs-200" = "-150vs-250")) %>%
   filter(width == .9) %>%
@@ -218,12 +218,12 @@ contrasts_hazard2_3 <- read_csv(here("exp4_simon", "figures", "table_simon_effec
 
 ## ---- Experiment 3: conditional accuracy (CA) model ------------------------
 
-contrasts_ca_3 <- read_csv(here("exp4_simon", "figures", "table_simon_effects_80_90CI_ca.csv"), show_col_types = FALSE) %>%
+contrasts_ca_3 <- read_csv(here("exp4_simon", "tables", "table_simon_effects_80_90CI_ca.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
 
-contrasts_ca2_3 <- read_csv(here("exp4_simon", "figures", "table_simon_effects_soas_80_90CI_ca.csv"), show_col_types = FALSE) %>%
+contrasts_ca2_3 <- read_csv(here("exp4_simon", "tables", "table_simon_effects_soas_80_90CI_ca.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = timebin * 50, ci_width = upper - lower)
@@ -245,12 +245,12 @@ get_p2_3 <- function(bin_ms, contrast2_label, tbl) {
 
 ## ---- Experiment 4 (Flanker) ------------------------------------------------
 
-contrasts_flanker_4 <- read_csv(here("exp7_flanker", "figures", "table_flanker_effects_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_flanker_4 <- read_csv(here("exp7_flanker", "tables", "table_flanker_effects_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)
 
-contrasts_flanker2_4 <- read_csv(here("exp7_flanker", "figures", "table_flanker_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_flanker2_4 <- read_csv(here("exp7_flanker", "tables", "table_flanker_effects_soas_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9, contrast == "congr-incongr") %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)
@@ -275,13 +275,13 @@ bin_counts_4 <- contrasts_flanker_4 %>% mutate(excludes_zero = (lower > 0) | (up
 
 ## ---- Experiment 5 (Stop-signal) -------------------------------------------
 
-contrasts_ss_5 <- read_csv(here("exp6_stopsignal", "figures", "table_stopsignal_effects_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_ss_5 <- read_csv(here("exp6_stopsignal", "tables", "table_stopsignal_effects_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(ssd_5 = contrast, lower = .lower, upper = .upper, width = .width) %>%
   mutate(ssd_5 = as.character(ssd_5)) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)
 
-contrasts_ss2_5 <- read_csv(here("exp6_stopsignal", "figures", "table_stopsignal_effects_ssds_80_90CI.csv"), show_col_types = FALSE) %>%
+contrasts_ss2_5 <- read_csv(here("exp6_stopsignal", "tables", "table_stopsignal_effects_ssds_80_90CI.csv"), show_col_types = FALSE) %>%
   dplyr::rename(contrast2_5 = contrast2, lower = .lower, upper = .upper, width = .width) %>%
   filter(width == .9) %>%
   mutate(timebin_ms = round(timebin * 100 / 3), ci_width = upper - lower)

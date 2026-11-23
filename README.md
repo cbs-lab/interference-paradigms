@@ -112,7 +112,7 @@ exp7 = Experiment 4 (flanker task)
             d) delta(-quantile) plots for each participant and averaged across participants, in folder figures/
             e) delta-hazard plot for data aggregated across participants, in folder figures/
             f) delta_hazard_empirical_expX.rds: sample-based delta-hazard values, in folder data/
-            g) combined_delta_expX.rds: sample-based delta-quantile and delta-hazard values, in folder data/
+            g) combined_delta_expX.rds: sample-based delta-quantile and delta-hazard values, in folder data/ -> Supplementary Figure 1
             h) delta_plots_combined.png: sample-based delta-quantile and delta-hazard plots, in folder figures/
             i) delta_hazard_xxx_subj.png: sample-based delta-hazard plots per participant, in folder figures/
             j) For Stroop tasks: delta_hazard_xxx_components.png: sample-based delta-hazard plots for the facilitation and 

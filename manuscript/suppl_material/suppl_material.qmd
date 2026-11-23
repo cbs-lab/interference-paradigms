@@ -81,12 +81,13 @@ deviations <- tibble(
     "1C (Stroop-soa2)",
     "4 (Flanker)",
     "All time-locking experiments (1A, 1C, 2–5)",
+    "All time-locking experiments (1A, 1C, 2–5)",
     "All time-locking experiments (1A, 1C, 2–5)"
   ),
   `Deviation type` = c(
     "Time-bin width", "Number of models", "Effects and contrasts",
     "Model structure and bin width",
-    "Number of models","Number of models","Number of models","Locating the window","Contrast evaluation"
+    "Number of models","Number of models","Number of models","Locating the window", "Focus on discriminating contrasts", "Contrast evaluation"
   ),
   `Preregistered plan` = c(
     "25 ms bins, analysis window 225\u2013600 ms (15 bins)", 
@@ -96,8 +97,9 @@ deviations <- tibble(
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
-    "Onset bin for SOA 0 ms (x) = earliest bin where the SOA 0 effect meets the 90% criterion",
-    "Contrasts evaluated with reference to the 90% quantile interval (Exp 1A: by sign and size; Exps 1C, 2–5: an interval excluding zero as criterion)"
+    "Onset bin for SOA 0 ms (x) = earliest bin where the per-SOA contrast for SOA 0 ms meets the 90% criterion",
+    "Time-locking judged on all critical contrasts",
+    "Critical contrasts evaluated with reference to the 90% quantile interval (Exp 1A: by sign and size; Exps 1C, 2–5: an interval excluding zero as criterion)"
   ),
   `Actual analysis` = c(
     "50 ms bins, bins 4\u201310 (200\u2013500 ms)",
@@ -107,9 +109,9 @@ deviations <- tibble(
     "No conditional accuracy model was fitted",
     "No conditional accuracy model was fitted",
      "No conditional accuracy model was fitted",
-    "x located by visual comparison with Figure 1A",
-    "Discriminating subset of critical contrasts identified and evaluated by direction (p(positive) > .50; predicted absences judged visually as close to zero); 90% criterion still reported for all contrasts"
-    
+    "x = the first bin in which the posterior medians of the per-SOA contrasts for SOA 0 ms (SSD 100 ms in Exp 5) rose from values close to zero to a positive value",
+    "Inference focuses on the critical contrasts whose expected sign differs between the predicted and alternative patterns; all critical contrasts are still reported",
+    "Discriminating contrasts evaluated by direction (p(positive) > .50; predicted absences judged visually as close to zero); 90% criterion still reported for all contrasts"
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
@@ -119,8 +121,9 @@ deviations <- tibble(
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions",
-    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; one bin later than the visual onset in Exps 4 and 5",
-     "Most predicted effects did not meet the 90% criterion, so the criterion alone could not discriminate between the predicted and alternative patterns; evidence strength is reported separately"
+    "Criterion not met, or met only in the right tail, in Exps 1A, 1C, 2, 3; the preregistered criterion gave a bin one bin later (333 ms) in Exps 4 and 5. In Exp 1C, x was shifted one bin later (to bin 367) due to missing model-estimates in bin 200",
+    "Only these contrasts can distinguish the two patterns; the subset follows from the preregistered predictions and was not selected on the data",
+    "Most predicted effects did not meet the 90% criterion, so the criterion alone could not discriminate between the predicted and alternative patterns; evidence strength is reported separately"
   )
 )
 
@@ -201,11 +204,9 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 
 ## C.2. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
 
-Supplementary @tbl-contrasts1-exp1a-supp shows the numeric values of the delta-hazard estimates, 90% credible intervals, interval width, and posterior probability of a positive effect, per time bin and SOA. 
-
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp
-#| tbl-cap: Model-based contrasts for the overall Stroop effect (congruent minus incongruent).
+#| tbl-cap: Model-based per-SOA contrasts for the overall Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
@@ -228,7 +229,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-facilitation
-#| tbl-cap: Model-based contrasts for the Stroop facilitation effect (congruent minus neutral).
+#| tbl-cap: Model-based per-SOA contrasts for the Stroop facilitation effect (congruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1a %>%
@@ -250,7 +251,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-interference
-#| tbl-cap: Model-based contrasts for the Stroop interference effect (incongruent minus neutral).
+#| tbl-cap: Model-based per-SOA contrasts for the Stroop interference effect (incongruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1a %>%
@@ -358,7 +359,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp
-#| tbl-cap: Model-based contrasts per response deadline for the Stroop effect (congruent minus incongruent).
+#| tbl-cap: Model-based per-deadline contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
@@ -380,7 +381,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-facilitation
-#| tbl-cap: Model-based contrasts per response deadline for the facilitation effect (congruent minus neutral).
+#| tbl-cap: Model-based per-deadline contrasts for the facilitation effect (congruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
@@ -402,7 +403,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-interference
-#| tbl-cap: Model-based contrasts per response deadline for the interference effect (incongruent minus neutral).
+#| tbl-cap: Model-based per-deadline contrasts for the interference effect (incongruent minus neutral).
 #| echo: false
 tinytable::tt(
   contrasts_table_1b %>%
@@ -424,7 +425,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp
-#| tbl-cap: Full deadline-difference contrasts for the Stroop effect (congruent minus incongruent).
+#| tbl-cap: Model-based deadline-difference contrasts for the Stroop effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
@@ -448,7 +449,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-facilitation
-#| tbl-cap: Full deadline-difference contrasts for the facilitation effect (congruent minus neutral).
+#| tbl-cap: Model-based deadline-difference contrasts for the facilitation effect (congruent minus neutral).
 #| echo: false
 
 tinytable::tt(
@@ -472,7 +473,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-interference
-#| tbl-cap: Full deadline-difference contrasts for the interference effect (incongruent minus neutral).
+#| tbl-cap: Model-based deadline-difference contrasts for the interference effect (incongruent minus neutral).
 #| echo: false
 
 tinytable::tt(
@@ -513,7 +514,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
-#| tbl-cap: Full model-based contrasts (congruent minus incongruent, congruent minus neutral, incongruent minus neutral) per SOA and time bin.
+#| tbl-cap: Full model-based per-SOA contrasts for the Stroop effects (congruent minus incongruent, congruent minus neutral, incongruent minus neutral).
 #| echo: false
 
 tinytable::tt(
@@ -539,7 +540,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
-#| tbl-cap: Full SOA-difference contrasts for the Stroop effect (congruent minus incongruent).
+#| tbl-cap: Model-based SOA-difference contrasts for the overall Stroop effect.
 #| echo: false
 
 tinytable::tt(
@@ -584,7 +585,7 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard-exp2-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin.
+#| tbl-cap: Model-based per-SOA hazard contrasts for the spatial Stroop effect (compatible minus incompatible).
 #| echo: false
 
 tinytable::tt(
@@ -606,7 +607,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca-exp2-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin.
+#| tbl-cap: Model-based per-SOA conditional accuracy contrasts for the spatial Stroop effect (compatible minus incompatible).
 #| echo: false
 
 tinytable::tt(
@@ -630,7 +631,7 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp2-supp
-#| tbl-cap: Full model-based SOA-difference hazard contrasts.
+#| tbl-cap: Model-based SOA-difference hazard contrasts for the spatial Stroop effect.
 #| echo: false
 
 tinytable::tt(
@@ -653,7 +654,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp2-supp
-#| tbl-cap: Full model-based SOA-difference conditional accuracy contrasts.
+#| tbl-cap: Model-based SOA-difference conditional accuracy contrasts for the spatial Stroop effect.
 #| echo: false
 
 tinytable::tt(
@@ -696,7 +697,7 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard-exp3-supp
-#| tbl-cap: Full model-based hazard contrasts (compatible minus incompatible) per SOA and time bin.
+#| tbl-cap: Model-based per-SOA hazard contrasts for the Simon effect (compatible minus incompatible).
 #| echo: false
 
 tinytable::tt(
@@ -718,7 +719,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca-exp3-supp
-#| tbl-cap: Full model-based conditional accuracy contrasts (compatible minus incompatible) per SOA and time bin.
+#| tbl-cap: Model-based per-SOA conditional accuracy contrasts for the Simon effect (compatible minus incompatible).
 #| echo: false
 
 tinytable::tt(
@@ -743,7 +744,7 @@ For the hazard model.
 
 ```{r}
 #| label: tbl-hazard2-exp3-supp
-#| tbl-cap: Full model-based SOA-difference hazard contrasts.
+#| tbl-cap: Model-based SOA-difference hazard contrasts for the Simon effect.
 #| echo: false
 
 tinytable::tt(
@@ -767,7 +768,7 @@ For the CA model.
 
 ```{r}
 #| label: tbl-ca2-exp3-supp
-#| tbl-cap: Full model-based SOA-difference conditional accuracy contrasts.
+#| tbl-cap: Model-based SOA-difference conditional accuracy contrasts for the Simon effect.
 #| echo: false
 
 tinytable::tt(
@@ -820,7 +821,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: tbl-flanker-exp4-supp
-#| tbl-cap: Full model-based flanker contrasts (congruent minus incongruent) per SOA and time bin.
+#| tbl-cap: Model-based per-SOA contrasts for the flanker effect (congruent minus incongruent).
 #| echo: false
 
 tinytable::tt(
@@ -842,7 +843,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-flanker2-exp4-supp
-#| tbl-cap: Full model-based SOA-difference flanker contrasts.
+#| tbl-cap: Model-based SOA-difference contrasts for the flanker effect.
 #| echo: false
 
 tinytable::tt(
@@ -882,7 +883,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: tbl-ss-exp5-supp
-#| tbl-cap: Full model-based suppression-effect estimates (go-trials minus stop-signal trials) per SSD and time bin.
+#| tbl-cap: Model-based per-SSD contrasts for the suppression effect (go-trials minus stop-signal trials).
 #| echo: false
 
 tinytable::tt(
@@ -904,7 +905,7 @@ tinytable::tt(
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
-#| tbl-cap: Full model-based SSD-difference contrasts.
+#| tbl-cap: Model-based SSD-difference contrasts for the suppression effect.
 #| echo: false
 
 tinytable::tt(
@@ -922,115 +923,6 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
-
-<!--
-## Delta-hazard plots per subject
-
-### Experiment 1A
-
-@fig-s15 shows the delta-hazard plots for each subject in Experiment 1A.
-
-```{r}
-#| label: fig-s15
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1A.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp1_stroop_soa/figures/delta_hazard_stroop_50ms_subj.png")
-```
-
-### Experiment 1B
-
-@fig-s16 shows the delta-hazard plots for each subject in Experiment 1B.
-
-```{r}
-#| label: fig-s16
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1B.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-
-```
-
-
-### Experiment 1C
-
-@fig-s17 shows the delta-hazard plots for each subject in Experiment 1C.
-
-```{r}
-#| label: fig-s17
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 1C.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp5_stroop_soa2/figures/delta_hazard_stroop_soa2_33ms_subj.png")
-```
-
-
-### Experiment 2
-
-@fig-s18 shows the delta-hazard plots for each subject in Experiment 2.
-
-```{r}
-#| label: fig-s18
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 2.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp3_stroop_spatial/figures/delta_hazard_stroop_spatial_50ms_subj.png")
-```
-
-
-### Experiment 3
-
-@fig-s19 shows the delta-hazard plots for each subject in Experiment 3.
-
-```{r}
-#| label: fig-s19
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 3.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp4_simon/figures/delta_hazard_simon_50ms_subj.png")
-```
-
-
-### Experiment 4
-
-@fig-s20 shows the delta-hazard plots for each subject in Experiment 4.
-
-```{r}
-#| label: fig-s20
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 4.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp7_flanker/figures/delta_hazard_flanker_33ms_subj.png")
-```
-
-
-### Experiment 5
-
-@fig-s21 shows the delta-hazard plots for each subject in Experiment 5.
-
-```{r}
-#| label: fig-s21
-#| fig-cap: Subject-specific delta-hazard plots for Experiment 5.
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-
-knitr::include_graphics("../../exp6_stopsignal/figures/delta_hazard_stopsignal_33ms_subj.png")
-```
-
-
--->
 
 # References
 
