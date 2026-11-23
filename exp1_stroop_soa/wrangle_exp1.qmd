@@ -86,7 +86,7 @@ dim(raw) # 21 subjects * 51 blocks * 48 trials =  51408 rows
 
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
+  distinct(pid, age) %>% # one row per subject
   filter(pid != 8) %>%
   summarise(
     mean_age = mean(age, na.rm = TRUE),
@@ -96,15 +96,13 @@ raw %>%
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=21)
+  distinct(pid, gen) %>%
+  print(n = 21)
 
 # vision info (1=uncorrected, 2=corrected)
 raw %>%
-  distinct(pid,glasses) %>%
-  print(n=21)
-
-
+  distinct(pid, glasses) %>%
+  print(n = 21)
 ```
 
 # 2. Wrangle data 
@@ -454,19 +452,22 @@ er_cong_soa_ws$congruency <- factor(er_cong_soa_ws$congruency,
 )
 
 # remove letters to use position dodge
-er_cong_soa_ws <- er_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="-50 ms", 2,
-                                  ifelse(soa=="-100 ms",3,4))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
+er_cong_soa_ws <- er_cong_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "0 ms", 1,
+      ifelse(soa == "-50 ms", 2,
+        ifelse(soa == "-100 ms", 3, 4)
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4)
+    )
   )
-
 
 
 # Line graph: Error Rate by condition
 er_plot <- ggplot(er_cong_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)),
+  x = soa_plot, # as.numeric(as.character(soa)),
   y = 100 * er,
   group = congruency
 )) +
@@ -531,8 +532,10 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
   ) +
 
   # Axis settings
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","-50","-100","-200")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4),
+    labels = c("0", "-50", "-100", "-200")
+  ) +
   scale_y_continuous(limits = c(0, 20)) +
 
   # Labels
@@ -595,20 +598,25 @@ rt_cong_soa_ws$congruency <- factor(rt_cong_soa_ws$congruency,
 )
 
 # remove letters to use position dodge
-rt_cong_soa_ws <- rt_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="-50 ms", 2,
-                                  ifelse(soa=="-100 ms",3,4))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
+rt_cong_soa_ws <- rt_cong_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "0 ms", 1,
+      ifelse(soa == "-50 ms", 2,
+        ifelse(soa == "-100 ms", 3, 4)
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4)
+    )
   )
 
 
 # Figure: RT by SOA * Congruency
 rt_plot <- ggplot(rt_cong_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)), 
-  y = median_rt, 
-  group = congruency)) +
+  x = soa_plot, # as.numeric(as.character(soa)),
+  y = median_rt,
+  group = congruency
+)) +
 
   # Manual scales for three conditions
   scale_linetype_manual(
@@ -669,24 +677,16 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
     stroke = 0.8,
     position = position_dodge(width = .3)
   ) +
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","-50","-100","-200")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4),
+    labels = c("0", "-50", "-100", "-200")
+  ) +
   scale_y_continuous(limits = c(325, 400)) +
   labs(
     x = "SOA (ms)",
     y = "RT (ms)"
   )
 
-#+
-#  theme(legend.position = "right",
-#        legend.title = element_text(size = 14, face = "bold"),
-#        legend.text = element_text(size = 12)) +
-
-# Combine legends
-#  guides(color = guide_legend(override.aes = list(linewidth = 1.5)),
-#         linetype = guide_legend(override.aes = list(linewidth = 1.5)),
-#         shape = guide_legend(override.aes = list(size = 3)),
-#         fill = guide_legend(override.aes = list(size = 3)))
 
 
 rt_plot
@@ -750,7 +750,7 @@ ggsave("exp1_stroop_soa/figures/means_stroop_soa.png", width = 14, height = 10, 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  #filter(rt > 200) %>% # Remove trials where response was too fast
+  # filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
   dplyr::reframe(
     rt = quantile(rt, seq(.1, .9, by = .1)),
@@ -1041,7 +1041,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
       color = soa
     ),
     linewidth = 0.5,
-    width = .1, 
+    width = .1,
     show.legend = FALSE
   ) +
   geom_line(aes(color = soa, linetype = soa),
@@ -1155,8 +1155,8 @@ combined_delta_df <- bind_rows(
     )
 ) %>%
   mutate(measure = factor(measure, levels = c(
-     "Delta-hazard plot (\u0394 hazard)",
-     "Delta-quantile plot (ms)"
+    "Delta-hazard plot (\u0394 hazard)",
+    "Delta-quantile plot (ms)"
   )))
 ```
 
@@ -1503,8 +1503,8 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
     ),
     linetype = guide_legend(
       override.aes = list(linewidth = 0.75),
-      byrow = TRUE 
-    ) 
+      byrow = TRUE
+    )
   ) +
   facet_wrap(~subj)
 

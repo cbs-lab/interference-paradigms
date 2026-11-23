@@ -79,7 +79,7 @@ for (i in 2:24) {
 colnames(raw) <- c(
   "pid", "ss", "rd", "gen", "age", "hand", "glasses",
   "practice", "bl", "tr", "target", "location", "soa", "fixationduration",
-  "c1duration", "c2duration", "c3duration","c4duration","targetduration","c5duration","c6duration","fix2duration","rt", "resp", "respac"
+  "c1duration", "c2duration", "c3duration", "c4duration", "targetduration", "c5duration", "c6duration", "fix2duration", "rt", "resp", "respac"
 )
 # Inspect data
 head(raw)
@@ -90,7 +90,7 @@ summary(raw)
 
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
+  distinct(pid, age) %>% # one row per subject
   filter(pid != 6) %>%
   filter(pid != 11) %>%
   filter(pid != 15) %>%
@@ -103,14 +103,13 @@ raw %>%
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=25)
+  distinct(pid, gen) %>%
+  print(n = 25)
 
 # visio correction info
 raw %>%
-  distinct(pid,glasses) %>%
-  print(n=25)
-
+  distinct(pid, glasses) %>%
+  print(n = 25)
 ```
 
 # 2. Wrangle data 
@@ -148,26 +147,23 @@ data <- data %>%
       ifelse(target == 1 & location == 2 & soa == 1, 2, # incompatible soa 1
         ifelse(target == 2 & location == 1 & soa == 1, 2, # incompatible soa 1
           ifelse(target == 2 & location == 2 & soa == 1, 1, # compatible soa 1
-                 
-    ifelse(target == 1 & location == 1 & soa == 2, 3,
-      ifelse(target == 1 & location == 2 & soa == 2, 4,
-        ifelse(target == 2 & location == 1 & soa == 2, 4,
-          ifelse(target == 2 & location == 2 & soa == 2, 3, 
-                 
-    ifelse(target == 1 & location == 1 & soa == 3, 5,
-      ifelse(target == 1 & location == 2 & soa == 3, 6,
-        ifelse(target == 2 & location == 1 & soa == 3, 6,
-          ifelse(target == 2 & location == 2 & soa == 3, 5, 
-                 
-    ifelse(target == 1 & location == 1 & soa == 4, 7,
-      ifelse(target == 1 & location == 2 & soa == 4, 8,
-        ifelse(target == 2 & location == 1 & soa == 4, 8,
-          ifelse(target == 2 & location == 2 & soa == 4, 7,
-                 
-     ifelse(target == 1 & location == 1 & soa == 5, 9,
-      ifelse(target == 1 & location == 2 & soa == 5, 10,
-        ifelse(target == 2 & location == 1 & soa == 5, 10,
-          ifelse(target == 2 & location == 2 & soa == 5, 9, NA) 
+
+            ifelse(target == 1 & location == 1 & soa == 2, 3,
+              ifelse(target == 1 & location == 2 & soa == 2, 4,
+                ifelse(target == 2 & location == 1 & soa == 2, 4,
+                  ifelse(target == 2 & location == 2 & soa == 2, 3,
+                    ifelse(target == 1 & location == 1 & soa == 3, 5,
+                      ifelse(target == 1 & location == 2 & soa == 3, 6,
+                        ifelse(target == 2 & location == 1 & soa == 3, 6,
+                          ifelse(target == 2 & location == 2 & soa == 3, 5,
+                            ifelse(target == 1 & location == 1 & soa == 4, 7,
+                              ifelse(target == 1 & location == 2 & soa == 4, 8,
+                                ifelse(target == 2 & location == 1 & soa == 4, 8,
+                                  ifelse(target == 2 & location == 2 & soa == 4, 7,
+                                    ifelse(target == 1 & location == 1 & soa == 5, 9,
+                                      ifelse(target == 1 & location == 2 & soa == 5, 10,
+                                        ifelse(target == 2 & location == 1 & soa == 5, 10,
+                                          ifelse(target == 2 & location == 2 & soa == 5, 9, NA)
                                         )
                                       )
                                     )
@@ -187,14 +183,14 @@ data <- data %>%
         )
       )
     ),
-    temp = ifelse(cond == 1 | cond == 3 | cond == 5 | cond == 7 | cond == 9, 1,2),
+    temp = ifelse(cond == 1 | cond == 3 | cond == 5 | cond == 7 | cond == 9, 1, 2),
     condition2 = factor(temp,
       levels = c(1, 2),
       labels = c("compatible", "incompatible")
     ),
     condition1 = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms","50 ms","100 ms","-150 ms","-250 ms")
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
   )
 head(data)
@@ -242,27 +238,26 @@ Remove subjects 6, 11, 15, and 17 from data set.
 #| label: remove-subjects
 # 43200 rows (20 subjects)
 data <- data %>%
-  filter(pid != 6) %>% # 
+  filter(pid != 6) %>% #
   mutate(pid = ifelse(pid > 6, pid - 1, pid)) %>%
-  filter(pid != 10) %>% # 
+  filter(pid != 10) %>% #
   mutate(pid = ifelse(pid > 10, pid - 1, pid)) %>%
-filter(pid != 13) %>% # 
+  filter(pid != 13) %>% #
   mutate(pid = ifelse(pid > 13, pid - 1, pid)) %>%
-filter(pid != 14) %>% # 
-  mutate(pid = ifelse(pid > 14, pid - 1, pid)) 
+  filter(pid != 14) %>% #
+  mutate(pid = ifelse(pid > 14, pid - 1, pid))
 
 unique(data$pid)
 
 # Inspect data
 dim(data) # 434200 rows
-
 ```
 
 Remove negative RTs.
 
 ```{r}
 data <- data %>%
-filter(rt > 0) # 42758 rows
+  filter(rt > 0) # 42758 rows
 ```
 
 
@@ -449,8 +444,10 @@ map2(paste0("exp3_stroop_spatial/figures/stroop_spatial_aggregated_N20.png"),
 #| message: false
 # Summarize mean error rate by comp and soa, for each participant
 er_by_comp_soa <- data_trimmed %>%
-  mutate(soa = condition1,
-         compatibility = condition2) %>%
+  mutate(
+    soa = condition1,
+    compatibility = condition2
+  ) %>%
   group_by(pid, compatibility, soa) %>%
   dplyr::summarise(
     er = 1 - mean(acc),
@@ -491,21 +488,24 @@ er_comp_soa_ws$compatibility <- factor(er_comp_soa_ws$compatibility,
 )
 
 # remove letters to use position dodge
-er_comp_soa_ws <- er_comp_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="-200 ms", 1,
-                      ifelse(soa=="-100 ms", 2,
-                        ifelse(soa=="0 ms",3,
-                          ifelse(soa=="50 ms",4,5)))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4,5),
-                          )
+er_comp_soa_ws <- er_comp_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "-200 ms", 1,
+      ifelse(soa == "-100 ms", 2,
+        ifelse(soa == "0 ms", 3,
+          ifelse(soa == "50 ms", 4, 5)
+        )
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4, 5),
+    )
   )
-
 
 
 # Line graph: Error Rate by condition
 er_plot <- ggplot(er_comp_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)),
+  x = soa_plot, # as.numeric(as.character(soa)),
   y = 100 * er,
   group = compatibility
 )) +
@@ -522,8 +522,8 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   scale_color_manual(
     name = "Compatibility",
     values = c(
-      "compatible"   = cbPalette[4], # green
-     # "neutral"     = cbPalette[1], # grey
+      "compatible" = cbPalette[4], # green
+      # "neutral"     = cbPalette[1], # grey
       "incompatible" = cbPalette[7] # red/orange
     ),
     labels = c("Compatible", "Incompatible")
@@ -531,8 +531,8 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   scale_fill_manual(
     name = "Compatibility",
     values = c(
-      "compatible"   = cbPalette[4],
-     # "neutral"     = cbPalette[1],
+      "compatible" = cbPalette[4],
+      # "neutral"     = cbPalette[1],
       "incompatible" = cbPalette[7]
     ),
     labels = c("Compatible", "Incompatible")
@@ -540,8 +540,8 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   scale_shape_manual(
     name = "Compatibility",
     values = c(
-      "compatible"   = 22, # square
-    #  "neutral"     = 23, # diamond
+      "compatible" = 22, # square
+      #  "neutral"     = 23, # diamond
       "incompatible" = 21 # circle
     ),
     labels = c("Compatible", "Incompatible")
@@ -569,8 +569,10 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   ) +
 
   # Axis settings
-  scale_x_continuous(breaks = c(1, 2, 3, 4, 5),
-                     labels = c("-200","-100","0","50","100")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4, 5),
+    labels = c("-200", "-100", "0", "50", "100")
+  ) +
   scale_y_continuous(limits = c(0, 10)) +
 
   # Labels
@@ -617,8 +619,10 @@ summary(out_er, infer = TRUE, level = .95)
 #| message: FALSE
 # Summarize median rt by congruency & soa condition, for each S
 rt_by_comp_soa <- data_trimmed %>%
-  mutate(soa = condition1,
-         compatibiity = condition2) %>%
+  mutate(
+    soa = condition1,
+    compatibiity = condition2
+  ) %>%
   group_by(pid, compatibility, soa) %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
@@ -636,28 +640,34 @@ rt_comp_soa_ws$compatibility <- factor(rt_comp_soa_ws$compatibility,
 )
 
 # remove letters to use position dodge
-rt_comp_soa_ws <- rt_comp_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="-200 ms", 1,
-                           ifelse(soa=="-100 ms", 2,
-                                  ifelse(soa=="0 ms",3,
-                                    ifelse(soa=="50 ms",4,5)))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4,5))
+rt_comp_soa_ws <- rt_comp_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "-200 ms", 1,
+      ifelse(soa == "-100 ms", 2,
+        ifelse(soa == "0 ms", 3,
+          ifelse(soa == "50 ms", 4, 5)
+        )
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4, 5)
+    )
   )
 
 
 # Figure: RT by SOA * Congruency
 rt_plot <- ggplot(rt_comp_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)), 
-  y = median_rt, 
-  group = compatibility)) +
+  x = soa_plot, # as.numeric(as.character(soa)),
+  y = median_rt,
+  group = compatibility
+)) +
 
   # Manual scales for three conditions
   scale_linetype_manual(
     name = "Compatibility",
     values = c(
       "compatible" = "solid",
-     # "neutral" = "dotdash",
+      # "neutral" = "dotdash",
       "incompatible" = "dashed"
     ),
     labels = c("Compatible", "Incompatible")
@@ -666,7 +676,7 @@ rt_plot <- ggplot(rt_comp_soa_ws, aes(
     name = "Compatibility",
     values = c(
       "compatible" = cbPalette[4], # green
-     # "neutral" = cbPalette[1], # grey
+      # "neutral" = cbPalette[1], # grey
       "incompatible" = cbPalette[7]
     ), # red/orange
     labels = c("Compatible", "Incompatible")
@@ -675,7 +685,7 @@ rt_plot <- ggplot(rt_comp_soa_ws, aes(
     name = "Compatibility",
     values = c(
       "compatible" = cbPalette[4],
-     # "neutral" = cbPalette[1],
+      # "neutral" = cbPalette[1],
       "incompatible" = cbPalette[7]
     ),
     labels = c("Compatible", "Incompatible")
@@ -684,7 +694,7 @@ rt_plot <- ggplot(rt_comp_soa_ws, aes(
     name = "Compatibility",
     values = c(
       "compatible" = 22, # square
-     # "neutral" = 23, # diamond
+      # "neutral" = 23, # diamond
       "incompatible" = 21
     ), # circle
     labels = c("Compatible", "Incompatible")
@@ -711,8 +721,10 @@ rt_plot <- ggplot(rt_comp_soa_ws, aes(
     stroke = 0.8,
     position = position_dodge(width = .3)
   ) +
-  scale_x_continuous(breaks = c(1, 2, 3, 4, 5),
-                     labels = c("-200","-100","0","50","100")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4, 5),
+    labels = c("-200", "-100", "0", "50", "100")
+  ) +
   scale_y_continuous(limits = c(325, 400)) +
   labs(
     x = "SOA (ms)",
@@ -793,7 +805,7 @@ ggsave("exp3_stroop_spatial/figures/means_stroop_spatial.png", width = 14, heigh
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  #filter(rt > 200) %>% # Remove trials where response was too fast
+  # filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, compatibility, soa) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
@@ -855,11 +867,11 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
     labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_shape_manual(
-    values = c(21, 22, 23, 24,25),
-    labels = c("0 ms", "50 ms", "100 ms", "-150 ms","-250 ms")
+    values = c(21, 22, 23, 24, 25),
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "dashed", "twodash", "dotdash","solid"),
+    values = c("solid", "dashed", "twodash", "dotdash", "solid"),
     labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_y_continuous(limits = c(-15, 15)) +
@@ -919,7 +931,7 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
     color = "black",
     size = 2
   ) +
- scale_color_manual(
+  scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
@@ -928,14 +940,14 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
   scale_shape_manual(
-    values = c(21, 22, 23, 24,25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms","-200 ms")
-  ) +
-  scale_linetype_manual(
-    values = c("solid", "solid", "solid", "solid","solid"),
+    values = c(21, 22, 23, 24, 25),
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
   ) +
-   scale_y_continuous(limits = c(-25, 50)) +
+  scale_linetype_manual(
+    values = c("solid", "solid", "solid", "solid", "solid"),
+    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+  ) +
+  scale_y_continuous(limits = c(-25, 50)) +
   xlim(200, 550) +
   labs(
     x = "RT Quantile (ms)",
@@ -1073,13 +1085,13 @@ delta_hazard_functions <- hazard_functions %>%
   mutate(
     se = ifelse(soa == "0", se0,
       ifelse(soa == "50", se50,
-        ifelse(soa == "100", se100, 
+        ifelse(soa == "100", se100,
           ifelse(soa == "-150", sem150, sem250)
         )
       )
     ),
     soa = factor(soa,
-      levels = c("0", "50", "100", "-150","-250"),
+      levels = c("0", "50", "100", "-150", "-250"),
       labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
   ) %>%
@@ -1129,7 +1141,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
     labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "dashed", "twodash", "dotdash","solid"),
+    values = c("solid", "dashed", "twodash", "dotdash", "solid"),
     labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
@@ -1206,7 +1218,7 @@ combined_delta_df_pos <- bind_rows(
     filter(soa %in% c("0 ms", "50 ms", "100 ms")) %>%
     transmute(
       measure = "Delta-hazard plot (\u0394 hazard)",
-      x = bin * 50,  # bin width = 50 ms in this experiment
+      x = bin * 50, # bin width = 50 ms in this experiment
       y = delta_h,
       se = se,
       soa
@@ -1295,46 +1307,46 @@ hazard_functions_subj <- data.frame()
 for (sub in 1:nsubj) {
   for (cs in 1:10) {
     if (cs == 1) {
-    s <- "0 ms"
-    c <- "compatible"
-  }
-  if (cs == 2) {
-    s <- "0 ms"
-    c <- "incompatible"
-  }
-  if (cs == 3) {
-    s <- "50 ms"
-    c <- "compatible"
-  }
-  if (cs == 4) {
-    s <- "50 ms"
-    c <- "incompatible"
-  }
-  if (cs == 5) {
-    s <- "100 ms"
-    c <- "compatible"
-  }
-  if (cs == 6) {
-    s <- "100 ms"
-    c <- "incompatible"
-  }
-  if (cs == 7) {
-    s <- "-100 ms"
-    c <- "compatible"
-  }
-  if (cs == 8) {
-    s <- "-100 ms"
-    c <- "incompatible"
-  }
-  if (cs == 9) {
-    s <- "-200 ms"
-    c <- "compatible"
-  }
-  if (cs == 10) {
-    s <- "-200 ms"
-    c <- "incompatible"
-  }
-  # Extract hazards
+      s <- "0 ms"
+      c <- "compatible"
+    }
+    if (cs == 2) {
+      s <- "0 ms"
+      c <- "incompatible"
+    }
+    if (cs == 3) {
+      s <- "50 ms"
+      c <- "compatible"
+    }
+    if (cs == 4) {
+      s <- "50 ms"
+      c <- "incompatible"
+    }
+    if (cs == 5) {
+      s <- "100 ms"
+      c <- "compatible"
+    }
+    if (cs == 6) {
+      s <- "100 ms"
+      c <- "incompatible"
+    }
+    if (cs == 7) {
+      s <- "-100 ms"
+      c <- "compatible"
+    }
+    if (cs == 8) {
+      s <- "-100 ms"
+      c <- "incompatible"
+    }
+    if (cs == 9) {
+      s <- "-200 ms"
+      c <- "compatible"
+    }
+    if (cs == 10) {
+      s <- "-200 ms"
+      c <- "incompatible"
+    }
+    # Extract hazards
     temp_h <- results_eha[[7]][[sub]] %>%
       filter(condition1 == s & condition2 == c) %>%
       pull(hazard)
@@ -1396,7 +1408,7 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
     soa = rep(c(1, 2, 3, 4, 5), 20 * 12)
   )
 
-delta_hazard_functions_subj[1:20,100:105]
+delta_hazard_functions_subj[1:20, 100:105]
 
 # Add se column
 delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
@@ -1406,140 +1418,103 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
       soa_n == "diff_V5_V7" ~ se_V5_group,
       soa_n == "diff_V9_V11" ~ se_V9_group,
       soa_n == "diff_V13_V15" ~ se_V13_group,
-      
       soa_n == "diff_V17_V19" ~ se_V17_group,
       soa_n == "diff_V21_V23" ~ se_V21_group,
       soa_n == "diff_V25_V27" ~ se_V25_group,
       soa_n == "diff_V29_V31" ~ se_V29_group,
-      
       soa_n == "diff_V33_V35" ~ se_V33_group,
       soa_n == "diff_V37_V39" ~ se_V37_group,
       soa_n == "diff_V41_V43" ~ se_V41_group,
       soa_n == "diff_V45_V47" ~ se_V45_group,
-      
       soa_n == "diff_V49_V51" ~ se_V49_group,
       soa_n == "diff_V53_V55" ~ se_V53_group,
       soa_n == "diff_V57_V59" ~ se_V57_group,
       soa_n == "diff_V61_V63" ~ se_V61_group,
-      
       soa_n == "diff_V65_V67" ~ se_V65_group,
       soa_n == "diff_V69_V71" ~ se_V69_group,
       soa_n == "diff_V73_V75" ~ se_V73_group,
       soa_n == "diff_V77_V79" ~ se_V77_group,
-      
       soa_n == "diff_V81_V83" ~ se_V81_group,
       soa_n == "diff_V85_V87" ~ se_V85_group,
       soa_n == "diff_V89_V91" ~ se_V89_group,
       soa_n == "diff_V93_V95" ~ se_V93_group,
-      
       soa_n == "diff_V97_V99" ~ se_V97_group,
       soa_n == "diff_V101_V103" ~ se_V101_group,
       soa_n == "diff_V105_V107" ~ se_V105_group,
       soa_n == "diff_V109_V111" ~ se_V109_group,
-      
       soa_n == "diff_V113_V115" ~ se_V113_group,
       soa_n == "diff_V117_V119" ~ se_V117_group,
       soa_n == "diff_V121_V123" ~ se_V121_group,
       soa_n == "diff_V125_V127" ~ se_V125_group,
-      
       soa_n == "diff_V129_V131" ~ se_V129_group,
       soa_n == "diff_V133_V135" ~ se_V133_group,
       soa_n == "diff_V137_V139" ~ se_V137_group,
       soa_n == "diff_V141_V143" ~ se_V141_group,
-      
       soa_n == "diff_V145_V147" ~ se_V145_group,
       soa_n == "diff_V149_V151" ~ se_V149_group,
       soa_n == "diff_V153_V155" ~ se_V153_group,
       soa_n == "diff_V157_V159" ~ se_V157_group,
-
       soa_n == "diff_V161_V163" ~ se_V161_group,
       soa_n == "diff_V165_V167" ~ se_V165_group,
       soa_n == "diff_V169_V171" ~ se_V169_group,
       soa_n == "diff_V173_V175" ~ se_V173_group,
-      
-      
       soa_n == "diff_V177_V179" ~ se_V177_group,
       soa_n == "diff_V181_V183" ~ se_V181_group,
       soa_n == "diff_V185_V187" ~ se_V185_group,
       soa_n == "diff_V189_V191" ~ se_V189_group,
-      
       soa_n == "diff_V193_V195" ~ se_V193_group,
       soa_n == "diff_V197_V199" ~ se_V197_group,
       soa_n == "diff_V201_V203" ~ se_V201_group,
       soa_n == "diff_V205_V207" ~ se_V205_group,
-      
-
       soa_n == "diff_V209_V211" ~ se_V209_group,
       soa_n == "diff_V213_V215" ~ se_V213_group,
       soa_n == "diff_V217_V219" ~ se_V217_group,
       soa_n == "diff_V221_V223" ~ se_V221_group,
-      
-      
-      
-      
       soa_n == "diff_V225_V227" ~ se_V225_group,
       soa_n == "diff_V229_V231" ~ se_V229_group,
       soa_n == "diff_V233_V235" ~ se_V233_group,
       soa_n == "diff_V237_V239" ~ se_V237_group,
-      
-      
-      
-      
-      
       soa_n == "diff_V241_V243" ~ se_V241_group,
       soa_n == "diff_V245_V247" ~ se_V245_group,
       soa_n == "diff_V249_V251" ~ se_V249_group,
       soa_n == "diff_V253_V255" ~ se_V253_group,
-      
       soa_n == "diff_V257_V259" ~ se_V257_group,
       soa_n == "diff_V261_V263" ~ se_V261_group,
       soa_n == "diff_V265_V267" ~ se_V265_group,
       soa_n == "diff_V269_V271" ~ se_V269_group,
-      
       soa_n == "diff_V273_V275" ~ se_V273_group,
       soa_n == "diff_V277_V279" ~ se_V277_group,
       soa_n == "diff_V281_V283" ~ se_V281_group,
       soa_n == "diff_V285_V287" ~ se_V285_group,
-      
       soa_n == "diff_V289_V291" ~ se_V289_group,
       soa_n == "diff_V293_V295" ~ se_V293_group,
       soa_n == "diff_V297_V299" ~ se_V297_group,
       soa_n == "diff_V301_V303" ~ se_V301_group,
-      
       soa_n == "diff_V305_V307" ~ se_V305_group,
       soa_n == "diff_V309_V311" ~ se_V309_group,
       soa_n == "diff_V313_V315" ~ se_V313_group,
       soa_n == "diff_V317_V319" ~ se_V317_group,
-      
       soa_n == "diff_V321_V323" ~ se_V321_group,
       soa_n == "diff_V325_V227" ~ se_V325_group,
       soa_n == "diff_V229_V231" ~ se_V329_group,
       soa_n == "diff_V333_V335" ~ se_V333_group,
-      
-      
       soa_n == "diff_V337_V339" ~ se_V337_group,
       soa_n == "diff_V341_V343" ~ se_V341_group,
       soa_n == "diff_V345_V347" ~ se_V345_group,
       soa_n == "diff_V349_V351" ~ se_V349_group,
-      
       soa_n == "diff_V353_V355" ~ se_V353_group,
       soa_n == "diff_V357_V359" ~ se_V357_group,
       soa_n == "diff_V361_V363" ~ se_V361_group,
       soa_n == "diff_V365_V367" ~ se_V365_group,
-      
-      
       soa_n == "diff_V369_V371" ~ se_V369_group,
       soa_n == "diff_V373_V375" ~ se_V373_group,
       soa_n == "diff_V377_V379" ~ se_V377_group,
       soa_n == "diff_V381_V383" ~ se_V381_group,
-      
-      
       soa_n == "diff_V385_V387" ~ se_V385_group,
       soa_n == "diff_V389_V391" ~ se_V389_group,
       soa_n == "diff_V393_V395" ~ se_V393_group,
       soa_n == "diff_V397_V399" ~ se_V397_group,
-      
-          TRUE ~ NA_real_ # Keep existing value if no match
+      TRUE ~ NA_real_ # Keep existing value if no match
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
@@ -1585,7 +1560,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_linetype_manual(
-    values = c("solid", "dashed", "twodash", "dotdash","solid"),
+    values = c("solid", "dashed", "twodash", "dotdash", "solid"),
     labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +

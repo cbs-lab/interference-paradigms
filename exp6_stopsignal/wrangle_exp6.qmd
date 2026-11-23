@@ -68,7 +68,7 @@ raw <- read_delim(
   col_names = F
 )
 for (i in 5:23) {
-  filename <- paste0("exp6_stopsignal/data/WP_2_1f_subj", i,"_session1_stopsignal.txt")
+  filename <- paste0("exp6_stopsignal/data/WP_2_1f_subj", i, "_session1_stopsignal.txt")
   temp <- read_delim(
     file = filename,
     delim = "\t",
@@ -78,13 +78,12 @@ for (i in 5:23) {
 }
 
 
-
 # Add variable names
 colnames(raw) <- c(
   "pid", "ss", "rd", "gen", "age", "hand", "glasses",
   "practice", "bl", "tr", "go", "stopsignal", "soa", "fixationduration",
-  "blankduration", "goduration", "c1duration","c2duration","c3duration","c4duration","c5duration","c6dur","c7dur","bl2duration",
-  "soa100", "soa133", "soa167", "soa200", "deadline", "trialduration","rt", "resp", "respac"
+  "blankduration", "goduration", "c1duration", "c2duration", "c3duration", "c4duration", "c5duration", "c6dur", "c7dur", "bl2duration",
+  "soa100", "soa133", "soa167", "soa200", "deadline", "trialduration", "rt", "resp", "respac"
 )
 # Inspect data
 head(raw)
@@ -94,7 +93,7 @@ dim(raw) # 20 subjects (4-23) * 52 blocks * 40 trials =  41600 rows
 
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
+  distinct(pid, age) %>% # one row per subject
   summarise(
     mean_age = mean(age, na.rm = TRUE),
     sd_age   = sd(age, na.rm = TRUE)
@@ -105,15 +104,13 @@ min(raw$age)
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=25)
+  distinct(pid, gen) %>%
+  print(n = 25)
 
 # vision information
 raw %>%
-  distinct(pid,glasses) %>%
-  print(n=25)
-
-
+  distinct(pid, glasses) %>%
+  print(n = 25)
 ```
 
 # 2. Wrangle data 
@@ -123,7 +120,7 @@ Add variables to represent the experimental conditions.
 ```{r}
 #| label: wrangle-data
 
-raw[,20:33]
+raw[, 20:33]
 
 # Remove practice trials
 data <- raw %>%
@@ -139,7 +136,7 @@ data %>%
 data <- data %>%
   select(-c(
     practice, gen, age, hand, ss, rd, glasses, fixationduration,
-  blankduration, goduration, c1duration,c2duration,c3duration,c4duration,c5duration,c6dur,c7dur,bl2duration, soa100, soa133, soa167, soa200, deadline, trialduration,resp
+    blankduration, goduration, c1duration, c2duration, c3duration, c4duration, c5duration, c6dur, c7dur, bl2duration, soa100, soa133, soa167, soa200, deadline, trialduration, resp
   ))
 
 head(data)
@@ -151,13 +148,16 @@ data <- data %>%
       ifelse(stopsignal == 1 & soa == 2, 2, # incongurent soa 1
         ifelse(stopsignal == 1 & soa == 3, 3, # incongruent soa 1
           ifelse(stopsignal == 1 & soa == 4, 4, # congruent soa 1
-            ifelse(stopsignal == 2 , 5, NA))))),
+            ifelse(stopsignal == 2, 5, NA)
+          )
+        )
+      )
+    ),
     condition = factor(cond,
       levels = c(1, 2, 3, 4, 5),
-    #  labels = c("117 ms SSD", "150 ms SSD", "183 ms SSD", "217 ms SSD", "no stop-signal")
-    labels = c("100 ms SSD", "133 ms SSD", "167 ms SSD", "200 ms SSD", "no stop-signal")
-    
-      )
+      #  labels = c("117 ms SSD", "150 ms SSD", "183 ms SSD", "217 ms SSD", "no stop-signal")
+      labels = c("100 ms SSD", "133 ms SSD", "167 ms SSD", "200 ms SSD", "no stop-signal")
+    )
   )
 
 # Create trial number per subject
@@ -190,10 +190,6 @@ summary(data$rt)
 # remove trials with RT < 0
 data <- data %>%
   filter(rt > 0)
-
-
-
-
 ```
 
 Check percentage of right-censored obs. per subject
@@ -203,7 +199,7 @@ Check percentage of right-censored obs. per subject
 # Check for each participant the percentage of trials with RT > 600 ms (response deadline)
 data %>%
   mutate(over600 = ifelse(rt > 600, 1, 0)) %>%
-  group_by(pid,condition) %>%
+  group_by(pid, condition) %>%
   dplyr::summarise(
     N = n(),
     total = sum(over600),
@@ -220,7 +216,7 @@ Trim data: remove trials without response.
 # 39241 rows (20 subjects)
 
 head(data)
-table(data$pid,data$condition)
+table(data$pid, data$condition)
 table(data$condition, data$acc)
 
 data_trimmed <- data %>%
@@ -438,7 +434,7 @@ er_cong_soa_ws$condition <- factor(er_cong_soa_ws$condition,
 )
 
 # remove letters to use position dodge
-#er_cong_soa_ws <- er_cong_soa_ws %>% 
+# er_cong_soa_ws <- er_cong_soa_ws %>%
 #  mutate(soa_plot = ifelse(soa=="0 ms", 1,
 #                           ifelse(soa=="-50 ms", 2,
 #                                  ifelse(soa=="-100 #ms",3,4))),
@@ -447,10 +443,9 @@ er_cong_soa_ws$condition <- factor(er_cong_soa_ws$condition,
 #  )
 
 
-
 # Line graph: Error Rate by condition
 er_plot <- ggplot(er_cong_soa_ws, aes(
-  x = condition, #as.numeric(as.character(soa)),
+  x = condition, # as.numeric(as.character(soa)),
   y = 100 * er,
   color = condition,
   fill = condition
@@ -469,18 +464,17 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
   scale_fill_manual(
     name = "Condition",
     values = c(
-     "100 ms SSD"     = cbPalette[3], # green
-      "133 ms SSD"     = cbPalette[4], # grey
-      "167 ms SSD"     = cbPalette[5], # red/orange
-      "200 ms SSD"     = cbPalette[7], # red/orange
+      "100 ms SSD" = cbPalette[3], # green
+      "133 ms SSD" = cbPalette[4], # grey
+      "167 ms SSD" = cbPalette[5], # red/orange
+      "200 ms SSD" = cbPalette[7], # red/orange
       "no stop-signal" = cbPalette[10] # red/orange
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
 
   # Plot elements with consistent positioning
-  geom_bar(stat="identity") +
-
+  geom_bar(stat = "identity") +
   geom_errorbar(
     aes(
       ymin = 100 * (er - se),
@@ -492,8 +486,10 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
   ) +
 
   # Axis settings
-  scale_x_discrete(breaks = c(1, 2, 3, 4, 5),
-                     labels = c("100","133","167","200","None")) +
+  scale_x_discrete(
+    breaks = c(1, 2, 3, 4, 5),
+    labels = c("100", "133", "167", "200", "None")
+  ) +
   scale_y_continuous(limits = c(0, 3)) +
 
   # Labels
@@ -543,7 +539,7 @@ rt_by_cong_soa <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
   filter(rt < 9000) %>% # Remove trials without responses
-  
+
   dplyr::summarise(median_rt = median(rt), sd = sd(rt), n = n())
 
 # Average across subjects and generate within-S standard error
@@ -558,7 +554,7 @@ rt_cong_soa_ws$condition <- factor(rt_cong_soa_ws$condition,
 )
 
 # remove letters to use position dodge#
-#rt_cong_soa_ws <- rt_cong_soa_ws %>% 
+# rt_cong_soa_ws <- rt_cong_soa_ws %>%
 #  mutate(soa_plot = ifelse(soa=="0 ms", 1,
 #                           ifelse(soa=="-50 ms", 2,
 #                                  ifelse(soa=="-100 ms",3,4))),
@@ -569,12 +565,12 @@ rt_cong_soa_ws$condition <- factor(rt_cong_soa_ws$condition,
 
 # Figure: RT by SOA * Congruency
 rt_plot <- ggplot(rt_cong_soa_ws, aes(
-  x = condition, #as.numeric(as.character(soa)), 
-  y = median_rt, 
+  x = condition, # as.numeric(as.character(soa)),
+  y = median_rt,
   color = condition,
-  fill = condition)) +
-
-   scale_color_manual(
+  fill = condition
+)) +
+  scale_color_manual(
     name = "Condition",
     values = c(
       "100 ms SSD"     = cbPalette[3], # green
@@ -588,18 +584,17 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
   scale_fill_manual(
     name = "Condition",
     values = c(
-     "100 ms SSD"     = cbPalette[3], # green
-      "133 ms SSD"     = cbPalette[4], # grey
-      "167 ms SSD"     = cbPalette[5], # red/orange
-      "200 ms SSD"     = cbPalette[7], # red/orange
+      "100 ms SSD" = cbPalette[3], # green
+      "133 ms SSD" = cbPalette[4], # grey
+      "167 ms SSD" = cbPalette[5], # red/orange
+      "200 ms SSD" = cbPalette[7], # red/orange
       "no stop-signal" = cbPalette[10] # red/orange
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
 
   # Plot elements with consistent positioning
-  geom_bar(stat="identity") +
-
+  geom_bar(stat = "identity") +
   geom_errorbar(
     aes(
       ymin = median_rt - se,
@@ -608,11 +603,13 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
     color = "black",
     width = .2,
     linewidth = 0.75
-   # position = position_dodge(width = .3)
+    # position = position_dodge(width = .3)
   ) +
   # Axis settings
-  scale_x_discrete(breaks = c(1, 2, 3, 4, 5),
-                     labels = c("100","133","167","200","None")) +
+  scale_x_discrete(
+    breaks = c(1, 2, 3, 4, 5),
+    labels = c("100", "133", "167", "200", "None")
+  ) +
   scale_y_continuous(limits = c(0, 400)) +
   labs(
     x = "",
@@ -680,9 +677,8 @@ ggsave("exp6_stopsignal/figures/means_stopsignaltask.png", width = 14, height = 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-  #filter(rt > 200) %>% # Remove trials where response was too fast
-  filter(rt < 9000) %>% 
-  
+  # filter(rt > 200) %>% # Remove trials where response was too fast
+  filter(rt < 9000) %>%
   group_by(pid, condition) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
@@ -712,7 +708,7 @@ delta_cong <- purrr::map_dfr(ssd_levels, function(s) {
     na.rm         = FALSE,
     conf.interval = .95
   ) %>%
-    rename_with(~ "quantile_diff", all_of(paste0("quantile_diff_", s))) %>%
+    rename_with(~"quantile_diff", all_of(paste0("quantile_diff_", s))) %>%
     mutate(ssd = s)
 })
 
@@ -724,7 +720,7 @@ delta_quants <- purrr::map_dfr(ssd_levels, function(s) {
     na.rm         = FALSE,
     conf.interval = .95
   ) %>%
-    rename_with(~ "quantile_avg", all_of(paste0("quantile_avg_", s))) %>%
+    rename_with(~"quantile_avg", all_of(paste0("quantile_avg_", s))) %>%
     mutate(ssd = s)
 })
 
@@ -732,16 +728,11 @@ delta <- delta_cong %>%
   left_join(delta_quants, by = c("quantile", "ssd"))
 
 
-
-
-
-
-
 # Average across subjects and generate within-S standard error
-#delta_quants <- summarySEwithin(deciles_wide,
+# delta_quants <- summarySEwithin(deciles_wide,
 #  measurevar = "quantile_avg", withinvars = c("quantile", "condition"),
 #  idvar = "pid", na.rm = FALSE, conf.interval = .95
-#)
+# )
 
 
 deciles_wide$quantile_num <- as.numeric(gsub("%", "", as.character(deciles_wide$quantile)))
@@ -835,12 +826,11 @@ ggsave("exp6_stopsignal/figures/delta_plot_stopsignal.png", width = 14, height =
 
 deciles_long <- deciles_wide %>%
   pivot_longer(
-    cols      = matches("quantile_diff_|quantile_avg_"),
-    names_to  = c(".value", "ssd"),
+    cols = matches("quantile_diff_|quantile_avg_"),
+    names_to = c(".value", "ssd"),
     names_pattern = "(quantile_diff|quantile_avg)_(\\d+)"
   ) %>%
-  select(-c(`100 ms SSD`,`133 ms SSD`,`167 ms SSD`,`200 ms SSD`))
-
+  select(-c(`100 ms SSD`, `133 ms SSD`, `167 ms SSD`, `200 ms SSD`))
 
 
 delta_plot_subj <- ggplot(data = deciles_long, aes(x = quantile_avg, y = quantile_diff, group = ssd, color = ssd)) +
@@ -1018,7 +1008,7 @@ saveRDS(delta_hazard_functions, "exp6_stopsignal/data/delta_hazard_empirical_exp
 #| label: plot-delta-hazard
 delta_hazard_plot <- delta_hazard_functions %>%
   ggplot(aes(x = bin, y = delta_h, color = ssd, group = ssd)) +
-  geom_hline(yintercept=0, colour="red", linetype=3) +
+  geom_hline(yintercept = 0, colour = "red", linetype = 3) +
   geom_errorbar(
     aes(
       ymin = (delta_h - se),
@@ -1052,7 +1042,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
     labels = c("100 ms", "133 ms", "167 ms", "200 ms")
   ) +
   scale_x_continuous(breaks = c(1:19), labels = round(c(1:19 * 33.333)), limits = c(1, 18)) +
-  scale_y_continuous(limits = c(-0.03, 0.43), breaks = c(0, .1, .2,.3,.4)) +
+  scale_y_continuous(limits = c(-0.03, 0.43), breaks = c(0, .1, .2, .3, .4)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
@@ -1118,7 +1108,7 @@ combined_delta_df <- bind_rows(
       ssd
     ),
   delta_hazard_functions %>%
-    filter(bin >= 1, bin <= 18) %>%   # <-- drop bin 19 (and bin 0, if present)
+    filter(bin >= 1, bin <= 18) %>% # <-- drop bin 19 (and bin 0, if present)
     transmute(
       measure = "Delta-hazard plot (\u0394 hazard)",
       x = round(bin * 100 / 3),
@@ -1198,35 +1188,35 @@ ggsave("exp6_stopsignal/figures/delta_plots_combined.png", width = 20, height = 
 nsubj <- 20
 hazard_functions_subj <- data.frame()
 
-for (sub in 4:(nsubj+3)) { # subjects 4 to 23...
+for (sub in 4:(nsubj + 3)) { # subjects 4 to 23...
   for (cs in 1:5) {
-     if (cs == 1) {
-    s <- "100 ms SSD"
-  }
-  if (cs == 2) {
-    s <- "133 ms SSD"
-  }
-  if (cs == 3) {
-    s <- "167 ms SSD"
-  }
-  if (cs == 4) {
-    s <- "200 ms SSD"
-  }
-  if (cs == 5) {
-    s <- "no stop-signal"
-  }
+    if (cs == 1) {
+      s <- "100 ms SSD"
+    }
+    if (cs == 2) {
+      s <- "133 ms SSD"
+    }
+    if (cs == 3) {
+      s <- "167 ms SSD"
+    }
+    if (cs == 4) {
+      s <- "200 ms SSD"
+    }
+    if (cs == 5) {
+      s <- "no stop-signal"
+    }
     # Extract hazards
-    temp_h <- results_eha[[7]][[sub-3]] %>%
+    temp_h <- results_eha[[7]][[sub - 3]] %>%
       filter(condition == s) %>%
       pull(hazard)
     # Extract risk sets
-    temp_rs <- results_eha[[7]][[sub-3]] %>%
+    temp_rs <- results_eha[[7]][[sub - 3]] %>%
       filter(condition == s) %>%
       pull(risk_set)
     nbins <- length(temp_h)
     # Collect data
-    hazard_functions_subj[1:nbins, cs + (cs - 1) + ((sub-3) - 1) * 10] <- temp_h
-    hazard_functions_subj[1:nbins, cs + cs + ((sub-3) - 1) * 10] <- temp_rs
+    hazard_functions_subj[1:nbins, cs + (cs - 1) + ((sub - 3) - 1) * 10] <- temp_h
+    hazard_functions_subj[1:nbins, cs + cs + ((sub - 3) - 1) * 10] <- temp_rs
   } # loop across conditions
 } # loop across subjects
 
@@ -1241,28 +1231,28 @@ for (sub in 4:(nsubj+3)) { # subjects 4 to 23...
 ```{r}
 #| label: delta-hazard-subj
 
-col_indices <- seq(1, 191, by = 10)  # 200 cols / 10 per block = 20 blocks
+col_indices <- seq(1, 191, by = 10) # 200 cols / 10 per block = 20 blocks
 
 delta_hazard_functions_subj <- map_dfc(col_indices, ~ {
   base <- .x
 
   # Reference = last pair in block
-  v_ref   <- paste0("V", base + 8)   # V9, V19, V29, ...
-  v_ref_n <- paste0("V", base + 9)   # V10, V20, V30, ...
+  v_ref <- paste0("V", base + 8) # V9, V19, V29, ...
+  v_ref_n <- paste0("V", base + 9) # V10, V20, V30, ...
 
   # Compare ref against all 4 preceding pairs
   map_dfc(c(0, 2, 4, 6), function(offset) {
-    v_a   <- paste0("V", base + offset)      # V1, V3, V5, V7, ...
-    v_a_n <- paste0("V", base + offset + 1)  # V2, V4, V6, V8, ...
+    v_a <- paste0("V", base + offset) # V1, V3, V5, V7, ...
+    v_a_n <- paste0("V", base + offset + 1) # V2, V4, V6, V8, ...
 
     diff_name <- paste0("diff_V", base + 8, "_V", base + offset)
-    se_name   <- paste0("se_V",   base + 8, "_V", base + offset)
+    se_name <- paste0("se_V", base + 8, "_V", base + offset)
 
     tibble(
       !!diff_name := hazard_functions_subj[[v_ref]] - hazard_functions_subj[[v_a]],
-      !!se_name   := sqrt(
+      !!se_name := sqrt(
         ((hazard_functions_subj[[v_ref]] * (1 - hazard_functions_subj[[v_ref]])) / hazard_functions_subj[[v_ref_n]]) +
-        ((hazard_functions_subj[[v_a]]   * (1 - hazard_functions_subj[[v_a]]))   / hazard_functions_subj[[v_a_n]])
+          ((hazard_functions_subj[[v_a]] * (1 - hazard_functions_subj[[v_a]])) / hazard_functions_subj[[v_a_n]])
       )
     )
   })

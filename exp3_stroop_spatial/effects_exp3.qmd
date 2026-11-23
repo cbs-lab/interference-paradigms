@@ -53,7 +53,7 @@ If stored on the OSF:
 ```{r}
 #| label: load-model-from-osf
 # Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/model_stroop_spatial_full.rds")) {
+if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/model_stroop_spatial_full.rds")) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_stroop_spatial_full") %>%
     osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models")
@@ -77,9 +77,9 @@ post_qi_b <- post %>%
   group_by(name) %>%
   median_qi(value) %>%
   arrange(name)
-head(post_qi_b) 
+head(post_qi_b)
 
-post_qi_b %>% print(n=80)
+post_qi_b %>% print(n = 80)
 ```
 
 Visualise fixed effects.
@@ -92,18 +92,21 @@ tidy_fixed <- post %>%
   mutate(
     timebin2 = parse_number(name),
     timebin = factor(timebin2, levels = c(1:12)),
-    temp = str_sub(name,-6,-1),
+    temp = str_sub(name, -6, -1),
     condition2 = parse_number(temp),
     condition = factor(condition2,
       levels = c("1", "2"),
-      labels = c("compatible", "incompatible")),
-    temp2 = str_sub(name, -3,-1),
+      labels = c("compatible", "incompatible")
+    ),
+    temp2 = str_sub(name, -3, -1),
     soa2 = parse_number(temp2),
     soa = factor(soa2,
       levels = c("1", "2", "3", "4", "5"),
-      labels = c("0", "50", "100", "-100","-200"))
-) %>% select(draw,timebin,condition,soa,value)
-    
+      labels = c("0", "50", "100", "-100", "-200")
+    )
+  ) %>%
+  select(draw, timebin, condition, soa, value)
+
 head(tidy_fixed)
 tail(tidy_fixed)
 summary(tidy_fixed)
@@ -145,9 +148,9 @@ epreds_grand <- data_m1 %>%
   data_grid(timebin, comp, soa) %>%
   add_epred_draws(m1,
     re_formula = NA # ignore random effects
-  ) %>% 
+  ) %>%
   ungroup() %>%
- # dplyr::rename(word = prime) %>% 
+  # dplyr::rename(word = prime) %>%
   mutate(
     comp = factor(comp,
       levels = c(1, 2),
@@ -155,9 +158,9 @@ epreds_grand <- data_m1 %>%
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms", "50 ms", "100 ms","-150 ms", "-250 ms")
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
-  ) 
+  )
 
 epreds_grand$soa
 epreds_grand$comp
@@ -174,7 +177,7 @@ epreds_grand %>%
 Plot predicted hazard values.
 
 ```{r epred-grand-plot}
-p1 <- ggplot(epreds_grand %>% mutate(compatibility=comp), aes(
+p1 <- ggplot(epreds_grand %>% mutate(compatibility = comp), aes(
   x = timebin, y = .epred,
   fill = compatibility, color = compatibility
 )) +
@@ -212,9 +215,9 @@ epreds_pid <- data_m1 %>%
   data_grid(pid, timebin, comp, soa) %>%
   add_epred_draws(m1,
     re_formula = NULL # include random effects
-  ) %>% 
+  ) %>%
   ungroup() %>%
-#  dplyr::rename(word = prime) %>%
+  #  dplyr::rename(word = prime) %>%
   mutate(
     comp = factor(comp,
       levels = c(1, 2),
@@ -222,10 +225,9 @@ epreds_pid <- data_m1 %>%
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms", "50 ms", "100 ms","-150 ms", "-250 ms")
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
-  ) 
-
+  )
 ```
 
 Summarize and plot predicted hazard values.
@@ -257,7 +259,7 @@ p2 <- ggplot(epreds_pid_subset %>% mutate(compatibility = comp), aes(
   theme(axis.text.x = element_text(angle = 90)) +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "time bin (upper bound in ms)", y = "predicted hazard") +
-  facet_grid(rows=vars(pid), cols=vars(soa))
+  facet_grid(rows = vars(pid), cols = vars(soa))
 
 p2
 ```
@@ -308,12 +310,12 @@ p_direction_first <- epreds_grand_diffs %>%
 
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, soa) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_first, by = c("timebin", "soa"))
 
-table %>% print(n=24)
+table %>% print(n = 24)
 ```
 
 Save summary as table.
@@ -350,7 +352,7 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  facet_grid(rows=vars(contrast),cols=vars(soa))
+  facet_grid(rows = vars(contrast), cols = vars(soa))
 
 p11
 ```
@@ -367,7 +369,6 @@ epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   mutate(
     `0vs50` = `0 ms` - `50 ms`,
     `50vs100` = `50 ms` - `100 ms`,
-    
     `-150vs-250` = `-150 ms` - `-250 ms`
   ) %>%
   select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
@@ -391,7 +392,7 @@ p_direction_second <- epreds_grand_diffs_soa %>%
 
 table2 <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second, by = c("timebin", "contrast2"))
@@ -433,7 +434,7 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  facet_grid(rows=vars(contrast),cols=vars(contrast2))
+  facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
 p11
 ```
@@ -443,33 +444,45 @@ p11
 ```{r}
 #| label: window-exp2
 
-x_sel_ms <- 350                      # onset bin of SOA 0 ms (upper bound, ms): 300 or 350
-bin_w    <- 50
-x_sel    <- x_sel_ms / bin_w
+x_sel_ms <- 350 # onset bin of SOA 0 ms (upper bound, ms): 300 or 350
+bin_w <- 50
+x_sel <- x_sel_ms / bin_w
 
-soas_2  <- c("0 ms", "50 ms", "100 ms")
-pairs_2 <- c("0vs50", "50vs100")     # earlier-onset minus later-onset SOA (0 ms − 50 ms, 50 ms − 100 ms)
+soas_2 <- c("0 ms", "50 ms", "100 ms")
+pairs_2 <- c("0vs50", "50vs100") # earlier-onset minus later-onset SOA (0 ms − 50 ms, 50 ms − 100 ms)
 
-onset_A <- x_sel + 0:2               # direction = +1 for positive SOAs
+onset_A <- x_sel + 0:2 # direction = +1 for positive SOAs
 
 examples <- dplyr::bind_rows(
-  tibble::tibble(pattern = "effect present", source = "table",
-                 soa = soas_2, contrast2 = NA_character_, timebin = onset_A,
-                 pred_A = "+", pred_B = "+"),
-  tibble::tibble(pattern = "larger for shorter SOA", source = "table2",
-                 soa = NA_character_, contrast2 = pairs_2, timebin = onset_A[1:2],
-                 pred_A = "+", pred_B = "0"),
-  tibble::tibble(pattern = "effect absent", source = "table",
-                 soa = soas_2, contrast2 = NA_character_, timebin = onset_A - 1,
-                 pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0"))
+  tibble::tibble(
+    pattern = "effect present", source = "table",
+    soa = soas_2, contrast2 = NA_character_, timebin = onset_A,
+    pred_A = "+", pred_B = "+"
+  ),
+  tibble::tibble(
+    pattern = "larger for shorter SOA", source = "table2",
+    soa = NA_character_, contrast2 = pairs_2, timebin = onset_A[1:2],
+    pred_A = "+", pred_B = "0"
+  ),
+  tibble::tibble(
+    pattern = "effect absent", source = "table",
+    soa = soas_2, contrast2 = NA_character_, timebin = onset_A - 1,
+    pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0")
+  )
 ) %>%
+  dplyr::arrange(
+    source == "table2", # per-SOA rows first, SOA differences last
+    factor(soa, levels = soas_2), # 0, 50, 100 ms
+    factor(pattern, levels = c("effect present", "effect absent")), # present before absent within each SOA
+    factor(contrast2, levels = pairs_2) # 0vs50 before 50vs100
+  ) %>%
   dplyr::mutate(
     id            = dplyr::row_number(),
     timebin_ms    = timebin * bin_w,
     discriminates = pred_A != pred_B
   )
 
-examples   # 8 rows, 4 discriminating
+examples # 8 rows, 4 discriminating
 ```
 
 ```{r}
@@ -500,9 +513,9 @@ examples_final <- purrr::pmap_dfr(
     pattern,
     comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
     timebin_ms = as.numeric(as.character(timebin)) * bin_w,
-    estimate   = dplyr::coalesce(diff, diff2),
-    lower      = .lower,
-    upper      = .upper,
+    estimate = dplyr::coalesce(diff, diff2),
+    lower = .lower,
+    upper = .upper,
     p_positive,
     pred_A, pred_B, discriminates
   )
@@ -521,7 +534,7 @@ To calculate the subject-specific AMEs for each time bin, we create contrasts be
 ```{r epred-pid-diff}
 epreds_pid_diffs <- epreds_pid %>%
   pivot_wider(
-    id_cols = c(pid, timebin,soa, .draw),
+    id_cols = c(pid, timebin, soa, .draw),
     names_from = "comp",
     values_from = ".epred"
   ) %>% # 80000 x 5
@@ -542,7 +555,7 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
@@ -581,7 +594,7 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
   theme(axis.text.x = element_text(angle = 90)) +
   scale_y_continuous(limits = c(-0.6, 0.6)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted hazard") +
-  #facet_wrap(~pid, ncol = 3)
+  # facet_wrap(~pid, ncol = 3)
   facet_grid(cols = vars(soa), rows = vars(pid))
 
 p22
@@ -592,7 +605,7 @@ p22
 ### Keep only the positive SOAs
 
 ```{r}
-pos_soas  <- c("0 ms", "50 ms", "100 ms")
+pos_soas <- c("0 ms", "50 ms", "100 ms")
 pos_soas2 <- c("0vs50", "50vs100")
 
 epreds_grand_diffs_pos <- epreds_grand_diffs %>%
@@ -619,9 +632,9 @@ my_colors_soa_pos <- c(
 epreds_grand_diffs_pos_summary <- epreds_grand_diffs_pos %>%
   group_by(timebin, soa, contrast) %>%
   median_qi(diff, .width = c(0.8, 0.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
+  mutate(significant = .lower > 0 | .upper < 0) # CI excludes 0
 
-seg_base <- 0.14  # height of the lowest significance bar
+seg_base <- 0.14 # height of the lowest significance bar
 
 p13_pos <- ggplot(epreds_grand_diffs_pos, aes(
   x = timebin, y = diff,
@@ -642,7 +655,7 @@ p13_pos <- ggplot(epreds_grand_diffs_pos, aes(
     data = epreds_grand_diffs_pos_summary %>%
       filter(.width == .9) %>%
       filter(significant) %>%
-      mutate(seg_y = seg_base + (as.numeric(soa) - 1) * 0.01),  # one row per SOA
+      mutate(seg_y = seg_base + (as.numeric(soa) - 1) * 0.01), # one row per SOA
     aes(
       x = as.numeric(timebin) - 0.9,
       xend = as.numeric(timebin) + 0,
@@ -658,8 +671,10 @@ p13_pos <- ggplot(epreds_grand_diffs_pos, aes(
   scale_fill_manual(values = my_colors_soa_pos) +
   scale_color_manual(values = my_colors_soa_pos) +
   theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
-       color = "SOA", fill = "SOA")
+  labs(
+    x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
+    color = "SOA", fill = "SOA"
+  )
 
 p13_pos
 ```
@@ -717,8 +732,10 @@ p14_pos <- ggplot(epreds_grand_diffs_soa_pos, aes(
   scale_color_manual(values = my_colors_pos) +
   guides(color = "none") +
   theme(axis.text.x = element_text(angle = 90)) +
-  labs(x = "time bin (upper bound in ms)", y = "Spatial Stroop effect difference",
-       fill = "SOA comparison") +
+  labs(
+    x = "time bin (upper bound in ms)", y = "Spatial Stroop effect difference",
+    fill = "SOA comparison"
+  ) +
   facet_grid(cols = vars(contrast2))
 
 p14_pos
@@ -742,7 +759,8 @@ p_pos_combined
 ```{r}
 #| eval: false
 ggsave("exp3_stroop_spatial/figures/model_results_posSOA_90CI.png",
-       plot = p_pos_combined, width = 14, height = 10, dpi = 400)
+  plot = p_pos_combined, width = 14, height = 10, dpi = 400
+)
 ```
 
 
@@ -767,54 +785,69 @@ emp <- readRDS("exp3_stroop_spatial/data/delta_hazard_empirical_exp3.rds") %>%
     soa = ifelse(grepl("ms$", soa), soa, paste0(soa, " ms")),
     time_ms = bin * 50
   ) %>%
-  filter(soa %in% pos_soas,
-         time_ms >= min(mod$time_ms), time_ms <= max(mod$time_ms)) %>%
+  filter(
+    soa %in% pos_soas,
+    time_ms >= min(mod$time_ms), time_ms <= max(mod$time_ms)
+  ) %>%
   mutate(soa = factor(soa, levels = pos_soas))
 
 # shared axis settings, so both panels are directly comparable
 x_breaks <- sort(unique(mod$time_ms))
-x_scale <- scale_x_continuous(breaks = x_breaks,
-                              limits = c(min(x_breaks) - 25, max(x_breaks) + 10))
+x_scale <- scale_x_continuous(
+  breaks = x_breaks,
+  limits = c(min(x_breaks) - 25, max(x_breaks) + 10)
+)
 y_scale <- scale_y_continuous(limits = c(-0.2, 0.2))
 
 # one shape per SOA (solid shapes, no outline)
 my_shapes_soa_pos <- c(
-  "0 ms"   = 16,  # circle
-  "50 ms"  = 15,  # square
-  "100 ms" = 17   # triangle
+  "0 ms"   = 16, # circle
+  "50 ms"  = 15, # square
+  "100 ms" = 17 # triangle
 )
 
 # grey area: adjust these values (x in ms, y in delta-hazard units)
-rect_xmin <- x_sel_ms - 60    # 290 for x = 350
-rect_xmax <- x_sel_ms + 115   # 460 for x = 350
+rect_xmin <- x_sel_ms - 60 # 290 for x = 350
+rect_xmax <- x_sel_ms + 115 # 460 for x = 350
 rect_ymin <- -0.03
 rect_ymax <- 0.04
 
 # ---- left: sample-based delta-hazard ----
-p_left <- ggplot(emp, aes(x = time_ms, y = delta_h,
-                          color = soa, shape = soa, group = soa)) +
+p_left <- ggplot(emp, aes(
+  x = time_ms, y = delta_h,
+  color = soa, shape = soa, group = soa
+)) +
   annotate("rect",
-           xmin = rect_xmin, xmax = rect_xmax,
-           ymin = rect_ymin, ymax = rect_ymax,
-           fill = "grey85", alpha = 0.5) +
+    xmin = rect_xmin, xmax = rect_xmax,
+    ymin = rect_ymin, ymax = rect_ymax,
+    fill = "grey85", alpha = 0.5
+  ) +
   geom_hline(yintercept = 0, color = "black", lty = 3) +
   geom_errorbar(aes(ymin = delta_h - se, ymax = delta_h + se),
-                width = 8, linewidth = 0.5, show.legend = FALSE) +
+    width = 8, linewidth = 0.5, show.legend = FALSE
+  ) +
   geom_line(linewidth = 1) +
   geom_point(size = 3) +
   scale_color_manual(values = my_colors_soa_pos) +
   scale_shape_manual(values = my_shapes_soa_pos) +
-  x_scale + y_scale +
-  labs(x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
-       title = "Sample-based", color = "SOA", shape = "SOA") +
+  x_scale +
+  y_scale +
+  labs(
+    x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
+    title = "Sample-based", color = "SOA", shape = "SOA"
+  ) +
   theme(axis.text.x = element_text(angle = 90))
 
 # ---- right: model-based delta-hazard ----
-p_right <- ggplot(mod, aes(x = time_ms, y = diff,
-                           color = soa, fill = soa, shape = soa)) +
+p_right <- ggplot(mod, aes(
+  x = time_ms, y = diff,
+  color = soa, fill = soa, shape = soa
+)) +
   geom_hline(yintercept = 0, color = "black", lty = 3) +
-  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
-              show.legend = FALSE) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper),
+    alpha = 0.2, color = NA,
+    show.legend = FALSE
+  ) +
   geom_line(linewidth = 1) +
   geom_point(size = 3) +
   geom_segment(
@@ -828,9 +861,12 @@ p_right <- ggplot(mod, aes(x = time_ms, y = diff,
   scale_fill_manual(values = my_colors_soa_pos) +
   scale_shape_manual(values = my_shapes_soa_pos) +
   guides(fill = "none") +
-  x_scale + y_scale +
-  labs(x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
-       title = "Model-based", color = "SOA", shape = "SOA") +
+  x_scale +
+  y_scale +
+  labs(
+    x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in hazard",
+    title = "Model-based", color = "SOA", shape = "SOA"
+  ) +
   theme(axis.text.x = element_text(angle = 90))
 
 # ---- combine ----
@@ -845,14 +881,17 @@ p_emp_mod
 ```{r}
 #| eval: false
 ggsave("exp3_stroop_spatial/figures/delta_hazard_empirical_vs_model_exp3_posSOA.png",
-       plot = p_emp_mod, width = 16, height = 7, dpi = 400)
+  plot = p_emp_mod, width = 16, height = 7, dpi = 400
+)
 ```
 
 Save data for new multi-exp Figure 3.
 
 ```{r}
-saveRDS(list(left = p_left, right = p_right),
-        "exp3_stroop_spatial/figures/delta_panels.rds")
+saveRDS(
+  list(left = p_left, right = p_right),
+  "exp3_stroop_spatial/figures/delta_panels.rds"
+)
 ```
 
 
@@ -867,7 +906,7 @@ If stored on the OSF:
 ```{r}
 #| label: load-model-from-osf
 # Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds")) {
+if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds")) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "camodel_stroop_spatial_full2") %>%
     osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models")
@@ -912,18 +951,21 @@ tidy_fixed <- post %>%
   mutate(
     timebin2 = parse_number(name),
     timebin = factor(timebin2, levels = c(1:12)),
-    temp = str_sub(name,-6,-1),
+    temp = str_sub(name, -6, -1),
     condition2 = parse_number(temp),
     condition = factor(condition2,
       levels = c("1", "2"),
-      labels = c("compatible", "incompatible")),
-    temp2 = str_sub(name, -3,-1),
+      labels = c("compatible", "incompatible")
+    ),
+    temp2 = str_sub(name, -3, -1),
     soa2 = parse_number(temp2),
     soa = factor(soa2,
       levels = c("1", "2", "3", "4", "5"),
-      labels = c("0", "50", "100", "-150","-250"))
-) %>% select(draw,timebin,condition,soa,value)
-    
+      labels = c("0", "50", "100", "-150", "-250")
+    )
+  ) %>%
+  select(draw, timebin, condition, soa, value)
+
 head(tidy_fixed)
 tail(tidy_fixed)
 summary(tidy_fixed)
@@ -943,7 +985,7 @@ p_tidy_fixed <- ggplot(tidy_fixed, aes(x = timebin, y = value, fill = condition)
   ) +
   scale_fill_brewer(palette = "Dark2") +
   scale_x_discrete(labels = c(1:12) * 50, breaks = 1:12) +
-  scale_y_continuous(limits=c(-5,5)) +
+  scale_y_continuous(limits = c(-5, 5)) +
   theme(axis.text.x = element_text(angle = 90)) +
   facet_wrap(~soa)
 p_tidy_fixed
@@ -967,9 +1009,9 @@ epreds_grand <- data_m1ca %>%
   data_grid(timebin, comp, soa) %>%
   add_epred_draws(m1ca,
     re_formula = NA # ignore random effects
-  ) %>% 
+  ) %>%
   ungroup() %>%
- # dplyr::rename(word = prime) %>% 
+  # dplyr::rename(word = prime) %>%
   mutate(
     comp = factor(comp,
       levels = c(1, 2),
@@ -977,9 +1019,9 @@ epreds_grand <- data_m1ca %>%
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms", "50 ms", "100 ms","-150 ms", "-250 ms")
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
-  ) 
+  )
 
 epreds_grand$soa
 epreds_grand$comp
@@ -996,7 +1038,7 @@ epreds_grand %>%
 Plot predicted ca values.
 
 ```{r epred-grand-plot}
-p1 <- ggplot(epreds_grand %>% mutate(compatibility=comp), aes(
+p1 <- ggplot(epreds_grand %>% mutate(compatibility = comp), aes(
   x = timebin, y = .epred,
   fill = compatibility, color = compatibility
 )) +
@@ -1036,9 +1078,9 @@ epreds_pid <- data_m1ca %>%
   data_grid(pid, timebin, comp, soa) %>%
   add_epred_draws(m1ca,
     re_formula = NULL # include random effects
-  ) %>% 
+  ) %>%
   ungroup() %>%
-#  dplyr::rename(word = prime) %>%
+  #  dplyr::rename(word = prime) %>%
   mutate(
     comp = factor(comp,
       levels = c(1, 2),
@@ -1046,10 +1088,9 @@ epreds_pid <- data_m1ca %>%
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0 ms", "50 ms", "100 ms","-150 ms", "-250 ms")
+      labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
     )
-  ) 
-
+  )
 ```
 
 Summarize and plot predicted hazard values.
@@ -1081,7 +1122,7 @@ p2 <- ggplot(epreds_pid_subset %>% mutate(compatibility = comp), aes(
   theme(axis.text.x = element_text(angle = 90)) +
   scale_y_continuous(limits = c(0, 1)) +
   labs(x = "time bin (upper bound in ms)", y = "predicted ca") +
-  facet_grid(rows=vars(pid), cols=vars(soa))
+  facet_grid(rows = vars(pid), cols = vars(soa))
 
 p2
 ```
@@ -1108,7 +1149,7 @@ epreds_grand_diffs <- epreds_grand %>%
     id_cols = c(timebin, soa, .draw),
     names_from = "comp",
     values_from = ".epred"
-  ) %>% 
+  ) %>%
   mutate(
     `compatible-incompatible` = compatible - incompatible
   ) %>%
@@ -1119,7 +1160,7 @@ epreds_grand_diffs <- epreds_grand %>%
     values_to = "diff"
   )
 
-epreds_grand_diffs 
+epreds_grand_diffs
 ```
 
 
@@ -1132,12 +1173,12 @@ p_direction_first_ca <- epreds_grand_diffs %>%
 
 table <- epreds_grand_diffs %>%
   group_by(contrast, timebin, soa) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_first_ca, by = c("timebin", "soa"))
 
-table %>% print(n=24)
+table %>% print(n = 24)
 ```
 
 Save summary as table.
@@ -1174,7 +1215,7 @@ p11 <- ggplot(epreds_grand_diffs, aes(
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted ca") +
-  facet_grid(rows=vars(contrast),cols=vars(soa))
+  facet_grid(rows = vars(contrast), cols = vars(soa))
 
 p11
 ```
@@ -1191,7 +1232,6 @@ epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   mutate(
     `0vs50` = `0 ms` - `50 ms`,
     `50vs100` = `50 ms` - `100 ms`,
-    
     `-150vs-250` = `-150 ms` - `-250 ms`
   ) %>%
   select(-c(`0 ms`, `50 ms`, `100 ms`, `-150 ms`, `-250 ms`)) %>%
@@ -1215,7 +1255,7 @@ p_direction_second_ca <- epreds_grand_diffs_soa %>%
 
 table2 <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second_ca, by = c("timebin", "contrast2"))
@@ -1227,7 +1267,6 @@ Save summary as table.
 
 ```{r save-table-grand-AMEs, eval=F}
 write_csv(table2, file = "exp3_stroop_spatial/figures/table_stroop_spatial_effects_soas_80_90CI_ca.csv")
-
 ```
 
 Show table.
@@ -1258,7 +1297,7 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted ca") +
-  facet_grid(rows=vars(contrast),cols=vars(contrast2))
+  facet_grid(rows = vars(contrast), cols = vars(contrast2))
 
 p11
 ```
@@ -1272,7 +1311,7 @@ To calculate the subject-specific AMEs for each time bin, we create contrasts be
 ```{r epred-pid-diff}
 epreds_pid_diffs <- epreds_pid %>%
   pivot_wider(
-    id_cols = c(pid, timebin,soa, .draw),
+    id_cols = c(pid, timebin, soa, .draw),
     names_from = "comp",
     values_from = ".epred"
   ) %>% # 80000 x 5
@@ -1293,7 +1332,7 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  median_qi(.width = c(.8,.9)) %>%
+  median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.width, .point, .interval))
 
@@ -1332,7 +1371,7 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
   theme(axis.text.x = element_text(angle = 90)) +
   scale_y_continuous(limits = c(-0.6, 0.6)) +
   labs(x = "time bin (upper bound in ms)", y = "difference in predicted ca") +
-  #facet_wrap(~pid, ncol = 3)
+  # facet_wrap(~pid, ncol = 3)
   facet_grid(cols = vars(soa), rows = vars(pid))
 
 p22
@@ -1347,8 +1386,8 @@ p22
 ```{r}
 epreds_grand_diffs_summary <- epreds_grand_diffs %>%
   group_by(timebin, soa, contrast) %>%
-  median_qi(diff, .width = c(.8,.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
+  median_qi(diff, .width = c(.8, .9)) %>%
+  mutate(significant = .lower > 0 | .upper < 0) # CI excludes 0
 ```
 
 ```{r}
@@ -1365,8 +1404,8 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   geom_segment(
     data = epreds_grand_diffs_summary %>% filter(.width == .9) %>% filter(significant),
     aes(
-      x = as.numeric(timebin) - 0.9, #0.4
-      xend = as.numeric(timebin) + 0., #0.4
+      x = as.numeric(timebin) - 0.9, # 0.4
+      xend = as.numeric(timebin) + 0., # 0.4
       y = 0.99, yend = 0.99,
       color = contrast
     ),
@@ -1378,7 +1417,7 @@ p13 <- ggplot(epreds_grand_diffs, aes(
   scale_x_discrete(labels = c(1:12) * 50, breaks = 1:12) +
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   scale_color_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
-  guides(color = "none") +  # suppress duplicate legend
+  guides(color = "none") + # suppress duplicate legend
   theme(axis.text.x = element_text(angle = 90)) +
   labs(x = "time bin (upper bound in ms)", y = "predicted ca difference") +
   facet_grid(rows = vars(contrast), cols = vars(soa))
@@ -1397,7 +1436,7 @@ ggsave("exp3_stroop_spatial/figures/model_delta_hazard_exp3_80_90CI_ca.png", wid
 ```{r}
 epreds_grand_diffs_soa_summary <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
-  median_qi(diff2, .width = c(.8,.9)) %>%
+  median_qi(diff2, .width = c(.8, .9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 ```
 
@@ -1418,9 +1457,9 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
     .width = c(.9)
   ) +
   geom_segment(
-  data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>% 
-    filter(significant) %>%
-    mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
+    data = epreds_grand_diffs_soa_summary %>% filter(.width == .9) %>%
+      filter(significant) %>%
+      mutate(contrast2 = factor(contrast2, levels = levels(epreds_grand_diffs_soa$contrast2))),
     aes(
       x = as.numeric(timebin) - 0.9,
       xend = as.numeric(timebin) + 0,
@@ -1429,7 +1468,7 @@ p14 <- ggplot(epreds_grand_diffs_soa, aes(
     ),
     linewidth = 1.5,
     inherit.aes = FALSE
-    ) +
+  ) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +
   scale_y_continuous(limits = c(-1, 1)) +
   scale_x_discrete(labels = c(1:12) * 50, breaks = 1:12) +
@@ -1453,7 +1492,7 @@ ggsave("exp3_stroop_spatial/figures/model_delta_spatial_ca_soa_exp3_80_90CI_ca.p
 
 ```{r fig-revision, eval=F}
 # combine 2 plots
-#p11_theme <- p11 + theme(legend.position = "none")
+# p11_theme <- p11 + theme(legend.position = "none")
 
 (p13 / p14) +
   plot_annotation(tag_levels = "A") +
@@ -1470,7 +1509,7 @@ ggsave("exp3_stroop_spatial/figures/model_results_80_90CI_ca.png", width = 20, h
 ### Keep only the negative SOAs
 
 ```{r}
-neg_soas  <- c("-150 ms", "-250 ms")
+neg_soas <- c("-150 ms", "-250 ms")
 neg_soas2 <- c("-150vs-250")
 
 epreds_grand_diffs_neg_ca <- epreds_grand_diffs %>%
@@ -1499,7 +1538,7 @@ my_colors_neg2 <- c("-150vs-250" = "#7570B3FF")
 epreds_grand_diffs_neg_ca_summary <- epreds_grand_diffs_neg_ca %>%
   group_by(timebin, soa, contrast) %>%
   median_qi(diff, .width = c(0.8, 0.9)) %>%
-  mutate(significant = .lower > 0 | .upper < 0)  # CI excludes 0
+  mutate(significant = .lower > 0 | .upper < 0) # CI excludes 0
 
 
 epreds_grand_diffs_soa_neg_ca_summary <- epreds_grand_diffs_soa_neg_ca %>%
@@ -1507,7 +1546,7 @@ epreds_grand_diffs_soa_neg_ca_summary <- epreds_grand_diffs_soa_neg_ca %>%
   median_qi(diff2, .width = c(0.8, 0.9)) %>%
   mutate(significant = .lower > 0 | .upper < 0)
 
-seg_base_ca <- 0.85  # height of the lowest significance bar
+seg_base_ca <- 0.85 # height of the lowest significance bar
 
 # ---- data: posterior median + 90% CrI per bin (already summarised above) ----
 ca_neg1 <- epreds_grand_diffs_neg_ca_summary %>%
@@ -1522,19 +1561,25 @@ ca_neg2 <- epreds_grand_diffs_soa_neg_ca_summary %>%
   mutate(time_ms = as.numeric(as.character(timebin)) * 50)
 
 # shared axis settings
-x_scale_ca <- scale_x_continuous(breaks = seq(50, 600, 50), limits = c(25, 610),
-                                 oob = scales::oob_keep)
-y_zoom_ca  <- coord_cartesian(ylim = c(-1, 1))   # zoom, so no ribbon rows are dropped
+x_scale_ca <- scale_x_continuous(
+  breaks = seq(50, 600, 50), limits = c(25, 610),
+  oob = scales::oob_keep
+)
+y_zoom_ca <- coord_cartesian(ylim = c(-1, 1)) # zoom, so no ribbon rows are dropped
 
 my_shapes_soa_neg <- c("-150 ms" = 17, "-250 ms" = 18)
-seg_base_ca <- 0.85  # height of the lowest significance bar
+seg_base_ca <- 0.85 # height of the lowest significance bar
 
 # ---- left: conflict effect in ca per SOA ----
-p13_neg_ca <- ggplot(ca_neg1, aes(x = time_ms, y = diff,
-                                  color = soa, fill = soa, shape = soa)) +
+p13_neg_ca <- ggplot(ca_neg1, aes(
+  x = time_ms, y = diff,
+  color = soa, fill = soa, shape = soa
+)) +
   geom_hline(yintercept = 0, color = "black", lty = 3) +
-  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
-              show.legend = FALSE) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper),
+    alpha = 0.2, color = NA,
+    show.legend = FALSE
+  ) +
   geom_line(linewidth = 1) +
   geom_point(size = 3) +
   geom_segment(
@@ -1548,19 +1593,26 @@ p13_neg_ca <- ggplot(ca_neg1, aes(x = time_ms, y = diff,
   scale_fill_manual(values = my_colors_soa_neg) +
   scale_shape_manual(values = my_shapes_soa_neg) +
   guides(fill = "none") +
-  x_scale_ca + y_zoom_ca +
-  labs(x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in ca",
-       color = "SOA", shape = "SOA") +
+  x_scale_ca +
+  y_zoom_ca +
+  labs(
+    x = "time bin (upper bound in ms)", y = "Spatial Stroop effect in ca",
+    color = "SOA", shape = "SOA"
+  ) +
   theme(axis.text.x = element_text(angle = 90))
 
 p13_neg_ca
 
 # ---- right: difference between SOAs (-150 minus -250 ms) ----
-p14_neg_ca <- ggplot(ca_neg2, aes(x = time_ms, y = diff2,
-                                  color = contrast2, fill = contrast2)) +
+p14_neg_ca <- ggplot(ca_neg2, aes(
+  x = time_ms, y = diff2,
+  color = contrast2, fill = contrast2
+)) +
   geom_hline(yintercept = 0, color = "black", lty = 3) +
-  geom_ribbon(aes(ymin = .lower, ymax = .upper), alpha = 0.2, color = NA,
-              show.legend = FALSE) +
+  geom_ribbon(aes(ymin = .lower, ymax = .upper),
+    alpha = 0.2, color = NA,
+    show.legend = FALSE
+  ) +
   geom_line(linewidth = 1) +
   geom_point(size = 3, shape = 16) +
   geom_segment(
@@ -1568,14 +1620,19 @@ p14_neg_ca <- ggplot(ca_neg2, aes(x = time_ms, y = diff2,
     aes(x = time_ms - 45, xend = time_ms, y = 0.95, yend = 0.95, color = contrast2),
     linewidth = 1.5, inherit.aes = FALSE, show.legend = FALSE
   ) +
-  scale_color_manual(values = my_colors_neg2,
-                     labels = c("-150vs-250" = "-150 vs. -250 ms")) +
+  scale_color_manual(
+    values = my_colors_neg2,
+    labels = c("-150vs-250" = "-150 vs. -250 ms")
+  ) +
   scale_fill_manual(values = my_colors_neg2) +
   guides(fill = "none") +
-  x_scale_ca + y_zoom_ca +
-  labs(x = "time bin (upper bound in ms)",
-       y = "Spatial Stroop effect difference in ca",
-       color = "SOA comparison") +
+  x_scale_ca +
+  y_zoom_ca +
+  labs(
+    x = "time bin (upper bound in ms)",
+    y = "Spatial Stroop effect difference in ca",
+    color = "SOA comparison"
+  ) +
   theme(axis.text.x = element_text(angle = 90))
 
 p14_neg_ca
@@ -1584,8 +1641,8 @@ p14_neg_ca
 Save for Figure 4.
 
 ```{r}
-saveRDS(list(left = p13_neg_ca, right = p14_neg_ca),
-        "exp3_stroop_spatial/figures/ca_panels.rds")
+saveRDS(
+  list(left = p13_neg_ca, right = p14_neg_ca),
+  "exp3_stroop_spatial/figures/ca_panels.rds"
+)
 ```
-
-

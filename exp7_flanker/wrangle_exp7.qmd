@@ -68,31 +68,24 @@ raw <- read_delim(
   col_names = F
 )
 
-for(i in 5:14){
-  
-  for(j in 1:2){
-  
-      filename <- paste0("exp7_flanker/data/WP2_2_1e_flanker_task_subj",i,"_session",j,".txt")
-      temp <- read_delim(
-        file = filename,
-        delim = "\t",
-        col_names = F
-      )
-      if(!(i==5 & j==1))    raw <- bind_rows(raw, temp)
+for (i in 5:14) {
+  for (j in 1:2) {
+    filename <- paste0("exp7_flanker/data/WP2_2_1e_flanker_task_subj", i, "_session", j, ".txt")
+    temp <- read_delim(
+      file = filename,
+      delim = "\t",
+      col_names = F
+    )
+    if (!(i == 5 & j == 1)) raw <- bind_rows(raw, temp)
   }
 }
 
-
-
-
-
-  
 
 # Add variable names
 colnames(raw) <- c(
   "pid", "ss", "rd", "gen", "age", "hand", "glasses",
   "practice", "bl", "tr", "target", "flanker", "soa", "fixationduration",
-  "blankduration", "targetdur", "c1dur", "c2dur", "c3dur", "soa33","soa67","soa100","deadline", "follow", "rt", "resp", "respac"
+  "blankduration", "targetdur", "c1dur", "c2dur", "c3dur", "soa33", "soa67", "soa100", "deadline", "follow", "rt", "resp", "respac"
 )
 # Inspect data
 summary(raw)
@@ -102,7 +95,7 @@ dim(raw) # 10 subjects * 41 blocks * 48 trials * 2 sessions =  39360 rows
 
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
+  distinct(pid, age) %>% # one row per subject
   summarise(
     mean_age = mean(age, na.rm = TRUE),
     sd_age   = sd(age, na.rm = TRUE)
@@ -113,13 +106,13 @@ min(raw$age)
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=25)
+  distinct(pid, gen) %>%
+  print(n = 25)
 
 # vision information
 raw %>%
-  distinct(pid,glasses) %>%
-  print(n=25)
+  distinct(pid, glasses) %>%
+  print(n = 25)
 ```
 
 # 2. Wrangle data 
@@ -158,37 +151,35 @@ data <- data %>%
       ifelse(target == 1 & flanker == 2 & soa == 1, 2, # incongurent soa 1
         ifelse(target == 2 & flanker == 1 & soa == 1, 2, # incongruent soa 1
           ifelse(target == 2 & flanker == 2 & soa == 1, 1, # congruent soa 1
-      
 
-              ifelse(target == 1 & flanker == 1 & soa == 2, 3, # congruent soa 2
-                ifelse(target == 1 & flanker == 2 & soa == 2, 4, # incongurent soa 2
-                  ifelse(target == 2 & flanker == 1 & soa == 2, 4, # incongruent soa 2
-                    ifelse(target == 2 & flanker == 2 & soa == 2, 3, # congruent soa 2
-                 
 
-                        ifelse(target == 1 & flanker == 1 & soa == 3, 5, # congruent soa 3
-                          ifelse(target == 1 & flanker == 2 & soa == 3, 6, # incongurent soa 3
-                            ifelse(target == 2 & flanker == 1 & soa == 3, 6, # incongruent soa 3
-                              ifelse(target == 2 & flanker == 2 & soa == 3, 5, # congruent soa 3
-                                     
-                                    
-                                  ifelse(target == 1 & flanker == 1 & soa == 4, 7, # congruent soa 4
-                                    ifelse(target == 1 & flanker == 2 & soa == 4, 8, # incongurent soa 4
-                                      ifelse(target == 2 & flanker == 1 & soa == 4, 8, # incongruent soa 4
-                                        ifelse(target == 2 & flanker == 2 & soa == 4, 7, NA) # neutral soa 4
-                                        )
-                                      )
-                                    )
-                                  
+            ifelse(target == 1 & flanker == 1 & soa == 2, 3, # congruent soa 2
+              ifelse(target == 1 & flanker == 2 & soa == 2, 4, # incongurent soa 2
+                ifelse(target == 2 & flanker == 1 & soa == 2, 4, # incongruent soa 2
+                  ifelse(target == 2 & flanker == 2 & soa == 2, 3, # congruent soa 2
+
+
+                    ifelse(target == 1 & flanker == 1 & soa == 3, 5, # congruent soa 3
+                      ifelse(target == 1 & flanker == 2 & soa == 3, 6, # incongurent soa 3
+                        ifelse(target == 2 & flanker == 1 & soa == 3, 6, # incongruent soa 3
+                          ifelse(target == 2 & flanker == 2 & soa == 3, 5, # congruent soa 3
+
+
+                            ifelse(target == 1 & flanker == 1 & soa == 4, 7, # congruent soa 4
+                              ifelse(target == 1 & flanker == 2 & soa == 4, 8, # incongurent soa 4
+                                ifelse(target == 2 & flanker == 1 & soa == 4, 8, # incongruent soa 4
+                                  ifelse(target == 2 & flanker == 2 & soa == 4, 7, NA) # neutral soa 4
                                 )
                               )
                             )
                           )
-                      
+                        )
                       )
                     )
                   )
                 )
+              )
+            )
           )
         )
       )
@@ -230,7 +221,6 @@ head(data)
 # remove negative RTs:    38382 rows (18 trials removed)
 data <- data %>%
   filter(rt > 0)
-
 ```
 
 Check percentage of right-censored obs. per subject
@@ -382,18 +372,17 @@ df_check <- results_eha %>%
   dplyr::select(pid, lifetable_ca) %>%
   tidyr::unnest(lifetable_ca) %>%
   dplyr::filter(period > 4) %>%
-  dplyr::mutate(time_ms = round(period * 33.333)) %>%   # <- fixed multiplier
+  dplyr::mutate(time_ms = round(period * 33.333)) %>% # <- fixed multiplier
   dplyr::group_by(condition1, condition2, period, time_ms) %>%
   dplyr::summarise(
     hazard = mean(hazard, na.rm = TRUE),
-    ca     = mean(ca, na.rm = TRUE),
+    ca = mean(ca, na.rm = TRUE),
     .groups = "drop"
   ) %>%
   tidyr::pivot_wider(
     names_from = condition2,
     values_from = c(hazard, ca)
   )
-
 
 
 df_diff <- df_check %>%
@@ -497,7 +486,7 @@ for (cs in 1:8) {
     s <- "100 ms"
     c <- "incongruent"
   }
-  
+
   temp_h <- results_eha_agg$lifetable_ca[[1]] %>%
     filter(condition1 == s & condition2 == c) %>%
     pull(hazard)
@@ -603,7 +592,7 @@ delta_hazard_plot <- delta_hazard_functions %>%
     labels = c("0 ms", "33 ms", "67 ms", "100 ms")
   ) +
   scale_x_continuous(breaks = c(1:18), labels = round(c(1:18 * 33.3333)), limits = c(1, 18)) +
-  scale_y_continuous(limits = c(-0.2, 0.3), breaks = c(-.2,-0.1, 0, .1,.2,.3)) +
+  scale_y_continuous(limits = c(-0.2, 0.3), breaks = c(-.2, -0.1, 0, .1, .2, .3)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
@@ -658,39 +647,38 @@ hazard_functions_subj <- data.frame()
 
 for (sub in 1:nsubj) {
   for (cs in 1:8) {
-    
-  if (cs == 1) {
-    s <- "0 ms"
-    c <- "congruent"
-  }
-  if (cs == 2) {
-    s <- "0 ms"
-    c <- "incongruent"
-  }
-  if (cs == 3) {
-    s <- "33 ms"
-    c <- "congruent"
-  }
-  if (cs == 4) {
-    s <- "33 ms"
-    c <- "incongruent"
-  }
-  if (cs == 5) {
-    s <- "67 ms"
-    c <- "congruent"
-  }
-  if (cs == 6) {
-    s <- "67 ms"
-    c <- "incongruent"
-  }
-  if (cs == 7) {
-    s <- "100 ms"
-    c <- "congruent"
-  }
-  if (cs == 8) {
-    s <- "100 ms"
-    c <- "incongruent"
-  }
+    if (cs == 1) {
+      s <- "0 ms"
+      c <- "congruent"
+    }
+    if (cs == 2) {
+      s <- "0 ms"
+      c <- "incongruent"
+    }
+    if (cs == 3) {
+      s <- "33 ms"
+      c <- "congruent"
+    }
+    if (cs == 4) {
+      s <- "33 ms"
+      c <- "incongruent"
+    }
+    if (cs == 5) {
+      s <- "67 ms"
+      c <- "congruent"
+    }
+    if (cs == 6) {
+      s <- "67 ms"
+      c <- "incongruent"
+    }
+    if (cs == 7) {
+      s <- "100 ms"
+      c <- "congruent"
+    }
+    if (cs == 8) {
+      s <- "100 ms"
+      c <- "incongruent"
+    }
 
     # Extract hazards
     temp_h <- results_eha[[7]][[sub]] %>%
@@ -706,7 +694,6 @@ for (sub in 1:nsubj) {
     hazard_functions_subj[1:nbins, cs + cs + (sub - 1) * 16] <- temp_rs
   } # loop across conditions
 } # loop across subjects
-
 ```
 
 #### Calculate delta-hazard functions per subject
@@ -750,7 +737,7 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
     soa = rep(c(1, 2, 3, 4), nsubj * 19)
   )
 
-delta_hazard_functions_subj[1:20,40:45]
+delta_hazard_functions_subj[1:20, 40:45]
 
 # Add se column
 delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
@@ -760,47 +747,38 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
       soa_n == "diff_V5_V7" ~ se_V5_group,
       soa_n == "diff_V9_V11" ~ se_V9_group,
       soa_n == "diff_V13_V15" ~ se_V13_group,
-      
       soa_n == "diff_V17_V19" ~ se_V17_group,
       soa_n == "diff_V21_V23" ~ se_V21_group,
       soa_n == "diff_V25_V27" ~ se_V25_group,
       soa_n == "diff_V29_V31" ~ se_V29_group,
-      
       soa_n == "diff_V33_V35" ~ se_V33_group,
       soa_n == "diff_V37_V39" ~ se_V37_group,
       soa_n == "diff_V41_V43" ~ se_V41_group,
       soa_n == "diff_V45_V47" ~ se_V45_group,
-      
       soa_n == "diff_V49_V51" ~ se_V49_group,
       soa_n == "diff_V53_V55" ~ se_V53_group,
       soa_n == "diff_V57_V59" ~ se_V57_group,
       soa_n == "diff_V61_V63" ~ se_V61_group,
-      
       soa_n == "diff_V65_V67" ~ se_V65_group,
       soa_n == "diff_V69_V71" ~ se_V69_group,
       soa_n == "diff_V73_V75" ~ se_V73_group,
       soa_n == "diff_V77_V79" ~ se_V77_group,
-      
       soa_n == "diff_V81_V83" ~ se_V81_group,
       soa_n == "diff_V85_V87" ~ se_V85_group,
       soa_n == "diff_V89_V91" ~ se_V89_group,
       soa_n == "diff_V93_V95" ~ se_V93_group,
-      
       soa_n == "diff_V97_V99" ~ se_V97_group,
       soa_n == "diff_V101_V103" ~ se_V101_group,
       soa_n == "diff_V105_V107" ~ se_V105_group,
       soa_n == "diff_V109_V111" ~ se_V109_group,
-      
       soa_n == "diff_V113_V115" ~ se_V113_group,
       soa_n == "diff_V117_V119" ~ se_V117_group,
       soa_n == "diff_V121_V123" ~ se_V121_group,
       soa_n == "diff_V125_V127" ~ se_V125_group,
-      
       soa_n == "diff_V129_V131" ~ se_V129_group,
       soa_n == "diff_V133_V135" ~ se_V133_group,
       soa_n == "diff_V137_V139" ~ se_V137_group,
       soa_n == "diff_V141_V143" ~ se_V141_group,
-      
       soa_n == "diff_V145_V147" ~ se_V145_group,
       soa_n == "diff_V149_V151" ~ se_V149_group,
       soa_n == "diff_V153_V155" ~ se_V153_group,
@@ -830,7 +808,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   #  linewidth = 0.5,
   #  show.legend = FALSE
   # ) +
-    geom_errorbar(
+  geom_errorbar(
     aes(
       ymin = (delta_h - se),
       ymax = (delta_h + se),
@@ -864,7 +842,7 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
     labels = c("0 ms", "33 ms", "67 ms", "100 ms")
   ) +
   scale_x_continuous(breaks = c(4:18), labels = round(c(4:18 * 33.3333)), limits = c(4, 18)) +
-  scale_y_continuous(limits = c(-0.6, 0.7), breaks = c(-.6,-.3,0,.3,.6)) +
+  scale_y_continuous(limits = c(-0.6, 0.7), breaks = c(-.6, -.3, 0, .3, .6)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
@@ -927,9 +905,7 @@ input_modeling_hazard <- results_eha %>%
 summary(input_modeling_hazard)
 input_modeling_hazard %>% print(n = 30)
 
-input_modeling_hazard %>% print(n=40)
-
-
+input_modeling_hazard %>% print(n = 40)
 ```
 
 ```{r}
@@ -969,8 +945,10 @@ write_csv(input_modeling_ca, file = "exp7_flanker/models/inputfile_ca_modeling_3
 #| message: false
 # Summarize mean error rate by cong and soa, for each participant
 er_by_cong_soa <- data_trimmed %>%
-  mutate(soa = condition1,
-         congruency = condition2) %>%
+  mutate(
+    soa = condition1,
+    congruency = condition2
+  ) %>%
   group_by(pid, congruency, soa) %>%
   dplyr::summarise(
     er = 1 - mean(acc),
@@ -1011,19 +989,22 @@ er_cong_soa_ws$congruency <- factor(er_cong_soa_ws$congruency,
 )
 
 # remove letters to use position dodge
-er_cong_soa_ws <- er_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="33 ms", 2,
-                                  ifelse(soa=="67 ms",3,4))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
+er_cong_soa_ws <- er_cong_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "0 ms", 1,
+      ifelse(soa == "33 ms", 2,
+        ifelse(soa == "67 ms", 3, 4)
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4)
+    )
   )
-
 
 
 # Line graph: Error Rate by condition
 er_plot <- ggplot(er_cong_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)),
+  x = soa_plot, # as.numeric(as.character(soa)),
   y = 100 * er,
   group = congruency
 )) +
@@ -1084,8 +1065,10 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
   ) +
 
   # Axis settings
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","33","67","100")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4),
+    labels = c("0", "33", "67", "100")
+  ) +
   scale_y_continuous(limits = c(0, 25)) +
 
   # Labels
@@ -1131,8 +1114,10 @@ summary(out_er, infer = TRUE, level = .95)
 #| message: FALSE
 # Summarize median rt by congruency & soa condition, for each S
 rt_by_cong_soa <- data_trimmed %>%
-  mutate(soa = condition1,
-         congruency = condition2) %>%
+  mutate(
+    soa = condition1,
+    congruency = condition2
+  ) %>%
   group_by(pid, congruency, soa) %>%
   filter(acc == 1) %>% # Only use correct trials
   filter(rt > 200) %>% # Remove trials where response was too fast
@@ -1150,20 +1135,25 @@ rt_cong_soa_ws$congruency <- factor(rt_cong_soa_ws$congruency,
 )
 
 # remove letters to use position dodge
-rt_cong_soa_ws <- rt_cong_soa_ws %>% 
-  mutate(soa_plot = ifelse(soa=="0 ms", 1,
-                           ifelse(soa=="33 ms", 2,
-                                  ifelse(soa=="67 ms",3,4))),
-         soa_plot = factor(soa_plot,
-                           levels = c(1,2,3,4))
+rt_cong_soa_ws <- rt_cong_soa_ws %>%
+  mutate(
+    soa_plot = ifelse(soa == "0 ms", 1,
+      ifelse(soa == "33 ms", 2,
+        ifelse(soa == "67 ms", 3, 4)
+      )
+    ),
+    soa_plot = factor(soa_plot,
+      levels = c(1, 2, 3, 4)
+    )
   )
 
 
 # Figure: RT by SOA * Congruency
 rt_plot <- ggplot(rt_cong_soa_ws, aes(
-  x = soa_plot, #as.numeric(as.character(soa)), 
-  y = median_rt, 
-  group = congruency)) +
+  x = soa_plot, # as.numeric(as.character(soa)),
+  y = median_rt,
+  group = congruency
+)) +
 
   # Manual scales for three conditions
   scale_linetype_manual(
@@ -1220,8 +1210,10 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
     stroke = 0.8,
     position = position_dodge(width = .3)
   ) +
-  scale_x_continuous(breaks = c(1, 2, 3, 4),
-                     labels = c("0","33","67","100")) +
+  scale_x_continuous(
+    breaks = c(1, 2, 3, 4),
+    labels = c("0", "33", "67", "100")
+  ) +
   scale_y_continuous(limits = c(325, 425)) +
   labs(
     x = "SOA (ms)",
@@ -1301,7 +1293,7 @@ ggsave("exp7_flanker/figures/means_flanker.png", width = 14, height = 10, dpi = 
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
-#  filter(rt > 200) %>% # Remove trials where response was too fast
+  #  filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, soa) %>%
   dplyr::reframe(
     rt = quantile(rt, seq(.1, .9, by = .1)),

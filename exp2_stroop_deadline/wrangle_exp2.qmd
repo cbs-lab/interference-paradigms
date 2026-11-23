@@ -34,8 +34,10 @@ pd <- position_dodge(0.7)
 pd2 <- position_dodge(1)
 
 # Color deficient safe palette with grey and black:
-cbPalette <- c("#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442", 
-               "#0072B2", "#D55E00", "#CC79A7", "#000000")
+cbPalette <- c(
+  "#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442",
+  "#0072B2", "#D55E00", "#CC79A7", "#000000"
+)
 
 # Figure theme:
 fig_theme <- theme_bw() +
@@ -71,20 +73,20 @@ for (i in 2:20) {
   raw <- bind_rows(raw, temp)
 }
 # Add variable names
-colnames(raw) <- c("pid", "ss", "rd", "gen", "age", "hand", "glasses", 
-                   "practice", "bl", "tr", "word", "color", "deadline", "fixationduration", 
-                   "blankduration", "wordduration", "targetduration", "rt", "resp", "respac")
+colnames(raw) <- c(
+  "pid", "ss", "rd", "gen", "age", "hand", "glasses",
+  "practice", "bl", "tr", "word", "color", "deadline", "fixationduration",
+  "blankduration", "wordduration", "targetduration", "rt", "resp", "respac"
+)
 # Inspect data
 head(raw)
 summary(raw)
 dim(raw) # 20 subjects * 40 blocks * 48 trials =  38400 rows
 
 
-
-
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
+  distinct(pid, age) %>% # one row per subject
   summarise(
     mean_age = mean(age, na.rm = TRUE),
     sd_age   = sd(age, na.rm = TRUE)
@@ -93,13 +95,13 @@ raw %>%
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=21)
+  distinct(pid, gen) %>%
+  print(n = 21)
 
 # corrected? info
 raw %>%
-  distinct(pid,glasses) %>%
-  print(n=21)
+  distinct(pid, glasses) %>%
+  print(n = 21)
 ```
 
 # 2. Wrangle data 
@@ -114,17 +116,19 @@ data <- raw %>%
   filter(practice == 0) # 37440 experimental trials (20 subjects)
 
 # Quick check of max RT for each deadline
-data %>% 
+data %>%
   group_by(deadline) %>%
   filter(rt < 10000) %>%
-  dplyr::summarise(N = n(),
-                   max_rt = max(rt),
-                   min_rt = min(rt))
+  dplyr::summarise(
+    N = n(),
+    max_rt = max(rt),
+    min_rt = min(rt)
+  )
 
 # Make simple plot of RT distribution
 data %>%
   filter(rt < 10000) %>% # for trials without a response, RT = 10000
-  #filter(deadline == .8) %>%
+  # filter(deadline == .8) %>%
   ggplot(aes(x = rt, color = factor(deadline), group = deadline)) +
   geom_histogram(binwidth = 3)
 
@@ -139,22 +143,22 @@ data <- data %>%
 data <- data %>%
   mutate(
     cond = ifelse(word == 1 & color == 1 & deadline == 2.0, 1, # congruent deadline 2s
-      ifelse(word == 1 & color == 2 & deadline == 2.0, 2,      # incongurent deadline 2s
-        ifelse(word == 2 & color == 1 & deadline == 2.0, 2,    # incongruent deadline 2s
-          ifelse(word == 2 & color == 2 & deadline == 2.0, 1,  # congruent deadline 2s
-            ifelse(word == 3 & deadline == 2.0, 3,             # neutral deadline 2s
+      ifelse(word == 1 & color == 2 & deadline == 2.0, 2, # incongurent deadline 2s
+        ifelse(word == 2 & color == 1 & deadline == 2.0, 2, # incongruent deadline 2s
+          ifelse(word == 2 & color == 2 & deadline == 2.0, 1, # congruent deadline 2s
+            ifelse(word == 3 & deadline == 2.0, 3, # neutral deadline 2s
 
-              ifelse(word == 1 & color == 1 & deadline == 1.2, 4,       # congruent deadline 1200ms
-                ifelse(word == 1 & color == 2 & deadline == 1.2, 5,     # incongurent deadline 1200ms
-                  ifelse(word == 2 & color == 1 & deadline == 1.2, 5,   # incongruent deadline 1200ms
+              ifelse(word == 1 & color == 1 & deadline == 1.2, 4, # congruent deadline 1200ms
+                ifelse(word == 1 & color == 2 & deadline == 1.2, 5, # incongurent deadline 1200ms
+                  ifelse(word == 2 & color == 1 & deadline == 1.2, 5, # incongruent deadline 1200ms
                     ifelse(word == 2 & color == 2 & deadline == 1.2, 4, # congruent deadline 1200ms
-                      ifelse(word == 3 & deadline == 1.2, 6,            # neutral deadline 1200ms
+                      ifelse(word == 3 & deadline == 1.2, 6, # neutral deadline 1200ms
 
-                        ifelse(word == 1 & color == 1 & deadline == 0.8, 7,       # congruent deadline 800ms
-                          ifelse(word == 1 & color == 2 & deadline == 0.8, 8,     # incongurent deadline 800ms
-                            ifelse(word == 2 & color == 1 & deadline == 0.8, 8,   # incongruent deadline 800ms
+                        ifelse(word == 1 & color == 1 & deadline == 0.8, 7, # congruent deadline 800ms
+                          ifelse(word == 1 & color == 2 & deadline == 0.8, 8, # incongurent deadline 800ms
+                            ifelse(word == 2 & color == 1 & deadline == 0.8, 8, # incongruent deadline 800ms
                               ifelse(word == 2 & color == 2 & deadline == 0.8, 7, # congruent deadline 800ms
-                                ifelse(word == 3 & deadline == 0.8, 9, NA)            # neutral deadline 800ms
+                                ifelse(word == 3 & deadline == 0.8, 9, NA) # neutral deadline 800ms
                               )
                             )
                           )
@@ -172,10 +176,14 @@ data <- data %>%
     temp = ifelse(cond == 1 | cond == 4 | cond == 7, 2,
       ifelse(cond == 3 | cond == 6 | cond == 9, 1, 3)
     ),
-    condition2 = factor(temp, levels = c(1, 2, 3), 
-                        labels = c("neutral", "congruent", "incongruent")),
-    condition1 = factor(deadline, levels = c(2.0, 1.2, 0.8), 
-                        labels = c("2000 ms", "1200 ms", "800 ms"))
+    condition2 = factor(temp,
+      levels = c(1, 2, 3),
+      labels = c("neutral", "congruent", "incongruent")
+    ),
+    condition1 = factor(deadline,
+      levels = c(2.0, 1.2, 0.8),
+      labels = c("2000 ms", "1200 ms", "800 ms")
+    )
   )
 
 # Create trial number per subject
@@ -190,8 +198,10 @@ data <- data %>%
 # "condition1" and "condition2" must be factors
 # "rt" to indicate column with response times (in ms)
 # "acc" to indicate column with accuracies (1/0)
-colnames(data) <- c("pid", "bl", "tr", "word", "color", "deadline", "rt", "acc", 
-                    "cond", "temp", "condition2", "condition1", "trial")
+colnames(data) <- c(
+  "pid", "bl", "tr", "word", "color", "deadline", "rt", "acc",
+  "cond", "temp", "condition2", "condition1", "trial"
+)
 # Inspect data.
 summary(data) # 37440 rows (20 subjects)
 head(data)
@@ -238,8 +248,8 @@ data %>%
 
 # age information
 raw %>%
-  distinct(pid, age) %>%   # one row per subject
- # filter(pid != 8) %>%
+  distinct(pid, age) %>% # one row per subject
+  # filter(pid != 8) %>%
   summarise(
     mean_age = mean(age, na.rm = TRUE),
     sd_age   = sd(age, na.rm = TRUE)
@@ -248,9 +258,8 @@ raw %>%
 
 # gender information
 raw %>%
-  distinct(pid,gen) %>%
-  print(n=21)
-
+  distinct(pid, gen) %>%
+  print(n = 21)
 ```
 
 Trim data: remove trials without response.
@@ -258,14 +267,14 @@ Trim data: remove trials without response.
 ```{r}
 #| label: trim-data
 # 37230 rows (20 subjects)
-data_trimmed <- data %>% 
-  filter(acc != 10) %>% 
+data_trimmed <- data %>%
+  filter(acc != 10) %>%
   mutate(
     deadline = condition1,
     congruency = condition2
   )
 # Inspect data
-dim(data_trimmed) 
+dim(data_trimmed)
 ```
 
 # 3. Life tables per subject
@@ -282,9 +291,9 @@ Create life tables.
 ```{r}
 #| label: apply-functions
 # Nest data within subjects
-results_eha <- data %>% 
+results_eha <- data %>%
   group_nest(pid) %>%
-# Apply the functions using map() and map2()
+  # Apply the functions using map() and map2()
   # ! User input required: censoring time, and bin width in ms
   mutate(censored = map(data, censor, 1200, 50)) %>%
   # create person-trial-bin data set
@@ -309,9 +318,9 @@ Inspect plot per subject.
 ```{r}
 #| label: plot-data
 # Participant 1
-pluck(results_eha, 8, 1) 
+pluck(results_eha, 8, 1)
 # Participant 20
-pluck(results_eha, 8, 20) 
+pluck(results_eha, 8, 20)
 ```
 
 Save plot per subject.
@@ -319,8 +328,10 @@ Save plot per subject.
 ```{r}
 #| label: save-plots
 #| eval: false
-map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_subject", results_eha$pid, ".png"), 
-     results_eha$plot, ggsave, width = 14, height = 10, dpi = 400)
+map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_subject", results_eha$pid, ".png"),
+  results_eha$plot, ggsave,
+  width = 14, height = 10, dpi = 400
+)
 ```
 
 # 4. Create model input files
@@ -410,65 +421,77 @@ pluck(results_eha_agg, 8, 1)
 ```{r}
 #| label: estimate 95% confidence intervals...
 #| eval: false
-#| 
-haz_NE <- pluck(results_eha_agg, 7, 1) %>% 
+#|
+haz_NE <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>% 
-  select(hazard) %>% pull()
+  filter(condition2 == "neutral") %>%
+  select(hazard) %>%
+  pull()
 
-haz_IC <- pluck(results_eha_agg, 7, 1) %>% 
+haz_IC <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>% 
-  select(hazard) %>% pull()
+  filter(condition2 == "incongruent") %>%
+  select(hazard) %>%
+  pull()
 
-rs_NE <- pluck(results_eha_agg, 7, 1) %>% 
+rs_NE <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>% 
-  select(risk_set) %>% pull()
+  filter(condition2 == "neutral") %>%
+  select(risk_set) %>%
+  pull()
 
-rs_IC <- pluck(results_eha_agg, 7, 1) %>% 
+rs_IC <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>% 
-  select(risk_set) %>% pull()
+  filter(condition2 == "incongruent") %>%
+  select(risk_set) %>%
+  pull()
 
 
-stderr_NE <- pluck(results_eha_agg, 7, 1) %>% 
+stderr_NE <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>% 
-  select(se_haz) %>% pull()
+  filter(condition2 == "neutral") %>%
+  select(se_haz) %>%
+  pull()
 
-stderr_IC <- pluck(results_eha_agg, 7, 1) %>% 
+stderr_IC <- pluck(results_eha_agg, 7, 1) %>%
   filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>% 
-  select(se_haz) %>% pull()
+  filter(condition2 == "incongruent") %>%
+  select(se_haz) %>%
+  pull()
 
 
-temp <- tibble(ne = haz_NE,
-       ic = haz_IC,
-       bin = 1:24,
-       rsne = rs_NE,
-       rsic = rs_IC,
-       stderrne = stderr_NE*1.96,
-       stderric = stderr_IC*1.96) %>%
-  mutate(diff = ne - ic,
-         hr = ic/ne,
-         max_ne = ne + stderrne,
-         min_ne = ne - stderrne,
-         max_ic = ic - stderric,
-         min_ic = ic + stderric,
-         max_hr = max_ic/max_ne,
-         min_hr = min_ic/min_ne) 
+temp <- tibble(
+  ne = haz_NE,
+  ic = haz_IC,
+  bin = 1:24,
+  rsne = rs_NE,
+  rsic = rs_IC,
+  stderrne = stderr_NE * 1.96,
+  stderric = stderr_IC * 1.96
+) %>%
+  mutate(
+    diff = ne - ic,
+    hr = ic / ne,
+    max_ne = ne + stderrne,
+    min_ne = ne - stderrne,
+    max_ic = ic - stderric,
+    min_ic = ic + stderric,
+    max_hr = max_ic / max_ne,
+    min_hr = min_ic / min_ne
+  )
 
-temp %>% print(n=13)
+temp %>% print(n = 13)
 
-temp %>% 
-  ggplot(aes(x=bin)) +
-  geom_line(y=temp$hr) + geom_point(y=temp$hr) +
-  geom_line(y=temp$max_hr, color = "green") + 
-  geom_line(y=temp$min_hr, color = "red") +
-  scale_y_continuous(limits=c(-3,3),
-                     breaks=c(0,.5,.75,1,2,3)) 
-  
+temp %>%
+  ggplot(aes(x = bin)) +
+  geom_line(y = temp$hr) +
+  geom_point(y = temp$hr) +
+  geom_line(y = temp$max_hr, color = "green") +
+  geom_line(y = temp$min_hr, color = "red") +
+  scale_y_continuous(
+    limits = c(-3, 3),
+    breaks = c(0, .5, .75, 1, 2, 3)
+  )
 ```
 
 Save plot for aggregated data.
@@ -484,7 +507,7 @@ map2(paste0("exp2_stroop_deadline/figures/stroop_deadline_50msbins_aggregated_N2
 ## Plot mean ERs
 
 ```{r}
-#| label: plot-error-rate-by-cong-deadline 
+#| label: plot-error-rate-by-cong-deadline
 #| message: false
 # Summarize mean error rate by cong and deadline, for each participant
 er_by_cong_deadline <- data_trimmed %>%
@@ -524,19 +547,22 @@ er_cong_deadline_ws <- summarySEwithin(er_by_cong_deadline,
 
 # Ensure congruency and deadline are factors with desired order
 er_cong_deadline_ws <- er_cong_deadline_ws %>%
-  mutate(congruency = factor(congruency,
-                levels = c("congruent", "neutral", "incongruent")),
-         deadline = factor(deadline, 
-                           levels = c("2000 ms", "1200 ms", "800 ms"))
-)
+  mutate(
+    congruency = factor(congruency,
+      levels = c("congruent", "neutral", "incongruent")
+    ),
+    deadline = factor(deadline,
+      levels = c("2000 ms", "1200 ms", "800 ms")
+    )
+  )
 
 # Line graph: Error Rate by condition
 er_plot <- ggplot(er_cong_deadline_ws, aes(
-  x = deadline, #as.numeric(as.character(deadline)),
+  x = deadline, # as.numeric(as.character(deadline)),
   y = 100 * er,
   group = congruency
 )) +
- 
+
   # Manual scales for three conditions
   scale_linetype_manual(
     name = "Congruency",
@@ -552,7 +578,7 @@ er_plot <- ggplot(er_cong_deadline_ws, aes(
     values = c(
       "congruent"   = cbPalette[4], # green
       "neutral"     = cbPalette[1], # grey
-      "incongruent" = cbPalette[7]  # red/orange
+      "incongruent" = cbPalette[7] # red/orange
     ),
     labels = c("Congruent", "Neutral", "Incongruent")
   ) +
@@ -570,8 +596,8 @@ er_plot <- ggplot(er_cong_deadline_ws, aes(
     values = c(
       "congruent"   = 22, # square
       "neutral"     = 23, # diamond
-      "incongruent" = 21  # circle
-    ), 
+      "incongruent" = 21 # circle
+    ),
     labels = c("Congruent", "Neutral", "Incongruent")
   ) +
 
@@ -597,7 +623,7 @@ er_plot <- ggplot(er_cong_deadline_ws, aes(
   ) +
 
   # Axis settings
-  #scale_x_continuous(breaks = c(0, 50, 100, 200)) +
+  # scale_x_continuous(breaks = c(0, 50, 100, 200)) +
   scale_y_continuous(limits = c(0, 4)) +
 
   # Labels
@@ -667,17 +693,21 @@ rt_cong_deadline_ws <- summarySEwithin(rt_by_cong_deadline,
 
 # Ensure congruency and deadline are factors with desired order
 rt_cong_deadline_ws <- rt_cong_deadline_ws %>%
-  mutate(congruency = factor(congruency,
-                levels = c("congruent", "neutral", "incongruent")),
-         deadline = factor(deadline, 
-                           levels = c("2000 ms", "1200 ms", "800 ms"))
-)
+  mutate(
+    congruency = factor(congruency,
+      levels = c("congruent", "neutral", "incongruent")
+    ),
+    deadline = factor(deadline,
+      levels = c("2000 ms", "1200 ms", "800 ms")
+    )
+  )
 
 # Figure: RT by deadline * Congruency
 rt_plot <- ggplot(rt_cong_deadline_ws, aes(
-  x = deadline, 
-  y = median_rt, 
-  group = congruency)) +
+  x = deadline,
+  y = median_rt,
+  group = congruency
+)) +
 
   # Manual scales for three conditions
   scale_linetype_manual(
@@ -694,7 +724,7 @@ rt_plot <- ggplot(rt_cong_deadline_ws, aes(
     values = c(
       "congruent"   = cbPalette[4], # green
       "neutral"     = cbPalette[1], # grey
-      "incongruent" = cbPalette[7]  # red/orange
+      "incongruent" = cbPalette[7] # red/orange
     ),
     labels = c("Congruent", "Neutral", "Incongruent")
   ) +
@@ -710,9 +740,9 @@ rt_plot <- ggplot(rt_cong_deadline_ws, aes(
   scale_shape_manual(
     name = "Congruency",
     values = c(
-      "congruent" = 22,   # square
-      "neutral" = 23,     # diamond
-      "incongruent" = 21  # circle
+      "congruent" = 22, # square
+      "neutral" = 23, # diamond
+      "incongruent" = 21 # circle
     ),
     labels = c("Congruent", "Neutral", "Incongruent")
   ) +
@@ -736,7 +766,7 @@ rt_plot <- ggplot(rt_cong_deadline_ws, aes(
     stroke = 0.8,
     position = position_dodge(width = .2)
   ) +
-  #scale_x_continuous(breaks = c(0, 50, 100, 200)) +
+  # scale_x_continuous(breaks = c(0, 50, 100, 200)) +
   scale_y_continuous(limits = c(350, 430)) +
   labs(
     x = "deadline (ms)",
@@ -793,8 +823,10 @@ rt_theme <- rt_plot + theme(legend.position = "none")
 
 (er_theme / rt_theme) +
   # plot_annotation(title = title) +
-  plot_layout(guides = "collect", 
-              axes = "collect_x") & 
+  plot_layout(
+    guides = "collect",
+    axes = "collect_x"
+  ) &
   theme(legend.position = "bottom")
 ```
 
@@ -812,7 +844,7 @@ ggsave("exp2_stroop_deadline/figures/means_stroop_deadline.png", width = 14, hei
 #| label: delta-plot-data-prep
 deciles <- data_trimmed %>%
   filter(acc == 1) %>% # Only use correct trials
- # filter(rt > 200) %>% # Remove trials where response was too fast
+  # filter(rt > 200) %>% # Remove trials where response was too fast
   group_by(pid, congruency, deadline) %>%
   dplyr::reframe(
     quantile = scales::percent(seq(.1, .9, by = .1)),
@@ -849,11 +881,15 @@ deciles_wide$quantile <- as.factor(deciles_wide$quantile)
 ```{r}
 #| label: delta-plot-figure
 delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, group = deadline, color = deadline)) +
-   geom_errorbar(aes(ymin = (quantile_diff-se.x),
-                      ymax = (quantile_diff+se.x),
-                      width = 5, color=deadline),
-                  linewidth = 0.5,
-                  show.legend = FALSE) +
+  geom_errorbar(
+    aes(
+      ymin = (quantile_diff - se.x),
+      ymax = (quantile_diff + se.x),
+      width = 5, color = deadline
+    ),
+    linewidth = 0.5,
+    show.legend = FALSE
+  ) +
   geom_line(aes(color = deadline, linetype = deadline),
     linewidth = 1
   ) +
@@ -862,11 +898,11 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
     size = 4
   ) +
   scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_shape_manual(
@@ -881,7 +917,7 @@ delta_plot <- ggplot(data = delta, aes(x = quantile_avg, y = quantile_diff, grou
   xlim(260, 500) +
   labs(
     x = "RT Quantile (ms)",
-    #y = expression(bold(paste("FCE"[RT], " (ms)")))
+    # y = expression(bold(paste("FCE"[RT], " (ms)")))
     y = "Stroop effect (ms)"
   ) +
   theme(
@@ -935,11 +971,11 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
     size = 2
   ) +
   scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_shape_manual(
@@ -954,16 +990,16 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
   xlim(200, 550) +
   labs(
     x = "RT Quantile (ms)",
-    #y = expression(bold(paste("FCE"[RT], " (ms)")))
+    # y = expression(bold(paste("FCE"[RT], " (ms)")))
     y = "Stroop effect (ms)"
   ) +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)) +
-  facet_wrap(~pid) 
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
+  facet_wrap(~pid)
 
 
 #+  theme(
-   # legend.direction = "vertical",
-   # legend.position.inside = c(0.1, 0.8),
+# legend.direction = "vertical",
+# legend.position.inside = c(0.1, 0.8),
 #    legend.title = element_text(size = 12, face = "bold"),
 #    legend.text = element_text(size = 11),
 #    legend.key.size = unit(2, "line"),
@@ -1051,7 +1087,6 @@ for (cs in 1:9) {
   hazard_functions[1:nbins, cs + (cs - 1)] <- temp_h
   hazard_functions[1:nbins, cs + cs] <- temp_rs
 }
-
 ```
 
 ## Calculate delta-hazard functions
@@ -1076,7 +1111,7 @@ delta_hazard_functions <- hazard_functions %>%
   ) %>%
   mutate(
     se = ifelse(deadline == "2000", se2000,
-           ifelse(deadline == "1200", se1200,se800)
+      ifelse(deadline == "1200", se1200, se800)
     ),
     deadline = factor(deadline,
       levels = c("2000", "1200", "800"),
@@ -1111,11 +1146,11 @@ delta_hazard_plot <- delta_hazard_functions %>%
     size = 4
   ) +
   scale_color_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), #cbPalette[2]),
+    values = c(cbPalette[9], cbPalette[8], cbPalette[7]), # cbPalette[2]),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
   scale_shape_manual(
@@ -1126,14 +1161,14 @@ delta_hazard_plot <- delta_hazard_functions %>%
     values = c("solid", "dashed", "twodash"),
     labels = c("2000ms", "1200ms", "800ms")
   ) +
-  scale_x_continuous(breaks = c(1:24), labels = c(1:24 * 50), limits = c(4,24)) +
+  scale_x_continuous(breaks = c(1:24), labels = c(1:24 * 50), limits = c(4, 24)) +
   scale_y_continuous(limits = c(-0.2, 0.2), breaks = c(-0.2, -.1, 0, .1, .2)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
   ) +
   theme(
-    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1),
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
     legend.direction = "vertical",
     legend.position.inside = c(0.1, 0.8),
     legend.title = element_text(size = 12, face = "bold"),
@@ -1194,42 +1229,42 @@ hazard_functions_subj <- data.frame()
 
 for (sub in 1:nsubj) {
   for (cs in 1:9) {
-     if (cs == 1) {
-    s <- "2000 ms"
-    c <- "neutral"
-  }
-  if (cs == 2) {
-    s <- "2000 ms"
-    c <- "congruent"
-  }
-  if (cs == 3) {
-    s <- "2000 ms"
-    c <- "incongruent"
-  }
-  if (cs == 4) {
-    s <- "1200 ms"
-    c <- "neutral"
-  }
-  if (cs == 5) {
-    s <- "1200 ms"
-    c <- "congruent"
-  }
-  if (cs == 6) {
-    s <- "1200 ms"
-    c <- "incongruent"
-  }
-  if (cs == 7) {
-    s <- "800 ms"
-    c <- "neutral"
-  }
-  if (cs == 8) {
-    s <- "800 ms"
-    c <- "congruent"
-  }
-  if (cs == 9) {
-    s <- "800 ms"
-    c <- "incongruent"
-  }
+    if (cs == 1) {
+      s <- "2000 ms"
+      c <- "neutral"
+    }
+    if (cs == 2) {
+      s <- "2000 ms"
+      c <- "congruent"
+    }
+    if (cs == 3) {
+      s <- "2000 ms"
+      c <- "incongruent"
+    }
+    if (cs == 4) {
+      s <- "1200 ms"
+      c <- "neutral"
+    }
+    if (cs == 5) {
+      s <- "1200 ms"
+      c <- "congruent"
+    }
+    if (cs == 6) {
+      s <- "1200 ms"
+      c <- "incongruent"
+    }
+    if (cs == 7) {
+      s <- "800 ms"
+      c <- "neutral"
+    }
+    if (cs == 8) {
+      s <- "800 ms"
+      c <- "congruent"
+    }
+    if (cs == 9) {
+      s <- "800 ms"
+      c <- "incongruent"
+    }
 
 
     # Extract hazards
@@ -1465,11 +1500,11 @@ delta_hazard_functions_comp <- hazard_functions %>%
     I1200 = V11 - V7,
     F800 = V15 - V13,
     I800 = V17 - V13,
-  #  bin = c(1:12)
-   # `0` = V3 - V5, # congruent - incongruent
-   # `50` = V9 - V11,
-   # `100` = V15 - V17,
-   # `200` = V21 - V23,
+    #  bin = c(1:12)
+    # `0` = V3 - V5, # congruent - incongruent
+    # `50` = V9 - V11,
+    # `100` = V15 - V17,
+    # `200` = V21 - V23,
     bin = c(1:24),
     seF2000 = sqrt(((V3 * (1 - V3)) / V4) + ((V1 * (1 - V1)) / V2)),
     seI2000 = sqrt(((V5 * (1 - V5)) / V6) + ((V1 * (1 - V1)) / V2)),
@@ -1486,13 +1521,13 @@ delta_hazard_functions_comp <- hazard_functions %>%
   ) %>%
   mutate(
     se = ifelse(deadline == "F2000", seF2000,
-        ifelse(deadline == "I2000", seI2000,
-       ifelse(deadline == "F1200", seF1200,
-        ifelse(deadline == "I1200", seF1200,
-         ifelse(deadline == "F800", seF800,seI800)
+      ifelse(deadline == "I2000", seI2000,
+        ifelse(deadline == "F1200", seF1200,
+          ifelse(deadline == "I1200", seF1200,
+            ifelse(deadline == "F800", seF800, seI800)
+          )
         )
       )
-     )
     ),
     deadline = factor(deadline,
       levels = c("F2000", "I2000", "F1200", "I1200", "F800", "I800"),
@@ -1527,29 +1562,29 @@ delta_hazard_plot_comp <- delta_hazard_functions_comp %>%
     size = 2
   ) +
   scale_color_manual(
-    values = c(cbPalette[9], cbPalette[9], cbPalette[8],cbPalette[8], cbPalette[7], cbPalette[7]),
-    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF","800msI")
+    values = c(cbPalette[9], cbPalette[9], cbPalette[8], cbPalette[8], cbPalette[7], cbPalette[7]),
+    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF", "800msI")
   ) +
   scale_fill_manual(
-    values = c(cbPalette[9], cbPalette[9], cbPalette[8],cbPalette[8], cbPalette[7], cbPalette[7]),
-    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF","800msI")
+    values = c(cbPalette[9], cbPalette[9], cbPalette[8], cbPalette[8], cbPalette[7], cbPalette[7]),
+    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF", "800msI")
   ) +
   scale_shape_manual(
     values = c(21, 21, 22, 22, 23, 23),
-   labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF","800msI")
+    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF", "800msI")
   ) +
   scale_linetype_manual(
-    values = c("solid", "dashed", "solid", "dashed","solid", "dashed"),
-    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF","800msI")
+    values = c("solid", "dashed", "solid", "dashed", "solid", "dashed"),
+    labels = c("2000msF", "2000msI", "1200msF", "1200msI", "800msF", "800msI")
   ) +
-  scale_x_continuous(breaks = c(1:24), labels = c(1:24 * 50), limits = c(3.9,24.1)) +
+  scale_x_continuous(breaks = c(1:24), labels = c(1:24 * 50), limits = c(3.9, 24.1)) +
   scale_y_continuous(limits = c(-0.31, 0.21), breaks = c(-0.2, -.1, 0, .1, .2)) +
   labs(
     x = "time bin (upper bound in ms)",
     y = "delta-hazard"
   ) +
   theme(
-    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1),
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
     legend.direction = "horizontal",
     legend.position.inside = c(0.28, 0.12),
     legend.title = element_text(size = 12, face = "bold"),
