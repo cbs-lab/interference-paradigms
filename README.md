@@ -4,11 +4,8 @@
 
 ## Overview
 
-This project contains the data processing and analysis workflow for our study on the temporal dynamics of  
-the conflict (congruency/compatibility) effect studied in Stroop, (accessory) Simon, (accessory) spatial 
-Stroop, and flanker tasks, and the global suppression effect in the stop-signal task. We manipulated the 
-stimulus-onset-asynchrony (SOA) between relevant and irrelevant information onset (stop-signal delay in the stop-signal task), 
-and used EHA/SAT to analyse the RT/accuracy data and study the shape of the temporal conflict-effect profiles (Panis & Ramsey, 2026). 
+This project contains the data processing and analysis workflow for our study on the temporal dynamics of the conflict (congruency/compatibility) effect studied in Stroop, (accessory) Simon, (accessory) spatial Stroop, and flanker tasks, and the global suppression effect in the stop-signal task. 
+We manipulated the stimulus-onset-asynchrony (SOA) between relevant and irrelevant information onset (stop-signal delay in the stop-signal task), and used EHA/SAT to analyse the RT/accuracy data and study the shape of the temporal conflict-effect profiles (Panis & Ramsey, 2026). 
 
 ## Workflow components
 
@@ -17,7 +14,7 @@ and used EHA/SAT to analyse the RT/accuracy data and study the shape of the temp
 - [GitHub](https://github.com/) for collaborating and sharing coding
 - The [Tidyverse](https://www.tidyverse.org/) ecosystem for data wrangling and visualisation 
 - [brms](https://paul-buerkner.github.io/brms/) for building Bayesian regression models
-- The [papaja()](https://frederikaust.com/papaja_man/) package for writing reproducible manuscripts
+- The [quarto-preprint](https://github.com/mvuorre/quarto-preprint) extension to Quarto for writing reproducible manuscripts
 
 ## Getting started
 

@@ -80,6 +80,7 @@ format:
     section-numbering: "1."
     bibliography-style: apa
     citeproc: true
+    highlight-style: none
 #    typst-opts: "--root .."
 #  preprint-docx:
 #    output-file: manuscript.docx
@@ -92,9 +93,6 @@ editor_options:
 #| include: false
 library(tidyverse)
 library(tinytable)
-library(brms)
-library(tidybayes)
-library(modelr)
 
 source("text_helpers_all.R")
 ```
@@ -372,19 +370,31 @@ Delta-hazard plots show, for each time bin t, the difference in the discrete-tim
 
 Delta-quantile or delta plots for RT were calculated as follows. For each participant and combination of conflict condition and SOA, we computed the 10th–90th percentile RTs (in 10% steps) for correct trials, using linear interpolation between order statistics (R's default quantile() method). At each percentile, we calculated the conflict effect as the difference in percentile RT between the two conflict conditions (mismatching minus matching), and the corresponding x-axis value as the average percentile RT across the two conditions at that percentile. Group-level means and within-subject standard errors were computed per percentile and SOA using the Cousineau–Morey normalization method [@cousineau2005; @morey2008]. The resulting delta plot displays the conflict effect (ms) as a function of percentile RT (ms), separately for each SOA. 
 
-Note that the two types of delta plots use opposite subtraction orders (matching minus mismatching for hazard, mismatching minus matching for RT quantiles), so that in both cases a positive value indicates a conflict effect in the expected direction: a higher hazard of responding, or a shorter RT, in matching than in mismatching trials.
+Note that the two types of delta plots use opposite subtraction orders (matching minus mismatching for hazard, mismatching minus matching for RT quantiles).
+In both cases a positive value indicates a conflict effect in the expected direction: a higher hazard of responding, or a shorter RT, in matching than in mismatching trials.
 
 #### Inferential statistics
 
 ##### Model specification
 
-Inferential statistics were calculated using Bayesian hierarchical generalized linear models fitted with the *brms* R package [@burknerbrms], which interfaces with Stan. We fitted discrete-time hazard models to the RT data in all experiments, and in Experiments 2 and 3 we additionally fitted conditional accuracy models to the accuracy data.
+Inferential statistics were calculated using Bayesian hierarchical generalized linear models fitted with the *brms* R package [@burknerbrms], which interfaces with Stan. 
+We fitted discrete-time hazard models to the RT data in all experiments, and in Experiments 2 and 3 we additionally fitted conditional accuracy models to the accuracy data.
 
-For the hazard models, the data were first converted from a one-row-per-trial format to a person-trial-bin format [@singerAppliedLongitudinalData2003; @allisonDiscreteTimeMethodsAnalysis1982]. In this format, each trial contributes one row for every time bin in which it is still at risk, that is, every bin up to and including the bin in which the response occurred. The binary dependent variable *event* is coded 1 in the bin in which the response occurred and 0 in all earlier bins. Trials without a response before the deadline contribute a row with *event* = 0 for every bin and are thus treated as right-censored observations on the variable RT. Because the hazard model is fit to these binary event indicators, it is a Bernoulli model; we used a complementary log-log (cloglog) link function, so that each model parameter is a cloglog-transformed hazard probability [@panisEventHistoryAnalysisPsychological2026]. Bins in the earliest part of the trial in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition and they carry no information about the effects of interest (not for Experiments 2 and 3; see Supplementary Figures 5 and 6 in the supplemental material).
+For the hazard models, the data were first converted from a one-row-per-trial format to a person-trial-bin format [@singerAppliedLongitudinalData2003; @allisonDiscreteTimeMethodsAnalysis1982]. 
+In this format, each trial contributes one row for every time bin in which it is still at risk, that is, every bin up to and including the bin in which the response occurred. 
+The binary dependent variable *event* is coded 1 in the bin in which the response occurred and 0 in all earlier bins. 
+Trials without a response before the deadline contribute a row with *event* = 0 for every bin and are thus treated as right-censored observations on the variable RT. 
+Because the hazard model is fit to these binary event indicators, it is a Bernoulli model; we used a complementary log-log (cloglog) link function, so that each model parameter is a cloglog-transformed hazard probability [@panisEventHistoryAnalysisPsychological2026]. 
+Bins in the earliest part of the trial in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition, and they carry no information about the effects of interest (not for Experiments 2 and 3; see Supplementary Figures 5 and 6 in the supplemental material).
 
-For the conditional accuracy models, only trials with an overt response were included, with one row per trial. The binary dependent variable *correct* is coded 1 for a correct and 0 for an incorrect response, and the time bin in which the response occurred is entered as a predictor. These models are Bernoulli models with a logit link function, so that each parameter is a logit-transformed conditional accuracy.
+For the conditional accuracy models, only trials with an overt response were included, with one row per trial. 
+The binary dependent variable *correct* is coded 1 for a correct and 0 for an incorrect response, and the time bin in which the response occurred is entered as a predictor. 
+These models are Bernoulli models with a logit link function, so that each parameter is a logit-transformed conditional accuracy.
 
-Because we did not want to make assumptions about how the hazard of response occurrence (or conditional accuracy) changes over time, we used an index coding approach [@mcelreathStatisticalRethinkingBayesian2020]. An index coding approach specifies a separate intercept for each combination of time bin, conflict condition, and SOA (or response deadline in Experiment 1B, and stop-signal delay in Experiment 5), and therefore avoids the need to specify in advance how time shapes our dependent variables. We then allowed each intercept to vary across participants in a hierarchical structure, with correlated participant-level deviations. The general form of the two models was:
+Because we did not want to make assumptions about how the hazard of response occurrence (or conditional accuracy) changes over time, we used an index coding approach [@mcelreathStatisticalRethinkingBayesian2020]. 
+An index coding approach specifies a separate intercept for each combination of time bin, conflict condition, and SOA (or response deadline in Experiment 1B, and stop-signal delay in Experiment 5), and therefore avoids the need to specify in advance how time shapes our dependent variables. 
+We then allowed each intercept to vary across participants in a hierarchical structure, with correlated participant-level deviations. 
+The general form of the two models was:
 
 $$
 \begin{aligned}
@@ -394,49 +404,73 @@ $$
 $$
 
 where *i* indexes rows, *j* participants, and $\alpha_{[t,c,s]}$ is the population-level intercept for time bin *t*, conflict condition *c*, and SOA *s* (response deadline in Experiment 1B; in Experiment 5, c and s are replaced by a single factor with five levels: the four stop-signal delays and the go-trials).
-The term $u_{j[t,c,s]}$ is participant *j*'s deviation from that intercept, drawn from a multivariate normal distribution with mean zero and an LKJ prior on its correlation matrix. In *brms* syntax, both models take the form `dv ~ 0 + timebin:condition:soa + (0 + timebin:condition:soa | pid)`. We used skew_normal(-1,1,-2) priors on the intercepts of the hazard models, student_t(7.61,0,1.57) priors on the intercepts of the conditional accuracy models, normal(0, 0.5) priors on the standard deviations, and an LKJ(2) prior on the correlations. Each model was run with 4 chains of 3000 iterations each, of which 1000 were warm-up. Convergence was assessed with $\hat{R}$ values (all < 1.01) and bulk and tail effective sample sizes.
+The term $u_{j[t,c,s]}$ is participant *j*'s deviation from that intercept, drawn from a multivariate normal distribution with mean zero and an LKJ prior on its correlation matrix. 
+In *brms* syntax, both models take the form `dv ~ 0 + timebin:condition:soa + (0 + timebin:condition:soa | pid)`. 
+We used skew_normal(-1,1,-2) priors on the intercepts of the hazard models, student_t(7.61,0,1.57) priors on the intercepts of the conditional accuracy models, normal(0, 0.5) priors on the standard deviations, and an LKJ(2) prior on the correlations. 
+Each model was run with 4 chains of 3000 iterations each, of which 1000 were warm-up. 
+Convergence was assessed with $\hat{R}$ values (all < 1.01) and bulk and tail effective sample sizes.
 
 ##### Posterior predictions
 
-The model parameters are expressed on the cloglog (hazard) or logit (conditional accuracy) scale, and each parameter refers to a single cell of the design. They are therefore not the quantities our hypotheses are about. Our hypotheses concern differences in hazard and conditional accuracy *probabilities* between conditions, as visualised in the delta-hazard and delta-ca plots. Because the link functions are nonlinear, a difference between conditions on the link scale does not translate into a fixed difference on the probability scale. We therefore did not interpret the model parameters directly. Instead, we treated each fitted model as a prediction machine and based all inferences on its posterior predictions, transformed to the probability scale [@arel-bundockHowInterpretStatistical2024; @arel-bundockModelMeaning2026; @rohrerModelsPredictionMachines2026].
+The model parameters are expressed on the cloglog (hazard) or logit (conditional accuracy) scale, and each parameter refers to a single cell of the design. 
+These model parameters are therefore not the quantities our hypotheses refer to. 
+Our hypotheses concern differences in hazard and conditional accuracy *probabilities* between conditions, as visualised in the delta-hazard and delta-ca plots. 
+Because the link functions are nonlinear, a difference between conditions on the link scale does not translate into a fixed difference on the probability scale. 
+We therefore did not interpret the model parameters directly. 
+Instead, we treated each fitted model as a prediction machine and based all inferences on its posterior predictions, transformed to the probability scale [@arel-bundockHowInterpretStatistical2024; @arel-bundockModelMeaning2026; @rohrerModelsPredictionMachines2026].
 
-Specifically, for every posterior draw, we computed the model-predicted hazard (or conditional accuracy) for every combination of time bin, conflict condition, and SOA by applying the inverse link function to the linear predictor (for the cloglog link, $h = 1 - \exp(-\exp(\eta))$). These predictions were obtained with `add_epred_draws()` from the *tidybayes* package [@kayTidybayes2024], with all participant-level deviations set to zero (`re_formula = NA`). They therefore describe the hazard and conditional accuracy functions of the average participant, that is, a participant whose deviations from the population-level intercepts are all zero. Because the links are nonlinear, this is not identical to the mean across participants on the probability scale; we chose the average participant because it corresponds to the population-level time course that our hypotheses refer to.
+Specifically, for every posterior draw, we computed the model-predicted hazard (or conditional accuracy) for every combination of time bin, conflict condition, and SOA by applying the inverse link function to the linear predictor (for the cloglog link, $h = 1 - \exp(-\exp(\eta))$). 
+These predictions were obtained with `add_epred_draws()` from the *tidybayes* package [@kayTidybayes2024], with all participant-level deviations set to zero (`re_formula = NA`). 
+They therefore describe the hazard and conditional accuracy functions of the average participant, that is, a participant whose deviations from the population-level intercepts are all zero. 
+Because the links are nonlinear, this is not identical to the mean across participants on the probability scale.
+We chose the average participant because it corresponds to the population-level time course that our hypotheses refer to.
 
 From these draw-wise predictions we computed two sets of contrasts, again separately for every posterior draw, which yields a full posterior distribution for each contrast.
-A first set estimated the conflict effect per SOA (deadline in Experiment 1B) and time bin, as the difference in predicted probability between the matching and mismatching conditions. We refer to these as "per-SOA contrasts" (or per-deadline contrasts). In the three Stroop experiments, which included a neutral condition, we additionally estimated the facilitation effect (congruent minus neutral) and the interference effect (incongruent minus neutral). 
-A second set estimated the difference in conflict-effect size between pairs of (consecutive) SOA (deadline in Experiment 1B) conditions, per time bin. We refer to these as "SOA-difference contrasts" (or deadline-difference contrasts). In Experiment 5, the same procedure was applied to the suppression effect (go-trials minus stop-signal trials) and to differences in suppression effect between stop-signal delays (per-SSD and SSD-difference contrasts).
+A first set of contrasts estimated the conflict effect per SOA and time bin, as the difference in predicted probability between the matching and mismatching conditions. 
+We refer to these as "per-SOA contrasts". 
+In the three Stroop experiments, which included a neutral condition, we additionally estimated the facilitation effect (congruent minus neutral) and the interference effect (incongruent minus neutral). 
+A second set of contrasts estimated the difference in conflict-effect size between pairs of (consecutive) SOA conditions, per time bin. 
+We refer to these as "SOA-difference contrasts". 
+In Experiment 5, the same procedure was applied to the suppression effect (go-trials minus stop-signal trials) and to differences in suppression effect between stop-signal delays (per-SSD and SSD-difference contrasts).
 
 ##### Inference
 
-We used an estimation approach to evaluate our hypotheses [@cummingNewStatisticsWhy2014; @kruschkeBayesianNewStatistics2018; @mcelreathStatisticalRethinkingBayesian2020]. Rather than relying on a binary decision about whether an interval excludes zero, we judged each contrast by its direction (sign), its magnitude, its precision (the width of its credible interval), and the posterior probability that the effect is positive, p(positive), computed as the proportion of posterior draws above zero. As preregistered, all contrasts are summarized by the posterior median and a 90% quantile (credible) interval, and an effect was considered to meet our preregistered criterion when its 90% interval excluded zero (in Experiment 1A, the preregistration referred to the sign and size of effects relative to this interval). For predicted positive effects only a lower bound above zero counts in favor. We report effects that did not meet this criterion together with their p(positive), so that readers can judge the strength of the evidence for themselves. All per-SOA and SOA-difference contrasts are reported in the supplemental material.
+To evaluate our hypotheses, we used an estimation with uncertainty approach, which aims to evaluate the sign, size and precision (interval width) of estimated quantities in relation to our pre-registered hypotheses [@cummingNewStatisticsWhy2014; @kruschkeBayesianNewStatistics2018; @mcelreathStatisticalRethinkingBayesian2020]. 
+In tables and figures, all contrasts are summarized by the posterior median and a 90% quantile interval. 
+As a further way to characterise the reported effects, we also report the proportion of the posterior distribution that was positive. 
+For completeness, all per-SOA and SOA-difference contrasts are reported in supplemental material.
+However, only a subset of these contrasts are relevant for testing our pre-registered hypotheses and these are reported in the main text.
+For example, for the hypotheses associated with hazard data, the key contrasts are located within a particular window of the temporal distribution, which we outline in the next subsection. 
 
-##### Selecting a time window with contrasts to report for RQ1
+##### Selecting a time window and key contrasts for RQ1
 
-Research question 1 asks whether conflict effects are time-locked to the appearance of the irrelevant feature (Figure 1A) or of the relevant feature (Figure 1B). Only the former was preregistered as a hypothesis. We therefore refer to the pattern in the gray box of Figure 1A as the predicted pattern and to the pattern in the gray box of Figure 1B as the alternative pattern; the data could also match neither. 
+The first research question is centred on differences between SOA manipulations in the rise in hazard ratio in the left tail of the distribution (Figure 1A, B).
+Therefore, we needed to first locate the rise in hazard, and then compute our key SOA contrasts. 
+We preregistered that the rise in hazard would be determined by the earliest bin in which the SOA 0 conflict effect met a criterion that the lower-bound 90% quantile interval excluded zero. 
+However, in four of the six experiments testing time-locking (Experiments 1A, 1C, 2 and 3), this procedure could not be applied as intended. 
+Either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function (see Figure 3, horizontal segments). 
 
-Our preregistration did not include the position of the time window used for testing time-locking of conflict effects (gray box in Figure 1A). Instead, it specified a pattern of delta-hazard (or conflict) estimates within the window. Under time-locking to irrelevant-feature appearance (Figure 1A), the delta-hazard function should rise above zero one bin later for each one-step increase in SOA (SSD in Experiment 5). In Experiments 1A and 1C, where the irrelevant word precedes the relevant color (negative SOAs in brackets in the legend for Figures 1A and 1B), it should rise one bin earlier for each one-step increase in word pre-exposure duration. Under time-locking to relevant-feature appearance, effect onset should not shift with SOA. Because bin width equals the smallest SOA step in each experiment (50 ms in Experiments 1A, 2 and 3; 33 ms in Experiments 1C, 4 and 5), a one-step change in SOA corresponds to a one-bin shift.
+We therefore chose to deviate from our pre-registered threshold for determining the rise in hazard.
+Instead, we chose the time bin in which the posterior median value of the contrast first rose from values close to zero to a positive value. 
+The selected windows are shown as gray boxes in the sample-based delta-hazard plots in Figure 3. 
+As Figure 3 quite clearly shows, since this kind of hazard data has a characteristic bump in the left tail, visual inspection alone can quite easily be used to assess where the time window should be located to focus on the rise in the left tail of the distribution that continuously leads to the main bump. 
+As such, we are not concerned about deviating from our pre-registered threshold, as we feel it is reasonably straightforward to locate our key time window of interest.
 
-**Critical contrasts.** Let x denote the effect-onset bin for SOA 0 ms (SSD 100 ms in Experiment 5). At SOA 0 ms, the irrelevant and relevant features appear together, so both patterns (Figures 1A and 1B) expect the conflict effect to emerge in bin x. The predicted pattern (gray box in Figure 1A) implies, for each SOA, a positive effect in its effect-onset bin and no effect in the preceding bin (tested with per-SOA contrasts). It also implies a larger effect for the SOA with the earlier onset than for the next SOA, in the earlier of their two consecutive onset bins (tested with SOA-difference contrasts). With three SOAs, this yields eight critical contrasts in a window of four bins; with four SOAs, there are eleven critical contrasts in a window of five bins. 
-Under the alternative pattern (gray box in Figure 1B), all SOAs share onset bin x. The alternative pattern therefore expects a positive per-SOA contrast in every bin from x onward and no effect before x, regardless of SOA. It also expects SOA-difference contrasts of zero: with positive SOAs (Experiments 2 to 5), these contrasts are computed in bins in which the effect is expected to be present for both SOAs, assuming that its size does not differ between SOAs; with negative SOAs (Experiments 1A and 1C), they are computed in bins before x, in which the effect is expected to be absent for both SOAs (see columns A and B in Tables 3 to 8).
-The critical contrasts within the window in Figure 1A were preregistered for all experiments testing time-locking, except Experiment 1A (Supplementary Table 1).
+Within this time window, the relevant contrasts of interest for RQ1 are specified as follows. 
+Under time-locking to irrelevant-feature appearance (Figure 1A), the delta-hazard function should rise above zero one bin later for each one-step increase in SOA. 
+In Experiments 1A and 1C, where the irrelevant word precedes the relevant color, it should rise one bin earlier for each one-step increase in word pre-exposure duration. 
+Under time-locking to relevant-feature appearance, effect onset should not shift with SOA (Figure 1B). 
+Because bin width equals the smallest SOA step in each experiment, a one-step change in SOA corresponds to a one-bin shift.
+These predictions and specific contrasts are illustrated in @fig-contrast-logic.
 
-**Discriminating contrasts.** Comparing the expected values under both patterns shows that only a subset of the critical contrasts discriminates between them (four of eight for three SOAs; six of eleven for four SOAs). In Experiments 2 to 5, these are the per-SOA (or per-SSD) contrasts for the longer SOAs in the bin preceding their predicted onset, together with the SOA-difference (or SSD-difference) contrasts (see Tables 5, 6, 7 and 8). In Experiments 1A and 1C, they are the per-SOA contrasts for the negative SOAs in their predicted onset bin, together with the SOA-difference contrasts (see Tables 3 and 4).
-We evaluated the discriminating contrasts by their direction: a predicted effect was considered to be in the expected direction if p(positive) > .50, and a predicted absence if the estimate was judged visually to be close to zero, without a fixed numerical threshold. We refer to the evidence as directional when all or most of the discriminating contrasts are in the expected direction but none of the predicted effects among them meets our preregistered criterion, and as mostly directional when at least one, but not all, of these predicted effects meets it.
-Note that a predicted absence is consistent with an interval that includes zero, but such an interval does not show that the effect is absent.
-The identification of the discriminating subset among the critical contrasts, and the evaluation by their direction, were not preregistered (see Supplementary Table 1). 
-
-**Locating the window.** We deviated from the preregistration when locating the window (Supplementary Table 1). We preregistered that x would be the earliest bin in which the SOA 0 conflict effect (SSD 100 suppression effect in Experiment 5) met our criterion (a 90% quantile interval excluding zero). In four of the six experiments testing time-locking (Experiments 1A, 1C, 2 and 3), this procedure could not be applied as intended: either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function (see Figure 3, horizontal segments). The time-locking hypothesis, however, concerns the left tail of the delta-hazard functions, that is, the bins in which the conflict effect first emerges. 
-
-We therefore identified the effect-onset bin x for SOA 0 ms (SSD 100 ms in Experiment 5) as the bin in which the posterior median of the per-SOA contrast first rose from values close to zero to a positive value. For Experiments 1A, 1C, 2, 3, 4, and 5, the effect-onset bin for SOA 0 ms was identified as bin 400 (see Supplementary Table 2), 333 (Supplementary Table 14; contrast C-I), 350 (Supplementary Table 16), 300 (Supplementary Table 20), 300 (Supplementary Table 24), and 300 (Supplementary Table 26), respectively. 
-For Experiment 1C with four SOAs (5 bins in the window), we shifted the effect-onset bin one bin later (to bin 367; with window from 233 to 367), because bin 200 and earlier bins were not modeled.
-The selected windows are shown as gray boxes in the sample-based delta-hazard plots in Figure 3. Note that for Experiments 1A and 1C (negative SOAs), the onset bin x coincides with the last bin of the window; for Experiments 2 to 5 (positive SOAs), the onset bin x coincides with the second bin of the window.
-
-<!--
-**Reporting.**  For each experiment, a table reports the posterior median, 90% quantile interval and p(positive) of each critical contrast within the window, together with the sign expected under the predicted and alternative patterns and whether the contrast discriminates between them.
-
-
- -->
-
+```{r}
+#| label: fig-contrast-logic
+#| fig-cap: Logic of the SOA-difference contrasts used to test RQ1. Panels A and B show a design in which the irrelevant feature is delayed relative to the relevant feature, and panels C and D a design in which the irrelevant feature is pre-exposed. (A, C) Schematic conflict effects (delta-hazard) per SOA, assuming the effect is time-locked to the appearance of the irrelevant feature. Each SOA-difference contrast is the difference in conflict effect between two consecutive SOA conditions within a single time bin; one non-zero and one approximately zero contrast are labelled in the 250 ms bin. The shaded area marks the time window covering the initial rise in hazard. (B, D) Predicted sign of each SOA-difference contrast under time-locking to the irrelevant feature (left) or the relevant feature (right). Under irrelevant-feature time-locking, the first non-zero bin shifts by one bin per one-step change in SOA, so the contrasts form a staircase. The staircase is positive when the irrelevant feature is delayed (B) and negative when it is pre-exposed (D), because the SOA closest to zero rises last in the delayed design and first in the pre-exposed design (compare the order of the traces in A and C). Under relevant-feature time-locking, all contrasts within the window are approximately zero. Contrasts outside the window (grey) are reported in the supplemental material but are not used to test RQ1. Contrasts are computed as the SOA closer to zero minus the SOA further from zero. Values are schematic; the window location was determined separately for each experiment.
+#| fig-height: 10
+#| fig-width: 12
+#| echo: false
+knitr::include_graphics("figures/contrast_logic.png")
+```
 
 ### Sample size determination
 
@@ -657,8 +691,6 @@ knitr::include_graphics(
 #| label: tbl-critical-exp1a
 #| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
-
-library(tinytable)
 
 ex1a <- readr::read_csv(
   here::here("exp1_stroop_soa/tables/examples_exp1a.csv"),
@@ -1075,17 +1107,21 @@ Because none of the predicted effects among the discriminating contrasts met our
 
 # General Discussion {#sec-gd}
 
-In the current work, we show how estimating the temporal sequence of cognitive states on a fine-grained level can reveal new insight into the structure of mental processes that support cognitive control. Moreover, by studying these processes across a range of tasks, we are able to directly comment on the generality or specificity of the cognitive processes involved. 
+In the current work, we show how estimating the temporal sequence of cognitive states on a fine-grained level can reveal new insight into the structure of mental processes that support cognitive control. 
+Moreover, by studying these processes across a range of tasks, we are able to directly comment on the generality or specificity of the cognitive processes involved. 
 Our results help to refine and update long-standing debates in cognitive control, which surround when and how cognitive processes are deployed to detect and resolve conflict. 
 
 We first comment on the two research questions that our work focused on. 
 The first question focused on *when* conflict emerges. 
-For absolute SOAs up to ~100 ms, the discriminating contrasts favored time-locking of conflict onset to irrelevant feature appearance in all conflict tasks except the spatial Stroop task, although this evidence was directional (mostly directional in Experiment 1A) and weakest in Experiment 1C (@tbl-findings).
+For absolute SOAs up to ~100 ms, the discriminating contrasts favored time-locking of conflict onset to irrelevant feature appearance in all conflict tasks except the spatial Stroop task (@tbl-findings).
 In the majority of experiments, therefore, conflict appears after a fixed processing delay regardless of how long the relevant feature has already been processed, and regardless of whether features overlap in space or time.
 These results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
 The appearance of a mismatching task-irrelevant feature thus causes the emergence of the conflict effect in RTs after a more-or-less fixed and relatively short processing delay, given that the relevant feature has already activated the correct response channel.
 
-The spatial Stroop task was the exception because the conflict effect emerged in the same bin for each SOA, a pattern that favored time-locking to relevant feature appearance (@tbl-findings), although none of the spatial Stroop effects met our preregistered criterion. Because the spatial Stroop and Simon tasks used identical displays and the same accessory spatial cue, and differed only in the relevant feature (arrow direction versus color), this difference cannot be attributed to the irrelevant feature or the stimulus layout. One possibility is that when the relevant feature is itself spatial, the location of the cue is coded in the same spatial reference frame as the arrows, so that its influence on responding is gated by the selection of the relevant feature, consistent with an attentional gating account for this task specifically [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
+The spatial Stroop task was the exception because the conflict effect emerged in the same bin for each SOA, a pattern that favored time-locking to relevant feature appearance (@tbl-findings). 
+Because the spatial Stroop and Simon tasks used identical displays and the same accessory spatial cue, and differed only in the relevant feature (arrow direction versus color), this difference cannot be attributed to the irrelevant feature or the stimulus layout. 
+One possibility is that when the relevant feature is itself spatial, the location of the cue is coded in the same spatial reference frame as the arrows, so that its influence on responding is gated by the selection of the relevant feature, consistent with an attentional gating account for this task specifically [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
+When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
 
 
 ```{r}
@@ -1161,7 +1197,9 @@ HGAMs could pool information across adjacent bins and allow continuous estimates
 Furthermore, we only used one time scale in our models.
 Conflict effects are known to also depend on previous-trial congruency, and they may decrease in strength over the course of an experiment [@panisEventHistoryAnalysisPsychological2026]. 
 
-Regarding constraints on generality [@Simons2017-zi], we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. As such, we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations, or with variation to parameters that determine task structure, such as timing parameters and task features. We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
+Regarding constraints on generality [@Simons2017-zi], we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. 
+As such, we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations, or with variation to parameters that determine task structure, such as timing parameters and task features. 
+We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
  
 The current work opens up a number of directions for future research. 
 First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA.

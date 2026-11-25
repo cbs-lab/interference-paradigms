@@ -1,0 +1,314 @@
+---
+title: "Figure: logic of the SOA-difference contrasts for RQ1"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+This file creates the methods figure that illustrates which SOA-difference contrasts are used to test RQ1.
+It is self-contained and saves the figure to this folder.
+All values are schematic.
+
+# Setup
+
+```{r}
+#| label: setup
+
+## load packages
+pkg <- c("tidyverse", "patchwork")
+invisible(lapply(pkg, library, character.only = TRUE))
+
+## set themes
+fig_theme <- theme_minimal() +
+  theme(
+    plot.title = element_text(size = 18, face = "bold"),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 13),
+    axis.text.x = element_text(angle = 90, vjust = 0.5),
+    legend.title = element_text(size = 16),
+    legend.text = element_text(size = 15),
+    legend.key.size = unit(0.8, "cm"),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    plot.tag = element_text(size = 22, face = "bold")
+  )
+
+my_colors <- c("#E41A1C", "#4DAF4A", "#377EB8") # red, green, blue
+
+status_cols <- c(
+  "Predicted > 0" = "#5E3C99",
+  "Predicted ≈ 0" = "white",
+  "Predicted < 0" = "#E66101",
+  "Outside window (supplement only)" = "grey92"
+)
+```
+
+# Schematic predictions
+
+Delta-hazard rises by 0.2 per bin from an onset bin.
+SOA steps of 50 ms correspond to one-bin shifts.
+SOA order (`soa_rank`) runs from the smallest to the largest absolute SOA, so the contrast between consecutive SOAs is always the smaller minus the larger absolute SOA.
+
+```{r}
+#| label: predictions
+bins <- 1:9
+window <- c(4, 7) # bins inside the RQ1 window (200-350 ms upper bounds)
+
+ramp <- function(onset) pmax(0, (bins - onset + 1) * 0.2)
+
+dir_del <- "Irrelevant feature delayed"
+dir_pre <- "Irrelevant feature pre-exposed"
+hyp_irr <- "Locked to irrelevant feature"
+hyp_rel <- "Locked to relevant feature"
+
+onsets <- tribble(
+  ~direction , ~hypothesis , ~soa , ~soa_rank , ~onset ,
+  dir_del    , hyp_irr     ,    0 ,         1 ,      5 ,
+  dir_del    , hyp_irr     ,   50 ,         2 ,      6 ,
+  dir_del    , hyp_irr     ,  100 ,         3 ,      7 ,
+  dir_pre    , hyp_irr     ,    0 ,         1 ,      7 ,
+  dir_pre    , hyp_irr     ,  -50 ,         2 ,      6 ,
+  dir_pre    , hyp_irr     , -100 ,         3 ,      5 ,
+  dir_del    , hyp_rel     ,    0 ,         1 ,      5 ,
+  dir_del    , hyp_rel     ,   50 ,         2 ,      5 ,
+  dir_del    , hyp_rel     ,  100 ,         3 ,      5 ,
+  dir_pre    , hyp_rel     ,    0 ,         1 ,      5 ,
+  dir_pre    , hyp_rel     ,  -50 ,         2 ,      5 ,
+  dir_pre    , hyp_rel     , -100 ,         3 ,      5
+)
+
+pred <- onsets |>
+  mutate(data = map(onset, ~ tibble(bin = bins, deltahaz = ramp(.x)))) |>
+  unnest(data)
+```
+
+# SOA-difference contrasts
+
+Contrasts are computed between consecutive SOAs, per bin.
+Edit the sign convention here if yours differs.
+
+```{r}
+#| label: contrasts
+soa_labels <- pred |>
+  distinct(direction, soa_rank, soa)
+
+contrasts <- pred |>
+  select(direction, hypothesis, soa_rank, bin, deltahaz) |>
+  pivot_wider(
+    names_from = soa_rank,
+    values_from = deltahaz,
+    names_prefix = "r"
+  ) |>
+  transmute(direction, hypothesis, bin, c12 = r1 - r2, c23 = r2 - r3) |>
+  pivot_longer(c(c12, c23), names_to = "pair", values_to = "diff") |>
+  mutate(
+    contrast = case_when(
+      direction == dir_del & pair == "c12" ~ "0 vs 50",
+      direction == dir_del & pair == "c23" ~ "50 vs 100",
+      direction == dir_pre & pair == "c12" ~ "0 vs -50",
+      direction == dir_pre & pair == "c23" ~ "-50 vs -100"
+    ),
+    in_window = between(bin, window[1], window[2]),
+    status = case_when(
+      !in_window ~ "Outside window (supplement only)",
+      diff > 1e-9 ~ "Predicted > 0",
+      diff < -1e-9 ~ "Predicted < 0",
+      TRUE ~ "Predicted ≈ 0"
+    ),
+    status = factor(status, levels = names(status_cols)),
+    symbol = case_when(
+      status == "Predicted > 0" ~ "+",
+      status == "Predicted < 0" ~ "-",
+      status == "Predicted ≈ 0" ~ "0",
+      TRUE ~ ""
+    )
+  )
+```
+
+# Plotting functions
+
+```{r}
+#| label: plot-functions
+# Curve panel: delta-hazard under irrelevant-feature time-locking,
+# with one labelled non-zero contrast and one labelled zero contrast
+curve_panel <- function(dir, ann_bin, nz_hi, nz_label, z_label) {
+  d <- pred |>
+    filter(direction == dir, hypothesis == hyp_irr) |>
+    arrange(soa_rank) |>
+    mutate(soa = factor(paste(soa, "ms"), levels = unique(paste(soa, "ms"))))
+
+  ggplot(d, aes(bin, deltahaz, colour = soa)) +
+    annotate(
+      "rect",
+      xmin = window[1] - 0.5,
+      xmax = window[2] + 0.5,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = "grey85",
+      alpha = 0.5
+    ) +
+    annotate(
+      "text",
+      x = mean(window),
+      y = 1.12,
+      label = "RQ1 window",
+      fontface = "bold",
+      size = 5
+    ) +
+    geom_hline(yintercept = 0, linetype = 2) +
+    geom_line(linewidth = 1) +
+    geom_point(size = 2.5) +
+    # non-zero contrast: arrow spanning the gap, label above left
+    annotate(
+      "segment",
+      x = ann_bin,
+      xend = ann_bin,
+      y = 0.02,
+      yend = nz_hi - 0.02,
+      arrow = arrow(ends = "both", length = unit(0.15, "cm")),
+      linewidth = 0.8
+    ) +
+    annotate(
+      "label",
+      x = ann_bin - 0.7,
+      y = 0.5,
+      size = 4.2,
+      hjust = 1,
+      label = nz_label
+    ) +
+    annotate(
+      "segment",
+      x = ann_bin - 0.65,
+      xend = ann_bin - 0.05,
+      y = 0.45,
+      yend = nz_hi / 2,
+      linewidth = 0.4
+    ) +
+    # zero contrast: overlapping points, label below left
+    annotate(
+      "label",
+      x = ann_bin - 0.7,
+      y = -0.3,
+      size = 4.2,
+      hjust = 1,
+      label = z_label
+    ) +
+    annotate(
+      "segment",
+      x = ann_bin - 0.65,
+      xend = ann_bin - 0.05,
+      y = -0.25,
+      yend = -0.02,
+      linewidth = 0.4
+    ) +
+    scale_colour_manual(values = my_colors) +
+    scale_x_continuous(
+      breaks = bins,
+      labels = bins * 50,
+      limits = c(0.5, 9.5)
+    ) +
+    scale_y_continuous(limits = c(-0.45, 1.15), breaks = seq(0, 1, 0.2)) +
+    labs(
+      x = "time bin (upper bound in ms)",
+      y = "conflict effect\n(delta-hazard)",
+      colour = "SOA"
+    ) +
+    fig_theme
+}
+
+# Grid panel: predicted sign of every SOA-difference contrast
+grid_panel <- function(dir, show_legend) {
+  d <- contrasts |>
+    filter(direction == dir) |>
+    mutate(contrast = fct_rev(fct_inorder(contrast))) # first pair on top
+
+  ggplot(d, aes(bin, contrast, fill = status)) +
+    geom_tile(
+      colour = "grey60",
+      linewidth = 0.3,
+      width = 0.95,
+      height = 0.9,
+      show.legend = TRUE
+    ) +
+    geom_text(
+      aes(label = symbol, colour = status == "Predicted ≈ 0"),
+      size = 6,
+      fontface = "bold",
+      show.legend = FALSE
+    ) +
+    annotate(
+      "rect",
+      xmin = window[1] - 0.5,
+      xmax = window[2] + 0.5,
+      ymin = 0.5,
+      ymax = 2.5,
+      fill = NA,
+      colour = "black",
+      linewidth = 1
+    ) +
+    facet_wrap(~hypothesis) +
+    scale_fill_manual(values = status_cols, name = NULL, drop = FALSE) +
+    scale_colour_manual(values = c(`TRUE` = "black", `FALSE` = "white")) +
+    scale_x_continuous(breaks = bins, labels = bins * 50, expand = c(0, 0)) +
+    labs(x = "time bin (upper bound in ms)", y = "SOA contrast") +
+    fig_theme +
+    theme(
+      panel.grid = element_blank(),
+      strip.text = element_text(size = 14, face = "bold"),
+      legend.key = element_rect(colour = "grey60"),
+      legend.position = if (show_legend) "bottom" else "none"
+    ) +
+    guides(fill = guide_legend(nrow = 2), colour = "none")
+}
+```
+
+# Build the figure
+
+Row 1 shows the delayed design (A, B) and row 2 the pre-exposed design (C, D).
+
+```{r}
+#| label: build-figure
+#| fig-width: 18
+#| fig-height: 12.5
+pA <- curve_panel(
+  dir_del,
+  ann_bin = 5,
+  nz_hi = 0.2,
+  nz_label = "0 vs 50, bin 250 ms:\ncontrast = +0.2",
+  z_label = "50 vs 100, bin 250 ms:\ncontrast ≈ 0"
+) +
+  ggtitle("Irrelevant feature delayed")
+
+pC <- curve_panel(
+  dir_pre,
+  ann_bin = 5,
+  nz_hi = 0.2,
+  nz_label = "-50 vs -100, bin 250 ms:\ncontrast = -0.2",
+  z_label = "0 vs -50, bin 250 ms:\ncontrast ≈ 0"
+) +
+  ggtitle("Irrelevant feature pre-exposed")
+
+pB <- grid_panel(dir_del, show_legend = FALSE) + ggtitle("Predicted contrasts")
+pD <- grid_panel(dir_pre, show_legend = TRUE) + ggtitle("Predicted contrasts")
+
+p_contrasts <- (pA + pB + plot_layout(widths = c(1, 1.6))) /
+  (pC + pD + plot_layout(widths = c(1, 1.6))) +
+  plot_annotation(tag_levels = "A")
+
+p_contrasts
+```
+
+# Save
+
+```{r}
+#| label: save
+ggsave(
+       "manuscript/figures/contrast_logic.png",
+       p_contrasts,
+       width = 18,
+       height = 12.5,
+       dpi = 300,
+       bg = "white"
+)
+```
