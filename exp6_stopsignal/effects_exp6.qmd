@@ -19,7 +19,7 @@ from the models_exp6.qmd script.
 ## load packages
 pkg <- c(
   "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr"
+  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
 )
 
 lapply(pkg, library, character.only = TRUE)
@@ -346,13 +346,13 @@ p11
 
 Save the posterior Stroop effects plot.
 
-```{r save-post, eval=F}
+```{r save-delta-hazard, eval=F}
 ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6.png", width = 12, height = 8, dpi = 400)
 ```
 
 ### Compare Stroop effects between SOA pairs
 
-```{r epred-grand-diff}
+```{r epred-grand-diff-soa}
 epreds_grand_diffs_ssd <- epreds_grand_diffs %>%
   pivot_wider(
     id_cols = c(timebin, .draw),
@@ -378,7 +378,7 @@ epreds_grand_diffs_ssd # 160 000 rows
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-soa-summary}
 p_direction_second <- epreds_grand_diffs_ssd %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
@@ -395,7 +395,7 @@ head(table2)
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
+```{r save-table-grand-AMEs-soa, eval=F}
 write_csv(table2, file = "exp6_stopsignal/tables/table_stopsignal_effects_ssds_80_90CI.csv")
 ```
 
@@ -407,7 +407,7 @@ kable(table2, caption = "Point (mean) and 95% credible interval summary of estim
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-soa-plot}
 p11 <- ggplot(epreds_grand_diffs_ssd, aes(
   x = timebin, y = diff2,
   fill = contrast2,
@@ -443,91 +443,56 @@ The onset bin for SSD 100 ms (x) is set by visual inspection. Under time-locking
 #| label: window-exp5
 
 bin_w <- 33.333
-x_sel_ms <- 300 # onset bin of SSD 100 ms (upper bound, ms), selected visually
-delta_bin_ms <- 267 # bin used for the threshold delta (see General Methods)
-x_sel <- round(x_sel_ms / bin_w)
 
-ssds_5 <- c("100", "133", "167", "200")
-pairs_5 <- c("100vs133", "133vs167", "167vs200") # earlier-onset minus later-onset SSD
-
-onset_A <- x_sel + 0:3 # direction = +1: longer SSD, later onset
-
-examples_5 <- dplyr::bind_rows(
-  tibble::tibble(
-    pattern = "effect present", source = "table",
-    ssd = ssds_5, contrast2 = NA_character_, timebin = onset_A,
-    pred_A = "+", pred_B = "+"
-  ),
-  tibble::tibble(
-    pattern = "larger for shorter SSD", source = "table2",
-    ssd = NA_character_, contrast2 = pairs_5, timebin = onset_A[1:3],
-    pred_A = "+", pred_B = "0"
-  ),
-  tibble::tibble(
-    pattern = "effect absent", source = "table",
-    ssd = ssds_5, contrast2 = NA_character_, timebin = onset_A - 1,
-    pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0")
-  )
+examples_5 <- tibble::tribble(
+  ~pattern,                        ~contrast2,  ~timebin_ms, ~pred_A, ~pred_B,
+  "no difference",                 "100vs133",  267,         "0",     "0",
+  "effect larger for shorter SSD", "100vs133",  300,         "+",     "0",
+  "effect larger for shorter SSD", "100vs133",  333,         "+",     "0",
+  "effect larger for shorter SSD", "100vs133",  367,         "+",     "0",
+  "effect larger for shorter SSD", "100vs133",  400,         "+",     "0",
+  "no difference",                 "133vs167",  267,         "0",     "0",
+  "no difference",                 "133vs167",  300,         "0",     "0",
+  "effect larger for shorter SSD", "133vs167",  333,         "+",     "0",
+  "effect larger for shorter SSD", "133vs167",  367,         "+",     "0",
+  "effect larger for shorter SSD", "133vs167",  400,         "+",     "0",
+  "no difference",                 "167vs200",  267,         "0",     "0",
+  "no difference",                 "167vs200",  300,         "0",     "0",
+  "no difference",                 "167vs200",  333,         "0",     "0",
+  "effect larger for shorter SSD", "167vs200",  367,         "+",     "0",
+  "effect larger for shorter SSD", "167vs200",  400,         "+",     "0"
 ) %>%
-  dplyr::arrange(
-    source == "table2",
-    factor(ssd, levels = ssds_5),
-    factor(pattern, levels = c("effect present", "effect absent")),
-    factor(contrast2, levels = pairs_5)
-  ) %>%
   dplyr::mutate(
-    id            = dplyr::row_number(),
-    timebin_ms    = round(timebin * bin_w),
+    timebin       = round(timebin_ms / bin_w),
     discriminates = pred_A != pred_B
   )
-
-examples_5 # 11 rows, 6 discriminating
 ```
 
 ```{r}
 #| label: extract-examples-exp5
 
-extract_row_5 <- function(id, source, ssd, contrast2, timebin) {
-  out <- if (source == "table") {
-    table %>%
-      dplyr::filter(
-        contrast == !!ssd,
-        as.numeric(as.character(timebin)) == !!timebin
-      )
-  } else {
-    table2 %>%
-      dplyr::filter(
-        contrast2 == !!contrast2,
-        as.numeric(as.character(timebin)) == !!timebin
-      )
-  }
-  if (nrow(out) == 0) warning("No match for id ", id)
-  dplyr::mutate(out, id = id, .before = 1)
-}
-
-examples_final_5 <- purrr::pmap_dfr(
-  examples_5 %>% dplyr::select(id, source, ssd, contrast2, timebin),
-  extract_row_5
-) %>%
-  dplyr::filter(.width == .9) %>%
+examples_final_5 <- examples_5 %>%
   dplyr::left_join(
-    examples_5 %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
-    by = "id"
+    table2 %>%
+      dplyr::filter(.width == .9) %>%
+      dplyr::mutate(
+        timebin   = as.numeric(as.character(timebin)),
+        contrast2 = as.character(contrast2)
+      ),
+    by = c("contrast2", "timebin")
   ) %>%
   dplyr::transmute(
     pattern,
-    comparison = dplyr::coalesce(as.character(contrast2), as.character(contrast)),
-    timebin_ms = round(as.numeric(as.character(timebin)) * bin_w),
-    estimate = dplyr::coalesce(diff, diff2),
+    comparison = contrast2,
+    timebin_ms,
+    estimate = diff2,
     lower = .lower,
     upper = .upper,
     p_positive,
     pred_A, pred_B, discriminates
   )
 
-examples_final_5 # comparison: "100" ... "200" for SSDs, "100vs133" ... for SSD pairs
-
-dir.create("exp6_stopsignal/tables", showWarnings = FALSE)
+stopifnot(nrow(examples_final_5) == 15, !anyNA(examples_final_5$estimate))
 readr::write_csv(examples_final_5, "exp6_stopsignal/tables/examples_exp6_critical.csv")
 ```
 
@@ -610,7 +575,7 @@ p22
 ```
 
 
-```{r save-post, eval=F}
+```{r save-delta-hazard-subj, eval=F}
 ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_first6subj.png", width = 12, height = 8, dpi = 400)
 ```
 

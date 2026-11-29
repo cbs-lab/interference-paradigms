@@ -21,7 +21,7 @@ from the models_exp4.qmd script.
 ## load packages
 pkg <- c(
   "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr"
+  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
 )
 
 lapply(pkg, library, character.only = TRUE)
@@ -361,7 +361,7 @@ p11
 
 ### Compare Simon effects between SOA pairs
 
-```{r epred-grand-diff}
+```{r epred-grand-diff-soa}
 epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   pivot_wider(
     id_cols = c(timebin, contrast, .draw),
@@ -387,7 +387,7 @@ epreds_grand_diffs_soa # 160 000 rows
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-soa-summary}
 p_direction_second <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
@@ -404,7 +404,7 @@ head(table2)
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
+```{r save-table-grand-AMEs-soa, eval=F}
 write_csv(table2, file = "exp4_simon/tables/table_simon_effects_soas_80_90CI.csv")
 ```
 
@@ -416,7 +416,7 @@ kable(table2, caption = "Point (mean) and 95% credible interval summary of estim
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-soa-plot}
 p11 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
@@ -444,91 +444,56 @@ p11
 
 ### Select rows from table and table2 (positive SOAs; critical contrasts) for Table 6
 
-The onset bin for SOA 0 ms (x) is set by visual inspection. Under time-locking to cue onset (A), the onset for SOA 50 and 100 ms is one and two bins later. Under time-locking to color onset (B), all SOAs share onset bin x.
 
 ```{r}
 #| label: window-exp3
 
-x_sel_ms <- 300 # onset bin of SOA 0 ms (upper bound, ms), selected visually
-delta_bin_ms <- 250 # bin used for the threshold delta
 bin_w <- 50
-x_sel <- x_sel_ms / bin_w
 
-soas_3 <- c("0 ms", "50 ms", "100 ms")
-pairs_3 <- c("0vs50", "50vs100") # earlier-onset minus later-onset SOA
-
-onset_A <- x_sel + 0:2 # direction = +1 for positive SOAs
-
-examples <- dplyr::bind_rows(
-  tibble::tibble(
-    pattern = "effect present", source = "table",
-    soa = soas_3, contrast2 = NA_character_, timebin = onset_A,
-    pred_A = "+", pred_B = "+"
-  ),
-  tibble::tibble(
-    pattern = "larger for shorter SOA", source = "table2",
-    soa = NA_character_, contrast2 = pairs_3, timebin = onset_A[1:2],
-    pred_A = "+", pred_B = "0"
-  ),
-  tibble::tibble(
-    pattern = "effect absent", source = "table",
-    soa = soas_3, contrast2 = NA_character_, timebin = onset_A - 1,
-    pred_A = "0", pred_B = ifelse(onset_A - 1 >= x_sel, "+", "0")
-  )
+examples <- tibble::tribble(
+  ~pattern,                        ~contrast2, ~timebin_ms, ~pred_A, ~pred_B,
+  "no difference",                 "0vs50",    250,         "0",     "0",
+  "effect larger for shorter SOA", "0vs50",    300,         "+",     "0",
+  "effect larger for shorter SOA", "0vs50",    350,         "+",     "0",
+  "effect larger for shorter SOA", "0vs50",    400,         "+",     "0",
+  "no difference",                 "50vs100",  250,         "0",     "0",
+  "no difference",                 "50vs100",  300,         "0",     "0",
+  "effect larger for shorter SOA", "50vs100",  350,         "+",     "0",
+  "effect larger for shorter SOA", "50vs100",  400,         "+",     "0"
 ) %>%
-  dplyr::arrange(
-    source == "table2",
-    factor(soa, levels = soas_3),
-    factor(pattern, levels = c("effect present", "effect absent")),
-    factor(contrast2, levels = pairs_3)
-  ) %>%
   dplyr::mutate(
-    id            = dplyr::row_number(),
-    timebin_ms    = timebin * bin_w,
+    timebin       = round(timebin_ms / bin_w),
     discriminates = pred_A != pred_B
   )
 
-examples # 8 rows, 4 discriminating
+examples
 ```
 
 ```{r}
 #| label: extract-examples-exp3
 
-extract_row <- function(id, source, soa, contrast2, timebin) {
-  out <- if (source == "table") {
-    table %>%
-      dplyr::filter(contrast == "compatible-incompatible", soa == !!soa, timebin == !!timebin)
-  } else {
-    table2 %>%
-      dplyr::filter(contrast == "compatible-incompatible", contrast2 == !!contrast2, timebin == !!timebin)
-  }
-  if (nrow(out) == 0) warning("No match for id ", id)
-  dplyr::mutate(out, id = id, .before = 1)
-}
-
-examples_final <- purrr::pmap_dfr(
-  examples %>% dplyr::select(id, source, soa, contrast2, timebin),
-  extract_row
-) %>%
-  dplyr::filter(.width == .9) %>%
+examples_final <- examples %>%
   dplyr::left_join(
-    examples %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
-    by = "id"
+    table2 %>%
+      dplyr::filter(contrast == "compatible-incompatible", .width == .9) %>%
+      dplyr::mutate(
+        timebin   = as.numeric(as.character(timebin)),
+        contrast2 = as.character(contrast2)
+      ),
+    by = c("contrast2", "timebin")
   ) %>%
   dplyr::transmute(
     pattern,
-    comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
-    timebin_ms = as.numeric(as.character(timebin)) * bin_w,
-    estimate = dplyr::coalesce(diff, diff2),
+    comparison = contrast2,
+    timebin_ms,
+    estimate = diff2,
     lower = .lower,
     upper = .upper,
     p_positive,
     pred_A, pred_B, discriminates
   )
 
-examples_final
-
-dir.create("exp4_simon/tables", showWarnings = FALSE)
+stopifnot(nrow(examples_final) == 8, !anyNA(examples_final$estimate))
 readr::write_csv(examples_final, "exp4_simon/tables/examples_exp4_critical.csv")
 ```
 
@@ -910,7 +875,7 @@ saveRDS(
 If stored on the OSF:
 
 ```{r}
-#| label: load-model-from-osf
+#| label: load-model-from-osf-ca
 # Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
 if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simon/models/camodel_simon_full.rds")) {
   osf_retrieve_node("P49RZ") %>%
@@ -922,7 +887,7 @@ if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp4_simo
 If stored locally:
 
 ```{r}
-#| label: read-model
+#| label: read-model-ca
 # Load a local model
 m1ca <- readRDS("exp4_simon/models/camodel_simon_full.rds")
 ```
@@ -933,7 +898,7 @@ m1ca <- readRDS("exp4_simon/models/camodel_simon_full.rds")
 
 Wrangle the posterior draws.
 
-```{r post-M1i}
+```{r post-M1i-ca}
 post <- as_draws_df(m1ca) %>%
   select(-lp__) %>%
   as_tibble()
@@ -949,7 +914,7 @@ head(post_qi_b) # 30 "fixed" effects
 
 Visualise fixed effects.
 
-```{r plot-post-M1i}
+```{r plot-post-M1i-ca}
 tidy_fixed <- post %>%
   select(starts_with("b_"), .chain, .iteration, .draw) %>%
   dplyr::rename(chain = .chain, iter = .iteration, draw = .draw) %>%
@@ -999,7 +964,7 @@ p_tidy_fixed
 
 Save the posterior distribution plot.
 
-```{r save-post, eval=F}
+```{r save-post-ca, eval=F}
 ggsave("exp4_simon/figures/posterior_distr_exp4_ca.png", width = 10, height = 8, dpi = 400)
 ```
 
@@ -1007,7 +972,7 @@ ggsave("exp4_simon/figures/posterior_distr_exp4_ca.png", width = 10, height = 8,
 
 Following Heiss (2021), we can plot the expected value of the posterior predictive distribution -- the predicted hazard values -- for the "average" participant at the population level, and for each participant in the data set.
 
-```{r epred-grand}
+```{r epred-grand-ca}
 data_m1ca <- as_tibble(m1ca$data)
 
 epreds_grand <- data_m1ca %>%
@@ -1034,7 +999,7 @@ epreds_grand$comp
 
 Summarize predicted hazard values.
 
-```{r epred-grand-summary}
+```{r epred-grand-summary-ca}
 epreds_grand %>%
   group_by(timebin, comp, soa) %>%
   median_qi(.width = 0.9)
@@ -1042,7 +1007,7 @@ epreds_grand %>%
 
 Plot predicted hazard values.
 
-```{r epred-grand-plot}
+```{r epred-grand-plot-ca}
 p1 <- ggplot(epreds_grand %>% mutate(compatibility = comp), aes(
   x = timebin, y = .epred,
   fill = compatibility, color = compatibility
@@ -1069,14 +1034,14 @@ p1
 Save plot of predicted hazard.
 
 ```{r}
-#| label: save-pred-hazard
+#| label: save-pred-hazard-ca
 #| eval: false
 ggsave("exp4_simon/figures/predicted_ca_exp4.png", width = 10, height = 8, dpi = 400)
 ```
 
 Second, for each participant in the data set.
 
-```{r epred-pid}
+```{r epred-pid-ca}
 epreds_pid <- data_m1ca %>%
   data_grid(pid, timebin, comp, soa) %>%
   add_epred_draws(m1ca,
@@ -1098,13 +1063,13 @@ epreds_pid <- data_m1ca %>%
 
 Summarize and plot predicted hazard values.
 
-```{r epred-pid-summary}
+```{r epred-pid-summary-ca}
 epreds_pid %>%
   group_by(pid, timebin, comp, soa) %>%
   median_qi(.width = 0.9)
 ```
 
-```{r epred-pid-plot}
+```{r epred-pid-plot-ca}
 # Select 6 subjects...
 epreds_pid_subset <- epreds_pid %>%
   filter(as.numeric(pid) < 7)
@@ -1133,7 +1098,7 @@ p2
 Save the predicted hazard functions for 6 subjects.
 
 ```{r}
-#| label: save-pred-hazard-subj
+#| label: save-pred-hazard-subj-ca
 #| eval: false
 ggsave("exp4_simon/figures/pred_ca_first6subj_exp4.png", width = 10, height = 14, dpi = 400)
 ```
@@ -1147,7 +1112,7 @@ ggsave("exp4_simon/figures/pred_ca_first6subj_exp4.png", width = 10, height = 14
 Following Heiss (2021), we are actually interested in the difference in predicted hazard between compatible and incompatible locations (Simon). When based on the grand mean, this is known as the grand average marginal effect (AME).
 
 
-```{r epred-grand-diff}
+```{r epred-grand-diff-ca}
 epreds_grand_diffs <- epreds_grand %>%
   pivot_wider(
     id_cols = c(timebin, soa, .draw),
@@ -1170,7 +1135,7 @@ epreds_grand_diffs # 160 000 rows
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-summary-ca}
 p_direction_first_ca <- epreds_grand_diffs %>%
   group_by(timebin, soa) %>%
   dplyr::summarise(p_positive = mean(diff > 0), .groups = "drop")
@@ -1187,7 +1152,7 @@ table %>% print(n = 24)
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
+```{r save-table-grand-AMEs-ca, eval=F}
 write_csv(table, file = "exp4_simon/figures/table_simon_effects_80_90CI_ca.csv")
 ```
 
@@ -1199,7 +1164,7 @@ kable(table, caption = "Point (mean) and 95% credible interval summary of estima
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-plot-ca}
 p11 <- ggplot(epreds_grand_diffs, aes(
   x = timebin, y = diff,
   fill = contrast
@@ -1227,7 +1192,7 @@ p11
 
 ### Compare Simon effects between SOA pairs
 
-```{r epred-grand-diff}
+```{r epred-grand-diff-soa-ca}
 epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   pivot_wider(
     id_cols = c(timebin, contrast, .draw),
@@ -1253,7 +1218,7 @@ epreds_grand_diffs_soa # 160 000 rows
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-soa-summary-ca}
 p_direction_second_ca <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
@@ -1270,7 +1235,7 @@ head(table2)
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
+```{r save-table-grand-AMEs-soa-ca, eval=F}
 write_csv(table2, file = "exp4_simon/figures/table_simon_effects_soas_80_90CI_ca.csv")
 ```
 
@@ -1282,7 +1247,7 @@ kable(table2, caption = "Point (mean) and 95% credible interval summary of estim
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-soa-plot-ca}
 p11 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
@@ -1312,7 +1277,7 @@ p11
 
 To calculate the subject-specific AMEs for each time bin, we create contrasts between the conditional means.
 
-```{r epred-pid-diff}
+```{r epred-pid-diff-ca}
 epreds_pid_diffs <- epreds_pid %>%
   pivot_wider(
     id_cols = c(pid, timebin, soa, .draw),
@@ -1333,7 +1298,7 @@ epreds_pid_diffs # 160 000 rows
 
 Summarize the contrasts in predicted hazard values.
 
-```{r epred-pid-diff-summary}
+```{r epred-pid-diff-summary-ca}
 table <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
   median_qi(.width = c(.8, .9)) %>%
@@ -1345,7 +1310,7 @@ head(table)
 
 Save as table.
 
-```{r save-table-pid-AMEs, eval=F}
+```{r save-table-pid-AMEs-ca, eval=F}
 write_csv(table, file = "exp4_simon/figures/table_simon_effects_pid_80_90CI_ca.csv")
 ```
 
@@ -1357,7 +1322,7 @@ kable(table, caption = "Point (mean) and 95% credible interval summary of estima
 
 Plot the contrasts in predicted hazard values.
 
-```{r epred-pid-diff-plot}
+```{r epred-pid-diff-plot-ca}
 p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
   x = timebin, y = diff,
   fill = contrast, color = contrast
@@ -1434,7 +1399,7 @@ p13
 ```
 
 
-```{r save-contrast-segment, eval=F}
+```{r save-ca-first-level, eval=F}
 ggsave("exp4_simon/figures/model_delta_ca_exp4_80_90CI_ca.png", width = 12, height = 8, dpi = 400)
 ```
 
@@ -1492,7 +1457,7 @@ p14
 
 
 
-```{r save-contrast-segment, eval=F}
+```{r save-ca-second-level, eval=F}
 ggsave("exp4_simon/figures/model_delta_simon_ca_soa_exp4_80_90CI_ca.png", width = 12, height = 8, dpi = 400)
 ```
 

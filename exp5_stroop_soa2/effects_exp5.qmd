@@ -19,7 +19,7 @@ from the models_exp5.qmd script.
 ## load packages
 pkg <- c(
   "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr"
+  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
 )
 
 lapply(pkg, library, character.only = TRUE)
@@ -363,7 +363,7 @@ p11
 
 ### Compare Stroop effects between SOA pairs
 
-```{r epred-grand-diff}
+```{r epred-grand-diff-soa}
 epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   pivot_wider(
     id_cols = c(timebin, contrast, .draw),
@@ -371,9 +371,9 @@ epreds_grand_diffs_soa <- epreds_grand_diffs %>%
     values_from = "diff"
   ) %>% # 80000 x 5
   mutate(
-    `0vs33` = `-33 ms` - `0 ms`,
-    `33vs67` = `-67 ms` - `-33 ms`,
-    `67vs100` = `-100 ms` - `-67 ms`
+    `0vs33` = `0 ms` - `-33 ms`,
+    `33vs67` = `-33 ms` - `-67 ms`,
+    `67vs100` = `-67 ms` - `-100 ms`
   ) %>%
   select(-c(`0 ms`, `-33 ms`, `-67 ms`, `-100 ms`)) %>%
   pivot_longer(
@@ -389,7 +389,7 @@ epreds_grand_diffs_soa # 160 000 rows
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-soa-summary}
 p_direction_second <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
@@ -406,7 +406,7 @@ head(table2)
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
+```{r save-table-grand-AMEs-soa, eval=F}
 write_csv(table2, file = "exp5_stroop_soa2/tables/table_stroop_soa2_effects_soas_80_90CI.csv")
 ```
 
@@ -418,7 +418,7 @@ kable(table2, caption = "Point (mean) and 95% credible interval summary of estim
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-soa-plot}
 p11 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
@@ -447,70 +447,54 @@ p11
 ### Select rows from table and table2 to create Table 4.
 
 ```{r}
-#| label: examples-exp1c
-
 examples <- tibble::tribble(
-  ~pattern,                                ~source,  ~soa,      ~contrast2, ~timebin_ms, ~pred_A, ~pred_B,
-  "effect present",                        "table",  "-100 ms", NA,         267,         "+",     "0",
-  "effect absent",                         "table",  "-100 ms", NA,         233,         "0",     "0",
-  "effect present",                        "table",  "-67 ms",  NA,         300,         "+",     "0",
-  "effect absent",                         "table",  "-67 ms",  NA,         267,         "0",     "0",
-  "effect present",                        "table",  "-33 ms",  NA,         333,         "+",     "0",
-  "effect absent",                         "table",  "-33 ms",  NA,         300,         "0",     "0",
-  "effect present",                        "table",  "0 ms",    NA,         367,         "+",     "+",
-  "effect absent",                         "table",  "0 ms",    NA,         333,         "0",     "0",
-  "effect larger for longer pre-exposure", "table2", NA,        "67vs100",  267,         "+",     "0",
-  "effect larger for longer pre-exposure", "table2", NA,        "33vs67",   300,         "+",     "0",
-  "effect larger for longer pre-exposure", "table2", NA,        "0vs33",    333,         "+",     "0"
+  ~pattern,                                ~contrast2, ~timebin_ms, ~pred_A, ~pred_B,
+  "no difference",                         "0vs33",    233,         "0",     "0",
+  "no difference",                         "0vs33",    267,         "0",     "0",
+  "no difference",                         "0vs33",    300,         "0",     "0",
+  "effect larger for longer pre-exposure", "0vs33",    333,         "−",     "0",
+  "effect larger for longer pre-exposure", "0vs33",    367,         "−",     "0",
+  "no difference",                         "33vs67",   233,         "0",     "0",
+  "no difference",                         "33vs67",   267,         "0",     "0",
+  "effect larger for longer pre-exposure", "33vs67",   300,         "−",     "0",
+  "effect larger for longer pre-exposure", "33vs67",   333,         "−",     "0",
+  "effect larger for longer pre-exposure", "33vs67",   367,         "−",     "0",
+  "no difference",                         "67vs100",  233,         "0",     "0",
+  "effect larger for longer pre-exposure", "67vs100",  267,         "−",     "0",
+  "effect larger for longer pre-exposure", "67vs100",  300,         "−",     "0",
+  "effect larger for longer pre-exposure", "67vs100",  333,         "−",     "0",
+  "effect larger for longer pre-exposure", "67vs100",  367,         "−",     "0"
 ) %>%
   dplyr::mutate(
-    id            = dplyr::row_number(),
     timebin       = round(timebin_ms / 33.333),
     discriminates = pred_A != pred_B
   )
-```
 
-```{r}
-#| label: extract-examples-exp1c
-
-# ---- Extraction function (congr-incongr only) ----
-extract_row <- function(id, source, soa, contrast2, timebin) {
-  out <- if (source == "table") {
-    table %>%
-      dplyr::filter(contrast == "congr-incongr", soa == !!soa, timebin == !!timebin)
-  } else {
-    table2 %>%
-      dplyr::filter(contrast == "congr-incongr", contrast2 == !!contrast2, timebin == !!timebin)
-  }
-  dplyr::mutate(out, id = id, .before = 1)
-}
-
-# ---- Extract, tidy, flag, and save ----
-examples_final <- purrr::pmap_dfr(
-  examples %>% dplyr::select(id, source, soa, contrast2, timebin),
-  extract_row
-) %>%
-  dplyr::filter(.width == .9) %>%
+examples_final <- examples %>%
   dplyr::left_join(
-    examples %>% dplyr::select(id, pattern, pred_A, pred_B, discriminates),
-    by = "id"
+    table2 %>%
+      dplyr::filter(contrast == "congr-incongr", .width == .9) %>%
+      dplyr::mutate(
+        timebin   = as.numeric(as.character(timebin)),
+        contrast2 = as.character(contrast2)
+      ),
+    by = c("contrast2", "timebin")
   ) %>%
   dplyr::transmute(
     pattern,
-    comparison = dplyr::coalesce(as.character(soa), as.character(contrast2)),
-    timebin_ms = round(as.numeric(as.character(timebin)) * 33.333),
-    estimate = dplyr::coalesce(diff, diff2),
+    comparison = contrast2,
+    timebin_ms,
+    estimate = diff2,
     lower = .lower,
     upper = .upper,
     p_positive,
     pred_A, pred_B, discriminates
   )
 
-examples_final # should have 11 rows
-
-dir.create("exp5_stroop_soa2/tables", showWarnings = FALSE)
+stopifnot(nrow(examples_final) == 15, !anyNA(examples_final$estimate))
 readr::write_csv(examples_final, "exp5_stroop_soa2/tables/examples_exp1c.csv")
 ```
+
 
 
 ### Subject-specific Stroop effects

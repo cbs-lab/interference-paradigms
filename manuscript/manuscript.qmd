@@ -444,16 +444,16 @@ For example, for the hypotheses associated with hazard data, the key contrasts a
 
 ##### Selecting a time window and key contrasts for RQ1
 
-The first research question is centred on differences between SOA manipulations in the rise in hazard ratio in the left tail of the distribution (Figure 1A, B).
-Therefore, we needed to first locate the rise in hazard, and then compute our key SOA contrasts. 
-We preregistered that the rise in hazard would be determined by the earliest bin in which the SOA 0 conflict effect met a criterion that the lower-bound 90% quantile interval excluded zero. 
+The first research question is centred on differences between SOA manipulations in the rise in conflict (delta-hazard) in the left tail of the distribution (Figure 1A, B).
+Therefore, we needed to first locate the rise in conflict, and then compute our key SOA contrasts. 
+We preregistered that the rise in delta-hazard would be determined by the earliest bin in which the SOA 0 conflict effect met a criterion that the lower-bound 90% quantile interval excluded zero. 
 However, in four of the six experiments testing time-locking (Experiments 1A, 1C, 2 and 3), this procedure could not be applied as intended. 
-Either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function (see Figure 3, horizontal segments). 
+Either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function (see @fig-delta-all, horizontal segments). 
 
 We therefore chose to deviate from our pre-registered threshold for determining the rise in hazard.
 Instead, we chose the time bin in which the posterior median value of the contrast first rose from values close to zero to a positive value. 
-The selected windows are shown as gray boxes in the sample-based delta-hazard plots in Figure 3. 
-As Figure 3 quite clearly shows, since this kind of hazard data has a characteristic bump in the left tail, visual inspection alone can quite easily be used to assess where the time window should be located to focus on the rise in the left tail of the distribution that continuously leads to the main bump. 
+The selected windows are shown as gray boxes in the sample-based delta-hazard plots in @fig-delta-all. 
+As @fig-delta-all quite clearly shows, since this kind of hazard data has a characteristic bump in the left tail, visual inspection alone can quite easily be used to assess where the time window should be located to focus on the rise in the left tail of the distribution that continuously leads to the main bump. 
 As such, we are not concerned about deviating from our pre-registered threshold, as we feel it is reasonably straightforward to locate our key time window of interest.
 
 Within this time window, the relevant contrasts of interest for RQ1 are specified as follows. 
@@ -689,7 +689,7 @@ knitr::include_graphics(
 
 ```{r}
 #| label: tbl-critical-exp1a
-#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
 
 ex1a <- readr::read_csv(
@@ -698,11 +698,8 @@ ex1a <- readr::read_csv(
 )
 
 comp_labels <- c(
-  "0 ms" = "SOA 0 ms",
-  "-50 ms" = "SOA \u221250 ms",
-  "-100 ms" = "SOA \u2212100 ms",
-  "0vs50" = "SOA \u221250 vs 0 ms",
-  "50vs100" = "SOA \u2212100 vs \u221250 ms"
+  "0vs50"   = "SOA 0 vs \u221250 ms",
+  "50vs100" = "SOA \u221250 vs \u2212100 ms"
 )
 
 tab_1a <- ex1a %>%
@@ -713,15 +710,14 @@ tab_1a <- ex1a %>%
     `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-      estimate,
-      lower,
-      upper
+    round(estimate, 3) + 0,
+    round(lower, 3) + 0,
+    round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
     B = pred_B
   )
-
 
 tt(tab_1a) %>%
   style_tt(i = which(ex1a$discriminates), bold = TRUE) %>%
@@ -789,7 +785,7 @@ Because the first bin that met the criterion for SOA 0 ms lies at the end of the
 
 ```{r}
 #| label: tbl-critical-exp1c
-#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 1C (posterior median, 90% quantile interval and p(positive)). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1C (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
 
 ex1c <- readr::read_csv(
@@ -798,13 +794,9 @@ ex1c <- readr::read_csv(
 )
 
 comp_labels_1c <- c(
-  "0 ms" = "SOA 0 ms",
-  "-33 ms" = "SOA \u221233 ms",
-  "-67 ms" = "SOA \u221267 ms",
-  "-100 ms" = "SOA \u2212100 ms",
-  "0vs33" = "SOA \u221233 vs 0 ms",
-  "33vs67" = "SOA \u221267 vs \u221233 ms",
-  "67vs100" = "SOA \u2212100 vs \u221267 ms"
+  "0vs33"   = "SOA 0 vs \u221233 ms",
+  "33vs67"  = "SOA \u221233 vs \u221267 ms",
+  "67vs100" = "SOA \u221267 vs \u2212100 ms"
 )
 
 tab_1c <- ex1c %>%
@@ -854,7 +846,7 @@ According to the model-based estimates, the spatial Stroop effect did not meet o
 
 ```{r}
 #| label: tbl-critical-exp2
-#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 2 (posterior median, 90% quantile interval and p(positive)). A = time-locking to cue onset (preregistered); B = time-locking to arrow onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 2 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue onset (preregistered); B = time-locking to arrow onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
 
 ex2 <- readr::read_csv(
@@ -863,9 +855,6 @@ ex2 <- readr::read_csv(
 )
 
 comp_labels_2 <- c(
-  "0 ms" = "SOA 0 ms",
-  "50 ms" = "SOA 50 ms",
-  "100 ms" = "SOA 100 ms",
   "0vs50" = "SOA 0 vs 50 ms",
   "50vs100" = "SOA 50 vs 100 ms"
 )
@@ -931,7 +920,7 @@ Full numeric values for the per-SOA and SOA-difference contrasts are reported in
 
 ```{r}
 #| label: tbl-critical-exp3
-#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 3 (posterior median, 90% quantile interval and p(positive)). A = time-locking to cue onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 3 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
 
 ex3 <- readr::read_csv(
@@ -940,9 +929,6 @@ ex3 <- readr::read_csv(
 )
 
 comp_labels_3 <- c(
-  "0 ms" = "SOA 0 ms",
-  "50 ms" = "SOA 50 ms",
-  "100 ms" = "SOA 100 ms",
   "0vs50" = "SOA 0 vs 50 ms",
   "50vs100" = "SOA 50 vs 100 ms"
 )
@@ -997,7 +983,7 @@ According to the model-based estimates, the flanker effect first meets our prere
 
 ```{r}
 #| label: tbl-critical-exp4
-#| tbl-cap: "Critical per-SOA and SOA-difference contrast estimates in the selected time window of Experiment 4 (posterior median, 90% quantile interval and p(positive)). A = time-locking to flanker onset (preregistered); B = time-locking to target onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 4 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to flanker onset (preregistered); B = time-locking to target onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
 #| echo: false
 
 ex4 <- readr::read_csv(
@@ -1006,10 +992,6 @@ ex4 <- readr::read_csv(
 )
 
 comp_labels_4 <- c(
-  "0 ms" = "SOA 0 ms",
-  "33 ms" = "SOA 33 ms",
-  "67 ms" = "SOA 67 ms",
-  "100 ms" = "SOA 100 ms",
   "0vs33" = "SOA 0 vs 33 ms",
   "33vs67" = "SOA 33 vs 67 ms",
   "67vs100" = "SOA 67 vs 100 ms"
@@ -1059,7 +1041,7 @@ The sample- and model-based delta-hazard functions for each SSD in Experiment 5 
 
 ```{r}
 #| label: tbl-critical-exp5
-#| tbl-cap: "Critical per-SSD and SSD-difference contrast estimates in the selected time window of Experiment 5 (posterior median, 90% quantile interval and p(positive)). A = time-locking to stop-signal onset (preregistered); B = time-locking to go-signal (arrow) onset (alternative). A and B: expected value under each possibility (+ = positive effect; 0 = no effect). Rows in bold discriminate between A and B. The suppression effect is the hazard on go-trials minus the hazard on stop-signal trials. Bins are labeled by their upper bound."
+#| tbl-cap: "SSD-difference contrast estimates in the selected time window of Experiment 5 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SSD closer to zero minus the effect for the SSD further from zero (see Figure 3). A = time-locking to stop-signal onset (preregistered); B = time-locking to go-signal (arrow) onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. The suppression effect is the hazard on go-trials minus the hazard on stop-signal trials. Bins are labeled by their upper bound."
 #| echo: false
 
 ex5 <- readr::read_csv(
@@ -1068,10 +1050,6 @@ ex5 <- readr::read_csv(
 )
 
 comp_labels_5 <- c(
-  "100" = "SSD 100 ms",
-  "133" = "SSD 133 ms",
-  "167" = "SSD 167 ms",
-  "200" = "SSD 200 ms",
   "100vs133" = "SSD 100 vs 133 ms",
   "133vs167" = "SSD 133 vs 167 ms",
   "167vs200" = "SSD 167 vs 200 ms"
@@ -1238,7 +1216,7 @@ This research received no specific funding.
 
 ## Use of AI tools {.unnumbered}
 
-Claude Opus 5.5 (Anthropic) was used to write the helper files text_helpers_all.R and section-wordcount.lua, to set up the multi-panel Figures (Figures 1, 2, 3 and 5 in the manuscript and Supplementary Figure 1), and to check the manuscript for linguistic errors and for inconsistencies between sections, and to suggest alternative wordings for some passages. All suggestions were reviewed, edited where necessary, and approved by the authors, who take full responsibility for the content of the article.
+Claude Opus 5.5 (Anthropic) was used to write the helper files text_helpers_all.R and section-wordcount.lua, to set up the multi-panel Figures (Figures 1, 2, 4 and 6 in the manuscript and Supplementary Figure 1), and to check the manuscript for linguistic errors and for inconsistencies between sections, and to suggest alternative wordings for some passages. All suggestions were reviewed, edited where necessary, and approved by the authors, who take full responsibility for the content of the article.
 
 ## Author contributions {.unnumbered}
 
