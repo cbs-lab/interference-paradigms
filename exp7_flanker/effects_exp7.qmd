@@ -37,6 +37,27 @@ theme_set(
 
 # 1. read in model object
 
+If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
+
+```{r}
+#| label: load-model-from-osf
+if (!file.exists(here::here("exp7_flanker/models/model_flanker_full2.rds"))) {
+  osf_retrieve_node("P49RZ") %>%
+    osf_ls_files(pattern = "model_flanker_full2") %>%
+    osf_download(path = here::here("exp7_flanker/models"))
+}
+```
+
+Load the local model:
+
+```{r}
+#| label: read-model
+m1 <- readRDS(here::here("exp7_flanker/models/model_flanker_full2.rds"))
+```
+
+
+
+
 If stored on the OSF:
 
 ```{r}
@@ -529,8 +550,8 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  mean_qi(.width = c(.8, .9)) %>%
-  arrange(contrast, timebin, .width) %>%
+  median_qi(.width = .9) %>%
+  arrange(contrast, timebin) %>%
   select(-c(.width, .point, .interval))
 
 head(table3)
@@ -539,13 +560,13 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp7_flanker/tables/table_flanker_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp7_flanker/tables/table_flanker_effects_pid_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (median) and 90% credible interval summary of estimated differences in hazard, for each time bin and contrast, per participant.")
 ```
 
 Plot the contrasts in predicted hazard values.

@@ -37,25 +37,24 @@ theme_set(
 
 # 1. read in model object
 
-If stored on the OSF:
+If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
 
 ```{r}
 #| label: load-model-from-osf
-# Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp6_stopsignal/models/model_stopsignal_full.rds")) {
+if (!file.exists(here::here("exp6_stopsignal/models/model_stopsignal_full.rds"))) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_stopsignal_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp6_stopsignal/models")
+    osf_download(path = here::here("exp6_stopsignal/models"))
 }
 ```
 
-If stored locally:
+Load the local model:
 
 ```{r}
 #| label: read-model
-# Load a local model
-m1 <- readRDS("exp6_stopsignal/models/model_stopsignal_full.rds")
+m1 <- readRDS(here::here("exp6_stopsignal/models/model_stopsignal_full.rds"))
 ```
+
 
 # 2. Model inference for model m1.
 
@@ -529,8 +528,8 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, contrast) %>%
-  median_qi(.width = c(.8, .9)) %>%
-  arrange(contrast, timebin, .width) %>%
+  median_qi(.width = .9) %>%
+  arrange(contrast, timebin) %>%
   select(-c(.width, .point, .interval))
 
 head(table3)
@@ -539,13 +538,13 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp6_stopsignal/tables/table_stopsignal_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp6_stopsignal/tables/table_stopsignal_effects_pid_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (median) and 90% credible interval summary of estimated differences in hazard, for each time bin and contrast, per participant.")
 ```
 
 Plot the contrasts in predicted hazard values.

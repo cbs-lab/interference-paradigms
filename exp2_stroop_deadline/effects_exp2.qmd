@@ -19,7 +19,7 @@ from the models_exp2.qmd script.
 ## load packages
 pkg <- c(
   "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr"
+  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
 )
 
 lapply(pkg, library, character.only = TRUE)
@@ -37,25 +37,22 @@ theme_set(
 
 # 1. read in model object
 
-If stored locally, after downloading from OSF:
-
-```{r}
-#| label: read-model
-# Load a local model
-m1 <- readRDS("exp2_stroop_deadline/models/model_stroop_deadline_full.rds")
-```
-
-
-If stored on the OSF:
+If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
 
 ```{r}
 #| label: load-model-from-osf
-# Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp2_stroop_deadline/models/model_stroop_deadline_full.rds")) {
+if (!file.exists(here::here("exp2_stroop_deadline/models/model_stroop_deadline_full.rds"))) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_stroop_deadline_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp2_stroop_deadline/models")
+    osf_download(path = here::here("exp2_stroop_deadline/models"))
 }
+```
+
+Load the local model:
+
+```{r}
+#| label: read-model
+m1 <- readRDS(here::here("exp2_stroop_deadline/models/model_stroop_deadline_full.rds"))
 ```
 
 # 2. Model inference for model m1.
@@ -366,16 +363,15 @@ p11 <- ggplot(epreds_grand_diffs, aes(
 p11
 ```
 
+### Compare Stroop effects between deadline pairs
 
-### Compare Stroop effects between SOA pairs
-
-```{r epred-grand-diff}
+```{r epred-grand-diff-deadline}
 epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   pivot_wider(
     id_cols = c(timebin, contrast, .draw),
     names_from = "deadline",
     values_from = "diff"
-  ) %>% # 80000 x 5
+  ) %>%
   mutate(
     `2000vs1200` = `2000 ms` - `1200 ms`,
     `1200vs800` = `1200 ms` - `800 ms`
@@ -388,42 +384,41 @@ epreds_grand_diffs_soa <- epreds_grand_diffs %>%
   ) %>%
   mutate(contrast2 = factor(contrast2, levels = c("2000vs1200", "1200vs800")))
 
-epreds_grand_diffs_soa # 160 000 rows
+epreds_grand_diffs_soa
 ```
-
 
 Summarize.
 
-```{r epred-grand-diff-summary}
+```{r epred-grand-diff-deadline-summary}
 p_direction_second <- epreds_grand_diffs_soa %>%
   group_by(timebin, contrast, contrast2) %>%
   dplyr::summarise(p_positive = mean(diff2 > 0), .groups = "drop")
 
-table <- epreds_grand_diffs_soa %>%
+table2 <- epreds_grand_diffs_soa %>%
   group_by(contrast, contrast2, timebin) %>%
   median_qi(.width = c(.8, .9)) %>%
   arrange(contrast, timebin, .width) %>%
   select(-c(.point, .interval)) %>%
   left_join(p_direction_second, by = c("timebin", "contrast", "contrast2"))
 
-head(table)
+head(table2)
 ```
 
 Save summary as table.
 
-```{r save-table-grand-AMEs, eval=F}
-write_csv(table, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_deadlines_80_90CI.csv")
+```{r save-table-grand-AMEs-deadline, eval=F}
+write_csv(table2, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_deadlines_80_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin, soa, and contrast, in the average participant.")
+kable(table2, caption = "Point (median) and 80% and 90% quantile interval summary of estimated differences in the Stroop effect between deadlines, for each time bin and contrast, in the average participant.")
 ```
 
 Plot.
 
-```{r epred-grand-diff-plot}
+```{r epred-grand-diff-deadline-plot}
 p11 <- ggplot(epreds_grand_diffs_soa, aes(
   x = timebin, y = diff2,
   fill = contrast2
@@ -447,7 +442,6 @@ p11 <- ggplot(epreds_grand_diffs_soa, aes(
 
 p11
 ```
-
 
 
 ### Subject-specific Stroop effects
@@ -480,8 +474,8 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, deadline, contrast) %>%
-  median_qi(.width = .8, .9) %>%
-  arrange(contrast, timebin, .width) %>%
+  median_qi(.width = .9) %>%
+  arrange(contrast, timebin) %>%
   select(-c(.width, .point, .interval))
 
 head(table3)
@@ -490,13 +484,13 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp2_stroop_deadline/tables/table_stroop_deadline_effects_pid_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (median) and 90% credible interval summary of estimated differences in hazard, for each time bin and contrast, per participant.")
 ```
 
 Plot the contrasts in predicted hazard values.

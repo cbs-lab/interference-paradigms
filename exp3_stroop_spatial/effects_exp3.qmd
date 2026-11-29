@@ -39,25 +39,23 @@ theme_set(
 
 # 1. read in hazard model object
 
-If stored locally, after downloading from OSF:
-
-```{r}
-#| label: read-model
-# Load a local model
-m1 <- readRDS("exp3_stroop_spatial/models/model_stroop_spatial_full.rds")
-```
-
-
-If stored on the OSF:
+If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
 
 ```{r}
 #| label: load-model-from-osf
-# Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/model_stroop_spatial_full.rds")) {
+if (!file.exists(here::here("exp3_stroop_spatial/models/model_stroop_spatial_full.rds"))) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "model_stroop_spatial_full") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models")
+    dplyr::filter(name == "model_stroop_spatial_full.rds") %>%
+    osf_download(path = here::here("exp3_stroop_spatial/models"))
 }
+```
+
+Load the local model:
+
+```{r}
+#| label: read-model
+m1 <- readRDS(here::here("exp3_stroop_spatial/models/model_stroop_spatial_full.rds"))
 ```
 
 # 2. Model inference for model m1.
@@ -521,8 +519,8 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  median_qi(.width = c(.8, .9)) %>%
-  arrange(contrast, timebin, .width) %>%
+  median_qi(.width = .9) %>%
+  arrange(contrast, timebin) %>%
   select(-c(.width, .point, .interval))
 
 head(table3)
@@ -531,13 +529,13 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp3_stroop_spatial/tables/table_stroop_spatial_effects_pid_80_90CI.csv")
+write_csv(table3, file = "exp3_stroop_spatial/tables/table_stroop_spatial_effects_pid_90CI.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (median) and 90% credible interval summary of estimated differences in hazard, for each time bin and contrast, per participant.")
 ```
 
 Plot the contrasts in predicted hazard values.
@@ -866,6 +864,29 @@ saveRDS(
 # Timed accuracy data...
 
 # 4. read in CA model object
+
+If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
+
+```{r}
+#| label: load-model-from-osf
+if (!file.exists(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds"))) {
+  osf_retrieve_node("P49RZ") %>%
+    osf_ls_files(pattern = "camodel_stroop_spatial_full2") %>%
+    osf_download(path = here::here("exp3_stroop_spatial/models"))
+}
+```
+
+Load the local model:
+
+```{r}
+#| label: read-model
+m1ca <- readRDS(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds"))
+```
+
+
+
+
+
 
 If stored on the OSF:
 
@@ -1298,8 +1319,8 @@ Summarize the contrasts in predicted hazard values.
 ```{r epred-pid-diff-summary-ca}
 table3 <- epreds_pid_diffs %>%
   group_by(pid, timebin, soa, contrast) %>%
-  median_qi(.width = c(.8, .9)) %>%
-  arrange(contrast, timebin, .width) %>%
+  median_qi(.width = .9) %>%
+  arrange(contrast, timebin) %>%
   select(-c(.width, .point, .interval))
 
 head(table3)
@@ -1308,13 +1329,13 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs-ca, eval=F}
-write_csv(table3, file = "exp3_stroop_spatial/figures/table_stroop_spatial_effects_pid_80_90CI_ca.csv")
+write_csv(table3, file = "exp3_stroop_spatial/figures/table_stroop_spatial_effects_pid_90CI_ca.csv")
 ```
 
 Show table.
 
 ```{r}
-kable(table3, caption = "Point (mean) and 95% credible interval summary of estimated differences in hazard, for each time bin and contrast, in the average participant.")
+kable(table3, caption = "Point (median) and 90% credible interval summary of estimated differences in hazard, for each time bin and contrast, per participant.")
 ```
 
 Plot the contrasts in predicted hazard values.
