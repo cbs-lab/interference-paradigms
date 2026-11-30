@@ -1,11 +1,31 @@
-# interference_paradigms
+# Estimating sequential temporal states of cognitive control
 
-**Authors:** Sven Panis and Richard Ramsey
+**Authors:** Sven Panis and Richard Ramsey (ETH Zürich)
+
+This repository contains the raw data, experiment scripts, and the complete analysis workflow for:
+
+> Panis, S., & Ramsey, R. (2026). *Estimating sequential temporal states of cognitive control*. 
+
+- Fitted model objects (too large for GitHub): OSF, https://doi.org/10.17605/OSF.IO/P49RZ
+- Preregistrations: see Table 2 in the manuscript
 
 ## Overview
 
-This project contains the data processing and analysis workflow for our study on the temporal dynamics of the conflict (congruency/compatibility) effect studied in Stroop, (accessory) Simon, (accessory) spatial Stroop, and flanker tasks, and the global suppression effect in the stop-signal task. 
-We manipulated the stimulus-onset-asynchrony (SOA) between relevant and irrelevant information onset (stop-signal delay in the stop-signal task), and used EHA/SAT to analyse the RT/accuracy data and study the shape of the temporal conflict-effect profiles (Panis & Ramsey, 2026). 
+We studied the temporal dynamics of the conflict (congruency/compatibility) effect in Stroop, accessory spatial Stroop, accessory Simon, and flanker tasks, and of the global suppression effect in a stop-signal task. In each experiment we manipulated the stimulus-onset asynchrony (SOA) between relevant and irrelevant information (the stop-signal delay in the stop-signal task), and used discrete-time event history analysis (hazard and conditional accuracy functions) to estimate the within-trial time course of these effects.
+
+## Experiments and folders
+
+Folder numbers (exp1–exp7) reflect the chronological order in which the experiments were run; the manuscript groups them by task.
+
+| Manuscript | Task | SOAs (ms) | N | Folder |
+|---|---|---|---|---|
+| Experiment 1A | Stroop (SOA) | 0/−50/−100/−200 | 20 | `exp1_stroop_soa/` |
+| Experiment 1B | Stroop (response deadline) | 0 (deadlines 2000/1200/800) | 20 | `exp2_stroop_deadline/` |
+| Experiment 1C | Stroop (SOA, replication) | 0/−33/−67/−100 | 20 | `exp5_stroop_soa2/` |
+| Experiment 2 | Accessory spatial Stroop | 0/50/100/−150/−250 | 20 | `exp3_stroop_spatial/` |
+| Experiment 3 | Accessory Simon | 0/50/100/−150/−250 | 20 | `exp4_simon/` |
+| Experiment 4 | Flanker | 0/33/67/100 | 10 (2 sessions) | `exp7_flanker/` |
+| Experiment 5 | Stop-signal | SSD 100/133/167/200 | 20 | `exp6_stopsignal/` |
 
 ## Workflow components
 
@@ -16,152 +36,123 @@ We manipulated the stimulus-onset-asynchrony (SOA) between relevant and irreleva
 - [brms](https://paul-buerkner.github.io/brms/) for building Bayesian regression models
 - The [quarto-preprint](https://github.com/mvuorre/quarto-preprint) extension to Quarto for writing reproducible manuscripts
 
+
 ## Getting started
 
-1. Clone the repository to your local machine, or download the ZIP file.
-2. Open `Interference_paradigms.Rproj` — renv will automatically bootstrap itself.
-3. Run `renv::restore()` and answer yes to install all packages at the recorded versions. After this you can use the 
-   project with the same package versions that were stored in the renv.lock file.
-4. Run the `.qmd` scripts in order for each Experiment (see Analysis pipeline below).
-
-## Data availability
-
-Raw data and experiment scripts are available via this GitHub repo; fitted model objects via the
-OSF. They can be downloaded when running `effects_expX.qmd`. See below.
+1. Clone the repository, or download it as a ZIP file.
+2. Open `Interference_paradigms.Rproj` in RStudio; renv will bootstrap itself.
+3. Run `renv::restore()` to install all packages at the versions recorded in `renv.lock`.
+4. Run the scripts for each experiment in the order described under *Analysis pipeline*.
+5. Render the manuscript and supplementary material (see *Rendering the manuscript*).
 
 ## Repository structure
 
-Note: Subfolders are shown only for Experiment 1A.
+Each experiment folder has the same structure; it is shown in full for Experiment 1A only.
 
 ```
 interference_paradigms/
-├── Interference_paradigms.Rproj        # R project file
-├── exp1_stroop_soa/                    # folder for Experiment 1A
-│   ├── wrangle_exp1.qmd                # Data wrangling and descriptive statistics pipeline for Experiment 1A
-│   ├── models_exp1.qmd                 # Bayesian multilevel model fitting (brms) for Experiment 1A
-│   ├── effects_exp1.qmd                # Posterior inference and visualisation pipeline for Experiment 1A
-│   ├── custom_functions_exp1.qmd       # Helper functions from Panis & Ramsey (2026) for Experiment 1A. 
-                                          (The plotting function uses different variable names for each Experiment.)
-│   ├── data/                           # Raw data files for Experiment 1A and a codebook
-│   ├── figures/                        # Figures created for Experiment 1A
-│   ├── models/                         # Modeling input files, and bash and R scripts for running the model(s) using HPC
-│   ├── experiment_script/              # Matlab file for Experiment 1A (requires PsychToolbox)
-├── exp2_stroop_deadline/               # folder for Experiment 1B
-├── exp3_stroop_spatial/                # folder for Experiment 2
-├── exp4_simon/                         # folder for Experiment 3
-├── exp5_stroop_soa2/                   # folder for Experiment 1C
-├── exp6_stopsignal/                    # folder for Experiment 5
-├── exp7_flanker/                       # folder for Experiment 4
-├── manuscript/                         # folder for manuscript
-│   ├── manuscript.qmd                  # quarto file for rendering to manuscript.pdf file (see docs/)
-│   ├── references.bib                  # bibtex entries
-│   ├── apa.csl                         # 
-│   ├── section-wordcount.lua           # code to count the number of words in different sections 
-│   ├── text_helpers_all.R              # helper functions to extract numbers from files into manuscript
-│   ├── figures/                        # 
-│   │   ├── create_rqs_figure.qmd       # code to create Figure 1
-│   │   ├── predicted_patterns.png      # Figure 1
-│   │   ├── create_design_figure.qmd    # code to create Figure 2
-│   │   ├── trial_structure_figure.png  # Figure 2
-│   │   ├── create_multipanel_deltahazard.qmd   # code to create Figure 3
-│   │   ├── delta_hazard_all_exps.png           # Figure 3
-│   │   ├── create_multipanel_ca.qmd            # code to create Figure 4
-│   │   ├── ca_negSOA_exp2_exp3.png             # Figure 4
-│   ├── suppl_material/                 # folder for supplementary materials
-│   │   ├── suppl_material.qmd          # quarto file for rendering to suppl. materials pdf file (see docs/)
-│   │   ├── suppl_material.bib          # bibtex entries
-│   │   ├── apa.csl                     # 
-│   │   ├── figures/                    # code for Supplementary Figure 1, Supplementary Figure 1
-├── renv/                               # renv infrastructure
-├── renv.lock                           # Package version lockfile 
-├── LICENSE                             #  
-├── README.md                           # 
-├── .gitignore                          #  
-├── _quarto.yml                         # 
-├── .Rprofile                           # 
-├── .Rhistory                           # 
-└── docs/                               # documents created, including manuscript.pdf and suppl_material.pdf
+├── Interference_paradigms.Rproj   # R project file
+├── README.md
+├── LICENSE
+├── renv.lock                      # package versions (renv)
+├── renv/                          # renv infrastructure
+├── .Rprofile                      # activates renv
+├── _quarto.yml                    # Quarto project settings
+├── _extensions/                   # Quarto extensions (quarto-preprint, word count, typst functions)
+├── _freeze/                       # Quarto freeze cache, so the manuscript renders without re-running all code
+│
+├── exp1_stroop_soa/               # Experiment 1A
+│   ├── wrangle_exp1.qmd           # 1. data wrangling, descriptive statistics, model input files
+│   ├── models_exp1.qmd            # 2. model specification, data for Euler, wall times (optional)
+│   ├── effects_exp1.qmd           # 3. posterior predictions, contrasts, tables, figures
+│   ├── custom_functions_exp1.R    # helper functions for life tables and plots
+│   ├── data/                      # raw data (one .txt file per participant/session) and codebook_exp1.csv
+│   ├── models/                    # model input files (.csv) and the R and shell scripts used on Euler
+│   ├── tables/                    # contrast tables produced by effects_exp1.qmd
+│   ├── figures/                   # figures produced by the scripts
+│   └── experiment_script/         # MATLAB experiment script (requires Psychtoolbox-3)
+├── exp2_stroop_deadline/          # Experiment 1B
+├── exp3_stroop_spatial/           # Experiment 2
+├── exp4_simon/                    # Experiment 3
+├── exp5_stroop_soa2/              # Experiment 1C
+├── exp6_stopsignal/               # Experiment 5
+├── exp7_flanker/                  # Experiment 4
+│
+├── manuscript/
+│   ├── manuscript.qmd             # main manuscript (renders to PDF via Typst)
+│   ├── references.bib
+│   ├── apa.csl
+│   ├── section-wordcount.lua      # counts words per section
+│   ├── text_helpers_all.R         # helper functions that pull numbers from the tables into the text
+│   ├── figures/                   # Figures 1–4 and the .qmd files that create them
+│   └── suppl_material/
+│       ├── suppl_material.qmd     # supplementary material
+│       ├── suppl_material.bib
+│       ├── apa.csl
+│       └── figures/               # code and files for the supplementary figures
+│
+└── docs/                          # rendered manuscript.pdf and suppl_material.pdf (Quarto output dir)
 ```
+
+Additional files in some experiment folders:
+
+- `preregistration/` (Experiments 1C, 2, 3, 4, 5): R Markdown source of the preregistration and the code used to create the predicted patterns. The registered versions are on OSF (Table 2 in the manuscript).
+- Pilot data and scripts: `exp6_stopsignal/data/pilot*.txt` with `wrangle_pilot_exp6.qmd` (three pilot participants, tested before preregistration), and `exp7_flanker/data/pilot*.txt` with `wrangle_exp7_pilot.qmd` (pilot work that motivated two sessions per participant). Pilot data are not included in any reported analysis.
 
 ## Analysis pipeline
 
-For each expX (X = 1 to 7 is the chronological order), run scripts in the following order (script 2 can be skipped).
-Note that "Experiment Y" (Y = 1A, 1B, 1C, 2, 3, 4, or 5) refers to the Experiment's label as used in the manuscript and 
-suppemental material.
-exp1 = Experiment 1A (Stroop-soa1)
-exp2 = Experiment 1B (Stroop-deadline)
-exp3 = Experiment 2 (spatial Stroop)
-exp4 = Experiment 3 (Simon task)
-exp5 = Experiment 1C (stroop-soa2)
-exp6 = Experiment 5 (stop-signal task)
-exp7 = Experiment 4 (flanker task)
+For each experiment folder `expX_…`, run the scripts in this order.
 
+### 1. `wrangle_expX.qmd`
 
-1. **`wrangle_expX.qmd`** — Loads and wrangles raw data, applies exclusions, calculates life tables and sample-based delta-hazard 
-   and delta-quantile plots, and produces some plots and files.
-   Uses the "custom_functions_expX.R" file containing helper functions from Panis & Ramsey (2026) to facilitate data wrangling.
-   Inputs:  a) raw data files from folder data/
-            b) source(custom_functions_expX.R)
-   Outputs: a) Plot of descriptive (hazard, survivor, and conditional accuracy) functions for each participant and for
-               data aggregated across participants, in folder figures/
-            b) two csv files (inputfile_hazard_modeling and inputfile_ca_modeling) in folder models/
-            c) plot of the means (RT and error rate) in folder figures/
-            d) delta(-quantile) plots for each participant and averaged across participants, in folder figures/
-            e) delta-hazard plot for data aggregated across participants, in folder figures/
-            f) delta_hazard_empirical_expX.rds: sample-based delta-hazard values, in folder data/
-            g) combined_delta_expX.rds: sample-based delta-quantile and delta-hazard values, in folder data/ -> Supplementary Figure 1
-            h) delta_plots_combined.png: sample-based delta-quantile and delta-hazard plots, in folder figures/
-            i) delta_hazard_xxx_subj.png: sample-based delta-hazard plots per participant, in folder figures/
-            j) For Stroop tasks: delta_hazard_xxx_components.png: sample-based delta-hazard plots for the facilitation and 
-               interference effect components of the Stroop conflict effect for data aggregated across participants, in folder figures/
-            
-            
-2. **`models_expX.qmd`** — Prepares and saves the data files used for fitting Bayesian multilevel models using
-   brms. Fitted model objects are stored on the OSF and can be downloaded in the next file, so the user does 
-   not need to refit the models. Note that we used the High-Performance Cluster at ETH Zürich, named Euler.
-   Inputs:  a) inputfile_hazard_modeling, from folder models/ 
-            b) inputfile_ca_modeling (for Experiments 2 and 3 in ms.), from folder models/
-   Outputs: a) dataforeuler_xxxx_full.csv, in folder models/
-            b) dataforeuler_xxxx_full_ca.csv (for Experiments 2 and 3 in ms.), in folder models/
-            
-   The Shell and R scripts we used to run the model on Euler are also available in folder models/.
+Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, using the helper functions in `custom_functions_expX.R` (adapted from the EHA tutorial by [reference]).
 
-3. **`effects_expX.qmd`** — Loads the fitted model objects from OSF. Derives posterior
-   estimates, per-SOA and SOA-difference contrasts, and visualisations. 
-   Inputs: a) .rds file from OSF containing the hazard model object
-           b) .rds file from OSF containing the conditional accuracy model object (for Experiments 2 and 3 in ms.)
-           c) delta_hazard_empirical_expX.rds, from folder data/
-   Outputs: a) posterior_distr_expX.png: a plot of the draws from the posterior distribution for each population-level parameter
-            b) predicted_hazard_expX.png: a plot of the predicted hazard function for the average participant in each experimental condtion
-            c) pred_hazard_first6subj_expX.png: predicted hazard function in each condition for the first six participants
-            d) table_xxxx_80_90.csv: per-SOA contrasts, in folder tables/
-            e) table_xxxx_soas_80_90.csv: SOA-difference contrasts, in tables/
-            f) examples_expX.csv: Table with critical, preregistered contrasts, in tables/
-            g) tabl_xxxxx_pid_80_90.csv: subject-specific per-SOA contrasts, in tables/
-            h) model_delta_hazard_expX_90CI.png: model-based delta-hazard plot, in figures/
-            i) model_delta_hazard_soa_expX_80_90CI.png: plot of the SOA-difference contrasts, in figures/
-            j) delta_hazard_empirical_vs_model_expX.png: plot of sample- and model-based delta-hazard plots, in figures/
-            k) delta_panels.rds (to create a row in Figure 3 in the manuscript), in figures/
-            l) ca_panels.rds (for Experiments 2 and 3; to create Figure 4 in the ms.)
+Outputs:
+- Model input files `models/inputfile_hazard_modeling_*.csv` and `models/inputfile_ca_modeling_*.csv`
+- `data/delta_hazard_empirical_expX.rds`: sample-based delta-hazard functions
+- `data/combined_delta_expX.rds`: sample-based delta-quantile and delta-hazard values (Supplementary Figure 1)
+- Figures in `figures/`: hazard, survivor and conditional accuracy functions per participant and aggregated; mean RT and error rate; delta-quantile plots; delta-hazard plots (aggregated and per participant); for the Stroop experiments, the facilitation and interference components
+- ANOVAs on mean error rates and median RTs
 
-## Dependencies
+### 2. `models_expX.qmd` (optional)
 
-This project uses [`renv`](https://rstudio.github.io/renv/) for package management.
-To restore the package library:
+Documents the model specification and priors, prepares the data files used on the cluster (`models/dataforeuler_*.csv`), and reports the wall time of each model. The models were fitted on ETH Zürich's high-performance computing cluster (Euler) with the R and shell scripts in `models/`; fitting took between 4 and 89 hours per model. **You do not need to refit the models**: the fitted model objects are on OSF and are downloaded in step 3.
 
-```r
-# Install renv if needed
-install.packages("renv")
+### 3. `effects_expX.qmd`
 
-# Restore the project library
-renv::restore()
+Downloads the fitted model(s) from OSF (via `osfr`; only if not already present locally) and computes posterior predictions for the average participant, per-SOA contrasts and SOA-difference contrasts.
+
+Outputs:
+- `tables/table_*_80_90*.csv`: per-SOA contrasts (and per-SSD/per-deadline contrasts)
+- `tables/table_*_soas_80_90*.csv`: SOA-difference contrasts
+- `tables/examples_*.csv`: the critical, preregistered contrasts (Tables 3–8 in the manuscript)
+- Figures in `figures/`: posterior distributions, predicted hazard functions, model-based delta-hazard plots, sample- vs model-based comparisons, and the panels used for Figures 3 and 4 in the manuscript
+
+The conditional accuracy models (Experiments 2 and 3) are handled in the same files.
+
+## Rendering the manuscript
+
+After step 3 has been run for all experiments (or using the tables and figures already in the repository):
+
+```bash
+quarto render manuscript/manuscript.qmd
+quarto render manuscript/suppl_material/suppl_material.qmd
 ```
 
-Depending on your system setup, running `renv::restore()` might generate an error for some package and stop. 
-In that case, simply install the necessary packages manually using renv::install(packagename).
-The first setup section of each code file lists the necessary packages to run the code in that file.
+This requires Quarto [≥ 1.x] with Typst support. The required Quarto extensions are included in `_extensions/`.
 
-Key packages include `brms`, `cmdstanr`, `tidybayes`, `tidyverse`, and `bayesplot`.
-See `renv.lock` for the full package manifest.
+## Software
 
----
+- R 4.6.1 (analyses and figures); models were fitted with R 4.4.0, brms 2.21.0 and CmdStan 2.36.0 on Euler
+- Key packages: tidyverse, brms, cmdstanr, tidybayes, modelr, osfr, Rmisc, afex, emmeans, patchwork, tinytable
+- Experiments: MATLAB R2024a with Psychtoolbox-3 on Ubuntu 22.04
+
+Package versions are recorded in `renv.lock`. If `renv::restore()` stops at a package, install it manually with `renv::install("packagename")` and run `renv::restore()` again. The setup chunk of each script lists the packages it needs.
+
+## License
+
+[e.g., code: MIT; data: CC-BY 4.0]. See `LICENSE`.
+
+## Contact
+
+Sven Panis (sven.panis@hest.ethz.ch)
