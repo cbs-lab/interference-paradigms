@@ -108,7 +108,10 @@ For each experiment folder `expX_…`, run the scripts in this order.
 ### 1. `wrangle_expX.qmd`
 
 Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, 
-using the helper functions in `custom_functions_expX.R` (adapted from the EHA tutorial by Panis & Ramsey, 2026).
+using the helper functions in `custom_functions_expX.R`, which are adapted from the EHA tutorial by Panis, S., & Ramsey, R. (2026). 
+Event-History Analysis for Psychological Time-to-Event Data: A
+Tutorial in R With Examples in Bayesian and Frequentist Workflows. Advances in Methods and
+Practices in Psychological Science, 9(3), 1–24. https://doi.org/10.1177/25152459261416470.
 
 Outputs:
 - Model input files `models/inputfile_hazard_modeling_*.csv` and `models/inputfile_ca_modeling_*.csv`

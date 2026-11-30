@@ -583,7 +583,7 @@ Second, participants pressed a right button for red squares, and a left button f
 
 ### Participants
 
-A total of 10 participants (7 women, 3 men; *M*~age~ = 26.9 years, *SD* = 9.2) were recruited. No participants were excluded. Four additional pilot participants were tested before preregistration; their data are not included in the analyses.
+A total of 10 participants (7 women, 3 men; *M*~age~ = 26.9 years, *SD* = 9.2) were recruited. No participants were excluded. Four additional pilot participants were tested during piloting; their data are not included in the analyses.
 
 ### Design
 
