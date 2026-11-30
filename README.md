@@ -105,7 +105,8 @@ For each experiment folder `expX_…`, run the scripts in this order.
 
 ### 1. `wrangle_expX.qmd`
 
-Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, using the helper functions in `custom_functions_expX.R` (adapted from the EHA tutorial by [reference]).
+Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, 
+using the helper functions in `custom_functions_expX.R` (adapted from the EHA tutorial by Panis & Ramsey, 2026).
 
 Outputs:
 - Model input files `models/inputfile_hazard_modeling_*.csv` and `models/inputfile_ca_modeling_*.csv`
@@ -139,7 +140,7 @@ quarto render manuscript/manuscript.qmd
 quarto render manuscript/suppl_material/suppl_material.qmd
 ```
 
-This requires Quarto [≥ 1.x] with Typst support. The required Quarto extensions are included in `_extensions/`.
+This requires Quarto ≥ 1.7.32 with Typst support. The required Quarto extensions are included in `_extensions/`.
 
 ## Software
 
@@ -151,7 +152,7 @@ Package versions are recorded in `renv.lock`. If `renv::restore()` stops at a pa
 
 ## License
 
-[e.g., code: MIT; data: CC-BY 4.0]. See `LICENSE`.
+Attribution 4.0 International. See `LICENSE`.
 
 ## Contact
 

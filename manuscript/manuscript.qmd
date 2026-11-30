@@ -540,7 +540,7 @@ We employed a factorial within-subjects design with two factors: word-color cong
 
 ### Materials and Procedure
 
-We used the same procedure as for Experiment 1A, except that the response deadline was 1200 ms, and the word-color SOAs were 0, −33, −67, and −100 ms.
+We used the same procedure as for Experiment 1A, except that the response deadline was 1200 ms, and the word-color SOAs were 0, −33, −67, and −100 ms. Data were right-censored at 1000 ms, because very few responses occurred between 1000 and 1200 ms.
 
 ## Experiment 2. Accessory spatial Stroop task.
 
@@ -583,7 +583,7 @@ Second, participants pressed a right button for red squares, and a left button f
 
 ### Participants
 
-A total of 10 participants (7 women, 3 men; *M*~age~ = 26.9 years, *SD* = 9.2) were recruited. No participants were excluded. 
+A total of 10 participants (7 women, 3 men; *M*~age~ = 26.9 years, *SD* = 9.2) were recruited. No participants were excluded. Four additional pilot participants were tested before preregistration; their data are not included in the analyses.
 
 ### Design
 
@@ -607,7 +607,7 @@ At the end of each trial in the practice block, feedback appeared for 300 ms ("o
 
 ### Participants
 
-A total of 20 participants (12 women, 8 men; *M*~age~ = 27.6 years, *SD* = 6.3) were recruited. No participants were excluded. 
+A total of 20 participants (12 women, 8 men; *M*~age~ = 27.6 years, *SD* = 6.3) were recruited. No participants were excluded. Three additional pilot participants were tested before preregistration; their data are not included in the analyses.
 
 ### Design
 
@@ -1175,7 +1175,7 @@ HGAMs could pool information across adjacent bins and allow continuous estimates
 Furthermore, we only used one time scale in our models.
 Conflict effects are known to also depend on previous-trial congruency, and they may decrease in strength over the course of an experiment [@panisEventHistoryAnalysisPsychological2026]. 
 
-Regarding constraints on generality [@Simons2017-zi], we expect our findings to generalize to healthy adults with an age between 18 and 64 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. 
+Regarding constraints on generality [@Simons2017-zi], we expect our findings to generalize to healthy adults with an age between 18 and 65 years and performing speeded, two-choice manual conflict tasks under conditions similar to ours. 
 As such, we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations, or with variation to parameters that determine task structure, such as timing parameters and task features. 
 We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
  
