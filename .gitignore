@@ -97,3 +97,8 @@ old_version/
 .DS_Store
 *.log
 ~$*
+docs/**
+!docs/**/
+!docs/manuscript/manuscript.pdf
+!docs/manuscript/suppl_material/suppl_material.pdf
+.DS_Store
