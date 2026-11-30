@@ -17,10 +17,7 @@ from the models_exp5.qmd script.
 #| echo: false
 
 ## load packages
-pkg <- c(
-  "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
-)
+pkg <- c("tidyverse", "patchwork", "brms", "tidybayes", "modelr", "osfr", "knitr")
 
 lapply(pkg, library, character.only = TRUE)
 

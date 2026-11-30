@@ -17,10 +17,7 @@ from the models_exp7.qmd script.
 #| echo: false
 
 ## load packages
-pkg <- c(
-  "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
-)
+pkg <- c("tidyverse", "patchwork", "brms", "tidybayes", "modelr", "osfr", "knitr")
 
 lapply(pkg, library, character.only = TRUE)
 
@@ -54,30 +51,6 @@ Load the local model:
 #| label: read-model
 m1 <- readRDS(here::here("exp7_flanker/models/model_flanker_full2.rds"))
 ```
-
-
-
-
-If stored on the OSF:
-
-```{r}
-#| label: load-model-from-osf
-# Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp7_flanker/models/model_flanker_full2.rds")) {
-  osf_retrieve_node("P49RZ") %>%
-    osf_ls_files(pattern = "model_flanker_full2") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp7_flanker")
-}
-```
-
-If stored locally:
-
-```{r}
-#| label: read-model
-# Load a local model
-m1 <- readRDS("exp7_flanker/models/model_flanker_full2.rds")
-```
-
 
 # 2. Model inference for model m1.
 

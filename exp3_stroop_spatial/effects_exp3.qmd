@@ -19,10 +19,7 @@ from the models_exp3.qmd script.
 #| echo: false
 
 ## load packages
-pkg <- c(
-  "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "parallel", "modelr", "osfr", "knitr"
-)
+pkg <- c("tidyverse", "patchwork", "brms", "tidybayes", "modelr", "osfr", "knitr")
 
 lapply(pkg, library, character.only = TRUE)
 
@@ -100,7 +97,7 @@ tidy_fixed <- post %>%
     soa2 = parse_number(temp2),
     soa = factor(soa2,
       levels = c("1", "2", "3", "4", "5"),
-      labels = c("0", "50", "100", "-100", "-200")
+      labels = c("0", "50", "100", "-150", "-250")
     )
   ) %>%
   select(draw, timebin, condition, soa, value)
@@ -868,7 +865,7 @@ saveRDS(
 If not yet stored locally, download the model from the OSF (https://osf.io/p49rz/):
 
 ```{r}
-#| label: load-model-from-osf
+#| label: load-model-from-osf-ca
 if (!file.exists(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds"))) {
   osf_retrieve_node("P49RZ") %>%
     osf_ls_files(pattern = "camodel_stroop_spatial_full2") %>%
@@ -879,33 +876,8 @@ if (!file.exists(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_f
 Load the local model:
 
 ```{r}
-#| label: read-model
-m1ca <- readRDS(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds"))
-```
-
-
-
-
-
-
-If stored on the OSF:
-
-```{r}
-#| label: load-model-from-osf-ca
-# Download the model from the OSF (https://osf.io/p49rz/) and store it in a relevant folder
-if (!exists("/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds")) {
-  osf_retrieve_node("P49RZ") %>%
-    osf_ls_files(pattern = "camodel_stroop_spatial_full2") %>%
-    osf_download(path = "/Users/spanis/Documents/R_projects/Interference_paradigms/exp3_stroop_spatial/models")
-}
-```
-
-If stored locally:
-
-```{r}
 #| label: read-model-ca
-# Load a local model
-m1ca <- readRDS("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds")
+m1ca <- readRDS(here::here("exp3_stroop_spatial/models/camodel_stroop_spatial_full2.rds"))
 ```
 
 # 5. Model inference for model m1ca.

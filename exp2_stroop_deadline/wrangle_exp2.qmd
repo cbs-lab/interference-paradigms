@@ -16,7 +16,7 @@ editor_options:
 knitr::opts_chunk$set(echo = TRUE)
 
 # Load packages
-pkg <- c("tidyverse", "patchwork", "RColorBrewer", "Rmisc", "emmeans", "afex")
+pkg <- c("tidyverse", "patchwork", "Rmisc", "afex")
 lapply(pkg, library, character.only = TRUE)
 
 ## Theme settings for ggplot
@@ -29,28 +29,11 @@ theme_set(
     )
 )
 
-## Set the amount of dodge in figures
-pd <- position_dodge(0.7)
-pd2 <- position_dodge(1)
-
 # Color deficient safe palette with grey and black:
 cbPalette <- c(
   "#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442",
   "#0072B2", "#D55E00", "#CC79A7", "#000000"
 )
-
-# Figure theme:
-fig_theme <- theme_bw() +
-  theme(
-    axis.text = element_text(size = 16),
-    axis.title = element_text(size = 18, face = "bold"),
-    axis.text.x = element_text(margin = margin(t = .2, unit = "cm")),
-    panel.border = element_rect(colour = "black", fill = NA, linewidth = 1.5),
-    plot.title = element_text(size = 16),
-    plot.subtitle = element_text(size = 12),
-    plot.tag = element_text(size = 24, face = "bold"),
-    plot.margin = margin(0.2, 1, 0.1, 0.1, "cm")
-  )
 ```
 
 # 1. Read data 
@@ -415,83 +398,6 @@ Show single plot.
 #| label: plot-agg
 #| eval: false
 pluck(results_eha_agg, 8, 1)
-```
-
-
-```{r}
-#| label: estimate 95% confidence intervals...
-#| eval: false
-#|
-haz_NE <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>%
-  select(hazard) %>%
-  pull()
-
-haz_IC <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>%
-  select(hazard) %>%
-  pull()
-
-rs_NE <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>%
-  select(risk_set) %>%
-  pull()
-
-rs_IC <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>%
-  select(risk_set) %>%
-  pull()
-
-
-stderr_NE <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "neutral") %>%
-  select(se_haz) %>%
-  pull()
-
-stderr_IC <- pluck(results_eha_agg, 7, 1) %>%
-  filter(condition1 == "2000 ms") %>%
-  filter(condition2 == "incongruent") %>%
-  select(se_haz) %>%
-  pull()
-
-
-temp <- tibble(
-  ne = haz_NE,
-  ic = haz_IC,
-  bin = 1:24,
-  rsne = rs_NE,
-  rsic = rs_IC,
-  stderrne = stderr_NE * 1.96,
-  stderric = stderr_IC * 1.96
-) %>%
-  mutate(
-    diff = ne - ic,
-    hr = ic / ne,
-    max_ne = ne + stderrne,
-    min_ne = ne - stderrne,
-    max_ic = ic - stderric,
-    min_ic = ic + stderric,
-    max_hr = max_ic / max_ne,
-    min_hr = min_ic / min_ne
-  )
-
-temp %>% print(n = 13)
-
-temp %>%
-  ggplot(aes(x = bin)) +
-  geom_line(y = temp$hr) +
-  geom_point(y = temp$hr) +
-  geom_line(y = temp$max_hr, color = "green") +
-  geom_line(y = temp$min_hr, color = "red") +
-  scale_y_continuous(
-    limits = c(-3, 3),
-    breaks = c(0, .5, .75, 1, 2, 3)
-  )
 ```
 
 Save plot for aggregated data.

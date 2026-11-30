@@ -18,7 +18,7 @@ In this manual, accessory, spatial Stroop experiment, we manipulate the SOA betw
 knitr::opts_chunk$set(echo = TRUE)
 
 # Load packages
-pkg <- c("tidyverse", "patchwork", "RColorBrewer", "Rmisc", "emmeans", "afex")
+pkg <- c("tidyverse", "patchwork", "Rmisc", "afex")
 lapply(pkg, library, character.only = TRUE)
 
 ## Theme settings for ggplot
@@ -31,28 +31,11 @@ theme_set(
     )
 )
 
-## Set the amount of dodge in figures
-pd <- position_dodge(0.7)
-pd2 <- position_dodge(1)
-
 # Color deficient safe palette with grey and black:
 cbPalette <- c(
   "#999999", "#E69F00", "#56B4E9", "#009E73", "#F0E442",
   "#0072B2", "#D55E00", "#CC79A7", "#000000"
 )
-
-# Figure theme:
-fig_theme <- theme_bw() +
-  theme(
-    axis.text = element_text(size = 16),
-    axis.title = element_text(size = 18, face = "bold"),
-    axis.text.x = element_text(margin = margin(t = .2, unit = "cm")),
-    panel.border = element_rect(colour = "black", fill = NA, linewidth = 1.5),
-    plot.title = element_text(size = 16),
-    plot.subtitle = element_text(size = 12),
-    plot.tag = element_text(size = 24, face = "bold"),
-    plot.margin = margin(0.2, 1, 0.1, 0.1, "cm")
-  )
 ```
 
 

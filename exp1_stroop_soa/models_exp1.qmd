@@ -16,25 +16,7 @@ This file provides the information to fit a Bayesian glmer to the stroop-soa dat
 #| include: false
 
 knitr::opts_chunk$set(echo = TRUE, results = "markup")
-
-## packages
-pkg <- c("cmdstanr", "standist", "tidyverse", "RColorBrewer", "patchwork", 
-         "brms", "tidybayes", "bayesplot", "future", "parallel", "rstan", "mgcv")
-
-lapply(pkg, library, character.only = TRUE)
-
-options(brms.backend = "cmdstanr",
-        mc.cores = parallel::detectCores(),
-        future.fork.enable = TRUE,
-        future.rng.onMisuse = "ignore") ## automatically set in RStudio
-
-rstan_options(auto_write = TRUE)
-
-supportsMulticore()
-
-detectCores()
-
-plan(multicore)
+library(tidyverse)
 ```
 
 # 1. Read in the data.
@@ -120,7 +102,7 @@ dim(datatest) # 228135 rows
 
 # 3. Fit model in Euler
 
-To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 42212594.
+To fit the hazard model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 42212594.
 
 In the Shell script named "submit_model_stroop_soa_full.sh" we (a) specify the number of cpus, the requested time, and filenames, (b) load R, and (c) call the R script.
 

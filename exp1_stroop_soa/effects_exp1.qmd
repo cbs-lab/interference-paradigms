@@ -17,10 +17,7 @@ via the files from models_exp1.qmd.
 #| echo: false
 
 ## load packages
-pkg <- c(
-  "tidyverse", "RColorBrewer", "patchwork", "brms",
-  "tidybayes", "bayesplot", "future", "modelr", "osfr", "knitr"
-)
+pkg <- c("tidyverse", "patchwork", "brms", "tidybayes", "modelr", "osfr", "knitr")
 
 lapply(pkg, library, character.only = TRUE)
 
@@ -542,7 +539,7 @@ p22 <- ggplot(epreds_pid_diffs %>% filter(as.numeric(pid) < 7), aes(
   stat_lineribbon(aes(linetype = contrast),
     alpha = 0.4,
     point_interval = "median_qi",
-    .width = c(.8, .9)
+    .width = c(.9)
   ) +
   # stat_halfeye(point_interval = "mean_qi",.width=c(.8,.95)) +
   geom_hline(yintercept = 0, color = "red", lty = 3) +

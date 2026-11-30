@@ -16,33 +16,7 @@ This file fits a Bayesian glmer to the stroop-soa2 data. We used the HPC named E
 #| include: false
 
 knitr::opts_chunk$set(echo = TRUE, results = "markup")
-
-## packages
-pkg <- c("cmdstanr", "standist", "tidyverse", "RColorBrewer", "patchwork", 
-         "brms", "tidybayes", "bayesplot", "future", "parallel", "rstan", "mgcv")
-
-lapply(pkg, library, character.only = TRUE)
-
-## plot settings
-theme_set(
-  theme_bw() +
-    theme(text = element_text(size = 18, face = "bold"), 
-          title = element_text(size = 18, face = "bold"),
-          legend.position = "bottom")
-)
-
-options(brms.backend = "cmdstanr",
-        mc.cores = parallel::detectCores(),
-        future.fork.enable = TRUE,
-        future.rng.onMisuse = "ignore") ## automatically set in RStudio
-
-rstan_options(auto_write = TRUE)
-
-supportsMulticore()
-
-detectCores()
-
-plan(multicore)
+library(tidyverse)
 ```
 
 # 1. Read in the data and/or models
@@ -59,12 +33,6 @@ unique(ptb_raw$pid) # 1:20
 unique(ptb_raw$condition1) # -33 ms,   0 ms,  -67 ms,  -100 ms
 unique(ptb_raw$condition2) # "incongruent", "congruent", "neutral
 unique(ptb_raw$period) # 1:31
-```
-
-Read in a fitted model...
-
-```{r}
-# exp1_fit1 <- readRDS("models/model_stroop_soa_full.rds")
 ```
 
 Wrangle data.
@@ -135,117 +103,8 @@ dim(datatest) # 286389 rows
 
 # 3. Fit model in Euler
 
-To fit the model in Euler, we copy the datafile to Euler and specify a Shell script and an R script. The resulting job ID in Euler was 45527901.
-
-In the Shell script named "submit_model_stroop_soa_full.sh" we (a) specify the number of cpus, the requested time, and filenames, (b) load R, and (c) call the R script.
-
-```{r}
-#| label: shell-script-example
-#| echo: true
-#| eval: false
-
-#!/bin/bash
-
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=120
-#SBATCH --mem-per-cpu=2G
-#SBATCH --time=100:00:00
-#SBATCH --job-name="model_stroop_soa2_full"
-#SBATCH --output="output_model_stroop_soa2_full.out"
-#SBATCH --error="error_model_stroop_soa2_full.err"
-#SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=sven.panis@gmail.com
-
-# Load R module if needed
-module load stack/2024-06 r/4.4.0
-
-# Run your R script
-Rscript model_stroop_soa2_full_script.R
-```
-
-In the R script named "model_stroop_soa2_full_script.R", we load the data and specify the brm model. We requested 4 chains and 30 threads per chain (within-chain parallelization).
-
-```{r}
-#| label: r-script-example
-#| echo: true
-#| eval: false
-
-#!/usr/bin/env Rscript
-
-# Load libraries
-library(tidyverse)
-library(brms)
-library(cmdstanr)
+To fit the hazard model in Euler, we copy the datafile to Euler and specify a Shell script and an R script (see exp5_stroop_soa2/models). The resulting job ID in Euler was 45527901.
 
 
-# Set global options
-options(mc.cores = 4)
-#Sys.setenv(LOCAL_CPPFLAGS = '-march=native') # CPU optimization
-
-# Generate dataset
-data <- read_csv(file="/cluster/home/spanis/dataforeuler_stroop_soa2_full.csv", col_names=F)
-
-cat("Data loaded.\n")
-
-data <- data %>% 
-  rename(pid=X1,event=X2,word=X3,soa=X4,timebin=X5) %>%
-  mutate(timebin = factor(timebin, levels=c(7:15)),
-         word = factor(word, levels=c(1,2,3)),
-         soa = factor(soa, levels = c(1,2,3,4)),
-         pid = factor(pid, levels = c(1:20)))
-
-# Define the model (adjust complexity as needed for your use case)
-formula = bf(
-  event ~  0 + timebin:word:soa + (0 + timebin:word:soa | pid)
-)
-
-# Set priors
-priors <- c(
-  set_prior("skew_normal(-1,1,-2)", class = "b"),
-  set_prior("normal(0, 0.5)", class = "sd"),
-  set_prior("lkj(2)", class = "cor") 
-)
-
-# Record start time
-start_time <- Sys.time()
-
-# Fit the model
-fit <- brm(
-  formula = formula,
-  data = data,
-  family = bernoulli(link="cloglog"),
-  prior = priors,
-  chains = 4,
-  cores = 4,
-  threads = 30,
-  save_pars = save_pars(all=TRUE),
-  backend = "cmdstanr",
-  iter = 3000,
-  warmup = 1000,
-  control = list(adapt_delta = 0.999,
-                       step_size = 0.04,
-                       max_treedepth = 12),
-  init = "0",
-  seed = 123,
-  refresh = 0  # Suppress output
-  #silent = 2    # Suppress warnings
-)
-
-cat("Model fitted./n")
-
-# Record end time
-  end_time <- Sys.time()
-  wall_time <- as.numeric(difftime(end_time, start_time, units = "mins"))
-
-# Save the model output
-model_file <- paste0("/cluster/home/spanis/model_stroop_soa2_full.rds")
-saveRDS(fit, file = model_file)
-
-# Save wall time
-timeinfo <- tibble(time = wall_time)
-output_file <- paste0("/cluster/home/spanis/walltime_model_stroop_soa2_full.csv")
-write_csv(timeinfo, output_file)
-```
-
-It took Euler ... hours to fit the brm model to the ptb data set.
+It took Euler about 45 hours (wall time: 2679 min) to fit the brm model to the ptb data set.
 
