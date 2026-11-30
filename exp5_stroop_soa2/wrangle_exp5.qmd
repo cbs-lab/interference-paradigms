@@ -247,7 +247,7 @@ results_eha <- data %>%
   group_nest(pid) %>%
   # Apply the functions using map() and map2()
   # ! User input required: censoring time, and bin width in ms
-  mutate(censored = map(data, censor, 1200, 33.333333)) %>%
+  mutate(censored = map(data, censor, 1000, 33.333333)) %>% # few responses after 1000 ms!
   # create person-trial-bin data set
   mutate(ptb_data = map(censored, ptb)) %>%
   # create life tables without ca
@@ -313,7 +313,7 @@ Create and save input file for fitting conditional accuracy models.
 ```{r}
 #| label: create-file-ca-modeling
 # Select the censored data set for each subject, unnest them, discard trials that are
-# right-censored (RT > 600 or no response detected before the deadline), and select relevant variables.
+# right-censored (RT > 1000 or no response detected before the deadline), and select relevant variables.
 input_modeling_ca <- results_eha %>%
   select(pid, censored) %>%
   unnest(censored) %>%
@@ -988,8 +988,7 @@ delta_hazard_functions <- hazard_functions %>%
     se0 = sqrt(((V3 * (1 - V3)) / V4) + ((V5 * (1 - V5)) / V6)),
     se33 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
     se67 = sqrt(((V15 * (1 - V15)) / V16) + ((V17 * (1 - V17)) / V18)),
-    se100 = sqrt(((V21 * (1 - V21)) / V22) + ((V23 * (1 - V23)) / V24)),
-    bin = c(1:31)
+    se100 = sqrt(((V21 * (1 - V21)) / V22) + ((V23 * (1 - V23)) / V24))
   ) %>%
   select(bin, se0:se100, `0`:`100`) %>%
   pivot_longer(

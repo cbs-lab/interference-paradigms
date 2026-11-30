@@ -985,8 +985,7 @@ delta_hazard_functions <- hazard_functions %>%
     se0 = sqrt(((V3 * (1 - V3)) / V4) + ((V5 * (1 - V5)) / V6)),
     se50 = sqrt(((V9 * (1 - V9)) / V10) + ((V11 * (1 - V11)) / V12)),
     se100 = sqrt(((V15 * (1 - V15)) / V16) + ((V17 * (1 - V17)) / V18)),
-    se200 = sqrt(((V21 * (1 - V21)) / V22) + ((V23 * (1 - V23)) / V24)),
-    bin = c(1:12)
+    se200 = sqrt(((V21 * (1 - V21)) / V22) + ((V23 * (1 - V23)) / V24))
   ) %>%
   select(bin, se0:se200, `0`:`200`) %>%
   pivot_longer(

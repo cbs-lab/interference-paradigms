@@ -233,7 +233,7 @@ data <- data %>%
 unique(data$pid)
 
 # Inspect data
-dim(data) # 434200 rows
+dim(data) 
 ```
 
 Remove negative RTs.
@@ -481,7 +481,7 @@ er_comp_soa_ws <- er_comp_soa_ws %>%
       )
     ),
     soa_plot = factor(soa_plot,
-      levels = c(1, 2, 3, 4, 5),
+      levels = c(1, 2, 3, 4, 5)
     )
   )
 
@@ -603,7 +603,7 @@ summary(out_er, infer = TRUE, level = .95)
 rt_by_comp_soa <- data_trimmed %>%
   mutate(
     soa = condition1,
-    compatibiity = condition2
+    compatibility = condition2
   ) %>%
   group_by(pid, compatibility, soa) %>%
   filter(acc == 1) %>% # Only use correct trials
@@ -750,7 +750,7 @@ rt_plot
 ))
 # Pairwise comparisons of simple effect of Compatibility at each SOA
 means_rt <- emmeans::emmeans(anova_rt, ~ (soa * compatibility))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "compatibility", adjust = "BH")
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "compatibility", combine = TRUE, adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 
@@ -1477,8 +1477,8 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
       soa_n == "diff_V313_V315" ~ se_V313_group,
       soa_n == "diff_V317_V319" ~ se_V317_group,
       soa_n == "diff_V321_V323" ~ se_V321_group,
-      soa_n == "diff_V325_V227" ~ se_V325_group,
-      soa_n == "diff_V229_V231" ~ se_V329_group,
+      soa_n == "diff_V325_V327" ~ se_V325_group,
+      soa_n == "diff_V329_V331" ~ se_V329_group,
       soa_n == "diff_V333_V335" ~ se_V333_group,
       soa_n == "diff_V337_V339" ~ se_V337_group,
       soa_n == "diff_V341_V343" ~ se_V341_group,

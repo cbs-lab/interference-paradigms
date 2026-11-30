@@ -12,7 +12,7 @@ author:
   - name: Richard Ramsey
     email: richard.ramsey@hest.ethz.ch
     orcid: 0000-0002-0329-2112
-    url: https://www.rich.ramsey.com
+    url: https://rich-ramsey.com
     affiliation:
       - ref: 1
 
@@ -286,13 +286,13 @@ resources <- tibble(
     "All experiments"
   ),
   Link = c(
-    "https://osf.io/k3cys",
-    "https://osf.io/mcv5g",
-    "https://osf.io/wtqjk",
-    "https://osf.io/t9y48",
-    "https://osf.io/edskj",
-    "https://osf.io/tjw8z",
-    "https://osf.io/cm4fp",
+    "https://osf.io/g7fzt",
+    "https://osf.io/9muew",
+    "https://osf.io/3hnr2",
+    "https://osf.io/q728s",
+    "https://osf.io/h4wfe",
+    "https://osf.io/f84bt",
+    "https://osf.io/nvjuy",
     "https://doi.org/10.17605/OSF.IO/P49RZ",
     "https://github.com/cbs-lab/interference-paradigms"
   )

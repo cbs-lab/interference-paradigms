@@ -1055,7 +1055,7 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
   group = congruency
 )) +
 
-  # Manual scales for three conditions
+  # Manual scales for two conditions
   scale_linetype_manual(
     name = "Congruency",
     values = c(

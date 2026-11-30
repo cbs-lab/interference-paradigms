@@ -128,10 +128,10 @@ head(data)
 data <- data %>%
   mutate(
     cond = ifelse(stopsignal == 1 & soa == 1, 1, # SSD 100
-      ifelse(stopsignal == 1 & soa == 2, 2, # incongurent soa 1
-        ifelse(stopsignal == 1 & soa == 3, 3, # incongruent soa 1
-          ifelse(stopsignal == 1 & soa == 4, 4, # congruent soa 1
-            ifelse(stopsignal == 2, 5, NA)
+      ifelse(stopsignal == 1 & soa == 2, 2, # SSD 133
+        ifelse(stopsignal == 1 & soa == 3, 3, # SSD 167
+          ifelse(stopsignal == 1 & soa == 4, 4, # SSD 200
+            ifelse(stopsignal == 2, 5, NA) # no stop-signal
           )
         )
       )
@@ -606,7 +606,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-soa-cong
-# Within-subjects SOA * Congruency ANOVA on median RT
+# Within-subjects SSD ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -614,7 +614,7 @@ rt_plot
   within = c("condition"),
   anova_table = list(es = "pes")
 ))
-# Mean of median RTs per congruency level
+# Mean of median RTs per SSD condition
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (condition)))
 
 # Same ANOVA via aov_car (used for the simple-effect contrasts below)
@@ -926,10 +926,6 @@ for (cs in 1:5) {
   hazard_functions[1:nbins, cs + cs] <- temp_rs
 }
 
-# v1 = h 0 neutral, v2 = rs 0 N, v3=h 0 C, v4 = rs 0 c, v5 = h 0 ic, v6 = rs 0 ic
-# 7                 8            9        10            11          12
-# 13                14            15       16            17          18
-# 19               20              21      22            23          24
 ```
 
 
@@ -1303,6 +1299,46 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
       ssd_diff == "diff_V99_V93" ~ se_V99_V93,
       ssd_diff == "diff_V99_V95" ~ se_V99_V95,
       ssd_diff == "diff_V99_V97" ~ se_V99_V97,
+            ssd_diff == "diff_V109_V101" ~ se_V109_V101,
+      ssd_diff == "diff_V109_V103" ~ se_V109_V103,
+      ssd_diff == "diff_V109_V105" ~ se_V109_V105,
+      ssd_diff == "diff_V109_V107" ~ se_V109_V107,
+      ssd_diff == "diff_V119_V111" ~ se_V119_V111,
+      ssd_diff == "diff_V119_V113" ~ se_V119_V113,
+      ssd_diff == "diff_V119_V115" ~ se_V119_V115,
+      ssd_diff == "diff_V119_V117" ~ se_V119_V117,
+      ssd_diff == "diff_V129_V121" ~ se_V129_V121,
+      ssd_diff == "diff_V129_V123" ~ se_V129_V123,
+      ssd_diff == "diff_V129_V125" ~ se_V129_V125,
+      ssd_diff == "diff_V129_V127" ~ se_V129_V127,
+      ssd_diff == "diff_V139_V131" ~ se_V139_V131,
+      ssd_diff == "diff_V139_V133" ~ se_V139_V133,
+      ssd_diff == "diff_V139_V135" ~ se_V139_V135,
+      ssd_diff == "diff_V139_V137" ~ se_V139_V137,
+      ssd_diff == "diff_V149_V141" ~ se_V149_V141,
+      ssd_diff == "diff_V149_V143" ~ se_V149_V143,
+      ssd_diff == "diff_V149_V145" ~ se_V149_V145,
+      ssd_diff == "diff_V149_V147" ~ se_V149_V147,
+      ssd_diff == "diff_V159_V151" ~ se_V159_V151,
+      ssd_diff == "diff_V159_V153" ~ se_V159_V153,
+      ssd_diff == "diff_V159_V155" ~ se_V159_V155,
+      ssd_diff == "diff_V159_V157" ~ se_V159_V157,
+      ssd_diff == "diff_V169_V161" ~ se_V169_V161,
+      ssd_diff == "diff_V169_V163" ~ se_V169_V163,
+      ssd_diff == "diff_V169_V165" ~ se_V169_V165,
+      ssd_diff == "diff_V169_V167" ~ se_V169_V167,
+      ssd_diff == "diff_V179_V171" ~ se_V179_V171,
+      ssd_diff == "diff_V179_V173" ~ se_V179_V173,
+      ssd_diff == "diff_V179_V175" ~ se_V179_V175,
+      ssd_diff == "diff_V179_V177" ~ se_V179_V177,
+      ssd_diff == "diff_V189_V181" ~ se_V189_V181,
+      ssd_diff == "diff_V189_V183" ~ se_V189_V183,
+      ssd_diff == "diff_V189_V185" ~ se_V189_V185,
+      ssd_diff == "diff_V189_V187" ~ se_V189_V187,
+      ssd_diff == "diff_V199_V191" ~ se_V199_V191,
+      ssd_diff == "diff_V199_V193" ~ se_V199_V193,
+      ssd_diff == "diff_V199_V195" ~ se_V199_V195,
+      ssd_diff == "diff_V199_V197" ~ se_V199_V197,
       TRUE ~ NA_real_ # Keep existing value if no match
     ),
     ssd = factor(ssd,
