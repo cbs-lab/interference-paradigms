@@ -570,7 +570,7 @@ er_plot
 
 ```{r} 
 #| label: anova-er-soa-cong
-# Test mixed model with group as between-subjects variable (Supp. Table 1)
+# Within-subjects SOA * Compatibility ANOVA on ER
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
@@ -578,15 +578,15 @@ er_plot
   within = c("soa", "compatibility"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean error rate by group (Supp. Table 1)
+# Mean ER per compatibility level
 (er_group_means <- emmeans::emmeans(mixed_anova, ~ (compatibility)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_er <- afex::aov_car(er ~ Error(pid / (soa * compatibility)),
   data = er_by_comp_soa,
   anova_table = list(es = "pes")
 ))
-# Pairwise comparisons of simple effect of Congruency at each SOA
+# Pairwise comparisons of simple effect of Compatibility at each SOA
 means <- emmeans::emmeans(anova_er, ~ (soa * compatibility))
 out_er <- emmeans::contrast(means, "pairwise", simple = "compatibility", combine = TRUE, adjust = "BH")
 summary(out_er, infer = TRUE, level = .95)
@@ -732,7 +732,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-soa-cong
-# Test mixed model with group as between-subjects variable (Supp Table 1)
+# Within-subjects SOA * Compatibility ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -740,15 +740,15 @@ rt_plot
   within = c("soa", "compatibility"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean rt by group (Supp Table 1)
+# Mean of median RTs per compatibility level
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (compatibility)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_rt <- afex::aov_car(median_rt ~ Error(pid / (soa * compatibility)),
   data = rt_by_comp_soa,
   anova_table = list(es = "pes")
 ))
-
+# Pairwise comparisons of simple effect of Compatibility at each SOA
 means_rt <- emmeans::emmeans(anova_rt, ~ (soa * compatibility))
 out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "compatibility", adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)

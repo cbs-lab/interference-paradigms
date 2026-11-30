@@ -80,7 +80,7 @@ Add variables to represent the experimental conditions.
 
 # Remove practice trials
 data <- raw %>%
-  filter(practice == 0) # 48000 experimental trials (21 subjects)
+  filter(practice == 0) # 48000 experimental trials 
 
 # Make simple plot of RT distribution
 data %>%
@@ -201,7 +201,7 @@ Check percentage of right-censored obs. per subject
 
 ```{r}
 #| label: percent-right-censoring
-# Check for each participant the percentage of trials with RT > 600 ms (response deadline)
+# Check for each participant the percentage of trials with RT > 1200 ms (response deadline)
 data %>%
   mutate(over1200 = ifelse(rt > 1200, 1, 0)) %>%
   group_by(pid) %>%
@@ -247,7 +247,7 @@ results_eha <- data %>%
   group_nest(pid) %>%
   # Apply the functions using map() and map2()
   # ! User input required: censoring time, and bin width in ms
-  mutate(censored = map(data, censor, 1000, 33.333333)) %>%
+  mutate(censored = map(data, censor, 1200, 33.333333)) %>%
   # create person-trial-bin data set
   mutate(ptb_data = map(censored, ptb)) %>%
   # create life tables without ca
@@ -528,7 +528,7 @@ er_plot
 
 ```{r} 
 #| label: anova-er-soa-cong
-# Test mixed model with group as between-subjects variable (Supp. Table 1)
+# Within-subjects SOA * Congruency ANOVA on ER
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
@@ -536,10 +536,10 @@ er_plot
   within = c("soa", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean error rate by group (Supp. Table 1)
+# Mean ER per congruency level
 (er_group_means <- emmeans::emmeans(mixed_anova, ~ (congruency)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_er <- afex::aov_car(er ~ Error(pid / (soa * congruency)),
   data = er_by_cong_soa,
   anova_table = list(es = "pes")
@@ -683,7 +683,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-soa-cong
-# Test mixed model with group as between-subjects variable (Supp Table 1)
+# Within-subjects SOA * Congruency ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -691,17 +691,17 @@ rt_plot
   within = c("soa", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean rt by group (Supp Table 1)
+# Mean of median RTs per congruency level
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (congruency)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_rt <- afex::aov_car(median_rt ~ Error(pid / (soa * congruency)),
   data = rt_by_cong_soa,
   anova_table = list(es = "pes")
 ))
 
 means_rt <- emmeans::emmeans(anova_rt, ~ (soa * congruency))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust = "BH")
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", combine = TRUE, adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 
@@ -1528,19 +1528,19 @@ delta_hazard_plot_comp <- delta_hazard_functions_comp %>%
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[9], cbPalette[8], cbPalette[8], cbPalette[7], cbPalette[7], cbPalette[2], cbPalette[2]),
-    labels = c("0msF", "0msI", "-50msF", "-50msI", "-100msF", "-100msI", "-200msF", "-200msI")
+    labels = c("0msF", "0msI", "-33msF", "-33msI", "-67msF", "-67msI", "-100msF", "-100msI")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[9], cbPalette[8], cbPalette[8], cbPalette[7], cbPalette[7], cbPalette[2], cbPalette[2]),
-    labels = c("0msF", "0msI", "-50msF", "-50msI", "-100msF", "-100msI", "-200msF", "-200msI")
+    labels = c("0msF", "0msI", "-33msF", "-33msI", "-67msF", "-67msI", "-100msF", "-100msI")
   ) +
   scale_shape_manual(
     values = c(21, 21, 22, 22, 23, 23, 24, 24),
-    labels = c("0msF", "0msI", "-50msF", "-50msI", "-100msF", "-100msI", "-200msF", "-200msI")
+    labels = c("0msF", "0msI", "-33msF", "-33msI", "-67msF", "-67msI", "-100msF", "-100msI")
   ) +
   scale_linetype_manual(
     values = c("solid", "dashed", "solid", "dashed", "solid", "dashed", "solid", "dashed"),
-    labels = c("0msF", "0msI", "-50msF", "-50msI", "-100msF", "-100msI", "-200msF", "-200msI")
+    labels = c("0msF", "0msI", "-33msF", "-33msI", "-67msF", "-67msI", "-100msF", "-100msI")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = round(c(1:12 * 33.3333)), limits = c(3.9, 12.1)) +
   scale_y_continuous(limits = c(-0.08, 0.08), breaks = c(-.08, 0, .08)) +

@@ -340,13 +340,13 @@ p11
 ```
 
 
-Save the posterior Stroop effects plot.
+Save the posterior suppression effects plot.
 
 ```{r save-delta-hazard, eval=F}
 ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6.png", width = 12, height = 8, dpi = 400)
 ```
 
-### Compare Stroop effects between SOA pairs
+### Compare suppression effects between SSD pairs
 
 ```{r epred-grand-diff-soa}
 epreds_grand_diffs_ssd <- epreds_grand_diffs %>%
@@ -578,7 +578,7 @@ ggsave("exp6_stopsignal/figures/model_delta_hazard_exp6_first6subj.png", width =
 
 # 3. Create plots with lines for significance
 
-## Keep only the congruent-minus-incongruent contrast
+## Relabel SSD contrasts
 
 
 ```{r}

@@ -25,7 +25,7 @@ Read in person-trial-bin data.
 
 ```{r}
 #| label: read-data
-# 609720 rows
+
 ptb_raw <- read_csv("exp5_stroop_soa2/models/inputfile_hazard_modeling_33msbins_exp5.csv") 
 # Inspect values
 head(ptb_raw)
@@ -60,7 +60,7 @@ ptb_data <- ptb_raw %>%
 
 # Inspect
 head(ptb_data,n=17)
-summary(ptb_data) # 228135 rows
+summary(ptb_data) 
 ```
 
 # 2. Select data for fitting full model with HPC Euler

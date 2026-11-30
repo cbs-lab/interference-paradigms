@@ -495,7 +495,7 @@ readr::write_csv(examples_final, "exp7_flanker/tables/examples_exp7_critical.csv
 ```
 
 
-### Subject-specific Stroop effects
+### Subject-specific flanker effects
 
 To calculate the subject-specific AMEs for each time bin, we create contrasts between the conditional means.
 

@@ -534,7 +534,7 @@ er_plot
 
 ```{r} 
 #| label: anova-er-soa-cong
-# Test mixed model with group as between-subjects variable (Supp. Table 1)
+# Within-subjects SOA * Congruency ANOVA on ER
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
@@ -542,10 +542,10 @@ er_plot
   within = c("soa", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean error rate by group (Supp. Table 1)
+# Mean ER per congruency level 
 (er_group_means <- emmeans::emmeans(mixed_anova, ~ (congruency)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_er <- afex::aov_car(er ~ Error(pid / (soa * congruency)),
   data = er_by_cong_soa,
   anova_table = list(es = "pes")
@@ -679,7 +679,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-soa-cong
-# Test mixed model with group as between-subjects variable (Supp Table 1)
+# Within-subjects SOA * Congruency ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -687,17 +687,17 @@ rt_plot
   within = c("soa", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean rt by group (Supp Table 1)
+# Mean of median RTs per congruency level 
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (congruency)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_rt <- afex::aov_car(median_rt ~ Error(pid / (soa * congruency)),
   data = rt_by_cong_soa,
   anova_table = list(es = "pes")
 ))
 
 means_rt <- emmeans::emmeans(anova_rt, ~ (soa * congruency))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust = "BH")
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", combine = TRUE, adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 
@@ -1541,10 +1541,10 @@ delta_hazard_functions_comp <- hazard_functions %>%
     se = ifelse(soa == "F0", seF0,
       ifelse(soa == "I0", seI0,
         ifelse(soa == "F50", seF50,
-          ifelse(soa == "I50", seF50,
-            ifelse(soa == "F100", seF50,
-              ifelse(soa == "I100", seF50,
-                ifelse(soa == "F200", seF50, seI200)
+          ifelse(soa == "I50", seI50,
+            ifelse(soa == "F100", seF100,
+              ifelse(soa == "I100", seI100,
+                ifelse(soa == "F200", seF200, seI200)
               )
             )
           )

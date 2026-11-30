@@ -55,7 +55,7 @@ ptb_data <- ptb_raw %>%
          soa2 = ifelse(condition1=="0 ms",1, 
                       ifelse(condition1=="50 ms",2,
                       ifelse(condition1=="100 ms",3,
-                      ifelse(condition1=="-150 ms",4,5)))),
+                      ifelse(condition1 %in% c("-100 ms", "-150 ms"), 4, 5)))),
          soa = factor(soa2, levels = c(1,2,3,4,5)),
          pid = factor(pid, levels = c(1:20))) %>%
   select(pid,trial,event,compatibility,soa,timebin)

@@ -440,7 +440,7 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
       "133 ms SSD"     = cbPalette[4], # grey
       "167 ms SSD"     = cbPalette[5], # red/orange
       "200 ms SSD"     = cbPalette[7], # red/orange
-      "no stop-signal" = cbPalette[10] # red/orange
+      "no stop-signal" = cbPalette[1] # red/orange
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
@@ -451,7 +451,7 @@ er_plot <- ggplot(er_cong_soa_ws, aes(
       "133 ms SSD" = cbPalette[4], # grey
       "167 ms SSD" = cbPalette[5], # red/orange
       "200 ms SSD" = cbPalette[7], # red/orange
-      "no stop-signal" = cbPalette[10] # red/orange
+      "no stop-signal" = cbPalette[1] # 
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
@@ -488,7 +488,7 @@ er_plot
 
 ```{r} 
 #| label: anova-er-soa-cong
-# Test mixed model with group as between-subjects variable (Supp. Table 1)
+# Within-subjects SSD ANOVA on ER
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
@@ -496,15 +496,15 @@ er_plot
   within = c("condition"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean error rate by group (Supp. Table 1)
+# Mean ER per SSD
 (er_group_means <- emmeans::emmeans(mixed_anova, ~ (condition)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_er <- afex::aov_car(er ~ Error(pid / (condition)),
   data = er_by_cong_soa,
   anova_table = list(es = "pes")
 ))
-# Pairwise comparisons of simple effect of Congruency at each SOA
+# Pairwise comparisons of simple effect of SSD
 means <- emmeans::emmeans(anova_er, ~ (condition))
 out_er <- emmeans::contrast(means, "pairwise", simple = "condition", combine = TRUE, adjust = "BH")
 summary(out_er, infer = TRUE, level = .95)
@@ -560,7 +560,7 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
       "133 ms SSD"     = cbPalette[4], # grey
       "167 ms SSD"     = cbPalette[5], # red/orange
       "200 ms SSD"     = cbPalette[7], # red/orange
-      "no stop-signal" = cbPalette[10] # red/orange
+      "no stop-signal" = cbPalette[1] # 
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
@@ -571,7 +571,7 @@ rt_plot <- ggplot(rt_cong_soa_ws, aes(
       "133 ms SSD" = cbPalette[4], # grey
       "167 ms SSD" = cbPalette[5], # red/orange
       "200 ms SSD" = cbPalette[7], # red/orange
-      "no stop-signal" = cbPalette[10] # red/orange
+      "no stop-signal" = cbPalette[1] # 
     ),
     labels = c("100 ms", "133 ms", "167 ms", "200 ms", "target-only")
   ) +
@@ -606,7 +606,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-soa-cong
-# Test mixed model with group as between-subjects variable (Supp Table 1)
+# Within-subjects SOA * Congruency ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -614,10 +614,10 @@ rt_plot
   within = c("condition"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean rt by group (Supp Table 1)
+# Mean of median RTs per congruency level
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (condition)))
 
-# Averaging across groups, within-subjects SOA * Congruency ANOVA
+# Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_rt <- afex::aov_car(median_rt ~ Error(pid / (condition)),
   data = rt_by_cong_soa,
   anova_table = list(es = "pes")

@@ -2498,7 +2498,7 @@ rt_plot
 ))
 
 means_rt <- emmeans::emmeans(anova_rt, ~ (soa * congruency))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust = "BH")
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", combine = TRUE, adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 

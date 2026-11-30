@@ -90,3 +90,10 @@ exp3_stroop_spatial/Preregistration_spatialStroopDuo/
 
 
 **/*.quarto_ipynb
+# personal / build files
+manuscript/notes/
+old_version/
+.Rhistory
+.DS_Store
+*.log
+~$*

@@ -556,7 +556,7 @@ er_plot
 
 ```{r} 
 #| label: anova-er-deadline-cong
-# Test mixed model with group as between-subjects variable (Supp. Table 1)
+# Within-subjects deadline * Congruency ANOVA on ER
 (mixed_anova <- aov_ez(
   id = "pid",
   dv = "er",
@@ -564,10 +564,10 @@ er_plot
   within = c("deadline", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean error rate by group (Supp. Table 1)
+# Mean ER per congruency level
 (er_group_means <- emmeans::emmeans(mixed_anova, ~ (congruency)))
 
-# Averaging across groups, within-subjects deadline * Congruency ANOVA
+#  Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_er <- afex::aov_car(er ~ Error(pid / (deadline * congruency)),
   data = er_by_cong_deadline,
   anova_table = list(es = "pes")
@@ -698,7 +698,7 @@ rt_plot
 
 ```{r}
 #| label: anova-rt-deadline-cong
-# Test mixed model with group as between-subjects variable (Supp Table 1)
+# Within-subjects deadline * Congruency ANOVA on median RT
 (mixed_anova_rt <- aov_ez(
   id = "pid",
   dv = "median_rt",
@@ -706,17 +706,17 @@ rt_plot
   within = c("deadline", "congruency"),
   anova_table = list(es = "pes")
 ))
-# Summarize mean rt by group (Supp Table 1)
+# Mean of median RTs per congruency level
 (rt_group_means <- emmeans::emmeans(mixed_anova_rt, ~ (congruency)))
 
-# Averaging across groups, within-subjects deadline * Congruency ANOVA
+#  Same ANOVA via aov_car (used for the simple-effect contrasts below)
 (anova_rt <- afex::aov_car(median_rt ~ Error(pid / (deadline * congruency)),
   data = rt_by_cong_deadline,
   anova_table = list(es = "pes")
 ))
-
+# Pairwise comparisons of simple effect of Congruency at each deadline
 means_rt <- emmeans::emmeans(anova_rt, ~ (deadline * congruency))
-out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", adjust = "BH")
+out_rt <- emmeans::contrast(means_rt, "pairwise", simple = "congruency", combine = TRUE, adjust = "BH")
 summary(out_rt, infer = TRUE, level = .95)
 ```
 
@@ -1429,7 +1429,7 @@ delta_hazard_functions_comp <- hazard_functions %>%
     se = ifelse(deadline == "F2000", seF2000,
       ifelse(deadline == "I2000", seI2000,
         ifelse(deadline == "F1200", seF1200,
-          ifelse(deadline == "I1200", seF1200,
+          ifelse(deadline == "I1200", seI1200,
             ifelse(deadline == "F800", seF800, seI800)
           )
         )

@@ -1558,6 +1558,7 @@ p_neg_combined
 ```
 
 ```{r}
+#| eval: false
 ggsave("exp4_simon/figures/model_results_negative_soas_80_90CI_ca.png", width = 16, height = 6, dpi = 400)
 ```
 
