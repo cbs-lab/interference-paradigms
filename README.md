@@ -96,8 +96,10 @@ interference_paradigms/
 
 Additional files in some experiment folders:
 
-- `preregistration/` (Experiments 1C, 2, 3, 4, 5): R Markdown source of the preregistration and the code used to create the predicted patterns. The registered versions are on OSF (Table 2 in the manuscript).
-- Pilot data and scripts: `exp6_stopsignal/data/pilot*.txt` with `wrangle_pilot_exp6.qmd` (three pilot participants, tested before preregistration), and `exp7_flanker/data/pilot*.txt` with `wrangle_exp7_pilot.qmd` (pilot work that motivated two sessions per participant). Pilot data are not included in any reported analysis.
+- Preregistration source files (folder names vary: Preregistration_spatialStroopDuo/, Prereg_Simon/, Preregistration/, preregistration/): 
+  R Markdown source of the preregistration and the code used to create the predicted patterns. The registered versions are on OSF (Table 2 in the manuscript).
+- Pilot data and scripts: `exp6_stopsignal/data/pilot*.txt` with `wrangle_pilot_exp6.qmd` (three pilot participants, tested before preregistration), 
+  and `exp7_flanker/data/pilot*.txt` with `wrangle_exp7_pilot.qmd` (pilot work that motivated two sessions per participant). Pilot data are not included in any reported analysis.
 
 ## Analysis pipeline
 
