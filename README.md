@@ -84,7 +84,7 @@ interference_paradigms/
 │   ├── apa.csl
 │   ├── section-wordcount.lua      # counts words per section
 │   ├── text_helpers_all.R         # helper functions that pull numbers from the tables into the text
-│   ├── figures/                   # Figures 1–4 and the .qmd files that create them
+│   ├── figures/                   # Figures 1–4 and 6 and the .qmd files that create them
 │   └── suppl_material/
 │       ├── suppl_material.qmd     # supplementary material
 │       ├── suppl_material.bib
@@ -96,10 +96,7 @@ interference_paradigms/
 
 Additional files in some experiment folders:
 
-- Preregistration source files (folder names vary: Preregistration_spatialStroopDuo/, Prereg_Simon/, Preregistration/, preregistration/): 
-  R Markdown source of the preregistration and the code used to create the predicted patterns. The registered versions are on OSF (Table 2 in the manuscript).
-- Pilot data and scripts: `exp6_stopsignal/data/pilot*.txt` with `wrangle_pilot_exp6.qmd` (three pilot participants, tested before preregistration), 
-  and `exp7_flanker/data/pilot*.txt` with `wrangle_exp7_pilot.qmd` (pilot work that motivated two sessions per participant). Pilot data are not included in any reported analysis.
+Pilot data and scripts are included for two experiments: `exp6_stopsignal/data/pilot*.txt` with `wrangle_pilot_exp6.qmd` (three pilot participants, tested before preregistration), and `exp7_flanker/data/pilot*.txt` with `wrangle_exp7_pilot.qmd` (pilot work that motivated two sessions per participant). Pilot data are not included in any reported analysis.
 
 ## Analysis pipeline
 
@@ -107,11 +104,9 @@ For each experiment folder `expX_…`, run the scripts in this order.
 
 ### 1. `wrangle_expX.qmd`
 
-Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, 
-using the helper functions in `custom_functions_expX.R`, which are adapted from the EHA tutorial by Panis, S., & Ramsey, R. (2026). 
-Event-History Analysis for Psychological Time-to-Event Data: A
-Tutorial in R With Examples in Bayesian and Frequentist Workflows. Advances in Methods and
-Practices in Psychological Science, 9(3), 1–24. https://doi.org/10.1177/25152459261416470.
+Reads the raw data, applies the preregistered exclusions, and computes sample-based (descriptive) statistics, using the helper functions in `custom_functions_expX.R`. These are adapted from our tutorial:
+
+> Panis, S., & Ramsey, R. (2026). Event-history analysis for psychological time-to-event data: A tutorial in R with examples in Bayesian and frequentist workflows. *Advances in Methods and Practices in Psychological Science, 9*(3), 1–24. https://doi.org/10.1177/25152459261416470
 
 Outputs:
 - Model input files `models/inputfile_hazard_modeling_*.csv` and `models/inputfile_ca_modeling_*.csv`
@@ -132,7 +127,8 @@ Outputs:
 - `tables/table_*_80_90*.csv`: per-SOA contrasts (and per-SSD/per-deadline contrasts)
 - `tables/table_*_soas_80_90*.csv`: SOA-difference contrasts
 - `tables/examples_*.csv`: the critical, preregistered contrasts (Tables 3–8 in the manuscript)
-- Figures in `figures/`: posterior distributions, predicted hazard functions, model-based delta-hazard plots, sample- vs model-based comparisons, and the panels used for Figures 3 and 4 in the manuscript
+- Figures in `figures/`: posterior distributions, predicted hazard functions, model-based delta-hazard plots, 
+sample- vs model-based comparisons, and the panels used for Figures 4 and 6 in the manuscript (Figure 5 is `exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png`)
 
 The conditional accuracy models (Experiments 2 and 3) are handled in the same files.
 
@@ -157,7 +153,7 @@ Package versions are recorded in `renv.lock`. If `renv::restore()` stops at a pa
 
 ## License
 
-Attribution 4.0 International. See `LICENSE`.
+Data and code are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See `LICENSE`.
 
 ## Contact
 
