@@ -451,12 +451,13 @@ However, in four of the six experiments testing time-locking (Experiments 1A, 1C
 Either no bin met the criterion, or the first bin that did lay in the right tail of the delta-hazard function (see @fig-delta-all, horizontal segments). 
 
 We therefore chose to deviate from our pre-registered threshold for determining the rise in hazard.
-Instead, we chose the time bin in which the posterior median value of the contrast first rose from values close to zero to a positive value. 
+Instead, we chose the time bin in which the posterior median value of the contrast first rose from values close to zero to a positive value, as part of the main rise in the left tail of the distribution. 
 The selected windows are shown as gray boxes in the sample-based delta-hazard plots in @fig-delta-all. 
 As @fig-delta-all quite clearly shows, since this kind of hazard data has a characteristic bump in the left tail, visual inspection alone can quite easily be used to assess where the time window should be located to focus on the rise in the left tail of the distribution that continuously leads to the main bump. 
 As such, we are not concerned about deviating from our pre-registered threshold, as we feel it is reasonably straightforward to locate our key time window of interest.
+One consequence of this approach is that we report fewer of our pre-registered contrasts in the main text because we no longer use these contrasts to determine the rise in hazard. 
 
-Within this time window, the relevant contrasts of interest for RQ1 are specified as follows. 
+Within this time window, the relevant contrasts of interest for RQ1 are contrasts between SOA conditions and are specified as follows. 
 Under time-locking to irrelevant-feature appearance (Figure 1A), the delta-hazard function should rise above zero one bin later for each one-step increase in SOA. 
 In Experiments 1A and 1C, where the irrelevant word precedes the relevant color, it should rise one bin earlier for each one-step increase in word pre-exposure duration. 
 Under time-locking to relevant-feature appearance, effect onset should not shift with SOA (Figure 1B). 
@@ -698,7 +699,7 @@ ex1a <- readr::read_csv(
 )
 
 comp_labels <- c(
-  "0vs50"   = "SOA 0 vs \u221250 ms",
+  "0vs50" = "SOA 0 vs \u221250 ms",
   "50vs100" = "SOA \u221250 vs \u2212100 ms"
 )
 
@@ -710,9 +711,9 @@ tab_1a <- ex1a %>%
     `Bin (ms)` = timebin_ms,
     `Estimate [90% quantile interval]` = sprintf(
       "%.3f [%.3f, %.3f]",
-    round(estimate, 3) + 0,
-    round(lower, 3) + 0,
-    round(upper, 3) + 0
+      round(estimate, 3) + 0,
+      round(lower, 3) + 0,
+      round(upper, 3) + 0
     ),
     `p(positive)` = sprintf("%.2f", p_positive),
     A = pred_A,
@@ -795,8 +796,8 @@ ex1c <- readr::read_csv(
 )
 
 comp_labels_1c <- c(
-  "0vs33"   = "SOA 0 vs \u221233 ms",
-  "33vs67"  = "SOA \u221233 vs \u221267 ms",
+  "0vs33" = "SOA 0 vs \u221233 ms",
+  "33vs67" = "SOA \u221233 vs \u221267 ms",
   "67vs100" = "SOA \u221267 vs \u2212100 ms"
 )
 
