@@ -198,7 +198,7 @@ fit <- brm(
   #silent = 2    # Suppress warnings
 )
 
-cat("Model fitted./n")
+cat("Model fitted.\n")
 
 # Record end time
   end_time <- Sys.time()
@@ -214,5 +214,5 @@ output_file <- paste0("/cluster/home/spanis/walltime_model_stroop_soa_full.csv")
 write_csv(timeinfo, output_file)
 ```
 
-It took Euler 37 hours to fit the brm model to the ptb data set.
+It took Euler 37 hours (wall time: 2197 min) to fit the brm model to the ptb data set.
 

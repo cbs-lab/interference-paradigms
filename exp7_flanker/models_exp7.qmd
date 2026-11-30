@@ -25,7 +25,7 @@ Read in person-trial-bin data.
 
 ```{r}
 #| label: read-data
-# 609720 rows
+
 ptb_raw <- read_csv("exp7_flanker/models/inputfile_hazard_modeling_33msbins_exp7.csv") 
 # Inspect values
 head(ptb_raw)
@@ -62,7 +62,7 @@ ptb_data <- ptb_raw %>%
 
 # Inspect
 head(ptb_data,n=17)
-summary(ptb_data$pid) # 228135 rows
+summary(ptb_data$pid) 
 ```
 
 # 2. Select data for fitting full model with HPC Euler
@@ -108,7 +108,7 @@ datatest <- datatest %>%
          soa = factor(soa, levels = c(1,2,3,4)),
          pid = factor(pid, levels = c(5:14))) 
 head(datatest)
-dim(datatest) # 217017 rows
+dim(datatest) 
 
 ```
 

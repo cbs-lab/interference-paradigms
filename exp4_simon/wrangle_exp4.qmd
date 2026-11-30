@@ -460,8 +460,8 @@ er_comp_soa_ws$compatibility <- factor(er_comp_soa_ws$compatibility,
 # remove letters to use position dodge
 er_comp_soa_ws <- er_comp_soa_ws %>%
   mutate(
-    soa_plot = ifelse(soa == "-200 ms", 1,
-      ifelse(soa == "-100 ms", 2,
+    soa_plot = ifelse(soa == "-250 ms", 1,
+      ifelse(soa == "-150 ms", 2,
         ifelse(soa == "0 ms", 3,
           ifelse(soa == "50 ms", 4, 5)
         )
@@ -538,7 +538,7 @@ er_plot <- ggplot(er_comp_soa_ws, aes(
   # Axis settings
   scale_x_continuous(
     breaks = c(1, 2, 3, 4, 5),
-    labels = c("-200", "-100", "0", "50", "100")
+    labels = c("-250", "-150", "0", "50", "100")
   ) +
   scale_y_continuous(limits = c(0, 15)) +
 
@@ -604,8 +604,8 @@ rt_comp_soa_ws$compatibility <- factor(rt_comp_soa_ws$compatibility,
 # remove letters to use position dodge
 rt_comp_soa_ws <- rt_comp_soa_ws %>%
   mutate(
-    soa_plot = ifelse(soa == "-200 ms", 1,
-      ifelse(soa == "-100 ms", 2,
+    soa_plot = ifelse(soa == "-250 ms", 1,
+      ifelse(soa == "-150 ms", 2,
         ifelse(soa == "0 ms", 3,
           ifelse(soa == "50 ms", 4, 5)
         )
@@ -681,7 +681,7 @@ rt_plot <- ggplot(rt_comp_soa_ws, aes(
   ) +
   scale_x_continuous(
     breaks = c(1, 2, 3, 4, 5),
-    labels = c("-200", "-100", "0", "50", "100")
+    labels = c("-250", "-150", "0", "50", "100")
   ) +
   scale_y_continuous(limits = c(320, 360)) +
   labs(
@@ -817,19 +817,19 @@ delta_plot_pos <- ggplot(data = delta %>% filter(soa == "0 ms" | soa == "50 ms" 
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24, 25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "dashed", "twodash", "dotdash", "solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_y_continuous(limits = c(-20, 20)) +
   xlim(250, 480) +
@@ -889,19 +889,19 @@ delta_plot_neg <- ggplot(data = delta %>% filter(soa == "-250 ms" | soa == "-150
   ) +
   scale_color_manual(
     values = c(cbPalette[2], cbPalette[1]),
-    labels = c("-100 ms", "-200 ms")
+    labels = c("-150 ms", "-250 ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[2], cbPalette[1]),
-    labels = c("-100 ms", "-200 ms")
+    labels = c("-150 ms", "-250 ms")
   ) +
   scale_shape_manual(
     values = c(24, 25),
-    labels = c("-100 ms", "-200 ms")
+    labels = c("-150 ms", "-250 ms")
   ) +
   scale_linetype_manual(
     values = c("dotdash", "solid"),
-    labels = c("-100 ms", "-200 ms")
+    labels = c("-150 ms", "-250 ms")
   ) +
   scale_y_continuous(limits = c(-20, 20)) +
   xlim(200, 480) +
@@ -966,11 +966,6 @@ ggsave("exp4_simon/figures/delta_plot_simon.png", width = 14, height = 10, dpi =
 ```{r}
 #| label: delta-plot-figure-subj
 delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantile_diff, group = soa, color = soa)) +
-  # geom_errorbar(aes(ymin = (quantile_diff-se.x),
-  #                    ymax = (quantile_diff+se.x),
-  #                    width = 5, color=soa),
-  #                linewidth = 0.5,
-  #                show.legend = FALSE) +
   geom_hline(yintercept = 0, colour = "black") +
   geom_line(aes(color = soa, linetype = soa),
     linewidth = 1
@@ -981,19 +976,19 @@ delta_plot_subj <- ggplot(data = deciles_wide, aes(x = quantile_avg, y = quantil
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24, 25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "solid", "solid", "solid", "solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200 ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")
   ) +
   scale_y_continuous(limits = c(-40, 80)) +
   xlim(200, 550) +
@@ -1184,19 +1179,19 @@ delta_hazard_plot_pos <- delta_hazard_functions %>%
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24, 25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "dashed", "twodash", "dotdash", "solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
   scale_y_continuous(limits = c(-0.1, 0.1), breaks = c(-0.1, -.05, 0, .05, .1)) +
@@ -1476,19 +1471,19 @@ for (sub in 1:nsubj) {
       c <- "incompatible"
     }
     if (cs == 7) {
-      s <- "-100 ms"
+      s <- "-150 ms"
       c <- "compatible"
     }
     if (cs == 8) {
-      s <- "-100 ms"
+      s <- "-150 ms"
       c <- "incompatible"
     }
     if (cs == 9) {
-      s <- "-200 ms"
+      s <- "-250 ms"
       c <- "compatible"
     }
     if (cs == 10) {
-      s <- "-200 ms"
+      s <- "-250 ms"
       c <- "incompatible"
     }
     # Extract hazards
@@ -1662,7 +1657,7 @@ delta_hazard_functions_subj <- delta_hazard_functions_subj %>%
     ),
     soa = factor(soa,
       levels = c(1, 2, 3, 4, 5),
-      labels = c("0", "50", "100", "-100", "-200")
+      labels = c("0", "50", "100", "-150", "-250")
     )
   ) %>%
   select(bin, soa, delta_h, se, subj)
@@ -1693,19 +1688,19 @@ delta_hazard_plot_subj <- delta_hazard_functions_subj %>%
   ) +
   scale_color_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_fill_manual(
     values = c(cbPalette[9], cbPalette[8], cbPalette[7], cbPalette[2], cbPalette[1]),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_shape_manual(
     values = c(21, 22, 23, 24, 25),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_linetype_manual(
     values = c("solid", "solid", "solid", "solid", "solid"),
-    labels = c("0 ms", "50 ms", "100 ms", "-100 ms", "-200ms")
+    labels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250ms")
   ) +
   scale_x_continuous(breaks = c(1:12), labels = c(1:12 * 50), limits = c(1, 12)) +
   scale_y_continuous(limits = c(-0.7, 0.7), breaks = c(-.7, -.4, 0, .4, .7)) +

@@ -2,7 +2,7 @@
 title: "effects_exp6"
 author: "Sven Panis"
 date: "`r Sys.Date()`"
-output: html
+format: html
 editor_options: 
   chunk_output_type: console
 ---

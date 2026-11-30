@@ -2,7 +2,7 @@
 title: "effects_exp1"
 author: "Sven Panis"
 date: "`r Sys.Date()`"
-output: html
+format: html
 editor_options: 
   chunk_output_type: console
 ---
@@ -520,7 +520,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs, eval=F}
-write_csv(table3, file = "exp1_stroop_soa/tables/tabl_stroop_effects_pid_90CI.csv")
+write_csv(table3, file = "exp1_stroop_soa/tables/table_stroop_effects_pid_90CI.csv")
 ```
 
 Show table.
@@ -736,27 +736,6 @@ my_shapes_soa <- c(
   "-100 ms" = 17, # triangle
   "-200 ms" = 18 # diamond
 )
-
-# ---- left: sample-based delta-hazard ----
-p_left <- ggplot(emp, aes(
-  x = time_ms, y = delta_h,
-  color = soa, shape = soa, group = soa
-)) +
-  geom_hline(yintercept = 0, color = "black", lty = 3) +
-  geom_errorbar(aes(ymin = delta_h - se, ymax = delta_h + se),
-    width = 8, linewidth = 0.5, show.legend = FALSE
-  ) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 3) +
-  scale_color_manual(values = my_colors_soa) +
-  scale_shape_manual(values = my_shapes_soa) +
-  x_scale +
-  y_scale +
-  labs(
-    x = "time bin (upper bound in ms)", y = "Stroop effect in hazard",
-    title = "Sample-based", color = "SOA", shape = "SOA"
-  ) +
-  theme(axis.text.x = element_text(angle = 90))
 
 # grey area: adjust these values (x in ms, y in delta-hazard units)
 rect_xmin <- 240

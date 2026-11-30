@@ -268,7 +268,7 @@ ggsave("exp7_flanker/figures/pred_hazard_flanker_first6subj_exp7.png", width = 1
 
 ## Average marginal effects (AMEs)
 
-### Stroop effects at population level
+### Flanker effects at population level
 
 Following Heiss (2021), we are actually interested in the difference in predicted hazard between congruent and incongruent flankers. When based on the grand mean, this is known as the grand average marginal effect (AME).
 
@@ -351,7 +351,7 @@ p11 <- ggplot(epreds_grand_diffs, aes(
 p11
 ```
 
-### Compare Stroop effects between SOA pairs
+### Compare flanker effects between SOA pairs
 
 ```{r epred-grand-diff-soa}
 epreds_grand_diffs_soa <- epreds_grand_diffs %>%
@@ -569,7 +569,7 @@ p22
 ```
 
 
-# 5. Single plot with lines for significance
+# 3. Single plot with lines for significance
 
 ## Keep only the congruent-minus-incongruent contrast
 
@@ -746,7 +746,7 @@ ggsave("exp7_flanker/figures/model_results_90CI_4panels.png",
 )
 ```
 
-# 6. Combine sample- and model-based delta-hazard plots
+# 4. Combine sample- and model-based delta-hazard plots
 
 ```{r}
 #| label: emp-vs-model-exp7

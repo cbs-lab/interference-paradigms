@@ -26,7 +26,7 @@ Read in person-trial-bin data.
 
 ```{r}
 #| label: read-data
-# 340494 rows
+
 ptb_raw <- read_csv("exp4_simon/models/inputfile_hazard_modeling_50msbins_exp4.csv") 
 # Inspect values
 head(ptb_raw)
@@ -55,7 +55,7 @@ ptb_data <- ptb_raw %>%
          soa2 = ifelse(condition1=="0 ms",1, 
                       ifelse(condition1=="50 ms",2,
                       ifelse(condition1=="100 ms",3,
-                      ifelse(condition1=="-100 ms",4,5)))),
+                      ifelse(condition1=="-150 ms",4,5)))),
          soa = factor(soa2, levels = c(1,2,3,4,5)),
          pid = factor(pid, levels = c(1:20))) %>%
   select(pid,trial,event,compatibility,soa,timebin)
@@ -75,7 +75,7 @@ ptb_data_sel <- ptb_data %>%
 
 # Inspect
 head(ptb_data_sel)
-summary(ptb_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 10 time bins (3 to 12 or (100-600])
+summary(ptb_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 12 time bins (1 to 12 or (0-600])
 
 # Save
 write_csv(ptb_data_sel, 
@@ -117,7 +117,7 @@ Read in person-trial-bin data.
 
 ```{r}
 #| label: read-data-ca
-# 340494 rows
+
 ca_raw <- read_csv("exp4_simon/models/inputfile_ca_modeling_50msbins_exp4.csv") 
 # Inspect values
 head(ca_raw)

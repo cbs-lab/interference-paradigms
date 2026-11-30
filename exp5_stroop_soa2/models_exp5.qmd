@@ -73,7 +73,7 @@ ptb_data_sel <- ptb_data %>%
 
 # Inspect
 head(ptb_data_sel)
-summary(ptb_data_sel) # 20 subjects, 3 primes, 4 soas, 7 time bins (4 to 10 or (150-500])
+summary(ptb_data_sel) # 20 subjects, 3 primes, 4 soas, 9 time bins (7 to 15 or (200-500])
 
 # Save
 write_csv(ptb_data_sel, 

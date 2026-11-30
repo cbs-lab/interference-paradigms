@@ -42,10 +42,10 @@ Wrangle data.
 
 ptb_data <- ptb_raw %>% 
 # Select analysis time range: (100,600] with 10 bins (time bin ranks 3 to 12)
- # filter(period > 2) %>%
+  filter(period > 2) %>%
   
 # Create categorical predictor for TIME named "timebin" with index coding
-  mutate(timebin = factor(period,levels=c(1:12)),
+  mutate(timebin = factor(period,levels=c(3:12)),
          
 # Create categorical predictor "prime" with index-coding
          compatibility2 = ifelse(condition2=="compatible",1, 2),
@@ -54,7 +54,7 @@ ptb_data <- ptb_raw %>%
          soa2 = ifelse(condition1=="0 ms",1, 
                       ifelse(condition1=="50 ms",2,
                       ifelse(condition1=="100 ms",3,
-                      ifelse(condition1=="-100 ms",4,5)))),
+                      ifelse(condition1=="-150 ms",4,5)))),
          soa = factor(soa2, levels = c(1,2,3,4,5)),
          pid = factor(pid, levels = c(1:20))) %>%
   select(pid,trial,event,compatibility,soa,timebin)
@@ -164,7 +164,7 @@ ca_data_sel <- ca_data %>%
 
 # Inspect
 head(ca_data_sel)
-summary(ca_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 10 drt (3 to 12 or (100-600])
+summary(ca_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 12 drt (1 to 12 or (0-600])
 
 # Save
 write_csv(ca_data_sel, 
@@ -183,7 +183,7 @@ head(datatest)
 # Recode variables
 datatest <- datatest %>% 
   dplyr::rename(pid=X1,acc=X2,compatibility=X3,soa=X4,timebin=X5) %>%
-  mutate(timebin = factor(timebin, levels=c(3:12)),
+  mutate(timebin = factor(timebin, levels=c(1:12)),
          compatibility = factor(compatibility, levels=c(1,2)),
          soa = factor(soa, levels = c(1,2,3,4,5)),
          pid = factor(pid, levels = c(1:20))) 
