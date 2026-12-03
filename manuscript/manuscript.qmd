@@ -286,11 +286,11 @@ resources <- tibble(
   Link = c(
     "https://osf.io/g7fzt",
     "https://osf.io/9muew",
-    "https://osf.io/3hnr2",
+    "https://osf.io/wtqjk",
     "https://osf.io/q728s",
     "https://osf.io/h4wfe",
     "https://osf.io/f84bt",
-    "https://osf.io/nvjuy",
+    "https://osf.io/cm4fp",
     "https://doi.org/10.17605/OSF.IO/P49RZ",
     "https://github.com/cbs-lab/interference-paradigms"
   )
@@ -453,18 +453,18 @@ Instead, we chose the time bin in which the posterior median value of the contra
 The selected windows are shown as gray boxes in the sample-based delta-hazard plots in @fig-delta-all. 
 As @fig-delta-all quite clearly shows, since this kind of hazard data has a characteristic bump in the left tail, visual inspection alone can quite easily be used to assess where the time window should be located to focus on the rise in the left tail of the distribution that continuously leads to the main bump. 
 As such, we are not concerned about deviating from our pre-registered threshold, as we feel it is reasonably straightforward to locate our key time window of interest.
-One consequence of this approach is that we report fewer of our pre-registered contrasts in the main text because we no longer use these contrasts to determine the rise in hazard. 
+One consequence of this approach is that we report none of our pre-registered per-SOA contrasts in the main text because we no longer use these contrasts to determine the rise in hazard. 
 
 Within this time window, the relevant contrasts of interest for RQ1 are contrasts between SOA conditions and are specified as follows. 
 Under time-locking to irrelevant-feature appearance (Figure 1A), the delta-hazard function should rise above zero one bin later for each one-step increase in SOA. 
 In Experiments 1A and 1C, where the irrelevant word precedes the relevant color, it should rise one bin earlier for each one-step increase in word pre-exposure duration. 
 Under time-locking to relevant-feature appearance, effect onset should not shift with SOA (Figure 1B). 
 Because bin width equals the smallest SOA step in each experiment, a one-step change in SOA corresponds to a one-bin shift.
-These predictions and specific contrasts are illustrated in @fig-contrast-logic.
+These predictions and specific contrasts are illustrated in @fig-contrast-logic. Contrasts for which the two accounts make different predictions discriminate between A and B. These contrasts are shown in bold in Tables 3–8.
 
 ```{r}
 #| label: fig-contrast-logic
-#| fig-cap: Logic of the SOA-difference contrasts used to test RQ1. Panels A and B show a design in which the irrelevant feature is delayed relative to the relevant feature, and panels C and D a design in which the irrelevant feature is pre-exposed. (A, C) Schematic conflict effects (delta-hazard) per SOA, assuming the effect is time-locked to the appearance of the irrelevant feature. Each SOA-difference contrast is the difference in conflict effect between two consecutive SOA conditions within a single time bin; one non-zero and one approximately zero contrast are labelled in the 250 ms bin. The shaded area marks the time window covering the initial rise in hazard. (B, D) Predicted sign of each SOA-difference contrast under time-locking to the irrelevant feature (left) or the relevant feature (right). Under irrelevant-feature time-locking, the first non-zero bin shifts by one bin per one-step change in SOA, so the contrasts form a staircase. The staircase is positive when the irrelevant feature is delayed (B) and negative when it is pre-exposed (D), because the SOA closest to zero rises last in the delayed design and first in the pre-exposed design (compare the order of the traces in A and C). Under relevant-feature time-locking, all contrasts within the window are approximately zero. Contrasts outside the window (grey) are reported in the supplemental material but are not used to test RQ1. Contrasts are computed as the SOA closer to zero minus the SOA further from zero. Values are schematic; the window location was determined separately for each experiment.
+#| fig-cap: Logic of the SOA-difference contrasts used to test RQ1. Panels A and B show a design in which the irrelevant feature is delayed relative to the relevant feature, and panels C and D a design in which the irrelevant feature is pre-exposed. (A, C) Schematic conflict effects (delta-hazard) per SOA, assuming the effect is time-locked to the appearance of the irrelevant feature. Each SOA-difference contrast is the difference in conflict effect between two consecutive SOA conditions within a single time bin; one non-zero and one approximately zero contrast are labelled in the 250 ms bin. The shaded area marks the time window covering the initial rise in hazard. (B, D) Predicted sign of each SOA-difference contrast under time-locking to the irrelevant feature (left) or the relevant feature (right). Under irrelevant-feature time-locking, the first non-zero bin shifts by one bin per one-step change in SOA, so the contrasts form a staircase. The staircase is positive when the irrelevant feature is delayed (B) and negative when it is pre-exposed (D), because the SOA closest to zero rises first in the delayed design and last in the pre-exposed design (compare the order of the traces in A and C). Under relevant-feature time-locking, all contrasts within the window are approximately zero. Contrasts outside the window (grey) are reported in the supplemental material but are not used to test RQ1. Contrasts are computed as the SOA closer to zero minus the SOA further from zero. Values are schematic; the window location was determined separately for each experiment.
 #| fig-height: 10
 #| fig-width: 12
 #| echo: false
@@ -663,11 +663,8 @@ The descriptive statistics are plotted in Supplementary Figure 2 and show sensib
 
 ### Research question 1: Time-locking of the Stroop effect
 
-The sample- and model-based delta-hazard functions for each SOA in Experiment 1A are plotted in row A of @fig-delta-all. The Stroop effect in hazard increases monotonically with increasing word pre-exposure times, in bins 300, 350, and 400, for both types of estimates. For SOAs 0, −50, and −100 ms, the earliest bin in which the sample-based Stroop effect function turns positive visually, is bin 400, 350, and 300, respectively, suggesting that the Stroop conflict effect emerges about 400 ms after word (irrelevant feature) appearance. The sample-based estimate in bin 400 for SOA 0 ms is rather low, however.
-
-@tbl-critical-exp1a lists the eight critical SOA-difference contrasts for SOAs 0, −50 and −100 ms. SOA −200 ms is not included; see below. Under time-locking to word (irrelevant-feature) onset, the five contrasts in bold should be negative, because the Stroop effect should rise one bin earlier for each additional 50 ms of word pre-exposure; under time-locking to color (relevant-feature) onset, all eight contrasts should be close to zero. All five discriminating contrasts were negative, as predicted by time-locking to word onset (contrasts 3, 4 and 6–8; p(positive) between .10 and .33), but none met our preregistered criterion: all 90% quantile intervals included zero. The clearest differences were found between SOAs 0 and −50 ms in bin 400 (contrast 4: −0.065 [−0.152, 0.023], p(positive) = .11) and between SOAs −50 and −100 ms in bin 350 (contrast 7: −0.059 [−0.140, 0.019], p(positive) = .10). The three non-discriminating contrasts, located in the bins before the predicted onsets, were close to zero (contrasts 1, 2 and 5; estimates between −0.010 and 0.000).
-
-The main deviation from the predicted pattern concerns SOA 0 ms. In its predicted onset bin (bin 400), the per-SOA Stroop effect was still small (`r fmt_effect_1a(400, "0 ms")`), and it was larger in bin 450 (0.041, p(positive) = .82; Supplementary Table 2), suggesting a slightly later onset than predicted. Full numeric values for the per-SOA and SOA-difference contrasts, for the Stroop conflict, facilitation and interference effects, are reported in the supplemental material (sections C.2 to C.7).
+The sample- and model-based delta-hazard functions for Experiment 1A are shown in row A of @fig-delta-all. For SOAs 0, −50 and −100 ms, the sample-based Stroop effect first turns positive in bins 400, 350 and 300.
+The Stroop effect therefore seems to emerge about 400 ms after word onset.
 
 ```{r}
 #| label: fig-delta-all
@@ -681,11 +678,15 @@ knitr::include_graphics(
 )
 ```
 
-
+@tbl-critical-exp1a lists the SOA-difference contrasts for SOAs 0, −50 and −100 ms. 
+All five contrasts in bold were in the direction expected under time-locking to word onset (Figure 1A), but none met our preregistered 90% criterion.
+One deviation concerns SOA 0 ms.
+Its Stroop effect was still small in the predicted onset bin (400) and became larger one bin later (Supplementary Table 2).
+Full numeric values for the per-SOA and SOA-difference contrasts, for the Stroop conflict, facilitation and interference effects, are reported in the supplemental material (sections C.2 to C.7).
 
 ```{r}
 #| label: tbl-critical-exp1a
-#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1A (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word appearance (preregistered); B = time-locking to color appearance (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. Bins are labeled by their upper bound."
 #| echo: false
 
 ex1a <- readr::read_csv(
@@ -722,13 +723,22 @@ tt(tab_1a) %>%
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-The leftward temporal shift in Stroop effect onset with increasing pre-exposure duration, however, does not extend to SOA −200 ms and plateaus between SOA −100 ms and SOA −200 ms. This plateau was preregistered as a possibility, because we reasoned that time-locking might only be observable as long as the relevant feature arrives first at the response level [@mackenzieRoleTemporalOrder2022]. As described in section C.1 of the supplemental material, the fastest responses for SOAs 0, −50, and −100 ms occur in bin 250 and are triggered by color (relevant feature) information, and the Stroop conflict effect tends to emerge ~400 ms after word (irrelevant feature) appearance. In contrast, the fastest responses for SOA −200 ms occur in bin 200 and are triggered by word (irrelevant feature) information, and the Stroop conflict effect emerges in bin 300. This is right after color (relevant feature) information arrives at the response level in bin 250 and activates the opposite response channel in mismatching trials. If our preregistered hypothesis of time-locking to irrelevant feature appearance applied universally, then the Stroop effect should have emerged in bin 200 for SOA −200 ms, which is not what we observe. We chose to include SOA −200 instead of SOA −150 to maximize the chance of observing this theoretically informative plateau when designing this first experiment [@heuerStaggeredOnsetsProcessing2023].
+The shift in onset did not extend to SOA −200 ms.
+Instead, the shift reached a plateau between SOA −100 and −200 ms.
+We had preregistered this as a possibility, because we reasoned that time-locking might only hold as long as the relevant feature arrives first at the response level [@mackenzieRoleTemporalOrder2022].
+We included SOA −200 ms rather than −150 ms to maximize the chance of observing this plateau [@heuerStaggeredOnsetsProcessing2023].
+As described in section C.1 of the supplemental material, for SOAs 0, −50 and −100 ms, the fastest responses occur in bin 250 and are triggered by the color.
+For SOA −200 ms, the fastest responses occur in bin 200 and are triggered by the word.
+For SOA −200 ms, the Stroop effect emerges in bin 300, one bin after the one in which color-triggered responses appear for the other SOAs. 
+Under time-locking to word onset, it should have emerged in bin 200 for SOA −200 ms.
+For this reason, SOA −200 ms is not included in @tbl-critical-exp1a.
 
 ### Discussion
 
-For the three shortest pre-exposure durations, all discriminating SOA-difference contrasts were in the direction predicted by time-locking of the Stroop effect to word (irrelevant-feature) onset rather than to color (relevant-feature) onset. 
-Because none of these contrasts met our preregistered 90% criterion, this evidence is directional.
-It also holds only for pre-exposure durations of ~100 ms or less: with a pre-exposure duration of 200 ms, word signals seem to trigger response activation before color signals do (Supplementary Figure 2). Because none of the estimates for SOA 0 ms reached our preregistered criterion, Experiment 1B tests whether stronger Stroop effects at SOA 0 ms can be observed with response deadlines longer than 600 ms.
+The SOA-difference contrasts were in line with time-locking of the Stroop effect to word onset (Figure 1A), but did not meet our preregistered 90% criterion.
+This pattern held only for word pre-exposure durations up to 100 ms.
+With a pre-exposure duration of 200 ms, the word seems to activate a response before the color does.
+The Stroop effect at SOA 0 ms was small in each time bin. Experiment 1B therefore tested whether response deadlines longer than 600 ms produce larger Stroop effects.
 
 ## Experiment 1B
 
@@ -770,15 +780,17 @@ The descriptive statistics are plotted in Supplementary Figure 4 in section E.1 
 
 ### Research question 1: Time-locking of the Stroop effect
 
-The sample- and model-based delta-hazard functions for each SOA in Experiment 1C are plotted in row B of @fig-delta-all. The Stroop effect in hazard increases monotonically with increasing word pre-exposure times, in each bin between 333 and 400 ms, consistent with Experiment 1A. For SOAs 0, −33, −67, and −100 ms, the earliest bin in which the sample-based Stroop effect function turns positive visually, is bin 333, 300, 300, and 267, respectively, suggesting that the onset of the Stroop conflict effect shifts leftward as word pre-exposure increases. 
-Compared to the pattern expected by perfect time-locking to irrelevant feature appearance (Figure 1A), however, the sample-based estimate in bin 300 for SOA −33 ms is too high, and that in bin 367 for SOA 0 ms is too low.
+The sample- and model-based delta-hazard functions for Experiment 1C are shown in row B of @fig-delta-all. 
+For SOAs 0, −33, −67 and −100 ms, the sample-based Stroop effect first turns positive in bins 333, 300, 300 and 267. The onset of the Stroop effect thus shifts earlier as word pre-exposure increases.
 
-@tbl-critical-exp1c lists the fifteen SOA-difference contrasts in the selected window. Under time-locking to word onset, the nine contrasts in bold should be negative; under time-locking to color onset, all fifteen should be close to zero. Eight of the nine discriminating contrasts were negative, as predicted by time-locking to word onset, but all were small (between −0.029 and −0.005), none met our preregistered criterion, and the posterior probabilities of a negative difference were modest (p(positive) between .19 and .44). The exception was the difference between SOAs −33 and −67 ms in bin 300, which was close to zero (contrast 8: 0.004, p(positive) = .56). Among the non-discriminating contrasts, the difference between SOAs 0 and −33 ms in bin 300 was slightly negative (contrast 3: −0.020, p(positive) = .24), reflecting the early Stroop effect for SOA −33 ms that was also visible in the sample-based estimates. The discrimination between the two time-locking patterns in RT is therefore weak in Experiment 1C. Full bin-by-bin estimates are presented in sections E.2 and E.3 of the supplemental material.
-
+@tbl-critical-exp1c lists the SOA-difference contrasts.
+Eight of the nine contrasts in bold were in the direction expected under time-locking to word onset (Figure 1A), but none met our preregistered 90% criterion.
+The exception was the contrast between SOAs −33 and −67 ms in bin 300, which was close to zero (contrast 8).
+Full results are reported in sections E.2 and E.3 of the supplemental material.
 
 ```{r}
 #| label: tbl-critical-exp1c
-#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1C (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 1C (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to word appearance (preregistered); B = time-locking to color appearance (alternative). A and B: expected value under each possibility (− = negative; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. Bins are labeled by their upper bound."
 #| echo: false
 
 ex1c <- readr::read_csv(
@@ -818,15 +830,15 @@ tt(tab_1c) %>%
 
 ### Discussion
 
-The discriminating contrasts in Experiment 1C leaned towards time-locking of the Stroop effect to word (irrelevant-feature) onset, but the evidence is directional.
-Eight of the nine discriminating contrasts were in the predicted direction, but none met our preregistered criterion.
-One reason may be that, compared to Experiment 1A, the sample-based delta-hazard plots were bimodal in Experiment 1C, showing an early and a late peak. 
-This suggests that, with a deadline of 1200 ms, some participants wait with responding until more information has accumulated. 
-This then creates a larger variability in the global location of the left tail of the RT distributions across participants when the response deadline is 1200 ms compared to 600 ms, and might prevent observing perfect time-locking, if present. 
+In Experiment 1C, the SOA-difference contrasts were again in line with time-locking of the Stroop effect to word onset (Figure 1A), but did not meet our preregistered 90% criterion.
+One reason may be that the sample-based delta-hazard functions were bimodal in Experiment 1C, with an early and a late peak.
+With a 1200 ms deadline, some participants may wait to respond until more information has accumulated.
+This increases the variability in the location of the left tail of the RT distribution across participants, which can mask time-locking.
 
-In the following experiments, we therefore used tasks that avoid language-related processes and thus allow the use of a relatively short response deadline of 600 ms.
-This makes it more likely that the RT distributions of different participants overlap enough to extract time-locked information, if present.
-Furthermore, because the Stroop facilitation and interference effects were much smaller than expected, we did not use a neutral condition in the subsequent experiments, and we thus focus on the dynamics of the conflict effect across tasks in this paper (matching vs mismatching).
+In the following experiments, we therefore used tasks without language processing, which allow a short response deadline of 600 ms.
+This makes it more likely that the RT distributions of different participants overlap.
+Because the Stroop facilitation and interference effects were much smaller than expected, we also dropped the neutral condition.
+The remaining experiments therefore focus on the conflict effect, which compares matching and mismatching trials.
 
 ## Experiment 2
 
@@ -835,23 +847,20 @@ First, when the target is presented first or simultaneous with the accessory spa
 Second, when the spatial cue is presented first (−150, −250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively suppressed upon target detection or passively decays. 
 The descriptive statistics are plotted in Supplementary Figure 5 in section F.1 of the supplemental material.
 
-### Research question 1. Time-locking of the spatial Stroop effect (0/50/100 ms)
+### Research question 1: Time-locking of the spatial Stroop effect (0/50/100 ms)
 
-The sample- and model-based delta-hazard functions for each SOA in Experiment 2 are plotted in row C of @fig-delta-all. 
-The sample-based spatial Stroop effect emerges visually in the same bin for each SOA (bin 350), consistent with time-locking to relevant feature appearance (Figure 1B).
+The sample- and model-based delta-hazard functions for Experiment 2 are shown in row C of @fig-delta-all.
+The sample-based spatial Stroop effect emerges in the same bin for each SOA, namely bin 350.
 
-@tbl-critical-exp2 lists the eight critical SOA-difference contrasts. 
-The contrasts did not show the positive differences predicted by time-locking to cue onset. 
-Three were negative (contrasts 2, 4 and 7; p(positive) between .21 and .41) and two were slightly positive (contrasts 3 and 8; p(positive) = .58 and .66), and all had wide 90% quantile intervals that included zero. 
-The three non-discriminating contrasts were also close to zero (contrasts 1, 5 and 6). 
-This pattern is in line with time-locking to arrow onset. 
-Because time-locking to arrow onset predicts the absence of differences, however, these near-zero contrasts provide relatively weak support for it. 
-Full per-SOA and SOA-difference contrasts are reported in sections F.2 and F.3 of the supplemental material.
-
+@tbl-critical-exp2 lists the SOA-difference contrasts.
+Two of the five contrasts in bold were in the direction expected under time-locking to cue onset (Figure 1A), and none met our preregistered 90% criterion.
+All contrasts were close to zero and showed no consistent direction.
+This pattern is in line with time-locking to arrow onset (Figure 1B).
+Full results are reported in sections F.2 and F.3 of the supplemental material.
 
 ```{r}
 #| label: tbl-critical-exp2
-#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 2 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue onset (preregistered); B = time-locking to arrow onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 2 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue appearance (preregistered); B = time-locking to arrow appearance (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. Bins are labeled by their upper bound."
 #| echo: false
 
 ex2 <- readr::read_csv(
@@ -890,14 +899,14 @@ tt(tab_2) %>%
 
 ### Research question 2: Passive decay versus active suppression (−150/−250 ms)
 
-Model-based contrast estimates for the spatial Stroop effect in conditional accuracy for both negative SOAs, and their difference, are shown in row A of @fig-ca-all. 
-The model-based estimates corroborate a transition from a PCE to an NCE for both SOAs (left panel in row A of @fig-ca-all). 
-First, SOA −250 ms reached the preregistered criterion at three consecutive early bins (bins 50, 100, and 150 ms: `r fmt_2(50, "-250 ms", contrasts_ca_2)`; `r fmt_2(100, "-250 ms", contrasts_ca_2)`; `r fmt_2(150, "-250 ms", contrasts_ca_2)`), whereas SOA −150 ms reached this criterion at one early bin (bin 150 ms: `r fmt_2(150, "-150 ms", contrasts_ca_2)`). 
-Second, SOA −150 ms showed a later negative estimate that met our preregistered criterion (bin 300 ms: `r fmt_2(300, "-150 ms", contrasts_ca_2)`); a negative effect was present as a trend for SOA −250 ms (bin 300 ms: `r fmt_2(300, "-250 ms", contrasts_ca_2)`).
-
-The direct, paired contrast between the two negative SOAs did not reach the preregistered 90% criterion at any bin (right panel in row A of @fig-ca-all). 
-The largest departure from zero occurred at bin 100 ms (`r fmt2_2(100, "-150vs-250", contrasts_ca2_2)`), a lean favoring a larger effect at SOA −250 ms than −150 ms. 
-Full reports on inferential statistics are available in sections F.2 and F.3 in the supplemental material.
+The model-based spatial Stroop effect in conditional accuracy for both negative SOAs, and their difference, is shown in row A of @fig-ca-all.
+For both SOAs, the effect was positive in early bins and turned negative in later bins, as predicted by active suppression (Figure 1D).
+The early positive effect met our preregistered criterion in three bins for SOA −250 ms and in one bin for SOA −150 ms.
+For SOA −150 ms, the effect turned negative in bin 300 and met our criterion in that bin.
+For SOA −250 ms, the effect was also negative in bin 300, but did not meet our criterion.
+The paired contrast between the two SOAs showed a larger early effect at SOA −250 ms than at SOA −150 ms, but did not meet our criterion in any bin.
+This direction is the opposite of what passive decay predicts (Figure 1C).
+Full results are reported in Supplementary Tables 17 and 19.
 
 ```{r}
 #| label: fig-ca-all
@@ -912,31 +921,29 @@ knitr::include_graphics(
 
 ### Discussion
 
-The SOA-difference contrasts showed no consistent shift of the spatial Stroop effect with SOA, a pattern that favors time-locking to relevant feature (arrow) appearance (Figure 1B) over time-locking to the cue (Figure 1A). 
-Because this conclusion rests on near-zero contrasts with wide intervals, the evidence for Figure 1B is realtively weak.
-The results obtained with negative SOAs favor the active suppression account (Figure 1D) over the passive decay account (Figure 1C). 
-Conditional accuracy showed a transition from a PCE to an NCE, and the conflict effect tended to be larger at SOA −250 ms than at SOA −150 ms, which is the opposite of what passive decay predicts.
+In Experiment 2, the SOA-difference contrasts were close to zero and showed no consistent direction.
+This is in line with time-locking of the spatial Stroop effect to arrow onset (Figure 1B) rather than to cue onset (Figure 1A).
+With negative SOAs, conditional accuracy showed a transition from a positive to a negative conflict effect.
+In addition, the early conflict effect was larger at SOA −250 ms than at SOA −150 ms, although this difference did not meet our criterion.
+Both results are in line with active suppression (Figure 1D) rather than passive decay (Figure 1C).
 
-## Experiment 3. Accessory Simon task.
+## Experiment 3
 
 We preregistered the same two hypotheses as Experiment 2. 
 The descriptive statistics are plotted in Supplementary Figure 6 in section G.1 of the supplemental material.
 
-### Research question 1. Time-locking of the Simon effect (0/50/100 ms) 
+### Research question 1: Time-locking of the Simon effect (0/50/100 ms) 
 
-The sample- and model-based delta-hazard functions for each SOA in Experiment 3 are plotted in row D of @fig-delta-all. 
-The Simon effect in hazard increases monotonically with decreasing SOA, in bins 300 and 350. 
-For SOAs 0, 50, and 100 ms, the earliest bin in which the sample-based Simon effect function turns positive visually, is bin 300, 350, and 400, respectively, suggesting that the Simon effect emerges about 300 ms after accessory cue (irrelevant feature) appearance. 
+The sample- and model-based delta-hazard functions for Experiment 3 are shown in row D of @fig-delta-all. For SOAs 0, 50 and 100 ms, the sample-based Simon effect first turns positive in bins 300, 350 and 400. The Simon effect therefore seems to emerge about 300 ms after cue onset.
 
-@tbl-critical-exp3 lists the eight critical SOA-difference contrasts. 
-Four of the five discriminating contrasts were positive, as predicted by time-locking to cue onset (contrasts 2–4 and 7), but none met our preregistered criterion. 
-The fifth, the difference between SOAs 50 and 100 ms in bin 400, was negative (contrast 8: −0.035, p(positive) = .28). 
-Full numeric values for the per-SOA and SOA-difference contrasts are reported in sections G.2 and G.3 of the supplemental material.
-
+@tbl-critical-exp3 lists the SOA-difference contrasts.
+Four of the five contrasts in bold were in the direction expected under time-locking to cue onset (Figure 1A), but none met our preregistered 90% criterion.
+The exception was the contrast between SOAs 50 and 100 ms in bin 400, which went in the opposite direction (contrast 8).
+Full results are reported in sections G.2 and G.3 of the supplemental material.
 
 ```{r}
 #| label: tbl-critical-exp3
-#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 3 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue onset (preregistered); B = time-locking to color onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 3 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to cue appearance (preregistered); B = time-locking to color appearance (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. Bins are labeled by their upper bound."
 #| echo: false
 
 ex3 <- readr::read_csv(
@@ -975,23 +982,23 @@ tt(tab_3) %>%
 
 ### Research question 2: Passive decay versus active suppression (−150/−250 ms) 
 
-Model-based contrast estimates for the Simon effect in conditional accuracy for both negative SOAs, and their difference, are shown in row B of @fig-ca-all. 
-The model-based estimates corroborate a transition from a PCE to an NCE for both SOAs (left panel). 
-First, both SOAs reached the preregistered criterion at four consecutive early bins (bins 50–200 for −250 ms; bins 100–250 for −150 ms). 
-Second, SOA −150 ms showed a later negative estimate (bin 400 ms: `r fmt_3(400, "-150 ms", contrasts_ca_3)`) that was present as a trend for SOA −250 ms (bin 350 ms: `r fmt_3(350, "-250 ms", contrasts_ca_3)`). 
-
-The direct, paired contrast between the two negative SOAs showed a positive trend in bins 100, 150, and 200 (right panel), favoring a larger effect at SOA −150 ms than −250 ms. 
-Bin 200 even reached the criterion (`r fmt2_3(200, "-150vs-250", contrasts_ca2_3)`). 
-Full reports on inferential statistics are available in sections G.2 and G.3 of the supplemental material.
+The model-based Simon effect in conditional accuracy for both negative SOAs, and their difference, is shown in row B of @fig-ca-all.
+For both SOAs, the effect was positive in early bins and turned negative in later bins, as predicted by active suppression (Figure 1D).
+The early positive effect met our preregistered criterion in four consecutive bins for each SOA.
+For SOA −150 ms, the effect turned negative in bins 350–500 and met our criterion in bin 400.
+For SOA −250 ms, the effect turned negative in bins 300–500, but did not meet our criterion in any bin.
+The paired contrast between the two SOAs showed a larger early effect at SOA −150 ms than at SOA −250 ms.
+This difference met our criterion in bin 200 and is predicted by passive decay (Figure 1C).
+Full results are reported in Supplementary Tables 21 and 23.
 
 ### Discussion
 
-The results obtained with positive SOAs lean towards time-locking of the Simon effect to irrelevant feature (cue) appearance (Figure 1A) rather than to relevant feature (color) appearance (Figure 1B). 
-Because the discriminating contrasts were quite small, and one was in the opposite direction, this evidence is directional in nature.
-The results obtained with negative SOAs are consistent with both the active suppression and the passive decay accounts (Figures 1D and 1C).
-Conditional accuracy showed the transition from a PCE to an NCE predicted by active suppression, but the Simon effect also tended to be larger for SOA −150 ms than for SOA −250 ms in a few early bins, as predicted by passive decay.
+In Experiment 3, the SOA-difference contrasts were in line with time-locking of the Simon effect to cue onset (Figure 1A), but did not meet our preregistered 90% criterion.
+With negative SOAs, the results are in line with both accounts.
+Conditional accuracy showed the transition from a positive to a negative conflict effect predicted by active suppression (Figure 1D).
+The early Simon effect was also larger at SOA −150 ms than at SOA −250 ms, as predicted by passive decay (Figure 1C).
 
-## Experiment 4. Flanker task.
+## Experiment 4
 
 For Experiment 4 we tested time-locking in a manual flanker task.
 We had a single preregistered hypothesis. 
@@ -1002,23 +1009,22 @@ The descriptive statistics are plotted in Supplementary Figure 7 in section H.1 
 
 ### Research question 1: Time-locking of the flanker effect
 
-The sample- and model-based delta-hazard functions for each SOA in Experiment 4 are plotted in row E of @fig-delta-all. 
-The flanker effect in sample-based delta-hazard increases monotonically with decreasing SOA, in bins 333, 367, 400, and 433. 
-For SOAs 0, 33, 67, and 100 ms, the earliest bin in which the sample-based flanker effect function turns positive visually, is bin 300, 333, 367, and 400, respectively, suggesting that the flanker effect emerges about 300 ms after flanker (irrelevant feature) appearance. The three shortest SOAs show a decline and reversal to negative delta-hazard values at the slowest bins (533–600 ms). 
-As shown in Supplementary Figure 8 in section H.2 of the supplemental material, (a) 9 out of 10 participants showed a pattern visually consistent with time-locking to irrelevant feature appearance, and (b) all participants displayed negative delta-hazard estimates after 500 ms for at least two SOAs.
+The sample- and model-based delta-hazard functions for Experiment 4 are shown in row E of @fig-delta-all.
+For SOAs 0, 33, 67 and 100 ms, the sample-based flanker effect first turns positive in bins 300, 333, 367 and 400.
+The flanker effect therefore seems to emerge about 300 ms after flanker appearance.
+Nine of the ten participants showed this pattern at the individual level (Supplementary Figure 8).
 
-@tbl-critical-exp4 lists the fifteen critical SOA-difference contrasts. 
-Eight of the nine discriminating contrasts were positive, as predicted by time-locking to flanker onset (p(positive) between .64 and .96). 
-For each pair of consecutive SOAs, the difference grew over successive bins from the predicted onset onwards (SOA 0 vs 33 ms: 0.042, 0.112 and 0.146 in bins 300–367; SOA 33 vs 67 ms: 0.051, 0.080 and 0.112 in bins 333–400; SOA 67 vs 100 ms: 0.034 and 0.075 in bins 367 and 400), reproducing the staircase pattern of @fig-contrast-logic. 
-One contrast met our preregistered criterion (contrast 4: SOA 0 vs 33 ms in bin 367, 0.146 [0.007, 0.283], p(positive) = .96). 
-The exception was the difference between SOAs 0 and 33 ms in bin 400, which was close to zero (contrast 5: −0.011, p(positive) = .45). 
-This most likely reflects the onset of suppression for SOA 0 ms. 
-Its flanker effect peaked in bin 367 and was already declining in bin 400 (from 0.245 to 0.182), whereas the effect for SOA 33 ms was still rising and peaked in bin 400 (from 0.100 to 0.194; Supplementary Table 24).
-
+@tbl-critical-exp4 lists the SOA-difference contrasts.
+Eight of the nine contrasts in bold were in the direction expected under time-locking to flanker onset (Figure 1A), and one met our preregistered 90% criterion.
+For each pair of consecutive SOAs, the difference grew over successive bins, forming the staircase pattern shown in @fig-contrast-logic.
+The exception was the contrast between SOAs 0 and 33 ms in bin 400, which was close to zero (contrast 5).
+In bin 400, the flanker effect for SOA 0 ms was already declining, whereas that for SOA 33 ms was still rising (Supplementary Table 24).
+After their onsets, the flanker effects declined and turned negative around 500 ms for the three shortest SOAs.
+Full results are reported in sections H.3 and H.4 of the supplemental material.
 
 ```{r}
 #| label: tbl-critical-exp4
-#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 4 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to flanker onset (preregistered); B = time-locking to target onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. Bins are labeled by their upper bound."
+#| tbl-cap: "SOA-difference contrast estimates in the selected time window of Experiment 4 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SOA closer to zero minus the effect for the SOA further from zero (see Figure 3). A = time-locking to flanker appearance (preregistered); B = time-locking to target appearance (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. Bins are labeled by their upper bound."
 #| echo: false
 
 ex4 <- readr::read_csv(
@@ -1056,35 +1062,33 @@ tt(tab_4) %>%
   tinytable::style_tt(i = "notes", fontsize = 0.8)
 ```
 
-Beyond their respective onsets, flanker effect estimates decline for all SOAs and turn negative after 500 ms for the three shortest SOAs (SOA 0 ms, bin 567 ms: `r fmt_4(567, "0 ms")`; SOA 33 ms, bin 533 ms: `r fmt_4(533, "33 ms")`; SOA 67 ms, bin 600: `r fmt_4(600, "67 ms")`). 
-Full bin-by-bin estimates for both the per-SOA and SOA-difference contrasts are reported in sections H.3 and H.4 of the supplemental material.
-
 ### Discussion
 
-The discriminating contrasts favored time-locking of the flanker effect to irrelevant feature (flanker) appearance (Figure 1A) over time-locking to relevant feature (target) appearance (Figure 1B). 
-The flanker effect was larger for the shorter SOA in eight of the nine discriminating contrasts, forming the predicted staircase, and the sample-based onsets shifted one bin later for each 33 ms increase in SOA. 
-Because only one of these contrasts met our preregistered 90% criterion in this N = 10 sample, and the per-SOA effects for the two longest SOAs tended to emerge one bin later than predicted, this evidence is directional.
+In Experiment 4, the SOA-difference contrasts were in line with time-locking of the flanker effect to flanker onset (Figure 1A).
+Eight of the nine contrasts in bold were in the expected direction and formed the predicted staircase.
+Only one of them met our preregistered 90% criterion in this sample of ten participants.
 
-## Experiment 5. Stop-signal task.
+## Experiment 5
 
 In Experiment 5 we test whether the (global) response suppression effect in a stop-signal task, which is believed to be implemented by the basal ganglia [@frankHoldYourHorses2006], emerges time-locked to stop-signal appearance [@verbruggenConsensusGuideCapturing2019]. 
-We preregistered the hypothesis that the onset of the suppression effect, which is the reduction in response hazard on stop-signal trials relative to go-trials, would be time-locked to the stop-signal, with a fixed stop-signal response time (SSRT).
+We preregistered the hypothesis that the onset of the suppression effect, which is the reduction in response hazard on stop-signal trials relative to go-trials, would be time-locked to the stop-signal, with a fixed stop-signal reaction time (SSRT).
 Using 33 ms bins, the suppression effect should onset exactly one bin earlier in absolute time for each shorter stop-signal delay (SSD), such that onset time minus SSD remains constant across all four SSDs. 
 The descriptive statistics are plotted in Supplementary Figure 9 in section I.1 of the supplemental material.
 
-### Research question 1+: time-locking of the suppression effect
+### Research question 1+: Time-locking of the suppression effect
 
-The sample- and model-based delta-hazard functions for each SSD in Experiment 5 are plotted in row F of @fig-delta-all. 
-The suppression effect in sample-based delta-hazard increases monotonically with decreasing SSD, in bins 333 to 467. For SSDs 100, 133, 167, and 200 ms, the earliest bin in which the sample-based suppression effect function turns positive visually, is bin 333, 333, 367, and 400, respectively, suggesting that the suppression effect emerges about 200 ms after stop-signal appearance. 
+The sample- and model-based delta-hazard functions for Experiment 5 are shown in row F of @fig-delta-all.
+For SSDs 100, 133, 167 and 200 ms, the sample-based suppression effect first turns positive in bins 333, 333, 367 and 400.
+The suppression effect therefore seems to emerge about 200 ms after stop-signal appearance.
 
-@tbl-critical-exp5 lists the fifteen critical SSD-difference contrasts. 
-All nine discriminating contrasts were positive, as predicted by time-locking to stop-signal onset (p(positive) between .70 and 1.00), and six of them met our preregistered criterion (contrasts 3, 4, 5, 9, 10 and 15). 
-The suppression effect was thus larger for the shorter SSD in each pair of consecutive SSDs, from the predicted onset bin onwards. 
-Full reports on the contrasts are available in sections I.2 and I.3 of the supplemental material.
+@tbl-critical-exp5 lists the SSD-difference contrasts.
+All nine contrasts in bold were in the direction expected under time-locking to stop-signal appearance (Figure 1A), and six met our preregistered 90% criterion.
+The only deviation concerns SSD 100 ms, whose suppression effect emerged one bin later than predicted (in bin 333 instead of 300; Supplementary Table 26).
+Full results are reported in sections I.2 and I.3 of the supplemental material.
 
 ```{r}
 #| label: tbl-critical-exp5
-#| tbl-cap: "SSD-difference contrast estimates in the selected time window of Experiment 5 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SSD closer to zero minus the effect for the SSD further from zero (see Figure 3). A = time-locking to stop-signal onset (preregistered); B = time-locking to go-signal (arrow) onset (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold discriminate between A and B. The suppression effect is the hazard on go-trials minus the hazard on stop-signal trials. Bins are labeled by their upper bound."
+#| tbl-cap: "SSD-difference contrast estimates in the selected time window of Experiment 5 (posterior median, 90% quantile interval and p(positive)). Each contrast is the effect for the SSD closer to zero minus the effect for the SSD further from zero (see Figure 3). A = time-locking to stop-signal appearance (preregistered); B = time-locking to go-signal appearance (alternative). A and B: expected value under each possibility (+ = positive; 0 = no difference). Rows in bold are contrasts for which A and B make different predictions. The suppression effect is the hazard on go-trials minus the hazard on stop-signal trials. Bins are labeled by their upper bound."
 #| echo: false
 
 ex5 <- readr::read_csv(
@@ -1123,12 +1127,11 @@ tt(tab_5) %>%
 
 ### Discussion
 
-The discriminating contrasts favored time-locking of the suppression effect to stop-signal appearance. 
-These contrasts were in the predicted direction and two thirds met our preregistered 90% criterion. 
-With the selected window, suppression emerged in the bin ending approximately 200 ms after stop-signal appearance for each SSD, consistent with a near-constant SSRT. 
-The one-bin shifts were not exact for every SSD, however, and which SSD departed from the pattern depended on how onset was defined. 
-With the selected window, the effect for SSD 100 ms emerged one bin later than predicted, whereas with the preregistered criterion, the onset for SSD 200 ms did not shift one bin later than that for SSD 167 ms (bin 400 for both). 
-Given the otherwise consistent pattern, we treat these departures as reflecting limited precision at the level of single bins rather than as evidence against a fixed SSRT.
+In Experiment 5, the SSD-difference contrasts were in line with time-locking of the suppression effect to stop-signal appearance (Figure 1A).
+All nine contrasts in bold were in the expected direction, and six met our preregistered 90% criterion.
+Suppression emerged about 200 ms after stop-signal appearance for each SSD, which is consistent with a fixed SSRT [@verbruggenConsensusGuideCapturing2019].
+The suppression effect for SSD 100 ms emerged one bin later than predicted.
+Given the otherwise consistent pattern, we treat this as limited precision at the level of single bins rather than as evidence against a fixed SSRT.
 
 # General Discussion {#sec-gd}
 
@@ -1143,7 +1146,7 @@ In the majority of experiments, therefore, conflict appears after a fixed proces
 These results fit the reflex-like nature of the direct route assumed in dual-route models [@kornblumDimensionalOverlapCognitive1990; @dejongConditionalUnconditionalAutomaticity1994], rather than an attentional gating account [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
 The appearance of a mismatching task-irrelevant feature thus causes the emergence of the conflict effect in RTs after a more-or-less fixed and relatively short processing delay, given that the relevant feature has already activated the correct response channel.
 
-The spatial Stroop task was the exception because the conflict effect emerged in the same bin for each SOA, a pattern that favored time-locking to relevant feature appearance (@tbl-findings). 
+The spatial Stroop task was the exception. Here, the conflict effect emerged in the same bin for each SOA, which is in line with time-locking to relevant feature appearance (@tbl-findings). 
 Because the spatial Stroop and Simon tasks used identical displays and the same accessory spatial cue, and differed only in the relevant feature (arrow direction versus color), this difference cannot be attributed to the irrelevant feature or the stimulus layout. 
 One possibility is that when the relevant feature is itself spatial, the location of the cue is coded in the same spatial reference frame as the arrows, so that its influence on responding is gated by the selection of the relevant feature, consistent with an attentional gating account for this task specifically [@curtisPrimingDistractorCan2025; @kahnemanhenikPerceptualOrganization1981; @kramerPerceptualOrganizationFocused1991; @baylisVisualParsingResponse1992]. 
 When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
@@ -1170,7 +1173,7 @@ findings_table <- data.frame(
     "Stop-signal"
   ),
   Irrelevant = c(
-    tick,
+    paste0("(", tick, ")"),
     paste0("(", tick, ")"),
     cross,
     paste0("(", tick, ")"),
@@ -1194,10 +1197,10 @@ findings_table <- data.frame(
 tinytable::tt(
   findings_table,
   notes = paste(
-    "Note. RQ1: \u2713 = the discriminating SOA-difference contrasts favor this account;",
-    "(\u2713) = weak evidence: the contrasts lean towards this account, but are small and highly uncertain;",
-    "\u2717 = the contrasts favor the other account.",
-    "Evidence: number of discriminating contrasts in the direction predicted by time-locking to the irrelevant feature, out of all discriminating contrasts, with the number meeting the preregistered 90% criterion in brackets (see Tables 3\u20138).",
+    "Note. RQ1: \u2713 = the contrasts in bold are in line with this account, and at least one meets the preregistered 90% criterion.",
+    "(\u2713) = the contrasts in bold are in line with this account, but none meets the 90% criterion.",
+    "\u2717 = the contrasts are in line with the other account.",
+    "Evidence: number of contrasts in bold in the direction expected under time-locking to the irrelevant feature, out of all contrasts in bold, with the number meeting the 90% criterion in brackets (see Tables 3\u20138). Evidence applies to RQ1 only. RQ2 is based on the conditional accuracy functions in Figure 6.",
     "RQ2: \u2713 = results consistent with the account; \u2717 = results not consistent with the account.",
     "\u2013 = not tested in this experiment.",
     "In Experiment 5, the irrelevant feature for the primary task is the stop-signal."

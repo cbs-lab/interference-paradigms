@@ -105,8 +105,7 @@ deviations <- tibble(
     "No conditional accuracy model was fitted",
     "No conditional accuracy model was fitted",
      "No conditional accuracy model was fitted",
-    "x = the first bin in which the posterior medians of the per-SOA contrasts for SOA 0 ms (SSD 100 ms in Exp 5) rose from values close to zero to a positive value; all SOA-difference contrasts between consecutive SOAs in the resulting window are reported (Tables 3–8) and evaluated by direction (sign of the posterior median, p(positive)), with predicted absences judged as close to zero; contrasts whose expected sign differs between the two accounts are marked as discriminating; the 90% criterion is still reported for all contrasts"
-  
+    "x = the first bin in which the posterior median of the per-SOA contrast for SOA 0 ms (SSD 100 ms in Exp 5) rose from values close to zero to a positive value. All SOA-difference contrasts between consecutive SOAs in the resulting window are reported in Tables 3–8. The 90% criterion is reported for all contrasts."
   ),
   Justification = c(
     "Coarser binning adopted after inspecting per-bin trial counts and posterior SDs; preregistration anticipated that analysis-window/resolution choice might need to adapt to participant-level data density",
@@ -116,9 +115,12 @@ deviations <- tibble(
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions. Also, the descriptive Stroop effects in conditional accuracy are very small",
     "Avoiding overload; fitting conditional accuracy model would not change our conclusions",
-    "The criterion was not met, or met only in the right tail, in Exps 1A, 1C, 2 and 3, and gave a bin one bin later (333 ms) in Exps 4 and 5; in Exp 1C, x was located at 333 but shifted one bin later (to bin 367) due to absent model estimates in bin 200. Most predicted effects did not meet the 90% criterion, so the criterion alone could not discriminate between the two accounts; the discriminating subset follows from the preregistered predictions and was not selected on the data"
+    "The criterion was not met, or met only in the right tail, in Exps 1A, 1C, 2 and 3, and gave a bin one bin later (333 ms) in Exps 4 and 5; in Exp 1C, x was located at 333 but shifted one bin later (to bin 367) due to absent model estimates in bin 200. Most predicted effects did not meet the 90% criterion. The contrasts shown in bold in Tables 3–8 follow from the preregistered predictions and were not selected on the data."
   )
 )
+
+
+
 
 deviations |>
   tinytable::tt(
