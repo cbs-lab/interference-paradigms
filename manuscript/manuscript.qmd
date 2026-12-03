@@ -1019,7 +1019,7 @@ Eight of the nine contrasts in bold were in the direction expected under time-lo
 For each pair of consecutive SOAs, the difference grew over successive bins, forming the staircase pattern shown in @fig-contrast-logic.
 The exception was the contrast between SOAs 0 and 33 ms in bin 400, which was close to zero (contrast 5).
 In bin 400, the flanker effect for SOA 0 ms was already declining, whereas that for SOA 33 ms was still rising (Supplementary Table 24).
-After their onsets, the flanker effects declined and turned negative around 500 ms for the three shortest SOAs.
+After reaching their peak, the flanker effects declined and turned negative around 500 ms for the three shortest SOAs.
 Full results are reported in sections H.3 and H.4 of the supplemental material.
 
 ```{r}
