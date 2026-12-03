@@ -1278,7 +1278,7 @@ All experiments were approved by the ETH Zürich Ethics Commission (Project 24 E
 
 ## Conflicts of interest {.unnumbered}
 
-The authors declare that they comply with the PCI rule of having no financial conflicts of interest in relation to the content of the article, and have no non-financial conflicts of interest. 
+The authors declare that they have no financial conflicts of interest in relation to the content of the article, and have no non-financial conflicts of interest. 
 
 ## Funding {.unnumbered}
 
