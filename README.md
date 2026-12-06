@@ -83,7 +83,7 @@ interference_paradigms/
 │   ├── references.bib
 │   ├── apa.csl
 │   ├── section-wordcount.lua      # counts words per section
-│   ├── text_helpers_all.R         # helper functions that pull numbers from the tables into the text
+│   ├── text_helpers_all.R         # loads the contrast tables and formatting helpers for the supplementary material
 │   ├── figures/                   # Figures 1–4 and 6 and the .qmd files that create them
 │   └── suppl_material/
 │       ├── suppl_material.qmd     # supplementary material

@@ -1217,7 +1217,7 @@ Conflict effects are known to also depend on previous-trial congruency, and they
 Regarding constraints on generality [@Simons2017-zi], we expect our findings to generalize to healthy adults with an age between 18 and 65 years when performing speeded, two-choice manual conflict tasks under conditions similar to ours. 
 As such, we have no evidence on whether the same temporal pattern holds in children, older adults or clinical populations, or with variation to parameters that determine task structure, such as timing parameters and task features. 
 We have no reason to believe that the results depend on other characteristics of the participants, materials or context.
- 
+
 The current work opens up a number of directions for future research. 
 First, our results can serve as a template for choosing stimulus presentation times in studies that manipulate SOA.
 Second, variation in the onset of suppression effects in clinical populations, such as later suppression in Parkinson's disease [@Wylie2010qm], can be studied in a temporally more precise fashion using delta-hazard plots. 
