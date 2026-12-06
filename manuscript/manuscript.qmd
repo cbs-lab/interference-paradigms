@@ -41,49 +41,18 @@ authornote: |
   Results [sec-results]{.wordcount}; General Discussion [sec-gd]{.wordcount}.
   References: [n-refs]{.wordcount} ([ref-words]{.wordcount} words).
   (total [total]{.wordcount}).
-#wordcount: true
 filters:
   - section-wordcount.lua
-functions: [place, appendix]
+functions: [place]
 format:
-#  html:
-#    # Inherits all settings from root _quarto.yml
-#    toc: true
-#    toc-depth: 3
-#    fontsize: 14pt
-#    mainfont: Fira Sans
-#    code-fold: true
-#    number-sections: true
-#    citations-hover: true
-#    crossrefs-hover: true
-#    other-links:
-#      - text: Preprint (PsyArXiv)
-#        href: https://osf.io/preprints/psyarxiv/
-#        icon: file-pdf
-#      - text: Online supplement
-#        href: https://your-username.github.io/your-repo
-#        icon: globe2
-#      - text: Supplementary Materials (PDF)
-#        href: supplementary.pdf
-#        icon: file-pdf
-#      - text: GitHub Repository
-#        href: https://github.com/your-username/your-repo
-#        icon: github
-#      - text: OSF Repository
-#        href: https://osf.io/
-#        icon: archive
   preprint-typst:
     output-file: manuscript.pdf
-#    keep-typ: true
     fontsize: 11pt
     mainfont: Libertinus Serif
     section-numbering: "1."
     bibliography-style: apa
     citeproc: true
     highlight-style: none
-#    typst-opts: "--root .."
-#  preprint-docx:
-#    output-file: manuscript.docx
 editor_options: 
   chunk_output_type: console
 ---
@@ -93,8 +62,6 @@ editor_options:
 #| include: false
 library(tidyverse)
 library(tinytable)
-
-source("text_helpers_all.R")
 ```
 
 ```{=typst}
@@ -237,11 +204,9 @@ methods_table$Irrelevant <- gsub(
   fixed = TRUE
 )
 
-
 tinytable::tt(
   methods_table,
   width = c(0.05, 0.21, 0.04, 0.07, 0.05, 0.19, 0.15, 0.12, 0.12),
-  # digits = 2,
   notes = "Note. For positive SOAs, the relevant feature appears first. For negative SOAs, the irrelevant feature appears first. RQ1 about time-locking of the conflict effect in RTs is studied in all experiments except Experiments 1B and 5. Experiment 1B is a follow-up on 1A and tests response deadline effects. Experiment 1C is a replication of 1A using a different response deadline and different SOA values.  Experiment 5 was added to test for time-locking of the suppression effect (RQ1+). Note that arrow direction and stop-signal presence are the relevant and irrelevant feature, respectively, for the primary task: respond to arrow direction. For the secondary task in the stop-signal task - suppress any response when the stop-signal is presented -, the stop-signal is relevant and the arrow direction irrelevant. 1200 repeated measures were collected for go-trials, and 200 for each SOA (or stop-signal delay). RQ2 about passive decay versus active suppression in conditional accuracy is studied in Experiments 2 and 3. N: number of participants. RM: number of repeated measures per condition. RQs: research questions tested in each experiment (see also Figure 1). (a): We used an accessory-stimulus version for this task in which a separate spatial cue is acting as the irrelevant feature (see Figure 2)."
 ) |>
   tinytable::style_tt(align = "llcccllll", fontsize = 0.85) |>
@@ -326,6 +291,7 @@ They were paid CHF 35 for each session of 90 minutes. Inclusion criteria and the
 ### Materials and Measures
 
 Stimuli were presented on a 24-inch monitor (1920 × 1200 px, 60 Hz refresh rate, Philips PHL 240P4QPY) at a viewing distance of approximately 65 cm. 
+Stimulus sizes are reported in degrees of visual angle.
 Responses were recorded via a MilliKey response box (https://www.labhackers.com). 
 Stimulus presentation and response collection were implemented in MATLAB R2024a (version 24.1, MathWorks, Natick, MA) using the Psychophysics Toolbox (Psychtoolbox-3) [@pelli1997videotoolbox; @brainard1997psychophysics; @kleiner2007whats] running on a Linux operating system (Ubuntu 22.04.5 LTS). 
 The primary dependent measures were response time and accuracy.
@@ -504,8 +470,8 @@ We employed a factorial within-subjects design with two factors: word-color cong
 
 ### Materials and procedure
 
-The Stroop experiment comprised 1 practice block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block. The screen background was gray (RGB: 128, 128, 128) and the fixation dot (2x2 mm) was black (RGB: 0, 0, 0).
-Words were 7 mm in height and 1.9 (RED), 3.3 (GREEN), or 2.5 (XXXX) cm in length.
+The Stroop experiment comprised 1 practice block and 50 experimental blocks, with 48 trials per block. Each trial type (3 words x 2 colors x 4 SOAs) was presented twice per block. The screen background was gray (RGB: 128, 128, 128) and the fixation dot (0.14° in diameter) was black (RGB: 0, 0, 0).
+Words were 0.62° in height and 1.67° (RED), 2.91° (GREEN), or 2.20° (XXXX) in width.
 Each trial started with a fixation screen (400 ms). In the 0 ms SOA condition, this was followed by a blank screen for 450 ms and then the Stroop stimulus, i.e., one of three letter strings (RED, GREEN, XXXX) presented centrally in red (RGB: 128, 0, 0) or green (RGB: 0, 128, 0). 
 In the −50 (−100, −200) ms SOA condition, the fixation screen was followed by a blank screen for 400 (350, 250) ms, and then the word appeared in black for 50 (100, 200) ms, before the Stroop stimulus was presented.
 The Stroop stimulus stayed on screen until the participant responded, or the response deadline was reached.
@@ -556,9 +522,10 @@ We employed a factorial within-subjects design with two factors: (cue)location-(
 
 The experiment comprised 2 practice blocks and 54 experimental blocks, with 40 trials per block. Each trial type (2 locations x 2 arrow directions x 5 SOAs) was presented twice per block.
 The screen background was black (RGB: 0, 0, 0). 
-The instructions, feedback, fixation dot (2x2 mm) and arrows (4x6 mm) were gray (RGB: 128, 128, 128). 
-The cue was a white (RGB: 255, 255, 255) outline of a square (21x21 mm; thickness 3 mm).
-Each trial started with a fixation screen (750 ms). In the 0 ms SOA condition, the fixation screen continued for 250 ms, and then two identical arrows appeared (4.9 cm to the left *and* right of fixation) together with one cue (4.9 cm to the left *or* right of fixation) for 50 ms, after which only the fixation dot remained visible. In the remaining SOA conditions, the cue appeared for 50 ms with the respective SOA relative to the appearance of both arrows. The response deadline was 600 ms after the appearance of both arrows.
+The instructions, feedback and fixation dot (0.14° in diameter) were gray (RGB: 128, 128, 128). 
+The arrows (0.24° × 0.48°) were white (RGB: 255, 255, 255). 
+The cue was a white outline of a square (1.90° × 1.90°, with a line thickness of 0.10°).
+Each trial started with a fixation screen (750 ms). In the 0 ms SOA condition, the fixation screen continued for 250 ms, and then two identical arrows appeared (4.28° to the left *and* right of fixation) together with one cue (4.28° to the left *or* right of fixation) for 50 ms, after which only the fixation dot remained visible. In the remaining SOA conditions, the cue appeared for 50 ms with the respective SOA relative to the appearance of both arrows. The response deadline was 600 ms after the appearance of both arrows.
 Participants pressed a right button for right-pointing arrows, and a left button for left-pointing arrows.
 At the end of each trial in the first practice block, feedback appeared for 300 ms ("ok", "wrong", "too slow"). In the second practice block and experimental blocks, "too slow" appeared when participants did not respond before the response deadline.
 
@@ -575,7 +542,7 @@ We employed a factorial within-subjects design with two factors: (cue)location-(
 ### Materials and Procedure
 
 We used the same procedure as Experiment 2, except for two changes.
-First, both arrows were replaced with 2 identically colored squares (1x1 cm) and participants responded to the color of the squares which could be green (RGB: 0, 255, 0) or red (RGB: 255, 0, 0).
+First, both arrows were replaced with 2 identically colored squares (0.71° × 0.71°) and participants responded to the color of the squares which could be green (RGB: 0, 255, 0) or red (RGB: 255, 0, 0).
 Second, participants pressed a right button for red squares, and a left button for green squares.
 
 ## Experiment 4. Flanker task.
@@ -594,9 +561,11 @@ Participants completed the same testing session twice, on two consecutive days.
 Each testing session comprised 1 practice block and 40 experimental blocks, with 48 trials per block. 
 Within each block, each trial type (2 target directions x 2 flanker directions x 4 SOAs) was presented three times.
 The screen background was gray (RGB: 128, 128, 128). 
-The fixation dot (2x2 mm) and each arrow (3x6 mm) were black (RGB: 0, 0, 0).
+The fixation dot (0.14° in diameter) and each arrow (0.24° × 0.48°) were black (RGB: 0, 0, 0).
 Each trial started with a fixation screen (500 ms) followed by a blank screen (600 ms). 
-In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows (up, right, down, left). The arrows stayed on screen until the participant responded, or the response deadline was reached.
+In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows, one above, below, left and right of it, at a centre-to-centre distance of 0.71°. 
+On each trial, the whole display was shifted by a random offset of up to 0.24° horizontally and vertically.
+The arrows stayed on screen until the participant responded, or the response deadline was reached.
 In the 33 (67, 100) ms SOA condition, the flankers appeared with the respective SOA relative to (i.e., after the) central arrow appearance. 
 Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow. 
 The response deadline was 600 ms. 
@@ -616,12 +585,14 @@ We employed a within-subjects design with one factor: stop-signal delay (SSD) co
 
 The experiment comprised 2 practice blocks and 50 experimental blocks, with 40 trials per block. 
 Each experimental block contained 24 go-trials, and 16 stop-signal trials (4 per SSD).
-The screen background was gray (RGB: 155, 155, 155). The fixation dot (2x2 mm), instructions, feedback, and the target arrow (3x6 mm) were black (RGB: 0, 0, 0). The stop-signal was a red (RGB: 200, 0, 0) outline of a square (2x2 cm).
+The screen background was gray (RGB: 155, 155, 155). The fixation dot (0.14° in diameter), instructions, feedback, and the target arrow (0.24° × 0.48°) were black (RGB: 0, 0, 0). 
+The stop-signal was a red (RGB: 200, 0, 0) outline of a square (1.90° × 1.90°, with a line thickness of 0.12°), centred on fixation.
 
 Each trial started with a fixation screen (500 ms) followed by a blank screen (500 ms).
-In the go-trials, this was followed by the central target arrow for 33ms, which provided the go-signal, after which a blank screen was presented. 
+In the go-trials, this was followed by the central target arrow for 33 ms, which provided the go-signal, after which a blank screen was presented. 
+On each trial, the arrow was shifted by a random offset of up to 0.24° horizontally and vertically.
 In the stop-signal trials (SSD 100, 133, 167, or 200 ms), the stop-signal appeared with the respective SOA or SSD relative to go-signal (arrow) appearance. 
-The stop-signal was also presented for 33 ms. 
+The stop-signal was presented for 100 ms. 
 Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow.
 Participants also attempted to suppress their response when a stop-signal was detected. 
 The response deadline was 600 ms. 
@@ -1152,7 +1123,6 @@ One possibility is that when the relevant feature is itself spatial, the locatio
 When the relevant feature is non-spatial, as in the Simon task, the cue location may instead activate responses via an independent direct route. 
 Of course, this possibility would need confirming in future research.
 
-
 ```{r}
 #| label: tbl-findings
 #| tbl-cap: "Summary of findings for RQ1 (Is the conflict effect, or the suppression effect in Experiment 5, time-locked to irrelevant or relevant feature appearance?) and RQ2 (Is premature response activation passively decaying or actively suppressed?)."
@@ -1223,7 +1193,6 @@ These results are in line with the activation-suppression hypothesis [@ridderink
 We also note that some passive decay might have been present as well in the Simon task [@hommelSpontaneousDecayResponsecode1994]. 
 These findings suggest that theories and computational models of cognitive control should include an active and selective suppression mechanism at the response level, next to attentional suppression at the perceptual level [@whiteDiffusionModelsFlanker2011; @gengAttentionalMechanismsDistractor2014; @leeRevisedDiffusionModel2024; @davelaarComputationalStudyConflictmonitoring2008; @botvinickConflictMonitoringCognitive2001; @ulrichAutomaticControlledStimulus2015].
 
-
 The results do not seem to be tied to particular tasks or stimuli, but appear to reflect largely general mechanisms. 
 First, time-locking of conflict onset to irrelevant feature appearance seemed present regardless of whether conflict involves location (Simon), arrow direction (flanker) or semantic (Stroop) information.
 Second, evidence for active suppression, such as a reversal in the sign of the conflict effect from positive to negative, was found not only in the delta-ca functions of Experiments 2 and 3, but also in the delta-hazard functions for most SOAs in each conflict task (Supplementary Figure 1). 
@@ -1254,11 +1223,8 @@ First, our results can serve as a template for choosing stimulus presentation ti
 Second, variation in the onset of suppression effects in clinical populations, such as later suppression in Parkinson's disease [@Wylie2010qm], can be studied in a temporally more precise fashion using delta-hazard plots. 
 Third, once the behavioral profile of an effect is established, it can guide a targeted search in absolute time for its neural correlates, for example using joint modelling [@wangJointModelingLongitudinal2025]. 
 Fourth, multiple-loci accounts of the Stroop effect could be considered, according to which the overall Stroop effect is composed of task, semantic, and response conflict [@entelExploringRelationsTask2015; @monsellNamingColorWord2001; @martinonDistributionalAnalysesReveal2024]. 
-Fifth, computational model predictions can be tested on delta-hazard and delta-ca plots 
-instead of quantile-based plots for RT and accuracy, to generally improve the temporal
-sensitivity of the fitting procedure [@millerDeltaPlotsConflict2021].
+Fifth, computational model predictions can be tested on delta-hazard and delta-ca plots instead of quantile-based plots for RT and accuracy, to generally improve the temporal sensitivity of the fitting procedure [@millerDeltaPlotsConflict2021].
 Finally, more research on task sets and their "dimensional overlap" with irrelevant features is needed to explain why irrelevant features activate responses at all [@kayTasksTheirRole2023; @kieselControlInterferenceTask2010; @murStimulusEffectsDwarf2025; @besnerStroopEffectMyth1997].
-
 
 \newpage
 
@@ -1300,19 +1266,3 @@ R. Ramsey: Conceptualization, Methodology, Software, Visualization, Formal Analy
 
 ::: {#refs}
 :::
-
-
-<!--
-\newpage
-
-
-
-# Appendix: PCI Psychology TOP Checklist and Disclosures {.unnumbered}
--->
-
-
-
-
-
-
-

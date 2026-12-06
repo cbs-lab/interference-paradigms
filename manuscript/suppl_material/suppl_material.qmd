@@ -6,32 +6,6 @@ wordcount: false
 functions: [place]
 lang: en
 format:
-#  html:
-#    # Inherits all settings from root _quarto.yml
-#    toc: true
-#    toc-depth: 3
-#    fontsize: 14pt
-#    mainfont: Fira Sans
-#    code-fold: true
-#    number-sections: true
-#    citations-hover: true
-#    crossrefs-hover: true
-#    other-links:
-#      - text: Preprint (PsyArXiv)
-#        href: https://osf.io/preprints/psyarxiv/
-#        icon: file-pdf
-#      - text: Online supplement
-#        href: https://your-username.github.io/your-repo
-#        icon: globe2
-#      - text: Supplementary Materials (PDF)
-#        href: supplementary.pdf
-#        icon: file-pdf
-#      - text: GitHub Repository
-#        href: https://github.com/your-username/your-repo
-#        icon: github
-#      - text: OSF Repository
-#        href: https://osf.io/
-#        icon: archive
   preprint-typst:
     output-file: suppl_material.pdf
     fontsize: 11pt
@@ -62,7 +36,6 @@ source("../text_helpers_all.R")
 ```{=typst}
 #show figure.caption: set text(size: 10pt)
 ```
-
 
 # Section A. Deviations from preregistration
 
@@ -95,7 +68,7 @@ deviations <- tibble(
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
     "Fitting hazard and conditional accuracy models",
-    "Onset bin for SOA 0 ms (x) = earliest bin where the per-SOA contrast for SOA 0 ms meets the 90% criterion; time-locking judged on all critical contrasts with reference to the 90% quantile    interval (Exp 1A: by sign and size; Exps 1C, 2–5: an interval excluding zero as criterion)"
+    "Onset bin for SOA 0 ms (x) = earliest bin where the per-SOA contrast for SOA 0 ms meets the 90% criterion; time-locking judged on all critical contrasts with reference to the 90% quantile interval (Exp 1A: by sign and size; Exps 1C, 2–5: an interval excluding zero as criterion)"
   ),
   `Actual analysis` = c(
     "50 ms bins, bins 4\u201310 (200\u2013500 ms)",
@@ -119,9 +92,6 @@ deviations <- tibble(
   )
 )
 
-
-
-
 deviations |>
   tinytable::tt(
     notes = "Note. Apart from the last row, Experiments 2, 3 and 5 had no deviations. Brief in-text pointers to this table are given in the Results where a deviation is directly relevant to interpreting a specific reported value.",
@@ -132,12 +102,9 @@ deviations |>
   tinytable::style_tt(alignv = "t")
 ```
 
-
-
 ```{=typst}
 #set table(inset: (x: 5pt, y: 2.3pt))
 ```
-
 
 # Section B. Delta-hazard versus delta-quantile plots
 
@@ -197,7 +164,7 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 
 5. In the left tail of the conditional accuracy functions, a speed-accuracy tradeoff is present for SOA −50 ms, which intensifies for the −100 and −200 ms SOAs. This is possibly due to temporal integration of relevant color (green or red) signals with irrelevant pre-exposed letter (black) signals, reflecting a forward masking effect [@felstenVisualMaskingMechanisms1980; @beckerActionPrimingSuppression2019].
 
-## C.2. Overall Stroop effect per SOA: Inferential statistics for first-level contrasts
+## C.2. Overall Stroop effect per SOA
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp
@@ -207,7 +174,6 @@ Visual inspection of Supplementary @fig-supp-agg1a reveals the following five pa
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 13) %>%
-    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
        select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -220,7 +186,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.3. Stroop facilitation effect per SOA: Inferential statistics for first-level contrasts
+## C.3. Stroop facilitation effect per SOA
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-facilitation
@@ -229,7 +195,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
-    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
     select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -242,7 +207,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.4. Stroop interference effect per SOA: Inferential statistics for first-level contrasts
+## C.4. Stroop interference effect per SOA
 
 ```{r}
 #| label: tbl-contrasts1-exp1a-supp-interference
@@ -251,7 +216,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
-    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "-50 ms", "-100 ms", "-200 ms")), timebin_ms) %>%
      select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -264,7 +228,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.5. Comparing the overall Stroop effect between SOAs: Inferential statistics for second-level contrasts
+## C.5. Comparing the overall Stroop effect between SOAs
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp
@@ -273,7 +237,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 13) %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -287,7 +250,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.6. Comparing the Stroop facilitation effect between SOAs: Inferential statistics for second-level contrasts
+## C.6. Comparing the Stroop facilitation effect between SOAs
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-facilitation
@@ -296,7 +259,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 13) %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -310,7 +272,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## C.7. Comparing the Stroop interference effect between SOAs: Inferential statistics for second-level contrasts
+## C.7. Comparing the Stroop interference effect between SOAs
 
 ```{r}
 #| label: tbl-contrasts2-exp1a-supp-interference
@@ -319,7 +281,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1a %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 13) %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "100vs200")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -350,7 +311,7 @@ knitr::include_graphics(
 )
 ```
 
-## D.2. Overall Stroop effect per deadline: Inferential statistics for first-level contrasts
+## D.2. Overall Stroop effect per deadline
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp
@@ -359,7 +320,6 @@ knitr::include_graphics(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-incongr", timebin > 0, timebin < 17) %>%
-    #select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
     select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -372,7 +332,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## D.3. Stroop facilitation effect per deadline: Inferential statistics for first-level contrasts
+## D.3. Stroop facilitation effect per deadline
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-facilitation
@@ -381,7 +341,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "congr-neutral", timebin > 0, timebin < 17) %>%
-    #select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
     select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -394,7 +353,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## D.4. Stroop interference effect per deadline: Inferential statistics for first-level contrasts
+## D.4. Stroop interference effect per deadline
 
 ```{r}
 #| label: tbl-contrasts1-exp1b-supp-interference
@@ -403,7 +362,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts_table_1b %>%
     filter(contrast == "incongr-neutral", timebin > 0, timebin < 17) %>%
-   # select(deadline, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(deadline, levels = c("2000 ms", "1200 ms", "800 ms")), timebin_ms) %>%
     select(Deadline = deadline, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -416,7 +374,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## D.5. Comparing the overall Stroop effect between deadlines: Inferential statistics for second-level contrasts
+## D.5. Comparing the overall Stroop effect between deadlines
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp
@@ -426,7 +384,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-incongr") %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
      dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -440,7 +397,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## D.6. Comparing the Stroop facilitation effect between deadlines: Inferential statistics for second-level contrasts
+## D.6. Comparing the Stroop facilitation effect between deadlines
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-facilitation
@@ -450,7 +407,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "congr-neutral") %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -464,7 +420,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## D.7. Comparing the Stroop interference effect between deadlines: Inferential statistics for second-level contrasts
+## D.7. Comparing the Stroop interference effect between deadlines
 
 ```{r}
 #| label: tbl-contrasts2-exp1b-supp-interference
@@ -474,7 +430,6 @@ tinytable::tt(
 tinytable::tt(
   contrasts2_table_1b %>%
     filter(contrast == "incongr-neutral") %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("2000vs1200", "1200vs800")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -505,7 +460,7 @@ knitr::include_graphics(
 )
 ```
 
-## E.2. Stroop effects per SOA: Inferential statistics for first-level contrasts
+## E.2. Stroop effects per SOA
 
 ```{r}
 #| label: tbl-contrasts1-exp1c-supp
@@ -515,7 +470,6 @@ knitr::include_graphics(
 tinytable::tt(
   contrasts_all_table_1c %>%
     filter(timebin > 6, timebin < 16) %>%
- #   select(contrast, soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast, levels = c("congr-incongr", "congr-neutral", "incongr-neutral")),
                     factor(soa, levels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")), timebin_ms) %>%
     select(Contrast = contrast, SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
@@ -531,7 +485,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## E.3. Comparing Stroop effects between SOAs: Inferential statistics for second-level contrasts
+## E.3. Comparing Stroop effects between SOAs
 
 ```{r}
 #| label: tbl-contrasts2-exp1c-supp
@@ -540,7 +494,6 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts2_table_1c %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -553,7 +506,6 @@ tinytable::tt(
   tinytable::format_tt(j = "p\\(positive\\)", digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
-
 
 # Section F. Experiment 2
 
@@ -574,7 +526,7 @@ knitr::include_graphics(
 )
 ```
 
-## F.2. Full per-SOA inferential statistics
+## F.2. Per-SOA contrasts
 
 For the hazard model. 
 
@@ -585,7 +537,6 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard_2 %>%
-   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
      select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -607,7 +558,6 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca_2 %>%
-   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
      select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -620,7 +570,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## F.3. Full second-level (SOA-difference) contrasts
+## F.3. SOA-difference contrasts
 
 For the hazard model.
 
@@ -631,7 +581,6 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard2_2 %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -654,7 +603,6 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca2_2 %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
      select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -686,7 +634,7 @@ The conditional accuracy functions for both SOAs show a transition from a PCE to
 knitr::include_graphics("../../exp4_simon/figures/simon_aggregated_N20_noSurv.png")
 ```
 
-## G.2. Full per-SOA inferential statistics
+## G.2. Per-SOA contrasts
 
 For the hazard model.
 
@@ -697,7 +645,6 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard_3 %>%
-   # select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
        select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -719,7 +666,6 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca_3 %>%
-    #select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "50 ms", "100 ms", "-150 ms", "-250 ms")), timebin_ms) %>%
        select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -732,8 +678,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-
-## G.3. Full second-level (SOA-difference) contrasts
+## G.3. SOA-difference contrasts
 
 For the hazard model.
 
@@ -744,7 +689,6 @@ For the hazard model.
 
 tinytable::tt(
   contrasts_hazard2_3 %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
         select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -760,7 +704,6 @@ tinytable::tt(
 
 For the CA model.
 
-
 ```{r}
 #| label: tbl-ca2-exp3-supp
 #| tbl-cap: Model-based SOA-difference conditional accuracy contrasts for the Simon effect.
@@ -768,7 +711,6 @@ For the CA model.
 
 tinytable::tt(
   contrasts_ca2_3 %>%
-    #select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs50", "50vs100", "-150vs-250")), timebin_ms) %>%
         select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -821,7 +763,6 @@ knitr::include_graphics(
 
 tinytable::tt(
   contrasts_flanker_4 %>%
-  #  select(soa, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(soa, levels = c("0 ms", "33 ms", "67 ms", "100 ms")), timebin_ms) %>%
     select(SOA = soa, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -843,7 +784,6 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_flanker2_4 %>%
-   # select(contrast2, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2, levels = c("0vs33", "33vs67", "67vs100")), timebin_ms) %>%
     select(Comparison = contrast2, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -874,7 +814,7 @@ knitr::include_graphics(
 )
 ```
 
-## I.2. Suppression effect per SSD: Inferential statistics for first-level contrasts
+## I.2. Suppression effect per SSD
 
 ```{r}
 #| label: tbl-ss-exp5-supp
@@ -883,7 +823,6 @@ knitr::include_graphics(
 
 tinytable::tt(
   contrasts_ss_5 %>%
-    #select(ssd_5, timebin_ms, diff, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(ssd_5, levels = c("100", "133", "167", "200")), timebin_ms) %>%
       select(SSD = ssd_5, `Bin (ms)` = timebin_ms, Estimate = diff,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -896,7 +835,7 @@ tinytable::tt(
   tinytable::style_tt(i = "notes", fontsize = 0.75)
 ```
 
-## I.3. Comparing suppression effects across SSDs: Inferential statistics for second-level contrasts
+## I.3. Comparing suppression effects across SSDs
 
 ```{r}
 #| label: tbl-ss2-exp5-supp
@@ -905,7 +844,6 @@ tinytable::tt(
 
 tinytable::tt(
   contrasts_ss2_5 %>%
-   # select(contrast2_5, timebin_ms, diff2, lower, upper, ci_width, p_positive) %>%
     dplyr::arrange(factor(contrast2_5, levels = c("100vs133", "133vs167", "167vs200")), timebin_ms) %>%
        select(Comparison = contrast2_5, `Bin (ms)` = timebin_ms, Estimate = diff2,
            Lower = lower, Upper = upper, `CI width` = ci_width,
@@ -920,4 +858,3 @@ tinytable::tt(
 ```
 
 # References
-
