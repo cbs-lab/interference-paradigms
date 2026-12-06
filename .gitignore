@@ -58,9 +58,6 @@ exp7_flanker/figures/*subject*.png
 
 models_stroop_soa/
 
-manuscript/notes/*.docx
-manuscript/notes/abstract*
-
 /.quarto/
 
 exp7_flanker/preregistration/
@@ -72,13 +69,10 @@ exp3_stroop_spatial/Preregistration_spatialStroopDuo/
 **/*.quarto_ipynb
 # personal / build files
 manuscript/notes/
-old_version/
-.Rhistory
-.DS_Store
 *.log
 ~$*
 docs/**
 !docs/**/
 !docs/manuscript/manuscript.pdf
 !docs/manuscript/suppl_material/suppl_material.pdf
-.DS_Store
+

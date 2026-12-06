@@ -116,11 +116,21 @@ function Pandoc(doc)
 
   -- number of unique works cited (= entries in the reference list,
   -- unless you use nocite)
+  -- Quarto cross-references (@fig-, @tbl-, ...) are also Cite elements
+  -- at this stage; skip them so only bibliography entries are counted
+  local xref_prefixes = { "fig-", "tbl-", "sec-", "eq-", "lst-", "thm-" }
+  local function is_xref(id)
+    for _, p in ipairs(xref_prefixes) do
+      if id:sub(1, #p) == p then return true end
+    end
+    return false
+  end
+
   local cited, n_refs = {}, 0
   doc.blocks:walk({
     Cite = function(el)
       for _, c in ipairs(el.citations) do
-        if not cited[c.id] then
+        if not is_xref(c.id) and not cited[c.id] then
           cited[c.id] = true
           n_refs = n_refs + 1
         end

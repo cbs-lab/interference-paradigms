@@ -565,7 +565,7 @@ The fixation dot (0.14° in diameter) and each arrow (0.24° × 0.48°) were bla
 Each trial started with a fixation screen (500 ms) followed by a blank screen (600 ms). 
 In the 0 ms SOA condition, this was followed by the central target arrow flanked by four identical arrows, one above, below, left and right of it, at a centre-to-centre distance of 0.71°. 
 On each trial, the whole display was shifted by a random offset of up to 0.24° horizontally and vertically.
-The arrows stayed on screen until the participant responded, or the response deadline was reached.
+The arrows stayed on screen for 600 ms, until the response deadline, regardless of whether the participant had responded.
 In the 33 (67, 100) ms SOA condition, the flankers appeared with the respective SOA relative to (i.e., after the) central arrow appearance. 
 Participants responded with a right button press to a right-pointing central arrow, and with a left button press to a left-pointing central arrow. 
 The response deadline was 600 ms. 
