@@ -349,11 +349,11 @@ In this format, each trial contributes one row for every time bin in which it is
 The binary dependent variable *event* is coded 1 in the bin in which the response occurred and 0 in all earlier bins. 
 Trials without a response before the deadline contribute a row with *event* = 0 for every bin and are thus treated as right-censored observations on the variable RT. 
 Because the hazard model is fit to these binary event indicators, it is a Bernoulli model; we used a complementary log-log (cloglog) link function, so that each model parameter is a cloglog-transformed hazard probability [@panisEventHistoryAnalysisPsychological2026]. 
-Bins in the earliest part of the trial in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition, and they carry no information about the effects of interest (not for Experiments 2 and 3; see Supplementary Figures 5 and 6 in the supplemental material).
+Each hazard model was fitted within an analysis window of time bins (upper bounds of the first and last bin): 200–500 ms in Experiment 1A, 250–800 ms in 1B, 233–500 ms in 1C, 150–600 ms in 2, 50–600 ms in 3, and 233–600 ms in Experiments 4 and 5. Early bins in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition. In Experiments 2 and 3, early bins were kept because the cue at negative SOAs triggers premature responses (see Supplementary Figures 5 and 6). 
 
 For the conditional accuracy models, only trials with an overt response were included, with one row per trial. 
 The binary dependent variable *correct* is coded 1 for a correct and 0 for an incorrect response, and the time bin in which the response occurred is entered as a predictor. 
-These models are Bernoulli models with a logit link function, so that each parameter is a logit-transformed conditional accuracy.
+These models are Bernoulli models with a logit link function, so that each parameter is a logit-transformed conditional accuracy. The conditional accuracy models used all bins up to 600 ms.
 
 Because we did not want to make assumptions about how the hazard of response occurrence (or conditional accuracy) changes over time, we used an index coding approach [@mcelreathStatisticalRethinkingBayesian2020]. 
 An index coding approach specifies a separate intercept for each combination of time bin, conflict condition, and SOA (or response deadline in Experiment 1B, and stop-signal delay in Experiment 5), and therefore avoids the need to specify in advance how time shapes our dependent variables. 

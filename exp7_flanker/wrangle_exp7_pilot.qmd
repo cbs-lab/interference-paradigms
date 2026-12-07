@@ -827,7 +827,7 @@ Inspect plot per subject.
 #| label: plot-data-s1
 # Participant 1
 pluck(results_eha_ss1, 8, 1)
-# Participant 20
+# Participant 2
 pluck(results_eha_ss1, 8, 2)
 ```
 
@@ -1335,7 +1335,7 @@ Inspect plot per subject.
 #| label: plot-data-s2
 # Participant 1
 pluck(results_eha_ss2, 8, 1)
-# Participant 20
+# Participant 2
 pluck(results_eha_ss2, 8, 2)
 ```
 

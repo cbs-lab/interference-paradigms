@@ -451,7 +451,7 @@ Supplementary @fig-supp-agg1c shows the descriptive statistics at the group leve
 
 ```{r}
 #| label: fig-supp-agg1c
-#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1C, by word-color congruency and SOA (aggregated data; N=20). Bin width is 33 ms. Same conventions as in Supplementary Figure 2.
+#| fig-cap: Descriptive statistics for the Stroop task in Experiment 1C, by word-color congruency and SOA (aggregated data; N=20). Bin width is 33.3 ms. Same conventions as in Supplementary Figure 2.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
