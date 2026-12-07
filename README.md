@@ -126,7 +126,7 @@ Downloads the fitted model(s) from OSF (via `osfr`; only if not already present 
 Outputs:
 - `tables/table_*_80_90*.csv`: per-SOA contrasts (and per-SSD/per-deadline contrasts)
 - `tables/table_*_soas_80_90*.csv`: SOA-difference contrasts
-- `tables/examples_*.csv`: the critical, preregistered contrasts (Tables 3–8 in the manuscript)
+- `tables/examples_*.csv`: the key SOA-difference contrasts for RQ1 (Tables 3–8 in the manuscript)
 - Figures in `figures/`: posterior distributions, predicted hazard functions, model-based delta-hazard plots, 
 sample- vs model-based comparisons, and the panels used for Figures 4 and 6 in the manuscript (Figure 5 is `exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png`)
 
