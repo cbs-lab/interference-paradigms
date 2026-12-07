@@ -30,7 +30,7 @@ ptb_raw <- read_csv("exp1_stroop_soa/models/inputfile_hazard_modeling_50msbins_e
 # Inspect values
 head(ptb_raw)
 unique(ptb_raw$pid) # 1:20
-unique(ptb_raw$condition1) # 50 0 100 200
+unique(ptb_raw$condition1) # old file: 0 50 100 200; regenerated file: "0 ms" "-50 ms" "-100 ms" "-200 ms"
 unique(ptb_raw$condition2) # "incongruent", "congruent", "neutral
 unique(ptb_raw$period) # 1:12
 ```
@@ -51,9 +51,9 @@ ptb_data <- ptb_raw %>%
          prime = ifelse(condition2=="neutral",1, ifelse(condition2=="congruent",2,3)),
          prime = factor(prime,levels=c(1,2,3)),
 # Create index-coded soa variable
-         soa = ifelse(condition1==0,1, 
-                      ifelse(condition1==50,2,
-                      ifelse(condition1==100,3,4))),
+         soa = ifelse(condition1 %in% c("0 ms", 0), 1, 
+               ifelse(condition1 %in% c("-50 ms", 50), 2,
+               ifelse(condition1 %in% c("-100 ms", 100), 3, 4))),
          soa = factor(soa, levels = c(1,2,3,4)),
          pid = factor(pid, levels = c(1:20))) %>%
   select(pid,trial,event,prime,soa,timebin)
@@ -67,6 +67,7 @@ summary(ptb_data) # 228135 rows
 
 ```{r}
 #| label: select-data
+#| eval: false
 
 ptb_data_sel <- ptb_data %>% 
   select(pid,event,prime,soa,timebin)
@@ -121,7 +122,6 @@ In the Shell script named "submit_model_stroop_soa_full.sh" we (a) specify the n
 #SBATCH --output="output_model_stroop_soa_full.out"
 #SBATCH --error="error_model_stroop_soa_full.err"
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=sven.panis@gmail.com
 
 # Load R module if needed
 module load stack/2024-06 r/4.4.0

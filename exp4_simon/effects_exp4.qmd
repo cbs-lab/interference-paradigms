@@ -1147,7 +1147,7 @@ table %>% print(n = 24)
 Save summary as table.
 
 ```{r save-table-grand-AMEs-ca, eval=F}
-write_csv(table, file = "exp4_simon/figures/table_simon_effects_80_90CI_ca.csv")
+write_csv(table, file = "exp4_simon/tables/table_simon_effects_80_90CI_ca.csv")
 ```
 
 Show table.
@@ -1230,7 +1230,7 @@ head(table2)
 Save summary as table.
 
 ```{r save-table-grand-AMEs-soa-ca, eval=F}
-write_csv(table2, file = "exp4_simon/figures/table_simon_effects_soas_80_90CI_ca.csv")
+write_csv(table2, file = "exp4_simon/tables/table_simon_effects_soas_80_90CI_ca.csv")
 ```
 
 Show table.
@@ -1305,7 +1305,7 @@ head(table3)
 Save as table.
 
 ```{r save-table-pid-AMEs-ca, eval=F}
-write_csv(table3, file = "exp4_simon/figures/table_simon_effects_pid_90CI_ca.csv")
+write_csv(table3, file = "exp4_simon/tables/table_simon_effects_pid_90CI_ca.csv")
 ```
 
 Show table.

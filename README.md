@@ -67,7 +67,7 @@ interference_paradigms/
 │   ├── effects_exp1.qmd           # 3. posterior predictions, contrasts, tables, figures
 │   ├── custom_functions_exp1.R    # helper functions for life tables and plots
 │   ├── data/                      # raw data (one .txt file per participant/session) and codebook_exp1.csv
-│   ├── models/                    # model input files (.csv) and the R and shell scripts used on Euler
+│   ├── models/                    # R and shell scripts used on Euler (model input files are created by wrangle_exp1.qmd)
 │   ├── tables/                    # contrast tables produced by effects_exp1.qmd
 │   ├── figures/                   # figures produced by the scripts
 │   └── experiment_script/         # MATLAB experiment script (requires Psychtoolbox-3)

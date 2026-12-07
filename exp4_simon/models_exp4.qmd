@@ -31,7 +31,7 @@ ptb_raw <- read_csv("exp4_simon/models/inputfile_hazard_modeling_50msbins_exp4.c
 # Inspect values
 head(ptb_raw)
 unique(ptb_raw$pid) # 1:20
-unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
+unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -150 ms    -250 ms
 unique(ptb_raw$condition2) # "compatible", "incompatible
 unique(ptb_raw$period) # 1:12
 ```
@@ -112,8 +112,7 @@ It took Euler about 84 hours (wall time: 5057 min) to fit the brm model to the p
 
 # 4. Read in the ca data 
 
-Read in person-trial-bin data.
-
+Read in person-trial data.
 
 ```{r}
 #| label: read-data-ca
@@ -122,7 +121,7 @@ ca_raw <- read_csv("exp4_simon/models/inputfile_ca_modeling_50msbins_exp4.csv")
 # Inspect values
 head(ca_raw)
 unique(ca_raw$pid) # 1:20
-unique(ca_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
+unique(ca_raw$condition1) # 50 ms   100 ms    0 ms   -150 ms    -250 ms
 unique(ca_raw$condition2) # "compatible", "incompatible
 unique(ca_raw$drt) # 1:12
 
@@ -155,7 +154,7 @@ ca_data <- ca_raw %>%
 
 # Inspect
 head(ca_data,n=17)
-summary(ca_data) # 255006 rows
+summary(ca_data) 
 ```
 
 # 5. Select data for fitting full model with HPC Euler
@@ -168,7 +167,7 @@ ca_data_sel <- ca_data %>%
 
 # Inspect
 head(ca_data_sel)
-summary(ca_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 10 time bins (3 to 12 or (100-600])
+summary(ca_data_sel) # 20 subjects, 2 compatibilities, 5 soas, 12 time bins (1 to 12 or (0-600])
 
 
 # Save

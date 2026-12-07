@@ -30,7 +30,7 @@ ptb_raw <- read_csv("exp3_stroop_spatial/models/inputfile_hazard_modeling_50msbi
 # Inspect values
 head(ptb_raw)
 unique(ptb_raw$pid) # 1:20
-unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -100 ms    -200 ms
+unique(ptb_raw$condition1) # 50 ms   100 ms    0 ms.   -150 ms    -250 ms
 unique(ptb_raw$condition2) # "compatible", "incompatible
 unique(ptb_raw$period) # 1:12
 ```
@@ -114,7 +114,7 @@ Read in person-trial data.
 
 ```{r}
 #| label: read-data-ca
-# 340494 rows
+# 40971 rows
 ca_raw <- read_csv("exp3_stroop_spatial/models/inputfile_ca_modeling_50msbins_exp3.csv") 
 
 # Inspect values

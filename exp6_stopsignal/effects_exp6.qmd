@@ -219,7 +219,7 @@ epreds_pid %>%
 ```{r epred-pid-plot}
 # Select 6 subjects...
 epreds_pid_subset <- epreds_pid %>%
-  filter(as.numeric(pid) < 10)
+  filter(as.numeric(pid) < 7)
 
 # Plot fitted values for 6 subjects
 p2 <- ggplot(epreds_pid_subset, aes(
@@ -420,7 +420,7 @@ p11 <- ggplot(epreds_grand_diffs_ssd, aes(
     lty = 3
   ) +
   scale_y_continuous(limits = c(-0.3, 0.3)) +
-  scale_x_discrete(labels = round(c(7:15) * 33.333), breaks = 7:15) +
+  scale_x_discrete(labels = round(c(7:18) * 33.333), breaks = 7:18) +
   scale_fill_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   scale_color_manual(values = c("#D95F02FF", "#7570B3FF", "#999999")) +
   theme(axis.text.x = element_text(angle = 90)) +

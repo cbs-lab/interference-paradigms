@@ -151,7 +151,7 @@ epreds_grand <- data_m1 %>%
       labels = c("neutral", "congruent", "incongruent")
     ),
     soa = factor(soa,
-      levels = c(1, 2, 4, 3), # FIXING ERROR in model_exp5.qmd!
+      levels = c(1, 2, 4, 3), # FIXING ERROR in models_exp5.qmd!
       labels = c("0 ms", "-33 ms", "-67 ms", "-100 ms")
     )
   )
