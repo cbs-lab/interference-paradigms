@@ -53,6 +53,29 @@ format:
     bibliography-style: apa
     citeproc: true
     highlight-style: none
+  html:
+    toc: true
+    toc-depth: 2
+    fontsize: 14pt
+    date: last-modified
+    mainfont: Fira Sans
+    code-fold: true
+    number-sections: true
+    citations-hover: true
+    crossrefs-hover: true
+    other-links:
+      - text: Preprint (PsyArXiv)
+        href: https://github.com/cbs-lab/interference-paradigms
+        icon: file-pdf
+      - text: Zenodo Repository
+        href: https://github.com/cbs-lab/interference-paradigms
+        icon: archive
+      - text: Online supplement
+        href: https://github.com/cbs-lab/interference-paradigms
+        icon: globe2
+      - text: GitHub Repository
+        href: https://github.com/cbs-lab/interference-paradigms
+        icon: github
 editor_options: 
   chunk_output_type: console
 ---
@@ -642,7 +665,9 @@ The Stroop effect therefore seems to emerge about 400 ms after word appearance.
 #| fig-height: 3
 #| fig-width: 7
 #| echo: false
-#| out-height: "90%"
+#| out-height: !expr if (knitr::is_html_output()) NULL else "90%"
+#| out-width: !expr if (knitr::is_html_output()) "75%" else NULL
+#| fig-align: center
 knitr::include_graphics(
   "../manuscript/figures/delta_hazard_all_exps.png"
 )
