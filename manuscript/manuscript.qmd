@@ -372,7 +372,7 @@ In this format, each trial contributes one row for every time bin in which it is
 The binary dependent variable *event* is coded 1 in the bin in which the response occurred and 0 in all earlier bins. 
 Trials without a response before the deadline contribute a row with *event* = 0 for every bin and are thus treated as right-censored observations on the variable RT. 
 Because the hazard model is fit to these binary event indicators, it is a Bernoulli model; we used a complementary log-log (cloglog) link function, so that each model parameter is a cloglog-transformed hazard probability [@panisEventHistoryAnalysisPsychological2026]. 
-Each hazard model was fitted within an analysis window of time bins (upper bounds of the first and last bin): 200–500 ms in Experiment 1A, 250–800 ms in 1B, 233–500 ms in 1C, 150–600 ms in 2, 50–600 ms in 3, and 233–600 ms in Experiments 4 and 5. Early bins in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition. In Experiments 2 and 3, early bins were kept because the cue at negative SOAs triggers premature responses (see Supplementary Figures 5 and 6). 
+Each hazard model was fitted within an analysis window of time bins (upper bounds of the first and last bin): 200–500 ms in Experiment 1A, 250–800 ms in 1B, 233–500 ms in 1C, 150–600 ms in 2, 50–600 ms in 3, and 233–600 ms in Experiments 4 and 5. Early bins in which (almost) no responses occurred were excluded, because their hazard is effectively zero in every condition. In Experiments 2 and 3, early bins were kept because the cue at negative SOAs triggers premature responses (see Supplementary Figures 6 and 7). 
 
 For the conditional accuracy models, only trials with an overt response were included, with one row per trial. 
 The binary dependent variable *correct* is coded 1 for a correct and 0 for an incorrect response, and the time bin in which the response occurred is entered as a predictor. 
@@ -631,7 +631,7 @@ Only the performance on go-trials was taken into account when presenting the sum
 
 To provide a visual overview of the key dependent variables, we first visualize the descriptive distributions of the hazard and conditional accuracy functions for each experiment.
 Due to the amount of data across 7 experiments and space limitations, these plots are provided in the supplemental material.
-Next, we address the research question(s) covered by each experiment (see Table 1). For RQ1, we plot sample-based (descriptive) and model-based (inferential) delta-hazard functions side by side. For RQ2 and Experiment 1B, we plot the model-based contrasts; the corresponding sample-based functions are shown in the supplemental material.
+Next, we address the research question(s) covered by each experiment (see Table 1). For RQ1, we plot sample-based (descriptive) and model-based (inferential) delta-hazard functions side by side. For RQ2, we plot the model-based contrasts; the corresponding sample-based functions are shown in the supplemental material.
 Each experiment's result section ends with a short discussion section.
 We leave the overall conclusions based on our main research questions to the General Discussion.
 Note that we refer to a time bin by its upper bound throughout.
@@ -741,22 +741,11 @@ We preregistered the following hypothesis: Stroop effects should be present at t
 
 ### Inferential statistics
 
-As shown in @fig-delta1b, at the 2000 ms deadline, the model-based Stroop conflict effect (matching minus mismatching) estimates are clearly above zero and in the predicted direction, with high posterior probability across bins 450–650.
+Supplementary Figure 4 in section D.2 of the supplemental material plots the model-based Stroop conflict effect (matching minus mismatching) for each deadline. At the 2000 ms deadline, the estimates are clearly above zero and in the predicted direction, with high posterior probability across bins 450–650.
 Five of twelve bins meet the preregistered 90% quantile interval criterion. 
 At the 1200 ms deadline, only bin 500 meets this criterion. 
 At the 800 ms deadline, no bin meets the criterion. 
 Estimates stay close to zero with wide intervals and near-chance posterior probabilities throughout. Full numeric values for both the per-deadline and deadline-difference contrasts, for the Stroop conflict, Stroop facilitation, and Stroop interference effects, are reported in the supplemental material (sections D.2 to D.7).
-
-```{r}
-#| label: fig-delta1b
-#| fig-cap: Model-based delta-hazard plot of the Stroop effect in Experiment 1B. 
-#| fig-height: 3
-#| fig-width: 7
-#| echo: false
-knitr::include_graphics(
-  "../exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png"
-)
-```
 
 ### Discussion
 
@@ -771,7 +760,7 @@ To test which feature the Stroop conflict effect is time-locked to, we use a 120
 We also used a narrower, more finely sampled SOA range (0, −33, −67, −100 ms), to avoid the plateau in time-locking observed for SOA −200 ms in Experiment 1A. 
 We preregistered the following hypothesis.
 The onset of the Stroop effect will be time-locked to the appearance of the task-irrelevant word, shifting one 33 ms time bin earlier for each additional 33 ms of word pre-exposure. 
-The descriptive statistics are plotted in Supplementary Figure 4 in section E.1 of the supplemental material.
+The descriptive statistics are plotted in Supplementary Figure 5 in section E.1 of the supplemental material.
 
 ### Research question 1: Time-locking of the Stroop effect
 
@@ -840,7 +829,7 @@ The remaining experiments therefore focus on the conflict effect, which compares
 We preregistered two hypotheses. 
 First, when the target is presented first or simultaneous with the accessory spatial cue (SOAs 0, 50, 100 ms), the onset of the spatial Stroop effect (matching minus mismatching) is time-locked to the cue, shifting later as SOA increases. 
 Second, when the spatial cue is presented first (−150, −250 ms), comparing the temporal profile in the early conditional accuracy estimates between the two negative SOAs distinguishes whether the resulting premature response activation is actively suppressed upon target detection or passively decays. 
-The descriptive statistics are plotted in Supplementary Figure 5 in section F.1 of the supplemental material.
+The descriptive statistics are plotted in Supplementary Figure 6 in section F.1 of the supplemental material.
 
 ### Research question 1: Time-locking of the spatial Stroop effect (0/50/100 ms)
 
@@ -925,7 +914,7 @@ Both results are in line with active suppression (Figure 1D) rather than passive
 ## Experiment 3
 
 We preregistered the same two hypotheses as Experiment 2. 
-The descriptive statistics are plotted in Supplementary Figure 6 in section G.1 of the supplemental material.
+The descriptive statistics are plotted in Supplementary Figure 7 in section G.1 of the supplemental material.
 
 ### Research question 1: Time-locking of the Simon effect (0/50/100 ms) 
 
@@ -1000,14 +989,14 @@ We had a single preregistered hypothesis.
 The onset of the flanker effect should shift later in time as target-flanker SOA increases (0, 33, 67, 100 ms). 
 Each 33 ms increase in SOA should shift the onset one 33 ms time bin later.
 Ten participants each completed two testing sessions (480 trials per condition per participant in total), following pilot work showing that individual-level delta-hazard functions were smoother with two sessions than one. 
-The descriptive statistics are plotted in Supplementary Figure 7 in section H.1 of the supplemental material.
+The descriptive statistics are plotted in Supplementary Figure 8 in section H.1 of the supplemental material.
 
 ### Research question 1: Time-locking of the flanker effect
 
 The sample- and model-based delta-hazard functions for Experiment 4 are shown in row E of @fig-delta-all.
 For SOAs 0, 33, 67 and 100 ms, the sample-based flanker effect first turns positive in bins 300, 333, 367 and 400.
 The flanker effect therefore seems to emerge about 300 ms after flanker appearance.
-Nine of the ten participants showed this pattern at the individual level (Supplementary Figure 8).
+Nine of the ten participants showed this pattern at the individual level (Supplementary Figure 9).
 
 @tbl-critical-exp4 lists the SOA-difference contrasts.
 Eight of the nine contrasts in bold were in the direction expected under time-locking to flanker appearance (Figure 1A), and one met our preregistered 90% criterion.
@@ -1068,7 +1057,7 @@ Only one of them met our preregistered 90% criterion in this sample of ten parti
 In Experiment 5 we test whether the (global) response suppression effect in a stop-signal task, which is believed to be implemented by the basal ganglia [@frankHoldYourHorses2006], emerges time-locked to stop-signal appearance [@verbruggenConsensusGuideCapturing2019]. 
 We preregistered the hypothesis that the onset of the suppression effect, which is the reduction in response hazard on stop-signal trials relative to go-trials, would be time-locked to the stop-signal, with a fixed stop-signal reaction time (SSRT).
 Using 33 ms bins, the suppression effect should onset exactly one bin earlier in absolute time for each shorter stop-signal delay (SSD), such that onset time minus SSD remains constant across all four SSDs. 
-The descriptive statistics are plotted in Supplementary Figure 9 in section I.1 of the supplemental material.
+The descriptive statistics are plotted in Supplementary Figure 10 in section I.1 of the supplemental material.
 
 ### Research question 1+: Time-locking of the suppression effect
 
@@ -1194,7 +1183,7 @@ tinytable::tt(
     "Note. RQ1: \u2713 = the contrasts in bold are in line with this account, and at least one meets the preregistered 90% criterion.",
     "(\u2713) = the contrasts in bold are in line with this account, but none meets the 90% criterion.",
     "\u2717 = the contrasts are in line with the other account.",
-    "Evidence: number of contrasts in bold in the direction expected under time-locking to the irrelevant feature, out of all contrasts in bold, with the number meeting the 90% criterion in brackets (see Tables 3\u20138). Evidence applies to RQ1 only. RQ2 is based on the conditional accuracy functions in Figure 6.",
+    "Evidence: number of contrasts in bold in the direction expected under time-locking to the irrelevant feature, out of all contrasts in bold, with the number meeting the 90% criterion in brackets (see Tables 3\u20138). Evidence applies to RQ1 only. RQ2 is based on the conditional accuracy functions in Figure 5.",
     "RQ2: \u2713 = results consistent with the account; \u2717 = results not consistent with the account.",
     "\u2013 = not tested in this experiment.",
     "In Experiment 5, the irrelevant feature for the primary task is the stop-signal."
@@ -1276,7 +1265,7 @@ This research received no specific funding.
 
 ## Use of AI tools {.unnumbered}
 
-Claude Opus 5.5 (Anthropic) was used to write the helper files text_helpers_all.R and section-wordcount.lua, to set up the multi-panel Figures (Figures 1, 2, 4 and 6 in the manuscript and Supplementary Figure 1), and to check the manuscript for linguistic errors and for inconsistencies between sections, and to suggest alternative wordings for some passages. All suggestions were reviewed, edited where necessary, and approved by the authors, who take full responsibility for the content of the article.
+Claude Opus 5.5 (Anthropic) was used to write the helper files text_helpers_all.R and section-wordcount.lua, to set up the multi-panel Figures (Figures 1, 2, 4 and 5 in the manuscript and Supplementary Figure 1), and to check the manuscript for linguistic errors and for inconsistencies between sections, and to suggest alternative wordings for some passages. All suggestions were reviewed, edited where necessary, and approved by the authors, who take full responsibility for the content of the article.
 
 ## Author contributions {.unnumbered}
 

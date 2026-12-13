@@ -84,7 +84,7 @@ interference_paradigms/
 │   ├── apa.csl
 │   ├── section-wordcount.lua      # counts words per section
 │   ├── text_helpers_all.R         # loads the contrast tables and formatting helpers for the supplementary material
-│   ├── figures/                   # Figures 1–4 and 6 and the .qmd files that create them
+│   ├── figures/                   # Figures 1–5 and the .qmd files that create them
 │   └── suppl_material/
 │       ├── suppl_material.qmd     # supplementary material
 │       ├── suppl_material.bib
@@ -128,7 +128,7 @@ Outputs:
 - `tables/table_*_soas_80_90*.csv`: SOA-difference contrasts
 - `tables/examples_*.csv`: the key SOA-difference contrasts for RQ1 (Tables 3–8 in the manuscript)
 - Figures in `figures/`: posterior distributions, predicted hazard functions, model-based delta-hazard plots, 
-sample- vs model-based comparisons, and the panels used for Figures 4 and 6 in the manuscript (Figure 5 is `exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png`)
+sample- vs model-based comparisons, and the panels used for Figures 4 and 5 in the manuscript (Supplementary Figure 4 is `exp2_stroop_deadline/figures/model_delta_hazard_exp2_90CI_1panel.png`)
 
 The conditional accuracy models (Experiments 2 and 3) are handled in the same files.
 
