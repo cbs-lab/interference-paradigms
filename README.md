@@ -7,6 +7,7 @@ This repository contains the raw data, experiment scripts, and the complete anal
 > Panis, S., & Ramsey, R. (2026). *Estimating sequential temporal states of cognitive control*. 
 
 - Fitted model objects (too large for GitHub): OSF, https://doi.org/10.17605/OSF.IO/P49RZ
+- HTML version of the manuscript: https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html
 - Preregistrations: see Table 2 in the manuscript
 
 ## Overview
@@ -53,7 +54,9 @@ Each experiment folder has the same structure; it is shown in full for Experimen
 interference_paradigms/
 ├── Interference_paradigms.Rproj   # R project file
 ├── README.md
-├── LICENSE
+├── LICENSE                        # CC BY 4.0 (text, figures, data)
+├── LICENSE-code                   # MIT (code)
+├── CITATION.cff                   # citation metadata (used by GitHub and Zenodo)
 ├── renv.lock                      # package versions (renv)
 ├── renv/                          # renv infrastructure
 ├── .Rprofile                      # activates renv
@@ -91,7 +94,7 @@ interference_paradigms/
 │       ├── apa.csl
 │       └── figures/               # code and files for the supplementary figures
 │
-└── docs/                          # rendered manuscript.pdf and suppl_material.pdf (Quarto output dir)
+└── docs/                          # rendered manuscript (PDF and HTML) and suppl_material.pdf; served by GitHub Pages
 ```
 
 Additional files in some experiment folders:

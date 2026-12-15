@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "Estimating sequential temporal states of cognitive control: data, code and materials"
+version: 1.0.0
+authors:
+  - family-names: Panis
+    given-names: Sven
+    orcid: "https://orcid.org/0000-0002-6321-583X"
+    affiliation: "ETH Zurich"
+  - family-names: Ramsey
+    given-names: Richard
+    orcid: "https://orcid.org/0000-0002-0329-2112"
+    affiliation: "ETH Zurich"
+license: CC-BY-4.0
+abstract: >-
+  Raw data, experiment scripts, analysis code and the rendered manuscript and supplement
+  for "Estimating sequential temporal states of cognitive control".
+  The code (R, Quarto, shell and MATLAB scripts) is licensed under the MIT License (see LICENSE-code).
+  The text, figures and data are licensed under CC BY 4.0 (see LICENSE).
+repository-code: "https://github.com/cbs-lab/interference-paradigms"
+url: "https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html"
+keywords:
+  - conflict
+  - event history analysis
+  - hazard function
+  - Stroop
+  - Simon
+  - flanker
+  - stop-signal
