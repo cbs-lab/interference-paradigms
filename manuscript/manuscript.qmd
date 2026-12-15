@@ -212,6 +212,7 @@ methods_table <- data.frame(
 
 methods_table$SOAs <- gsub("/", "/\u200b", methods_table$SOAs)
 methods_table$Deadline <- gsub("/", "/\u200b", methods_table$Deadline)
+methods_table$RM <- gsub("/", "/\u200b", methods_table$RM)
 
 # Typst line break: "\" followed by a space (one backslash in the actual string)
 methods_table$Relevant <- gsub(
@@ -284,8 +285,9 @@ resources <- tibble(
   )
 )
 
-resources %>%
-  tinytable::tt()
+resources |>
+  tinytable::tt() |>
+  tinytable::style_tt(fontsize = 0.85)
 ```
 
 ## Experimental overview

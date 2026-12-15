@@ -153,7 +153,8 @@ Package versions are recorded in `renv.lock`. If `renv::restore()` stops at a pa
 
 ## License
 
-Data and code are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See `LICENSE`.
+The code (R, Quarto, shell and MATLAB scripts) is licensed under the MIT License (see `LICENSE-code`).
+The text, figures and data are licensed under CC BY 4.0 (see `LICENSE`).
 
 ## Contact
 
