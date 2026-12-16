@@ -37,6 +37,9 @@ keywords: [conflict, interference, event history analysis, hazard function, resp
 bibliography: references.bib
 csl: apa.csl
 authornote: |
+  An HTML version of this article is available at <https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html>.
+  Data, code and materials are listed under Disclosures and Open Practices.
+
   Words: Introduction [sec-intro]{.wordcount}; Methods [sec-methods]{.wordcount};
   Results [sec-results]{.wordcount}; General Discussion [sec-gd]{.wordcount}.
   References: [n-refs]{.wordcount} ([ref-words]{.wordcount} words).
@@ -311,7 +314,7 @@ Next, the issue of time-locking was studied in another well-studied conflict tas
 
 ### Participants
 
-Participants were recruited through an online advertisement (https://marktplatz.uzhalumni.ch/en/category/9/offer).
+Participants were recruited through an online advertisement (<https://marktplatz.uzhalumni.ch/en/category/9/offer>).
 We recruited healthy, drug-free participants between 18 and 65 years of age. 
 All participants reported normal or corrected-to-normal vision. 
 They were paid CHF 35 for each session of 90 minutes. Inclusion criteria and the exclusion rule (> 10% no-response trials) were specified in the preregistrations before data collection.
@@ -320,7 +323,7 @@ They were paid CHF 35 for each session of 90 minutes. Inclusion criteria and the
 
 Stimuli were presented on a 24-inch monitor (1920 × 1200 px, 60 Hz refresh rate, Philips PHL 240P4QPY) at a viewing distance of approximately 65 cm. 
 Stimulus sizes are reported in degrees of visual angle.
-Responses were recorded via a MilliKey response box (https://www.labhackers.com). 
+Responses were recorded via a MilliKey response box (<https://www.labhackers.com>). 
 Stimulus presentation and response collection were implemented in MATLAB R2024a (version 24.1, MathWorks, Natick, MA) using the Psychophysics Toolbox (Psychtoolbox-3) [@pelli1997videotoolbox; @brainard1997psychophysics; @kleiner2007whats] running on a Linux operating system (Ubuntu 22.04.5 LTS). 
 The primary dependent measures were response time and accuracy.
 
@@ -484,7 +487,7 @@ Note that we used 10 participants in the flanker task and doubled the repeated m
 ### High Performance Computing
 
 We employed ETH Zürich's high-performance computing cluster named Euler to fit regression models. 
-The shell and R scripts used to run each model are provided (https://github.com/cbs-lab/interference-paradigms).
+The shell and R scripts used to run each model are provided (<https://github.com/cbs-lab/interference-paradigms>).
 
 ## Experiment 1A. Stroop task.
 
@@ -1250,7 +1253,7 @@ Finally, more research on task sets and their "dimensional overlap" with irrelev
 
 ## Data, code, and materials {.unnumbered}
 
-Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://github.com/cbs-lab/interference-paradigms. An HTML version of this article is available at https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html. A snapshot of the repository is archived on Zenodo (https://doi.org/10.5281/zenodo.25292360). The supplemental material is available at https://cbs-lab.github.io/interference-paradigms/manuscript/suppl_material/suppl_material.pdf.
+Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at <https://github.com/cbs-lab/interference-paradigms>. An HTML version of this article is available at <https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html>. A snapshot of the repository is archived on Zenodo (<https://doi.org/10.5281/zenodo.25292360>). The supplemental material is available at <https://cbs-lab.github.io/interference-paradigms/manuscript/suppl_material/suppl_material.pdf>.
 
 ## Preregistration {.unnumbered}
 
