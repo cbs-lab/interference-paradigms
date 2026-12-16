@@ -1250,8 +1250,7 @@ Finally, more research on task sets and their "dimensional overlap" with irrelev
 
 ## Data, code, and materials {.unnumbered}
 
-Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://github.com/cbs-lab/interference-paradigms. An HTML version of this article is available at https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html. 
-A snapshot of the repository is archived on Zenodo (https://doi.org/10.5281/zenodo.25292360).
+Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://github.com/cbs-lab/interference-paradigms. An HTML version of this article is available at https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html. A snapshot of the repository is archived on Zenodo (https://doi.org/10.5281/zenodo.25292360). The supplemental material is available at https://cbs-lab.github.io/interference-paradigms/manuscript/suppl_material/suppl_material.pdf.
 
 ## Preregistration {.unnumbered}
 
