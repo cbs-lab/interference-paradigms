@@ -8,6 +8,7 @@ This repository contains the raw data, experiment scripts, and the complete anal
 
 - Fitted model objects (too large for GitHub): OSF, https://doi.org/10.17605/OSF.IO/P49RZ
 - HTML version of the manuscript: https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html
+- Archived snapshot (Zenodo): https://doi.org/10.5281/zenodo.25292360
 - Preregistrations: see Table 2 in the manuscript
 
 ## Overview

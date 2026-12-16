@@ -68,7 +68,7 @@ format:
         href: https://github.com/cbs-lab/interference-paradigms
         icon: file-pdf
       - text: Zenodo Repository
-        href: https://github.com/cbs-lab/interference-paradigms
+        href: https://doi.org/10.5281/zenodo.25292360
         icon: archive
       - text: Online supplement
         href: https://cbs-lab.github.io/interference-paradigms/manuscript/suppl_material/suppl_material.pdf
@@ -247,7 +247,7 @@ All reported studies and analyses were preregistered prior to data collection un
 
 ```{r}
 #| label: tbl-resources
-#| tbl-cap: "Preregistrations, fitted models, and code/data availability"
+#| tbl-cap: "Preregistrations, fitted models, code/data availability, and archived repository"
 #| echo: false
 resources <- tibble(
   Resource = c(
@@ -259,7 +259,8 @@ resources <- tibble(
     "Preregistration",
     "Preregistration",
     "Fitted models",
-    "Raw data, experiment script, and analysis code"
+    "Raw data, experiment script, and analysis code",
+    "Archived repository (Zenodo)"
   ),
   Experiment = c(
     "Exp 1A - Stroop-soa1",
@@ -269,6 +270,7 @@ resources <- tibble(
     "Exp 3 - Simon",
     "Exp 4 - flanker",
     "Exp 5 - stop-signal",
+    "All experiments",
     "All experiments",
     "All experiments"
   ),
@@ -281,7 +283,8 @@ resources <- tibble(
     "https://osf.io/f84bt",
     "https://osf.io/cm4fp",
     "https://doi.org/10.17605/OSF.IO/P49RZ",
-    "https://github.com/cbs-lab/interference-paradigms"
+    "https://github.com/cbs-lab/interference-paradigms",
+    "https://doi.org/10.5281/zenodo.25292360"
   )
 )
 
@@ -1247,7 +1250,8 @@ Finally, more research on task sets and their "dimensional overlap" with irrelev
 
 ## Data, code, and materials {.unnumbered}
 
-Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://github.com/cbs-lab/interference-paradigms. An HTML version of this article is available at https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html.
+Raw data, codebooks, analysis code (R/Quarto), and the experiment scripts (Matlab/Psychtoolbox) for all experiments are publicly available at https://github.com/cbs-lab/interference-paradigms. An HTML version of this article is available at https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html. 
+A snapshot of the repository is archived on Zenodo (https://doi.org/10.5281/zenodo.25292360).
 
 ## Preregistration {.unnumbered}
 

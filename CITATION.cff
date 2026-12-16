@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use these materials, please cite them as below."
 title: "Estimating sequential temporal states of cognitive control: data, code and materials"
 version: 1.0.0
+doi: 10.5281/zenodo.25292360
 authors:
   - family-names: Panis
     given-names: Sven
