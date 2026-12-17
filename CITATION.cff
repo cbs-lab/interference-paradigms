@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these materials, please cite them as below."
 title: "Estimating sequential temporal states of cognitive control: data, code and materials"
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.25292360
 authors:
   - family-names: Panis
@@ -28,3 +28,15 @@ keywords:
   - Simon
   - flanker
   - stop-signal
+preferred-citation:
+  type: article
+  title: "Estimating sequential temporal states of cognitive control"
+  authors:
+    - family-names: Panis
+      given-names: Sven
+      orcid: "https://orcid.org/0000-0002-6321-583X"
+    - family-names: Ramsey
+      given-names: Richard
+      orcid: "https://orcid.org/0000-0002-0329-2112"
+  doi: 10.31234/3x9wx
+  year: 2026

@@ -34,6 +34,10 @@ abstract: |
  These results reveal sequential temporal states of conflict dynamics, which can be used to constrain computational models of how conflict arises and then resolves, and which are unavailable to traditional analysis methods.
  Overall, this work shows how using methods that can probe temporal states of cognition can be a useful way to develop new understanding into the mental structure of cognitive control.
 keywords: [conflict, interference, event history analysis, hazard function, response suppression, Stroop, Simon, flanker, stop-signal]
+citation:
+  type: article
+  doi: 10.31234/3x9wx
+  url: https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html
 bibliography: references.bib
 csl: apa.csl
 authornote: |
@@ -68,7 +72,7 @@ format:
     crossrefs-hover: true
     other-links:
       - text: Preprint (PsyArXiv)
-        href: https://github.com/cbs-lab/interference-paradigms
+        href: https://doi.org/10.31234/3x9wx
         icon: file-pdf
       - text: Zenodo Repository
         href: https://doi.org/10.5281/zenodo.25292360
@@ -92,6 +96,7 @@ library(tinytable)
 
 ```{=typst}
 #show figure.caption: set text(size: 10pt)
+#set par.line(numbering: "1")
 ```
 
 \newpage
@@ -1286,4 +1291,12 @@ R. Ramsey: Conceptualization, Methodology, Software, Visualization, Formal Analy
 # References {.unnumbered}
 
 ::: {#refs}
+:::
+
+::: {.content-visible when-format="typst"}
+\newpage
+
+# Appendix {.unnumbered}
+
+The following pages contain the completed PCI Psychology TOP checklist.
 :::

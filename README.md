@@ -4,7 +4,7 @@
 
 This repository contains the raw data, experiment scripts, and the complete analysis workflow for:
 
-> Panis, S., & Ramsey, R. (2026). *Estimating sequential temporal states of cognitive control*. 
+> Panis, S., & Ramsey, R. (2026). *Estimating sequential temporal states of cognitive control*. PsyArXiv. https://doi.org/10.31234/3x9wx
 
 - Fitted model objects (too large for GitHub): OSF, https://doi.org/10.17605/OSF.IO/P49RZ
 - HTML version of the manuscript: https://cbs-lab.github.io/interference-paradigms/manuscript/manuscript.html
